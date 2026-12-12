@@ -9,21 +9,34 @@ from nhtty import OFFSET
 
 HINT = "没有远看。请指定相邻的一格，或点击地图上要查看的符号。"
 _DIR = {
-    "左上": "nw", "右上": "ne", "左下": "sw", "右下": "se",
-    "西北": "nw", "东北": "ne", "西南": "sw", "东南": "se",
-    "左": "w", "右": "e", "上": "n", "下": "s",
-    "西": "w", "东": "e", "北": "n", "南": "s",
+    "左上": "nw",
+    "右上": "ne",
+    "左下": "sw",
+    "右下": "se",
+    "西北": "nw",
+    "东北": "ne",
+    "西南": "sw",
+    "东南": "se",
+    "左": "w",
+    "右": "e",
+    "上": "n",
+    "下": "s",
+    "西": "w",
+    "东": "e",
+    "北": "n",
+    "南": "s",
 }
 _ALIASES = {
-    "pet": r"宠物|跟班|伙伴|同伴|随从|跟着我(?:的)?(?:那只|小动物|动物)|高亮(?:的)?(?:那只|动物)",
-    "plus": r"加号|十字(?:号|形|标记)?|\+",
+    "pet": r"宠物|跟班|伙伴|同伴|随从|(?:跟着我|我养|我带|高亮)(?:的)?(?:那只|小动物|动物)(?:宠物)?",
+    "plus": r"十字加号|加号|十字(?:号|形|标记)?|\+",
     "gold": r"美元(?:符号|号)?|美金(?:符号|号)?|(?:金币|金钱|钱币|钱袋)(?:符号|图标|标记)|\$",
     "direction": r"[左右][上下]|[东西][南北]|[左右南北]|(?<!东)西|东(?!西)|"
-                 r"(?<![图地身头屏幕面盘纸架路手穿墙门楼天])上(?![楼锁去来])|(?<![一脚放扔扯卸脱楼地])下(?![楼去来])",
+    r"(?<![一脚底地格图身面墙门剩])(?:上|下)(?=面|边|方|侧|[一1]格|那格|这格)|"
+    r"(?<=[向往朝正])(?:上|下)(?=头|的|是|有|看|瞧|瞅|$)",
 }
 _TARGET = re.compile("|".join(f"(?P<{k}>{v})" for k, v in _ALIASES.items()))
-_SEE = r"看看|看|远看|查看|瞅瞅|瞧瞧|观察|辨认|识别|检查|瞧|瞅|打量|端详|认认|分辨|确认|告诉我|弄清"
-_WHAT = r"什么|啥|谁|哪种|哪一|哪类|是不是|是个|到底|怎么回事|还是|是门|是书|有几"
+_SEE = r"看看|看|远看|查看|瞅瞅|瞧瞧|观察|辨认|识别|瞧|瞅|打量|端详|认认|认一下|分辨|告诉我|弄清|查一下|查下"
+_WHAT = r"什么|啥|谁|哪种|哪类|是不是|是个|怎么回事|是门|是书|有几"
 _REQUEST = re.compile(f"{_SEE}|{_WHAT}")
 _SIMPLE = re.compile(
     r"(?:请|请你|帮我|能不能|我想|麻烦)?(?:帮我)?"
@@ -34,13 +47,13 @@ _SIMPLE = re.compile(
     r"(?:啊|呀|吧|呢|吗)?"
 )
 _STOP = re.compile(
-    r"不(?!是)|别(?!的|一下)|不要|不用|莫|取消|算了|停止|甭|禁止|没让|如果|假如|假设|若|要是|的话|除非|倘|万一|只要|等到|才会|之前|以后"
-    r"|据说|听说|别人|[他她人]说|说过|说的|有人|举例|例如|转述|台词|翻译|复述|[“”「」『』‘’\"'《》]"
-    r"|再去|接着|然后|随后|顺便|同时|并且|一起|都看|各自|分别|全部|所有|、|和|以及|或者|之后|还要|再捡"
-    r"|走|移动|前进|去到|靠近|跑|开门|关门|打开|关上|拾|捡|过去|吃|喝|摸|拿|取|放进|扔|踢|推|购买|买下|搜索|等一|读|喂|施法|攻击"
+    r"不(?!是)|(?<!是)不是|(?<!识)别(?!的|一下)|不要|不用|莫|取消|算了|停止|甭|禁止|没让|如果|假如|假设|若|要是|的话|除非|倘|万一|只要|等到|才会|之前|以后"
+    r"|据说|听说|别人|[他她人谁]说|说过|说的|有人|举例|例如|转述|台词|翻译|复述|[“”「」『』‘’\"'《》]"
+    r"|刚才|上次|以前|再(?!说)|接着|然后|随后|顺便|同时|并且|一起|都看|各自|分别|全部|所有|、|和|以及|或者|之后|还要|再捡"
+    r"|走|挪|移动|前进|去到|靠近|跑|开门|关门|打开|关上|拾|捡|过去|吃|喝|摸|拿|取|放进|扔|踢|推|购买|买下|搜索|等一|读|喂|施法|攻击"
     r"|怎么(?!回事)|如何|应该|攻略|建议|是否该|有用|用途|作用|规则|技巧|好不好|值得|最好|在哪|哪里|通常|一般|快捷键|按键|总是"
     r"|隐藏|密门|未探|看不到|背后|底下|下面藏|属性|价值|价格|诅咒|状态|陷阱|背包|装备|血量|钱包|等级|名字|脚下|周围|好感"
-    r"|(?:[02-9二两三四五六七八九十几多]|第[0-9一二两三四五六七八九十])(?:个)?[格步只处]|远处|尽头|隔着|最[上下左右]|隔[一1]格"
+    r"|(?:[0-9一二两三四五六七八九十百]{2,}|[02-9二两三四五六七八九十百几多])(?:个)?[格步只处]|远处|尽头|(?:屏幕|地图|画面)(?:的)?[左右][上下]角|隔着|最[上下左右]|隔[一1]格"
 )
 
 
@@ -58,18 +71,30 @@ def parse(text, broad=True):
             if farlook.map_cell(x, y):
                 return dict(op="glance", target=f"{x},{y}")
         return rejected()
+    # Quotes around one glyph are distinct from quoting a whole instruction.
+    line = re.sub(r'[「“"‘]([+$])[」”"’]', r"\1", line)
     if not _REQUEST.search(line):
         return None
     matches = list(_TARGET.finditer(line))
     if not matches:
         return None
+    if not re.search(_WHAT, line) and re.search(
+        r"看反|看岔|看错|看不|再说|看着办|看着处理", line
+    ):
+        return None
     if len(matches) != 1 or not line.isprintable():
         return rejected()
     match = matches[0]
-    target = _DIR[match[0]] if match.lastgroup == "direction" else {
-        "pet": "pet", "plus": "+", "gold": "$",
-    }[match.lastgroup]
-    template = line[:match.start()] + "@" + line[match.end():]
+    target = (
+        _DIR[match[0]]
+        if match.lastgroup == "direction"
+        else {
+            "pet": "pet",
+            "plus": "+",
+            "gold": "$",
+        }[match.lastgroup]
+    )
+    template = line[: match.start()] + "@" + line[match.end() :]
     strict = _SIMPLE.fullmatch(template)
     if strict and (strict["verb"] or strict["query"]):
         return dict(op="glance", target=target)
@@ -85,7 +110,12 @@ def resolve(frame, target):
     if target == "pet":
         return [tuple(pet) for pet in frame.pets or []]
     if target in ("+", "$"):
-        return [(x, y) for y in range(1, 22) for x, c in enumerate(frame.at(y)[:79]) if c == target]
+        return [
+            (x, y)
+            for y in range(1, 22)
+            for x, c in enumerate(frame.at(y)[:79])
+            if c == target
+        ]
     if re.fullmatch(r"[0-9]{1,2},[0-9]{1,2}", target):
         return [tuple(map(int, target.split(",")))]
     return []

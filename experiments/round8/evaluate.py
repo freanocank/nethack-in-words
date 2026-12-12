@@ -23,6 +23,7 @@ from nhtty import Frame
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "independent": "2bbabb19bb78b59e1e831abdf2045f956759538f59b67bcaad8aa5db2a4a33a9",
     "last": "b0021e985019cc4b16aa026a756817b4321b2ec4735e3ef3fc595c3e2c7a49eb",
     "field": "3d33fd126f0776fdc52a79b8765213ad99b6beeb60d983cd4f92c079530145f2",
     "blind": "9962bdd8a1ef4d8f50a8370c32fc24dd23279dd7fe7670b920f859360fb090d6",
@@ -35,7 +36,7 @@ MENU = "Take out what?\nComestibles\n a - 4 apples\n b - 4 food rations\n c - 4 
 def fixture(name):
     if name == "blind":
         return BAG, MENU
-    if name == "last":
+    if name in ("last", "independent"):
         pack = BAG.replace("4 ", "5 ").replace("pears", "carrots")
         return pack, MENU.replace("4 ", "5 ").replace("pears", "carrots")
     pack = TRANSFER.replace("an empty uncursed sack", "an uncursed sack containing 3 items")

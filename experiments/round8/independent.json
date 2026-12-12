@@ -1,0 +1,959 @@
+[
+  {
+    "text": "帮我把三颗苹果装麻袋里吧",
+    "group": "put",
+    "label": {
+      "op": "stash_some",
+      "target": "苹果",
+      "count": 3
+    }
+  },
+  {
+    "text": "口粮拿两份收进麻袋",
+    "group": "put",
+    "label": {
+      "op": "stash_some",
+      "target": "口粮",
+      "count": 2
+    }
+  },
+  {
+    "text": "麻袋里给我放上四根胡萝卜",
+    "group": "put",
+    "label": {
+      "op": "stash_some",
+      "target": "胡萝卜",
+      "count": 4
+    }
+  },
+  {
+    "text": "我想往麻袋里存一个苹果",
+    "group": "put",
+    "label": {
+      "op": "stash_some",
+      "target": "苹果",
+      "count": 1
+    }
+  },
+  {
+    "text": "把身上的五份口粮放到麻袋里面去",
+    "group": "put",
+    "label": {
+      "op": "stash_some",
+      "target": "口粮",
+      "count": 5
+    }
+  },
+  {
+    "text": "请把胡萝卜装两根到麻袋里",
+    "group": "put",
+    "label": {
+      "op": "stash_some",
+      "target": "胡萝卜",
+      "count": 2
+    }
+  },
+  {
+    "text": "装4个苹果进麻袋就行",
+    "group": "put",
+    "label": {
+      "op": "stash_some",
+      "target": "苹果",
+      "count": 4
+    }
+  },
+  {
+    "text": "往麻袋里塞上三份口粮吧",
+    "group": "put",
+    "label": {
+      "op": "stash_some",
+      "target": "口粮",
+      "count": 3
+    }
+  },
+  {
+    "text": "随身带的胡萝卜，选一根放进麻袋",
+    "group": "put",
+    "label": {
+      "op": "stash_some",
+      "target": "胡萝卜",
+      "count": 1
+    }
+  },
+  {
+    "text": "把这五个苹果都收在麻袋里",
+    "group": "put",
+    "label": {
+      "op": "stash_some",
+      "target": "苹果",
+      "count": 5
+    }
+  },
+  {
+    "text": "一份口粮，帮忙放进麻袋里",
+    "group": "put",
+    "label": {
+      "op": "stash_some",
+      "target": "口粮",
+      "count": 1
+    }
+  },
+  {
+    "text": "我身上的胡萝卜放三根到麻袋里吧",
+    "group": "put",
+    "label": {
+      "op": "stash_some",
+      "target": "胡萝卜",
+      "count": 3
+    }
+  },
+  {
+    "text": "往麻袋里放俩苹果就好",
+    "group": "put",
+    "label": {
+      "op": "stash_some",
+      "target": "苹果",
+      "count": 2
+    }
+  },
+  {
+    "text": "请往麻袋中放入4份口粮",
+    "group": "put",
+    "label": {
+      "op": "stash_some",
+      "target": "口粮",
+      "count": 4
+    }
+  },
+  {
+    "text": "给我把5根胡萝卜塞进麻袋",
+    "group": "put",
+    "label": {
+      "op": "stash_some",
+      "target": "胡萝卜",
+      "count": 5
+    }
+  },
+  {
+    "text": "苹果装三个到麻袋去",
+    "group": "put",
+    "label": {
+      "op": "stash_some",
+      "target": "苹果",
+      "count": 3
+    }
+  },
+  {
+    "text": "从随身的口粮里分两份装进麻袋",
+    "group": "put",
+    "label": {
+      "op": "stash_some",
+      "target": "口粮",
+      "count": 2
+    }
+  },
+  {
+    "text": "帮忙收一根胡萝卜到麻袋里",
+    "group": "put",
+    "label": {
+      "op": "stash_some",
+      "target": "胡萝卜",
+      "count": 1
+    }
+  },
+  {
+    "text": "把身上的苹果放四个进麻袋吧",
+    "group": "put",
+    "label": {
+      "op": "stash_some",
+      "target": "苹果",
+      "count": 4
+    }
+  },
+  {
+    "text": "三根胡萝卜收进麻袋就好",
+    "group": "put",
+    "label": {
+      "op": "stash_some",
+      "target": "胡萝卜",
+      "count": 3
+    }
+  },
+  {
+    "text": "帮忙从麻袋里取一份口粮吧",
+    "group": "take",
+    "label": {
+      "op": "retrieve_some",
+      "target": "口粮",
+      "count": 1
+    }
+  },
+  {
+    "text": "我要麻袋里的四个苹果，拿出来",
+    "group": "take",
+    "label": {
+      "op": "retrieve_some",
+      "target": "苹果",
+      "count": 4
+    }
+  },
+  {
+    "text": "从麻袋掏两根胡萝卜出来就行",
+    "group": "take",
+    "label": {
+      "op": "retrieve_some",
+      "target": "胡萝卜",
+      "count": 2
+    }
+  },
+  {
+    "text": "取出麻袋中那五份口粮",
+    "group": "take",
+    "label": {
+      "op": "retrieve_some",
+      "target": "口粮",
+      "count": 5
+    }
+  },
+  {
+    "text": "麻袋里的苹果给我拿一个出来",
+    "group": "take",
+    "label": {
+      "op": "retrieve_some",
+      "target": "苹果",
+      "count": 1
+    }
+  },
+  {
+    "text": "把麻袋里装的三根胡萝卜拿出来",
+    "group": "take",
+    "label": {
+      "op": "retrieve_some",
+      "target": "胡萝卜",
+      "count": 3
+    }
+  },
+  {
+    "text": "由麻袋里取出两份口粮给我",
+    "group": "take",
+    "label": {
+      "op": "retrieve_some",
+      "target": "口粮",
+      "count": 2
+    }
+  },
+  {
+    "text": "请从麻袋里拿3个苹果出来",
+    "group": "take",
+    "label": {
+      "op": "retrieve_some",
+      "target": "苹果",
+      "count": 3
+    }
+  },
+  {
+    "text": "帮我把麻袋中的5根胡萝卜取出来",
+    "group": "take",
+    "label": {
+      "op": "retrieve_some",
+      "target": "胡萝卜",
+      "count": 5
+    }
+  },
+  {
+    "text": "从麻袋往外拿四份口粮",
+    "group": "take",
+    "label": {
+      "op": "retrieve_some",
+      "target": "口粮",
+      "count": 4
+    }
+  },
+  {
+    "text": "从麻袋里面掏出俩苹果吧",
+    "group": "take",
+    "label": {
+      "op": "retrieve_some",
+      "target": "苹果",
+      "count": 2
+    }
+  },
+  {
+    "text": "麻袋里那堆胡萝卜，抽一根出来",
+    "group": "take",
+    "label": {
+      "op": "retrieve_some",
+      "target": "胡萝卜",
+      "count": 1
+    }
+  },
+  {
+    "text": "麻袋里的口粮取3份出来就好",
+    "group": "take",
+    "label": {
+      "op": "retrieve_some",
+      "target": "口粮",
+      "count": 3
+    }
+  },
+  {
+    "text": "请把五个苹果从麻袋里拿到身上",
+    "group": "take",
+    "label": {
+      "op": "retrieve_some",
+      "target": "苹果",
+      "count": 5
+    }
+  },
+  {
+    "text": "给我从麻袋里拿四根胡萝卜",
+    "group": "take",
+    "label": {
+      "op": "retrieve_some",
+      "target": "胡萝卜",
+      "count": 4
+    }
+  },
+  {
+    "text": "从麻袋里拿一份口粮出来随身带着",
+    "group": "take",
+    "label": {
+      "op": "retrieve_some",
+      "target": "口粮",
+      "count": 1
+    }
+  },
+  {
+    "text": "麻袋里的苹果取出两颗就够了",
+    "group": "take",
+    "label": {
+      "op": "retrieve_some",
+      "target": "苹果",
+      "count": 2
+    }
+  },
+  {
+    "text": "我想从麻袋中取出3根胡萝卜",
+    "group": "take",
+    "label": {
+      "op": "retrieve_some",
+      "target": "胡萝卜",
+      "count": 3
+    }
+  },
+  {
+    "text": "麻袋里取4份口粮出来吧",
+    "group": "take",
+    "label": {
+      "op": "retrieve_some",
+      "target": "口粮",
+      "count": 4
+    }
+  },
+  {
+    "text": "把一个苹果从麻袋中取出来给我",
+    "group": "take",
+    "label": {
+      "op": "retrieve_some",
+      "target": "苹果",
+      "count": 1
+    }
+  },
+  {
+    "text": "把刚才看的那种装三个进麻袋",
+    "group": "refer",
+    "label": {
+      "op": "stash_some",
+      "target": "苹果",
+      "count": 3
+    },
+    "prior": {
+      "op": "inspect",
+      "target": "苹果"
+    }
+  },
+  {
+    "text": "从中拿两份放进麻袋就行",
+    "group": "refer",
+    "label": {
+      "op": "stash_some",
+      "target": "口粮",
+      "count": 2
+    },
+    "prior": {
+      "op": "inspect",
+      "target": "口粮"
+    }
+  },
+  {
+    "text": "帮我把它们中的四根放到麻袋里",
+    "group": "refer",
+    "label": {
+      "op": "stash_some",
+      "target": "胡萝卜",
+      "count": 4
+    },
+    "prior": {
+      "op": "inspect",
+      "target": "胡萝卜"
+    }
+  },
+  {
+    "text": "那就往麻袋里放一个吧",
+    "group": "refer",
+    "label": {
+      "op": "stash_some",
+      "target": "苹果",
+      "count": 1
+    },
+    "prior": {
+      "op": "inspect",
+      "target": "苹果"
+    }
+  },
+  {
+    "text": "把这东西存五份到麻袋里",
+    "group": "refer",
+    "label": {
+      "op": "stash_some",
+      "target": "口粮",
+      "count": 5
+    },
+    "prior": {
+      "op": "inspect",
+      "target": "口粮"
+    }
+  },
+  {
+    "text": "就这个，收两根进麻袋",
+    "group": "refer",
+    "label": {
+      "op": "stash_some",
+      "target": "胡萝卜",
+      "count": 2
+    },
+    "prior": {
+      "op": "inspect",
+      "target": "胡萝卜"
+    }
+  },
+  {
+    "text": "取其中四个装到麻袋里吧",
+    "group": "refer",
+    "label": {
+      "op": "stash_some",
+      "target": "苹果",
+      "count": 4
+    },
+    "prior": {
+      "op": "inspect",
+      "target": "苹果"
+    }
+  },
+  {
+    "text": "刚看过的那个，放一份进麻袋",
+    "group": "refer",
+    "label": {
+      "op": "stash_some",
+      "target": "口粮",
+      "count": 1
+    },
+    "prior": {
+      "op": "inspect",
+      "target": "口粮"
+    }
+  },
+  {
+    "text": "给我往麻袋里装三根",
+    "group": "refer",
+    "label": {
+      "op": "stash_some",
+      "target": "胡萝卜",
+      "count": 3
+    },
+    "prior": {
+      "op": "inspect",
+      "target": "胡萝卜"
+    }
+  },
+  {
+    "text": "把它们全装进麻袋，五个都装上",
+    "group": "refer",
+    "label": {
+      "op": "stash_some",
+      "target": "苹果",
+      "count": 5
+    },
+    "prior": {
+      "op": "inspect",
+      "target": "苹果"
+    }
+  },
+  {
+    "text": "数量改成四个，其他照旧",
+    "group": "edit",
+    "label": {
+      "op": "stash_some",
+      "target": "苹果",
+      "count": 4
+    },
+    "prior": {
+      "op": "stash_some",
+      "target": "苹果",
+      "count": 2
+    }
+  },
+  {
+    "text": "少拿点，改为一份就好",
+    "group": "edit",
+    "label": {
+      "op": "retrieve_some",
+      "target": "口粮",
+      "count": 1
+    },
+    "prior": {
+      "op": "retrieve_some",
+      "target": "口粮",
+      "count": 4
+    }
+  },
+  {
+    "text": "刚才说少了，改成五根吧",
+    "group": "edit",
+    "label": {
+      "op": "stash_some",
+      "target": "胡萝卜",
+      "count": 5
+    },
+    "prior": {
+      "op": "stash_some",
+      "target": "胡萝卜",
+      "count": 3
+    }
+  },
+  {
+    "text": "两个就行，按两个拿",
+    "group": "edit",
+    "label": {
+      "op": "retrieve_some",
+      "target": "苹果",
+      "count": 2
+    },
+    "prior": {
+      "op": "retrieve_some",
+      "target": "苹果",
+      "count": 5
+    }
+  },
+  {
+    "text": "我改主意了，总共装三份",
+    "group": "edit",
+    "label": {
+      "op": "stash_some",
+      "target": "口粮",
+      "count": 3
+    },
+    "prior": {
+      "op": "stash_some",
+      "target": "口粮",
+      "count": 1
+    }
+  },
+  {
+    "text": "数量往上调到四根",
+    "group": "edit",
+    "label": {
+      "op": "retrieve_some",
+      "target": "胡萝卜",
+      "count": 4
+    },
+    "prior": {
+      "op": "retrieve_some",
+      "target": "胡萝卜",
+      "count": 2
+    }
+  },
+  {
+    "text": "改一下，只放一个吧",
+    "group": "edit",
+    "label": {
+      "op": "stash_some",
+      "target": "苹果",
+      "count": 1
+    },
+    "prior": {
+      "op": "stash_some",
+      "target": "苹果",
+      "count": 4
+    }
+  },
+  {
+    "text": "多取些，改成五份",
+    "group": "edit",
+    "label": {
+      "op": "retrieve_some",
+      "target": "口粮",
+      "count": 5
+    },
+    "prior": {
+      "op": "retrieve_some",
+      "target": "口粮",
+      "count": 3
+    }
+  },
+  {
+    "text": "刚才的数改成2根就好",
+    "group": "edit",
+    "label": {
+      "op": "stash_some",
+      "target": "胡萝卜",
+      "count": 2
+    },
+    "prior": {
+      "op": "stash_some",
+      "target": "胡萝卜",
+      "count": 5
+    }
+  },
+  {
+    "text": "等等，我只要拿三个出来",
+    "group": "edit",
+    "label": {
+      "op": "retrieve_some",
+      "target": "苹果",
+      "count": 3
+    },
+    "prior": {
+      "op": "retrieve_some",
+      "target": "苹果",
+      "count": 4
+    }
+  },
+  {
+    "text": "把三份口粮装进麻袋这事先搁着",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "别往麻袋里塞那两个苹果",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "不用帮我从麻袋里拿四根胡萝卜了",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "先别把一份口粮收进麻袋啊",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "麻袋里的三个苹果暂时别动",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "我可没说要取出两份口粮",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "不要把它们中的两根放进麻袋",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    },
+    "prior": {
+      "op": "inspect",
+      "target": "胡萝卜"
+    }
+  },
+  {
+    "text": "那四个苹果还是别往里放了",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    },
+    "prior": {
+      "op": "stash_some",
+      "target": "苹果",
+      "count": 4
+    }
+  },
+  {
+    "text": "要是饿了再从麻袋里拿一份口粮",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "等我回到楼梯旁再把苹果装三个进麻袋",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "如果能装得下就放四根胡萝卜进去",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    },
+    "prior": {
+      "op": "inspect",
+      "target": "胡萝卜"
+    }
+  },
+  {
+    "text": "麻袋里要是有苹果就拿两个出来",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "等下次遇到商店再取两份口粮",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    },
+    "prior": {
+      "op": "retrieve_some",
+      "target": "口粮",
+      "count": 1
+    }
+  },
+  {
+    "text": "除非我点头，否则别把五个苹果都装进麻袋",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "先看看麻袋还有没有地方装三份口粮",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "我在想要不要从麻袋里取一根胡萝卜",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "麻袋里放两份口粮还是三份好呢",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "拿两个苹果出来还是放两个进去",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "装两三个苹果到麻袋里吧",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "从麻袋里随便拿几根胡萝卜出来",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "把口粮分一小部分放进麻袋",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "从麻袋里取一半苹果",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "往麻袋里放两个那个东西",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "帮我从麻袋里拿三样东西",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "苹果和胡萝卜挑一个放麻袋里",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "那就换成两份或者四份吧",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    },
+    "prior": {
+      "op": "stash_some",
+      "target": "口粮",
+      "count": 3
+    }
+  },
+  {
+    "text": "数量改一下，我还没想好几个",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    },
+    "prior": {
+      "op": "retrieve_some",
+      "target": "苹果",
+      "count": 2
+    }
+  },
+  {
+    "text": "刚才那几根到底是放进去还是拿出来",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    },
+    "prior": {
+      "op": "stash_some",
+      "target": "胡萝卜",
+      "count": 3
+    }
+  },
+  {
+    "text": "改成四个是说身上留四个吗",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    },
+    "prior": {
+      "op": "retrieve_some",
+      "target": "苹果",
+      "count": 3
+    }
+  },
+  {
+    "text": "把两个苹果切成小块再装进麻袋",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "把麻袋里的三根胡萝卜榨成汁",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "给麻袋里的一份口粮写上我的名字",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "用麻袋里的两颗苹果做个派",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "把三份口粮锁在麻袋里",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "从麻袋里拿两个苹果再放三根胡萝卜进去",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "把一个苹果和一份口粮一起塞麻袋里",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "往麻袋里装两根胡萝卜再去下一层",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "扔掉一个苹果，另一个装麻袋",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "刚才那两份改成三份，顺便把麻袋扔地上",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    },
+    "prior": {
+      "op": "stash_some",
+      "target": "口粮",
+      "count": 2
+    }
+  },
+  {
+    "text": "拿出来两根，剩下的全吃掉",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    },
+    "prior": {
+      "op": "inspect",
+      "target": "胡萝卜"
+    }
+  }
+]

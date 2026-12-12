@@ -332,13 +332,10 @@ function renderChoices(f) {
     if (data.select_page) {
       option("全选本页");
       option("取消本页全选");
-      const page = f.prompt.match(/\((\d+) of (\d+)\)/);
-      if (page && Number(page[1]) < Number(page[2])) option("下一页");
-      button(box, "确认提交", () => send("确定"), "primary");
-    } else {
-      option("继续", "primary");
-      option("确定");
     }
+    const page = f.prompt.match(/\((\d+) of (\d+)\)\s*$/);
+    if (page && Number(page[1]) >= 1 && Number(page[1]) < Number(page[2])) option("下一页");
+    button(box, "确认提交", () => send("确定"), "primary");
     option("取消");
   } else if (f.mode === "prompt") {
     option("取消");
@@ -515,7 +512,7 @@ function correct(entry) {
   dir.add(new Option("未指定", ""));
   for (const [value, name] of Object.entries(headings)) dir.add(new Option(name, value));
   dir.value = label?.direction || "";
-  const count = field("次数", "input");
+  const count = field("数量或次数", "input");
   Object.assign(count, { type: "number", min: 1, max: 20, value: label?.count || 1, required: true });
   const target = field("目标", "input");
   target.placeholder = "可选，保留原话中的物品名称";

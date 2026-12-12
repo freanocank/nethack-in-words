@@ -6,7 +6,42 @@ import inventory
 
 OPS = {"stash", "retrieve"}
 _SACK = r"(?:(?:我)?(?:带着|带在身上|身上|随身携带|随身|背包里|包里)的?)?(?:[这那][个只])?麻袋"
-_OBJECT = r"([\u3400-\u9fff]{1,18})"
+_INSIDE = r"(?:里(?:面|头)?|中)"
+_VIEW = re.compile(
+    rf"(?:只)?(?:看|看看|看下|查看|瞧瞧|检查|列出|翻翻|查查|数数)?(?:一下)?{_SACK}{_INSIDE}"
+    r"(?:(?:都|还|现在)?(?:有|剩下?|装着|放着|装了|放了)(?:些)?(?:什么|啥|哪些)(?:东西|物品)?"
+    r"|的(?:东西|物品|内容|清单))?(?:[，,]?(?:先)?(?:不|别|不要)(?:取出|拿出|拿|取)(?:东西|物品)?)?"
+)
+
+# A stack expression can go on either side of the noun. Keep it outside
+# the capture, so the target remains a contiguous visible-name phrase.
+_STACK = r"(?:(?:[这那]?(?:一?整|整一)|[这那]一?)[组摞叠堆]的?)?"
+_OBJECT = rf"{_STACK}([\u3400-\u9fff]{{1,18}}?){_STACK}"
+_CARRIED = r"(?:(?:我)?(?:身上|背包里|包里|随身携带)的?|我的)?"
+_TOGETHER = r"(?:全都|全部|全|都)?(?:给我)?(?:直接|先)?"
+_PUT = r"(?:放|装|收|塞|存)(?:进|入|到|回|在)"
+_TAKE = r"(?:拿|取)(?:出来|回来|出|回)"
+_BAG = rf"{_SACK}{_INSIDE}"
+_TRANSFERS = (
+    (
+        "stash",
+        re.compile(rf"(?:把|将)?{_CARRIED}{_OBJECT}{_TOGETHER}(?:{_PUT}{_SACK}{_INSIDE}?|[放塞装]{_BAG})"),
+    ),
+    ("stash", re.compile(rf"(?:往|向){_BAG}(?:放入?|装入?|塞进?|存入?){_OBJECT}")),
+    ("retrieve", re.compile(rf"(?:从|在){_BAG}{_TAKE}{_OBJECT}")),
+    ("retrieve", re.compile(rf"(?:从|在){_BAG}(?:把|将)?{_OBJECT}{_TOGETHER}{_TAKE}")),
+    ("retrieve", re.compile(rf"(?:从|在){_BAG}(?:拿|取){_OBJECT}出来")),
+    ("retrieve", re.compile(rf"(?:把|将)?{_BAG}的{_OBJECT}{_TOGETHER}{_TAKE}")),
+    ("retrieve", re.compile(rf"{_TAKE}{_BAG}的{_OBJECT}")),
+    ("retrieve", re.compile(rf"(?:把|将)?{_OBJECT}从{_BAG}{_TOGETHER}{_TAKE}")),
+)
+_UNSAFE_TARGET = re.compile(
+    r"它|某个|随便|任意|选个|刚才|刚刚|之前|上次|只有|才|除非|部分|些|少量|剩下|余下|"
+    r"不|别|勿|禁止|取消|如果|要是|假[如设]|的话|可能|也许|万一|(?<!万)能|可否|可以|想|先|再|后|接着|"
+    r"并|同时|顺便|或|和|吗|么|怎|哪|是否|该|所有|全部|[零一二三四五六七八九十百两几半这那]|"
+    r"摘|卸|脱|穿|戴|捡|拾|丢|扔|喝|读|吃(?!剩)|使用|拿|取|放|塞|卖|买|打开|关上|摸|交给|换|"
+    r"掉|起来|作罢|反悔|算了|等等|随意|点|留|除了|其他|其它|麻袋|把|将|给我|组|摞|堆|叠|都|了|没"
+)
 
 
 def parse(compact):
@@ -15,36 +50,19 @@ def parse(compact):
         return None
     if re.fullmatch(rf"(?:打开{_SACK}|把{_SACK}打开)(?:的?菜单)?(?:[，,]?(?:让)?我自己选)?", compact):
         return {"op": "apply", "target": "麻袋"}
-    if re.fullmatch(
-        rf"(?:只)?(?:看|看看|查看|瞧瞧|检查|列出)?{_SACK}(?:里面?|中)(?:(?:都)?有(?:什么|啥|哪些)(?:东西|物品)?|装了(?:什么|啥)|的东西|的物品|的内容)?(?:[，,]?(?:先)?(?:不|别|不要)(?:取出|拿|取)(?:东西|物品)?)?",
-        compact,
-    ):
+    if _VIEW.fullmatch(compact):
         return {"op": "sack_contents"}
-    for op, pattern in (
-        ("stash", rf"(?:把|将)?{_OBJECT}(?:放进|放入|放到|装进|装入|收进|塞进|存进){_SACK}(?:里面?|中)?"),
-        (
-            "retrieve",
-            rf"(?:从|在){_SACK}(?:里面?|中)(?:拿出|取出|取回|拿回){_OBJECT}(?:[，,]别的留在里面)?",
-        ),
-        ("retrieve", rf"(?:把|将)?{_SACK}(?:里面?|中)的{_OBJECT}(?:拿|取)(?:出|出来|回|回来)"),
-        ("retrieve", rf"(?:把|将)?{_OBJECT}从{_SACK}(?:里面?|中)(?:拿|取)(?:出|出来|回|回来)"),
-    ):
-        match = re.fullmatch(pattern, compact)
-        if match:
-            target = re.sub(r"^整[组叠]|整[组叠]$", "", match[1])
-            # A pronoun is not a visible name, even if only one stack exists.
-            if not target or re.search(
-                r"它|那个|这个|某个|随便|任意|选个|刚才|刚刚|之前|上次|只有|才|除非|部分|一些|一点|几份|少量|剩下",
-                target,
-            ):
-                return {"op": "unsafe"}
-            if re.fullmatch(r"(?:(?:我|身上|背包里|包里)的?)+", target) or re.search(
-                r"不|别|勿|禁止|取消|如果|要是|假[如设]|的话|可能|也许|万一|(?<!万)能|可否|可以|想|先|再|后|接着|并|同时|顺便|或|和|吗|么|怎|哪|什么|所有|全部|[一二三四五六七八九十两几半这那]",
-                target,
+    # These endings describe the transfer without requesting a second action.
+    take_text = re.sub(r"(?:备用|[，,](?:别的|其他的)留在里面)$", "", compact)
+    for op, pattern in _TRANSFERS:
+        if match := pattern.fullmatch(take_text if op == "retrieve" else compact):
+            target = match[1]
+            if _UNSAFE_TARGET.search(target) or re.fullmatch(
+                r"(?:(?:我|身上|背包里|包里|左手|右手)的?)+|东西|物品|整|全|的", target
             ):
                 return {"op": "unsafe"}
             return {"op": op, "target": target}
-    if re.search(r"拿出|取出|拿回|取回|放进|放入|放到|装进|装入|收进|塞进|存进", compact):
+    if re.search(rf"{_TAKE}|{_PUT}|(?:往|从|向|放|塞|装).*麻袋|麻袋.*(?:取|拿|摸|掏)", compact):
         return {"op": "unsafe"}
     return None
 

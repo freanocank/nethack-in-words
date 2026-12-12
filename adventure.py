@@ -31,6 +31,7 @@ KEYS = dict(
     kick="\x04",
     pickup=",",
     drop="d",
+    drop_some="d",
     takeoff="T",
     wear="W",
     puton="P",
@@ -61,7 +62,7 @@ KEYS = dict(
 )
 for _op in "jump sit wipe ride offer rub tip turn dip loot untrap pray".split():
     KEYS[_op] = "#" + _op + "\r"
-CONFIRM = set("drop eat drink read throw zap pray offer tip dip".split())
+CONFIRM = set("drop drop_some eat drink read throw zap pray offer tip dip".split())
 # Never answer an unrelated prompt (e.g. eating off the floor) with a bag letter.
 QUESTIONS = {
     "wear": "wear",
@@ -76,6 +77,7 @@ QUESTIONS = {
     "zap": "zap",
     "throw": "throw",
     "drop": "drop",
+    "drop_some": "drop",
     "dip": "dip",
     "offer": "sacrifice|offer",
     "rub": "rub",
@@ -90,6 +92,7 @@ PROMPTS = {
     "prompt": "请按上面的游戏提示选择，可用原版按键。",
 }
 MESSAGES = {
+    "You already found a monster.  Use 'm' prefix to force another search.": "身旁已有怪物，原版暂停了搜索。",
     "There is a staircase up out of the dungeon here.": "脚下是通往地城外的上行楼梯。",
     "You see no door there.": "那里没有门。",
     "That door is already open.": "门已经开了。",
@@ -320,6 +323,8 @@ class Adventure:
         if (intent["op"] == "unknown" or topic) and self.adviser and text:
             try:
                 suggestion = clock.measure("model_ms", self.adviser.suggest, text)
+                if suggestion.get("op") in ("drop", "pickup") and intents.has_amount(text):
+                    return {"op": "unsafe"}, "模型"
                 if topic and suggestion != {"op": topic}:
                     return {"op": "info"}, "模型"
                 return suggestion, "模型"
@@ -478,6 +483,9 @@ class Adventure:
                     self.pending = question
                     return "尚未选择物品。请点击物品或输入「取消」。"
                 target = re.sub(r"^(?:我选|选择|选)\s*", "", text)
+                if chosen["op"] in ("drop", "drop_some") and intents.has_amount(target):
+                    self.pending = question
+                    return "请只选择物品。要改数量，请先取消，重新说「放下一份口粮」。"
                 picked = inventory.candidates(question["choices"], chosen["op"], target)
                 if len(picked) == 1 and target:
                     chosen.update(target=picked[0]["letter"])
@@ -600,6 +608,8 @@ class Adventure:
             return "请先输入「施法」或「命名」，再在游戏里选择目标。"
         item = None
         if op in ITEMS:
+            if op == "drop_some" and (not target or "count" not in intent):
+                return "请指明物品和数量。"
             if not self.refresh():
                 return self.hint()
             options = inventory.candidates(self.items, op, target)
@@ -612,11 +622,17 @@ class Adventure:
             item = options[0]
             if approved and intent.get("expected") != item:
                 return "物品信息已变化，请重新选择。"
+            if op == "drop_some" and count > item["count"]:
+                return f"只有 {item['name']} × {item['count']}，不足 {count}。没有放下物品。"
             intent["expected"] = item
         desc = NAMES[op] + (" " + item_label(item) if item else "")
         if direction in DIR_CN:
             desc += " · 向" + DIR_CN[direction]
-        if count > 1:
+        if op == "drop_some":
+            desc += f" × {count}（共有 {item['count']}）"
+        elif op == "drop":
+            desc += f" × {item['count']}（整组）"
+        elif count > 1:
             desc += f" × {count}"
         if not approved and (
             model or op in CONFIRM or op == "ascend" and self.frame.stats["depth"] == "Dlvl:1"
@@ -635,7 +651,9 @@ class Adventure:
         if op == "look" and self.frame.mode == "play" and self.frame.message:
             self.last_look = self.frame
         if item and question_matches(op, self.frame):
-            self.press(item["letter"])
+            # The quantity and letter form one answer to getobj's drop prompt.
+            prefix = str(count) if op == "drop_some" and count < item["count"] else ""
+            self.press(prefix + item["letter"])
         if direction in DIRECTIONS and self.frame.mode == "direction":
             self.press(DIRECTIONS[direction])
         return self.feedback(before, item)
@@ -687,6 +705,8 @@ class Adventure:
             msg = f"向{DIR_CN[direction]}走了 {steps} 步。" if steps else ""
         else:
             elapsed = self.frame.stats["turn"] - start.stats["turn"]
+            if not elapsed and self.native in MESSAGES:
+                return MESSAGES[self.native] + "没有消耗回合。"
             msg = f"{NAMES[op]}了 {elapsed} 回合。"
         return msg + reason + MESSAGES.get(self.native, "")
 
@@ -714,7 +734,13 @@ class Adventure:
                     change = f" 防御 AC {ac} → {result.stats['ac']}。"
                 return f"已{NAMES[op]}{item['name']}。" + change
             return line or "未确认装备发生变化，请查看游戏消息。"
-        if op in ("drop", "pickup", "eat", "drink", "read", "throw"):
+        if item and op in ("drop", "drop_some"):
+            count = self.intent.get("count", item["count"])
+            remaining = next((i["count"] for i in self.items if i["letter"] == item["letter"]), 0)
+            if item["count"] - remaining == count:
+                return f"已放下{item['name']} × {count}，该组还剩 {remaining}。"
+            return "未核实放下的数量，请查看背包和原版消息。"
+        if op in ("pickup", "eat", "drink", "read", "throw"):
             after = {i["letter"]: i for i in self.items}
             if item and (item["letter"] not in after or after[item["letter"]]["count"] < item["count"]):
                 return f"已{NAMES[op]}{item['name']}。"

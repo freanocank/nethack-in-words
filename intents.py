@@ -30,6 +30,7 @@ _UNLOCK = (
     _KEY + r"(?:给|把|将|对)?" + _DOOR + r"(?:解锁|开锁)",
     _KEY + r"解锁" + _DOOR,
     _KEY + r"(?:解开|打开|开)(?:一下)?" + _DOOR + r"的?锁",
+    _KEY + r"(?:把|将)" + _DOOR + r"的?锁(?:解开|打开)",
 )
 # These prefixes describe an existing situation. A second action, a
 # conditional, or a generic clause before a comma must never be discarded.
@@ -49,6 +50,9 @@ _PREFIX = re.compile(
     r"^(?:(?:我)?(?:身上|背包里|包里|手上)的|(?:目前|现在)?(?:穿着|戴着|佩戴着|装备着)的|[这那一][个件瓶卷张块份枚条双根面顶颗本柄支套])+(?=[\u3400-\u9fff])"
 )
 _NUM = r"([0-9零〇一二两三四五六七八九十百千万几半]+)"
+_UNIT = r"[个件把只瓶卷张块份枚条双根面顶颗本袋柄支套]"
+_COUNTED = re.compile(r"(?:(?:我)?(?:身上|背包里|包里)的?)?" + _NUM + _UNIT + r"\s*(.+)")
+_AMOUNT = re.compile(_NUM + r"|部分|一些|一点|少量|若干|[０-９]")
 _NUMBERS = ("零 一 二 三 四 五 六 七 八 九 十 十一 十二 十三 十四 十五 十六 十七 十八 十九 二十").split()
 _VIEW = r"(?:打开|检查|查看|看看|看|瞧瞧|瞅瞅|显示|列出|翻翻|查查|查)?(?:一下)?(?:我的|身上的|当前的?)?"
 _WHAT = r"(?:都?有(?:些|点|哪)?(?:什么|啥|哪些)(?:东西|物品|道具)?|装了什么|有哪些(?:东西|物品|道具)?)?"
@@ -68,7 +72,7 @@ _SIMPLE = {
     "save": r"(?:存档|保存|存盘)(?:游戏|进度|当前游戏)?(?:并且?退出(?:游戏)?|退出(?:游戏)?)?|存一下档",
     "cancel": r"取消|返回|关闭|关闭菜单|返回游戏|退出菜单|算了|esc",
     "more": r"继续|下页|下一页|翻页|继续阅读|空格|回车",
-    "yes": r"是的?|好(?:的)?|确认|确定|同意|可以|yes",
+    "yes": r"是的?|好(?:的)?|确认|确认提交|确定|同意|可以|yes",
     "no": r"否|不是|不要|不|不用了?|拒绝|no",
     "pickup": r"拾取|捡起|捡|拾|捡东西|捡起来|拿起来|(?:捡起?|拾取|拿起)(?:脚下|地上)(?:的)?(?:物品|东西|道具)?",
     "loot": r"(?:打开|开|搜刮|搜查|翻找|翻|查看)(?:(?:脚底?下|地上)的?(?:[这那][个只])?)?(?:箱子?|宝箱|盒子|容器)|搜刮",
@@ -92,7 +96,7 @@ _DIRECTED = {
 }
 # Longest verb first within an action. Keep the object for the inventory resolver.
 _ITEMS = {
-    "takeoff": r"脱下来|脱下|脱掉|脱|卸下|卸掉|取下|摘下来|摘下|摘掉|摘了|摘",
+    "takeoff": r"脱下来|脱下|脱掉|脱|卸下|卸掉|取下来|取下|摘下来|摘下|摘掉|摘了|摘",
     "puton": r"佩戴上|佩戴|戴上|戴好|戴",
     "wear": r"穿戴上|穿戴|穿上|穿好|装备上|装备|穿",
     "wield": r"手持|握住|拿在手里|挥舞|持握|拿起|装备到主手",
@@ -132,10 +136,17 @@ def _repeat(op, value, **kwargs):
     return {"op": op, "count": count, **kwargs}
 
 
+def has_amount(text):
+    return bool(_AMOUNT.search(text))
+
+
 def _item(op, target, verb, direction=None):
     target = target.strip()
     if (
         re.fullmatch(r"(?:刚才|之前|上次|刚刚)?(?:那个|这个|它|那件|这件|这些|那些|那一个|这一个)", target)
+        or re.fullmatch(
+            r"(?:我|身上|背包里|包里|手上|现在|目前|穿着|戴着|装备着|的|[这那一]" + _UNIT + r")+", target
+        )
         or re.search(
             r"或者|还是|以及|还有|和|或|并|再|然后|接着|顺便|所有|全部|随便|任意|\bor\b|\band\b",
             target,
@@ -147,6 +158,11 @@ def _item(op, target, verb, direction=None):
         or re.search(r"[^\w +\-\'().]", target)
     ):
         return {"op": "unsafe"}
+    if op in ("drop", "pickup") and has_amount(target):
+        counted = _COUNTED.fullmatch(target)
+        if op != "drop" or direction or not counted or has_amount(counted[2]):
+            return {"op": "unsafe"}
+        return _repeat("drop_some", counted[1], target=counted[2])
     if op in ("takeoff", "wear", "puton", "eat", "drink", "read", "drop", "apply"):
         target = _PREFIX.sub("", target)
         if op == "takeoff":
@@ -185,18 +201,35 @@ def parse(text: str) -> dict:
         return {"op": "help"}
     question = text.endswith(("?", "？"))
     text = text.rstrip("?？").strip()
-    text = re.sub(r"^(?:麻烦你?|请你?|帮我|帮忙|给我|我想要?|我要|我来|让我|先|再)+", "", text).strip()
-    text = re.sub(r"(?:一下)?(?:吧|啊|呀|啦)$|一下$", "", text).strip()
+    text = re.sub(r"^(?:麻烦你?|请你?|帮我|帮忙|给我|我想要?|我要|我来|让我|先|再|随手)+", "", text).strip()
+    text = re.sub(r"(?:一下)?(?:吧|啊|呀|啦|呗)$|一下$", "", text).strip()
+    if text.endswith("来着"):
+        text, question = text[:-2], True
     compact = re.sub(r"\s+", "", text)
     # Only remove a complete description of an existing condition if the
     # remaining clause explicitly asks for a compatible single action.
     if not question and (
         meal := re.fullmatch(
-            r"(?:我)?(?:有点|很|太)?(?:饿|渴)了?[，,]((?:吃|喝)(?:点|个|一[个份瓶口])?[\u3400-\u9fff]{1,12})",
+            r"(?:我)?(?:肚子)?(?:有点|很|太)?(?:饿|渴)了?[，,]((?:吃|啃|喝)(?:点|个|一[个份瓶口])?[\u3400-\u9fff]{1,12})",
             compact,
         )
     ):
-        text = compact = meal[1]
+        text = compact = re.sub(r"(?:垫垫(?:肚子)?|充饥|解渴)$", "", meal[1]).replace("啃", "吃", 1)
+    if not question and (
+        consume := re.fullmatch(
+            r"(?:[这那]一?[瓶个份块张卷])([\u3400-\u9fff]{1,10})[，,](喝|吃|读)(?:掉|了)?它", compact
+        )
+    ):
+        if re.fullmatch(
+            r"[^不别再吃喝读拿放捡丢扔后或和]{0,6}(?:药水|药剂|果汁|苹果|口粮|卷轴)", consume[1]
+        ):
+            text = compact = consume[2] + consume[1]
+    if not question and (
+        search := re.fullmatch(
+            r"(?:就?在(?:这儿|这里|原地))?再?(?:仔细)?(?:搜|搜索|搜寻)" + _NUM + r"(?:下|次|遍)", compact
+        )
+    ):
+        return _repeat("search", search[1])
     if not question and re.fullmatch(
         r"(?:(?:今天|这次|这局|先)(?:就)?到这(?:里|儿)|今天先玩到这)[，,](?:存档|保存|存盘)(?:并?退出)?",
         compact,
@@ -288,6 +321,8 @@ def parse(text: str) -> dict:
         compact,
     ):
         return _repeat("search", found[1])
+    if compact.endswith("门带上"):
+        compact = compact[:-2] + "关上"
     for op, (verbs, objects) in _DIRECTED.items():
         if compact in ("开", "关") or (op == "untrap" and "陷阱" not in compact):
             continue
@@ -322,5 +357,9 @@ def parse(text: str) -> dict:
             target = re.sub(r"^\s*(?:一下)?", "", text[len(verb) :])
             return _item(op, target, verb, direction)
         if text.startswith(("把", "将")) and text.endswith(verb):
-            return _item(op, text[1 : -len(verb)], verb, direction)
+            return _item(op, text[1 : -len(verb)].removesuffix("给我"), verb, direction)
+        if op == "takeoff" and text.endswith(verb):
+            noun = text[: -len(verb)].removesuffix("先")
+            if re.fullmatch(r"(?:[左右]手的?)?(?:戒指|指环|头盔|斗篷|盾牌|手套|靴子)", noun):
+                return _item(op, noun, verb, direction)
     return {"op": "unknown"}

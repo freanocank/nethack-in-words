@@ -21,6 +21,7 @@ NAMES = dict(
     kick="踢门",
     pickup="拾取",
     drop="放下",
+    drop_some="按数量放下",
     takeoff="脱下",
     wear="穿上",
     puton="戴上",
@@ -62,7 +63,9 @@ NAMES = dict(
     turn="驱逐亡灵",
     travel="旅行",
 )
-ITEMS = set("drop takeoff wear puton remove wield apply eat drink read zap throw dip offer rub tip".split())
+ITEMS = set(
+    "drop drop_some takeoff wear puton remove wield apply eat drink read zap throw dip offer rub tip".split()
+)
 DIRECTED = {
     "move",
     "open",
@@ -77,7 +80,7 @@ DIRECTED = {
     "cast",
 }
 TARGETED = ITEMS | {"pickup", "name", "cast", "stash", "retrieve", "inspect"}
-REPEATED = {"move", "search", "wait"}
+REPEATED = {"move", "search", "wait", "drop_some"}
 
 ACTIONS = [
     dict(
@@ -107,7 +110,7 @@ def validate(label):
         if type(count) is not int or not 1 <= count <= 20:
             raise ValueError("次数须为 1 至 20 的整数。")
         out["count"] = count
-    if op in TARGETED and ("target" in label or op in ("stash", "retrieve", "inspect")):
+    if op in TARGETED and ("target" in label or op in ("stash", "retrieve", "inspect", "drop_some")):
         target = label.get("target")
         if not isinstance(target, str) or not target.isprintable() or not 1 <= len(target.strip()) <= 160:
             raise ValueError("请检查物品名称。")

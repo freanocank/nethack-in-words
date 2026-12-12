@@ -8,7 +8,7 @@ from unittest.mock import Mock, patch
 
 import menu_page
 from nhtty import ROLES, Frame, Tty
-from test_real import isolated_game
+from test_real import finish_messages, isolated_game
 
 
 def menu(rows):
@@ -61,6 +61,71 @@ class PageTests(unittest.TestCase):
         self.assertIn("已停止", menu_page.handler(game, "全选本页"))
         game.press.assert_called_once_with(",")
         self.assertFalse(menu_page.supported(game))
+
+    def test_non_object_pages_need_explicit_confirmation(self):
+        game = fake_game("Unrecognized prompt\nb + a category\n(1 of 2)")
+        self.assertIsNone(menu_page.handler(game, "下一页"))
+        for footer in ("(end)", "(2 of 2)", "(0 of 1)", "(3 of 2)"):
+            game.frame = menu("Unrecognized prompt\nb + a category\n" + footer)
+            for text in ("", "下一页", "空格", "继续"):
+                self.assertIn("没有提交", menu_page.handler(game, text))
+            for text in ("确定", "取消"):
+                self.assertIsNone(menu_page.handler(game, text))
+        game.native_menu = True
+        game.frame = menu("Comestibles\na - 3 apples\n(end)")
+        self.assertIn("取消", menu_page.handler(game, "继续"))
+        self.assertIsNone(menu_page.handler(game, "取消"))
+        game.press.assert_not_called()
+
+    @unittest.skipUnless(os.environ.get("NH_REAL") == "1", "needs game")
+    def test_inventory_explicit_cancel_and_raw_space(self):
+        with isolated_game() as game:
+            turn = game.frame.stats["turn"]
+            for text, kind, key in (("取消", "say", "\x1b"), ("Space", "key", " ")):
+                game.act("i", "key")
+                self.assertTrue(game.native_menu)
+                game.act("下一页")
+                self.assertEqual(game.steps, [])
+                game.act(text, kind)
+                self.assertEqual(game.steps[0]["key"], key)
+                self.assertEqual(game.frame.mode, "play")
+                self.assertEqual(game.frame.stats["turn"], turn)
+
+    @unittest.skipUnless(os.environ.get("NH_REAL") == "1", "needs game")
+    def test_category_autoselect_waits_for_confirmation(self):
+        with isolated_game("archeologist") as game:
+            names = ("口粮", "试金石")
+
+            def inventory():
+                return {name: sum(i["count"] for i in game.items if name in i["name"]) for name in names}
+
+            initial = inventory()
+            for name in names:
+                self.assertEqual(game.act(f"把{name}放进麻袋")["pending"], "confirm")
+                game.act("确定")
+                finish_messages(game)
+            self.assertEqual(sum(inventory().values()), 0)
+            turn = game.frame.stats["turn"]
+            for choice in ("取消", "确定"):
+                for text in ("打开麻袋", "o", "A", "a"):
+                    game.act(text)
+                self.assertEqual(game.frame.message, "Take out what type of objects?")
+                self.assertIn("A + Auto-select every relevant item", game.frame.view)
+                self.assertIn("a + All types", game.frame.view)
+                before = game.frame.fingerprint
+                for text in ("", "继续", "下一页", "回车", "空格", "请翻页"):
+                    game.act(text)
+                    self.assertEqual(game.steps, [])
+                    self.assertEqual(game.frame.fingerprint, before)
+                    self.assertIn("没有提交", game.events[-1]["reply"])
+                game.act(choice)
+                self.assertEqual(game.steps[0]["key"], "\x1b" if choice == "取消" else "\r")
+                finish_messages(game)
+                if choice == "取消":
+                    self.assertEqual(game.frame.stats["turn"], turn)
+                    self.assertEqual(sum(inventory().values()), 0)
+            self.assertEqual(inventory(), initial)
+            self.assertGreater(game.frame.stats["turn"], turn)
 
     def test_noop_and_partial_stacks(self):
         game = fake_game("Take out what?\nComestibles\na # 5 apples\nb * an orange\n(end)")

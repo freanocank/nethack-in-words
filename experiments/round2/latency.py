@@ -15,7 +15,10 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def measure(game):
     records = []
-    rations = lambda: sum(i["count"] for i in game.items if "food ration" in i["raw"])
+
+    def rations():
+        return sum(i["count"] for i in game.items if "food ration" in i["raw"])
+
     original = rations()
     if not original:
         raise AssertionError("No starting rations")

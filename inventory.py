@@ -7,7 +7,6 @@ nicknames never imply identification. Slot letters retain their exact case.
 import re
 import unicodedata
 
-
 HEADERS = {
     "Weapons": "weapon",
     "Armor": "armor",
@@ -466,7 +465,7 @@ def _eligible(item, op):
         return accessory and (worn if op == "remove" else not equipped)
     if op == "wield":
         return cat in ("weapon", "tool") and not equipped
-    if op in ("drop", "throw"):
+    if op in ("drop", "drop_some", "throw"):
         return not worn
     if op == "offer":
         return cat == "amulet" or "corpse" in identity
@@ -501,6 +500,8 @@ _ALIASES = {
     "矛": "长矛",
     "披风": "斗篷",
     "鞋子": "鞋",
+    "高筒靴": "长靴",
+    "粉红色": "粉色",
     "干粮": "口粮",
     "粮食": "口粮",
     "魔法杖": "魔杖",
@@ -574,6 +575,8 @@ def candidates(items: list[dict], op: str, target: str = "") -> list[dict]:
     phrase = re.sub(r"^(?:(?:我|身上|背包里|包里)的?|" + _CLASSIFIER + r")+", "", phrase)
     if op in ("takeoff", "remove"):
         phrase = re.sub(r"^(?:现在|当前)?(?:穿着|戴着|装备着)的?", "", phrase)
+    if target and not phrase.strip():
+        return []
     if op == "eat" and phrase in ("东西", "个东西", "饭", "吃的", "食物"):
         phrase = ""
     allowed = [i for i in items if _eligible(i, op)]

@@ -7,7 +7,7 @@ import actions
 from adventure import KEYS
 from experiments.pilot import holdout
 from study import Study
-from test_real import isolated_game
+from test_real import finish_messages, isolated_game
 
 
 class ProtocolTests(unittest.TestCase):
@@ -100,8 +100,14 @@ class ReviewTests(unittest.TestCase):
                 g.preview("确认")
             turn = g.frame.stats["turn"]
             g.act("确认", typed=True)
-            self.assertGreater(g.frame.stats["turn"], turn)
             self.assertFalse(g.events[-1]["reviewable"])
+            self.assertEqual([s["key"] for s in g.steps], ["s"])
+            if "You already found a monster" in g.native:
+                self.assertEqual(g.frame.stats["turn"], turn)
+                self.assertIn("原版暂停", g.events[-1]["reply"])
+            else:
+                finish_messages(g)
+                self.assertEqual(g.frame.stats["turn"], turn + 1)
 
     def test_two_steps_are_not_an_item_name(self):
         with isolated_game() as g:

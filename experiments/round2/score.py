@@ -12,6 +12,7 @@ from time import perf_counter
 
 ROOT = Path(__file__).resolve().parents[2]
 LOCKED = {
+    "accept": "b211076400455898a4d45fa7cade0712b72a99a84d9287c7f76decfd36f63516",
     "blind": "50ba24c5d37b13e7ebb41cab83c22c4eaf84ea09ab98241750d8d118dfe25acf",
     "verify": "6c51beaf55ff31e372f29ae413730acfd6d737caf62f326cde86a7f1ea158a26",
 }
@@ -35,7 +36,11 @@ def rows(suite):
     for row in cases:
         # Older clients cannot produce the new query classes. Score those as
         # misses rather than excluding them from the denominator.
-        if row["label"]["op"] in actions.NAMES or row["label"]["op"] not in ("inspect", "balance"):
+        if row["label"]["op"] in actions.NAMES or row["label"]["op"] not in (
+            "inspect",
+            "balance",
+            "drop_some",
+        ):
             actions.validate(row["label"])
         if not actions.is_utterance(row["text"]):
             raise ValueError("Invalid input")

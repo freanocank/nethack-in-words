@@ -92,13 +92,15 @@ def supported(game):
 
 def handler(game, text):
     """Change only visible check marks. Never page, submit, retry, or close."""
-    # In vanilla NetHack a space on the last page commits every selection.
-    # Keep ordinary page navigation intact but require an explicit final choice.
+    # A space commits ANY last page, even the category menu's auto-select.
+    # Only let the caller send space if the footer proves another page exists.
     if not text or parse(text)["op"] == "more":
-        page = _current(game)
-        if page and page.number == page.total:
-            return "已经是最后一页。没有提交，请核对选择后点「确认提交」或「取消」。"
-        return None
+        footer = re.search(r"\((\d+) of (\d+)\)\s*$", game.frame.prompt)
+        if footer and 1 <= int(footer[1]) < int(footer[2]):
+            return None
+        if game.native_menu:
+            return "已经是背包末页。输入「取消」返回地图。"
+        return "没有下一页。没有提交，请核对选择后点「确认提交」或「取消」。"
     phrase = re.sub(r"\s+", "", text)
     request = _REQUEST.fullmatch(phrase) if text.isprintable() else None
     if not request:

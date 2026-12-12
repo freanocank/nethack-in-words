@@ -98,7 +98,7 @@ def measure(mode, sets, repeats):
                     if result["learned"]:
                         learned.append(ms)
                     elapsed.append(ms)
-                    record = dict(index=i, **r, **result)
+                    record = {**r, **result, "index": i}
                     if not repeat:
                         records.append(record)
                     elif record != records[i]:

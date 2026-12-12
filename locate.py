@@ -1,0 +1,136 @@
+"""Find visible symbols without entering a game command or inferring a route."""
+
+import re
+import unicodedata
+
+from surroundings import _offset
+
+TARGETS = {
+    "down": (">", "下楼梯或下行梯子"),
+    "up": ("<", "上楼梯或上行梯子"),
+    "pet": ("", "高亮的宠物"),
+    "gold": ("$", "地上的金币"),
+    "plus": ("+", "关着的门或法术书"),
+    "food": ("%", "食物或尸体"),
+    "potion": ("!", "药水"),
+    "fountain": ("{", "喷泉或水槽"),
+    "trap": ("^", "陷阱或传送门"),
+}
+HINT = "请只问一个地图目标的位置，例如「下楼梯在哪」。没有移动角色。"
+_NOUNS = {
+    "down": r">|大于号|下楼|下行|下层|下一层|往下的|下去的|向下的|通往下",
+    "up": r"<|小于号|上楼|上行|上层|上一层|往上的|上去的|向上的|通往上",
+    "pet": r"宠物|小?跟班|跟宠|伙伴|同伴|随从|我养的|跟着我|跟在我|高亮的那只|猫咪|狗狗|小狗|小猫|小马",
+    "gold": r"\$|美元|美金|金币|金钱|金块|金子|钱币|地上的?钱|硬币",
+    "plus": r"\+|加号|十字|(?<!送)门(?!户)|法术书|魔法书",
+    "food": r"%|百分号|食物|吃的|干粮|口粮|粮食|食品|食材|尸体|尸首|遗体",
+    "potion": r"感叹号|惊叹号|药水|药剂|药瓶|瓶子|!(?=在|的|符号|标记)|(?<=符号)!",
+    "fountain": r"\{|左?[大花]括号|喷泉|水槽|水池|水龙头|洗手池|水源|泉水",
+    "trap": r"\^|脱字符|插入符|尖号|陷阱|机关|地坑|陷坑|传送门|传送点",
+}
+_PATTERNS = {kind: re.compile(pattern) for kind, pattern in _NOUNS.items()}
+_QUERY = re.compile(
+    r"哪儿|哪边|哪方|在哪|哪一?格|何处|哪里|哪块|在哪层|哪头|坐标|位置|方位|哪个方向|多远|几格"
+)
+_POINT = re.compile(
+    r"标出|标注|标一下|标记|标上|标个|圈[出一起来上]|高亮(?!的|那|宠物)|指[出下明给个一]|定位|找(?!到了)|寻|显示|点亮"
+)
+_AREA = re.compile(
+    r"地图|图上|图里|地上|地面|房间|这一?层|地城|这儿|这里|附近|周围|视野|眼前|身边|屏幕|画面|能看见|可见"
+)
+_EXISTS = re.compile(r"有没|有.{1,14}[吗么嘛]|看得[见到]|能看[见到]|看得到|看得到吗")
+_OTHER = re.compile(
+    r"暗门|搜索|找到了|搜一下|花.{1,6}[轮次回]|设置|比较值|值吗|饿了|开关|功能|换成|背包|行囊|身上|手里|随身|袋|包里|物品栏|装备|钱包|账单|余额|库存|脚下|箱子|带了|袋里"
+    r"|怎么|为什么|如何|按键|教程|建议|应该|值得|攻略|有用|能吃吗|安全吗|意义|危险|代表|意思|作用"
+    r"|有多少|多少[枚份瓶]|几[枚瓶份]|重量|价格|鉴定|诅咒|属性|状态|血量|颜色|种类|长什么|有些什么|有什么|有啥|具体是|是什么|是啥|是谁|是门吗|是书吗|认一下|哪种|物种|远看"
+)
+_STOP = re.compile(
+    r"别(?!的)|不(?:要|用|必|想|该|许|急|是|能给|再)|无需|禁止|莫|甭|取消|撤回|算了|没说|没让|说错|打错"
+    r"|如果|假如|假设|倘若|除非|一旦|的话|要是|等到|以前|以后|之前|过会|待会|稍后|明天|下回|再说|才会"
+    r"|说过|说的|他说|她说|听说|转述|翻译|复述|引用|举例|例如|输入|台词|[“”「」『』‘’\"'《》]"
+    r"|再去|然后|接着|随后|顺便|同时|并且|分别|还要|以及|或者|之后|顺手|、|和|还有.*[也都]标|两种|两个目标"
+    r"|去找|去拿|过去|带我去|前往|走到|靠近|靠过去|移动|挪|往前|跑到|走几步|走一步|走两步|退后|爬上|爬下"
+    r"|开门|关门|打开|关上|踢|拿起|拾|捡|放下|取出|扔|丢|用掉|喝掉|吃掉|喂|购买|等待|检查|搜索|解除|跳|拆"
+    r"|隐藏|暗门|密门|没发现|未发现|未探|探测|排查|未知|隐形"
+)
+_SIMPLE = re.compile(
+    r"(?:请|请帮我|帮我)?(?:(?:标出|标记|找到|找找|圈出|指出|定位)"
+    r"(?:地图上|图上|地上)?的?(?:下楼梯|上楼梯|宠物|金币|加号|食物|药水|喷泉|陷阱|[+>$<%{^])"
+    r"|(?:地图上|图上|地上)?的?(?:下楼梯|上楼梯|宠物|金币|加号|食物|药水|喷泉|陷阱|[+>$<%{^])"
+    r"(?:在(?:哪|哪儿|哪里|哪边|何处)|的位置)|(?:地图上|图上|地上|这一?层)(?:有没?有?)"
+    r"(?:下楼梯|上楼梯|宠物|金币|加号|食物|药水|喷泉|陷阱)(?:吗|么)?)"
+    r"(?:呢|啊|呀|吧)?"
+)
+
+
+def rejected():
+    return {"op": "unsafe", "locate_error": True}
+
+
+def parse(text, broad=True):
+    line = re.sub(r" +", "", unicodedata.normalize("NFKC", text)).strip("。?~")
+    if not line or len(line) > 160 or not line.isprintable():
+        return None
+    where, point = _QUERY.search(line), _POINT.search(line)
+    visible = _AREA.search(line)
+    exists = visible and _EXISTS.search(line)
+    if not (where or point or exists):
+        return None
+    if re.search(
+        r"看清|瞅一眼|瞧一眼|我想看下|看看那个|辨认|帮我认", line
+    ) and not re.search(r"在哪|哪里|哪儿|哪个方向", line):
+        return None
+    if _OTHER.search(line):
+        return None
+    line = re.sub(r'[「“"‘]([+$<>!%{^])[」”"’]', r"\1", line)
+    targets = [name for name, pattern in _PATTERNS.items() if pattern.search(line)]
+    if not targets:
+        # Limit experimental semantic recovery to an explicit location request.
+        if not (visible and (where or point)) or _STOP.search(line) or not broad:
+            return None
+        return dict(rejected(), recover_location=True)
+    if len(targets) > 1 or _STOP.search(line) or len(line) > 80:
+        return rejected()
+    target = targets[0]
+    if _SIMPLE.fullmatch(line):
+        return {"op": "locate", "target": target}
+    if not broad or (
+        target in {"gold", "food", "potion"} and not visible and not (point or where)
+    ):
+        return rejected()
+    return {"op": "locate", "target": target, "broad": True}
+
+
+def cells(frame, target):
+    """Use only the 79 by 21 dungeon, excluding the player, text and status lines."""
+    glyph = TARGETS[target][0]
+    pets = {tuple(p) for p in frame.pets or []}
+    result = [
+        [x, y]
+        for y in range(1, 22)
+        for x, c in enumerate(frame.at(y)[:79])
+        if (x, y) != (frame.x, frame.y)
+        and c.strip()
+        and ((x, y) in pets if target == "pet" else c == glyph)
+    ]
+    return sorted(result, key=lambda p: max(abs(p[0] - frame.x), abs(p[1] - frame.y)))
+
+
+def describe(game, target):
+    frame = game.frame
+    if (
+        frame.mode != "play"
+        or game.pending
+        or game.native_menu
+        or target not in TARGETS
+    ):
+        return HINT
+    found = cells(frame, target)
+    game.locate_info = {"target": target, "cells": found}
+    glyph, description = TARGETS[target]
+    label = f"{glyph}（{description}）" if glyph else description
+    if not found:
+        return f"当前地图上没有显示{label}。"
+    where = "、".join(_offset(x - frame.x, y - frame.y) for x, y in found[:3])
+    prefix = "最近三处" if len(found) > 3 else "相对位置"
+    return f"{label}共 {len(found)} 处。{prefix}为{where}。"

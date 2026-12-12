@@ -93,10 +93,9 @@ function showDialog(title) {
   guide.showModal();
   return $("details");
 }
-function canGlance() {
+function mapReady() {
   return (
-    data?.glances === true &&
-    !!data.map &&
+    !!data?.map &&
     data.frame.mode === "play" &&
     !data.pending &&
     !raw &&
@@ -106,19 +105,29 @@ function canGlance() {
     !(index < historyList.length && draft.text)
   );
 }
+function canGlance() {
+  return data?.glances === true && mapReady();
+}
 function instruction() {
   const box = showDialog("用中文行动");
   box.append(el("p", "点击例句放入输入框。按回车发送，↑ ↓ 翻阅本次输入。地图上 @ 是你，薄荷色标记是宠物。"));
-  function example(cmd, glance = false) {
+  function example(cmd, onMap = false) {
     const b = button(box, cmd, () => {
-      if (glance && !canGlance()) return;
+      if (onMap && !mapReady()) return;
       guide.close();
       say.value = cmd;
       typedInput = false;
       lockControls();
       say.focus();
     });
-    b.disabled = glance && !canGlance();
+    b.disabled = onMap && !mapReady();
+  }
+  if (data?.locates === true) {
+    box.append(
+      el("h3", "在地图上找位置"),
+      el("p", "青色圆圈标出本层地图上已有的符号。定位不会移动角色或消耗回合。点「全图」查看画面外的位置。"),
+    );
+    for (const cmd of ["下楼梯在哪", "标出地上的金币", "宠物在哪", "地图上有药水吗"]) example(cmd, true);
   }
   if (data?.glances) {
     box.append(
@@ -249,9 +258,47 @@ canvas.onpointerdown = () => {
 canvas.onpointercancel = () => {
   pressedMap = undefined;
 };
+function locationHint(text = "", outside = false) {
+  const hint = $("locateHint");
+  if (hint.textContent !== text) hint.textContent = text;
+  hint.hidden = !text;
+  $("zoom").classList.toggle("outside", outside);
+}
+function markLocations(g, rows, sx, sy, size, width, height) {
+  const result =
+    data.locates === true && !raw && !data.pending && data.frame.mode === "play"
+      ? data.events.at(-1)?.locate
+      : null;
+  if (!result?.cells?.length || !Object.hasOwn(locateTargets, result.target)) return locationHint();
+  const seen = new Set();
+  let outside = 0;
+  const r = Math.max(3, size * 0.46);
+  g.strokeStyle = "#97f2e1";
+  g.lineWidth = Math.max(1.25, Math.min(2.5, size * 0.11));
+  g.shadowColor = "#60ead6";
+  g.shadowBlur = Math.max(3, size * 0.22);
+  for (const [col, row] of result.cells) {
+    const key = col + "," + row;
+    if (seen.has(key) || col < 0 || col > 78 || row < 1 || row > 21 || !rows[row]?.[col]?.trim()) continue;
+    seen.add(key);
+    const x = sx + col * size,
+      y = sy + row * size;
+    if (x - r < 0 || x + r > width || y - r < 0 || y + r > height) outside++;
+    g.beginPath();
+    g.arc(x, y, r, 0, Math.PI * 2);
+    g.stroke();
+  }
+  if (!seen.size) return locationHint();
+  const title = locateTargets[result.target] + " ×" + seen.size;
+  locationHint(
+    !full && outside ? title + " · " + outside + " 处在画外，点全图查看" : title,
+    !full && outside > 0,
+  );
+}
 function draw() {
   if (!data?.map) {
     canvas.onmousemove = canvas.onclick = null;
+    locationHint();
     return;
   }
   const f = data.map;
@@ -284,7 +331,7 @@ function draw() {
   const sx =
     w * 0.5 - size * (full ? cx : Math.max(px - (w / size / 2 - 2), Math.min(px + (w / size / 2 - 2), cx)));
   const sy =
-    (h - 22) * 0.5 -
+    (h - (full && data.locates === true ? 31 : 22)) * 0.5 -
     size *
       (full ? cy : Math.max(py - ((h - 32) / size / 2 - 2), Math.min(py + ((h - 32) / size / 2 - 2), cy)));
   const light = g.createRadialGradient(
@@ -391,6 +438,7 @@ function draw() {
       g.strokeRect(x - size * 0.45, y - size * 0.45, size * 0.9, size * 0.9);
     }
   }
+  markLocations(g, rows, sx, sy, size, w, mapHeight);
   g.restore();
   $("position").textContent = "X " + px + "   Y " + py;
 }
@@ -520,6 +568,17 @@ function renderChoices(f) {
 // Experiment controls are local to this page. Only explicit reviews become labels.
 const headings = { n: "上", ne: "右上", e: "右", se: "右下", s: "下", sw: "左下", w: "左", nw: "左上" };
 const glanceTargets = { ...headings, pet: "宠物" };
+const locateTargets = {
+  down: "下楼梯",
+  up: "上楼梯",
+  pet: "宠物",
+  gold: "地上金币",
+  plus: "加号",
+  food: "食物或尸体",
+  potion: "药水",
+  fountain: "喷泉或水槽",
+  trap: "陷阱或传送门",
+};
 const stages = [
   ["parse_ms", "解析"],
   ["model_ms", "模型"],
@@ -536,6 +595,8 @@ function post(path, body) {
   });
 }
 function displayTarget(label) {
+  if (label?.op === "locate" && Object.hasOwn(locateTargets, label.target))
+    return locateTargets[label.target];
   return label?.op === "glance" && Object.hasOwn(glanceTargets, label.target)
     ? glanceTargets[label.target]
     : label?.target;
@@ -701,8 +762,15 @@ function correct(entry) {
   Object.assign(count, { type: "number", min: 1, max: 20, value: label?.count || 1, required: true });
   const target = field("目标", "input");
   target.maxLength = 160;
-  target.value = displayTarget(label) || "";
+  target.value = label?.op === "locate" ? "" : displayTarget(label) || "";
   target.autocomplete = "off";
+  const location = data.locates === true ? field("定位", "select") : null;
+  if (location) {
+    location.required = true;
+    location.add(new Option("选择地图目标", ""));
+    for (const [value, name] of Object.entries(locateTargets)) location.add(new Option(name, value));
+    if (label?.op === "locate") location.value = label.target;
+  }
   const rewrite = field("改写", "input");
   rewrite.placeholder = "选填，换种说法表达同一个动作";
   rewrite.maxLength = 160;
@@ -714,10 +782,11 @@ function correct(entry) {
     for (const [field, enabled] of [
       [dir, a?.direction],
       [count, a?.count],
-      [target, a?.target],
+      [target, a?.target && op.value !== "locate"],
     ]) {
       field.disabled = field.parentNode.hidden = !enabled;
     }
+    if (location) location.disabled = location.parentNode.hidden = op.value !== "locate";
     const caption = op.value.endsWith("_keep") ? "保留数量" : "数量或次数";
     count.parentNode.firstChild.textContent = caption;
     count.setAttribute("aria-label", caption);
@@ -732,6 +801,7 @@ function correct(entry) {
     const corrected = { op: op.value };
     if (!dir.disabled && dir.value) corrected.direction = dir.value;
     if (!count.disabled) corrected.count = count.valueAsNumber;
+    if (location && !location.disabled) corrected.target = location.value;
     if (!target.disabled && target.value.trim()) {
       const value = target.value.trim();
       corrected.target =
@@ -786,7 +856,8 @@ function showModel() {
   const model = data.model.replace("-MLX-4bit", "");
   const status = data.availability === "就绪" ? "本地" : data.availability;
   let trial;
-  if (data.glances) trial = "远看";
+  if (data.locates === true) trial = "定位";
+  else if (data.glances) trial = "远看";
   else if (data.revisions) trial = data.edit_filter ? "改口实验" : "改口";
   else if (data.reserves) trial = "余量";
   else if (data.portions) trial = "分装";
@@ -797,6 +868,7 @@ function feedbackBadge(ev) {
   if (data.pending === "keep_destination") return "选位置";
   if (data.pending) return "请确认";
   if (data.frame.mode !== "play") return "提示";
+  if (data.locates === true && ev.locate) return "定位";
   return data.glances && ev.glance ? "远看" : "回显";
 }
 function render() {
@@ -886,6 +958,8 @@ function render() {
             ? "试试「把一份口粮放进麻袋」"
             : "想做什么？试试「往右走两步」"
         : data.hint;
+  if (data.locates === true && !raw && !data.pending && f.mode === "play")
+    say.placeholder = "试试「下楼梯在哪」或「标出地上的金币」";
   if (!raw && data.pending === "keep_destination") say.placeholder = "其余的放进麻袋，还是放到地上？";
   if (!raw && data.revisions && data.pending === "confirm" && data.followup?.transfer) {
     say.placeholder = data.followup.keep

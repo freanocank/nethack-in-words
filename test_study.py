@@ -13,7 +13,7 @@ from test_real import finish_messages, isolated_game
 class ProtocolTests(unittest.TestCase):
     def test_coverage(self):
         self.assertEqual(
-            set(KEYS) | {"gear", "move", "inventory", "around", "help", "unknown"}, set(actions.NAMES)
+            set(KEYS) | {"gear", "move", "inventory", "around", "locate", "help", "unknown"}, set(actions.NAMES)
         )
         for row in holdout():
             self.assertEqual(row["label"], actions.validate(row["label"]))

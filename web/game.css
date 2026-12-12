@@ -230,6 +230,26 @@ aside {
 #glanceHint {
   color: var(--jade);
 }
+#legend:has(#locateHint:not([hidden])) span:not([id]) {
+  display: none;
+}
+#locateHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #97f2e1;
+}
+#locateHint::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid;
+  border-radius: 50%;
+}
+#zoom.outside {
+  color: #97f2e1;
+  background: #264140;
+}
 #position {
   right: 19px;
 }
@@ -795,6 +815,9 @@ dialog:has(.times) {
 }
 @media (max-width: 430px) {
   .brand h1 em {
+    display: none;
+  }
+  #locateHint:not([hidden]) + #glanceHint {
     display: none;
   }
 }

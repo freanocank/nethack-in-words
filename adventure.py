@@ -14,6 +14,7 @@ import dialogue
 import glance
 import intents
 import inventory
+import locate
 import menu_page
 import portions as transfers
 import predictors
@@ -125,8 +126,9 @@ class Adviser:
     # Keep all MLX calls on one thread. The game and its item letters never enter the prompt.
     def __init__(self, model, *, checkpoint=None):
         self.model = predictors.NAMES[model]
-        self.extended = model in ("mini5", "mini6", "mini7", "mini7fast", "mini9", "mini11")
-        self.replies = model in ("mini7", "mini7fast", "mini9", "mini11")
+        self.extended = model in ("mini5", "mini6", "mini7", "mini7fast", "mini9", "mini11", "mini13")
+        self.replies = model in ("mini7", "mini7fast", "mini9", "mini11", "mini13")
+        self.locates = model == "mini13"
         self.glances = model == "mini11"
         self.reserves = model == "mini9"
         self.fast_replies = model == "mini7fast"
@@ -146,6 +148,14 @@ class Adviser:
 
     def reply(self, op, text):
         return self.pool.submit(lambda: self.loader.result().reply(op, text)).result(timeout=35)
+
+    def locate(self, text):
+        def classify():
+            head = self.loader.result().locate
+            kind, confidence = head(text)
+            return kind if confidence >= head.threshold else "stop"
+
+        return self.pool.submit(classify).result(timeout=5)
 
     def glance(self, text):
         def classify():
@@ -199,6 +209,10 @@ class Adventure:
     reserves = False
     broad_reserves = True
     quick_cursor = False
+    locates = False
+    broad_locates = True
+    check_locates = False
+    locate_info = None
     glances = False
     broad_glances = True
     glance_info = None
@@ -221,7 +235,12 @@ class Adventure:
         revisions=False,
         edit_filter=None,
         glances=False,
+        locates=False,
+        check_locates=False,
     ):
+        self.locates = locates
+        self.check_locates = check_locates
+        glances = glances or locates
         self.quick_cursor = fast_tty and glances
         self.glances = glances
         revisions = revisions or glances
@@ -250,6 +269,7 @@ class Adventure:
         self.start()
 
     def start(self):
+        self.locate_info = None
         self.glance_info = None
         self.focus = None
         self.clock = Clock()
@@ -280,6 +300,8 @@ class Adventure:
                 welcome = "试试「把一份口粮放进麻袋」，再说「多存一份」或「改成留两份」。核对变化后再确定。"
         if self.glances and not resumed:
             welcome = "试试「看看宠物」「右上角是什么」，也可以直接点击地图上的符号。"
+        if self.locates and not resumed:
+            welcome = "输入「宠物在哪」或「标出地上的金币」。点地图上标出的符号，还能查看这一格。"
         self.record(
             "进入地城",
             before,
@@ -369,6 +391,8 @@ class Adventure:
             reply=reply,
             message=self.native,
         )
+        if self.locate_info:
+            event["locate"] = self.locate_info
         if self.glance_info:
             event["glance"] = self.glance_info
         if event["reviewable"] and event["prediction"]["op"] == "unknown" and not intent.get("route"):
@@ -413,10 +437,12 @@ class Adventure:
             "reserves": self.reserves,
             "revisions": self.revisions,
             "glances": self.glances,
+            "locates": self.locates,
             "edit_filter": self.edit_filter is not None,
             "actions": [
                 a for a in actions.ACTIONS
                 if (self.reserves or a["op"] not in actions.RESERVES)
+                and (self.locates or a["op"] != "locate")
                 and (self.glances or a["op"] != "glance")
                 and (self.portions or a["op"] not in actions.PORTIONS)
             ],
@@ -461,6 +487,21 @@ class Adventure:
             elapsed = 1000 * (monotonic() - started)
             clock.ms["parse_ms"] += max(0, elapsed - (clock.ms["model_ms"] - model_before))
 
+    def _locate(self, text, clock):
+        plan = clock.measure("parse_ms", locate.parse, text, self.broad_locates)
+        if not plan:
+            return None
+        recover = plan.get("recover_location")
+        if (recover or self.check_locates and plan.get("broad")) and getattr(self.adviser, "locates", False) is True:
+            try:
+                label = clock.measure("model_ms", self.adviser.locate, text)
+            except Exception as error:
+                return dict(locate.rejected(), error=type(error).__name__), "模型"
+            if label not in locate.TARGETS or (not recover and label != plan["target"]):
+                return locate.rejected(), "模型"
+            return {"op": "locate", "target": label, "learned": True}, "模型"
+        return plan, "中文"
+
     def _glance(self, text, clock):
         plan = clock.measure("parse_ms", glance.parse, text, self.broad_glances)
         if not plan:
@@ -493,6 +534,8 @@ class Adventure:
         """Only the live game can bind a reference. Practice uses recognize directly."""
         if not self.dialogue_mode:
             return self.recognize(text, clock)
+        if self.locates and (plan := self._locate(text, clock)):
+            return plan
         if self.glances and (plan := self._glance(text, clock)):
             return plan
         if self.reserves and (plan := self._reserve(text, clock, live=True)):
@@ -526,6 +569,8 @@ class Adventure:
         return self._recognize(text, clock)
 
     def recognize(self, text, clock):
+        if self.locates and (plan := self._locate(text, clock)):
+            return plan
         if self.glances and (plan := self._glance(text, clock)):
             return plan
         if self.reserves and (plan := self._reserve(text, clock)):
@@ -659,6 +704,7 @@ class Adventure:
             ):
                 raise ValueError("预览已变化或失效，请重新预览。")
         self.preview_cache = None
+        self.locate_info = None
         self.glance_info = None
         self.clock = Clock(cache["timing"] if cache else None)
         context = None
@@ -875,6 +921,8 @@ class Adventure:
             self.native_menu = False
         if self.frame.mode != "play":
             return self.answer(text, op, intent)
+        if intent.get("locate_error"):
+            return locate.HINT
         if intent.get("glance_error"):
             return glance.HINT
         if intent.get("inventory_error"):
@@ -968,6 +1016,8 @@ class Adventure:
         direction = intent.get("direction", "")
         target = intent.get("target", "")
         count = intent.get("count", 1)
+        if op == "locate":
+            return locate.describe(self, target) if self.locates else "未开启地图定位。"
         if op == "glance":
             return glance.inspect(self, target) if self.glances else "未开启地图远看。"
         if op == "help":

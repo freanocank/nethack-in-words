@@ -183,6 +183,8 @@ def main():
     )
     p.add_argument("--dialogue", action="store_true", help="Allow reviewed edits and inventory references")
     p.add_argument("--reserves", action="store_true", help="Keep an explicit amount and move the rest")
+    p.add_argument("--locates", action="store_true", help="Show matching map symbols without sending keys")
+    p.add_argument("--check-locates", action="store_true", help="Screen broader location requests with mini13")
     p.add_argument("--glances", action="store_true", help="Inspect a visible map cell in vanilla NetHack")
     p.add_argument("--revisions", action="store_true", help="Revise a pending transfer by a count or delta")
     p.add_argument("--micro-edits", action="store_true", help="Test the optional local edit classifier")
@@ -229,6 +231,8 @@ def main():
         reserves=args.reserves,
         revisions=args.revisions,
         glances=args.glances,
+        locates=args.locates,
+        check_locates=args.check_locates,
         edit_filter=edit_filter,
     )
     s.practice = Practice(s.game.study, s.game.recognize)

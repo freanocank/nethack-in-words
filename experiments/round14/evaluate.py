@@ -17,7 +17,8 @@ from test_surroundings import scene
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parents[1] / ".local/round14/model"
-HASHES = {}
+HASHES = {
+    "field": "c11c341a975160d1f337960dcc492ccf69f29c1598c2adb52986f2d56a242de8",}
 MODES = ("round13", "strict", "wide", "model", "recover", "offline")
 EXPECTED = {**dict.fromkeys(sorted(route_words.TARGETS), 10), "stop": 70}
 

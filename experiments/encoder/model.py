@@ -115,14 +115,21 @@ class Mini(nn.Module):
         hidden = self.bottom(**batch).last_hidden_state
         return hidden, batch["attention_mask"].bool(), keep, offsets
 
-    def forward(self, hidden, mask, keep):
+    def features(self, hidden, mask):
+        """Share a single encoder pass between the original and optional task heads."""
         attention = (~mask[:, None, None, :]).float() * torch.finfo(hidden.dtype).min
         h = hidden
         for layer in self.top:
             h = layer(h, attention_mask=attention)
         pooled = (h * mask.unsqueeze(-1)).sum(1) / mask.sum(1, keepdim=True)
-        spans = self.span(torch.cat([hidden, h], dim=-1))
+        return pooled, torch.cat([hidden, h], dim=-1)
+
+    def classify(self, pooled, tokens, keep):
+        spans = self.span(tokens)
         return self.intent(pooled), spans.masked_fill(~keep.unsqueeze(-1), -1e4)
+
+    def forward(self, hidden, mask, keep):
+        return self.classify(*self.features(hidden, mask), keep)
 
     @torch.inference_mode()
     def predict(self, text, *, guarded=True):
@@ -131,6 +138,10 @@ class Mini(nn.Module):
             return {"op": "unknown"}
         hidden, mask, keep, offsets = self.encode([text])
         logits, spans = self(hidden, mask, keep)
+        return self.decode(text, logits, spans, offsets, guarded=guarded)
+
+    @staticmethod
+    def decode(text, logits, spans, offsets, *, guarded=True):
         prob, idx = logits[0].softmax(0).max(0)
         op = OPS[int(idx)]
         if guarded and (

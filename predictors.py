@@ -11,6 +11,7 @@ NAMES = {
     "qwen": local_ai.MODEL_NAME,
     "mini": "MiniLM · 118M",
     "mini2": "MiniLM · 118M · 第二轮",
+    "mini5": "MiniLM · 118M · 36 动作",
     "context-mini": "MiniLM · 118M · 语境",
     "context-qwen": "MiniLM + Qwen 0.5B · 语境",
     "hybrid": "MiniLM + Qwen 0.5B · 分流",
@@ -22,7 +23,7 @@ def build(name, *, checkpoint=None):
     if name == "qwen":
         return local_ai.build_parser()
     context = name in ("context-mini", "context-qwen", "hybrid")
-    if name in ("mini", "mini2") or context:
+    if name in ("mini", "mini2", "mini5") or context:
         import torch
 
         from experiments.encoder.model import BASE, load_model
@@ -33,8 +34,14 @@ def build(name, *, checkpoint=None):
             if name != "mini"
             else "encoder/frozen.safetensors"
         )
-        encoder = load_model(checkpoint or RUN / weights, BASE)
-        predictor = encoder.predict
+        if name == "mini5":
+            from experiments.round5.head import WEIGHTS, build as build_wide
+
+            encoder = load_model(RUN / weights, BASE)
+            predictor = build_wide(encoder, checkpoint or WEIGHTS)
+        else:
+            encoder = load_model(checkpoint or RUN / weights, BASE)
+            predictor = encoder.predict
     elif name == "lora":
         from experiments.lora.pilot import build_parser
 

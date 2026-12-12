@@ -18,11 +18,11 @@ BATCH = 32
 EPOCHS = 8
 
 
-def make_targets(rows, keep, offsets):
-    intent = torch.tensor([OPS.index(row["label"]["op"]) for row in rows])
+def make_targets(rows, keep, offsets, *, ops=OPS, items=ITEM):
+    intent = torch.tensor([ops.index(row["label"]["op"]) for row in rows])
     spans = torch.full((len(rows), 2), -100)
     for i, row in enumerate(rows):
-        if row["label"]["op"] not in ITEM:
+        if row["label"]["op"] not in items:
             continue
         item = row["label"]["target"]
         a = row["text"].index(item)

@@ -1,0 +1,447 @@
+[
+  {
+    "group": "new",
+    "text": "那枚黑玛瑙戒指，给我套手上。",
+    "label": {
+      "op": "puton",
+      "target": "黑玛瑙戒指"
+    }
+  },
+  {
+    "group": "new",
+    "text": "脖子上挂个圆形护身符吧",
+    "label": {
+      "op": "puton",
+      "target": "圆形护身符"
+    }
+  },
+  {
+    "group": "new",
+    "text": "左手戴的翡翠戒指摘了吧",
+    "label": {
+      "op": "remove",
+      "target": "翡翠戒指"
+    }
+  },
+  {
+    "group": "new",
+    "text": "帮我把三角形护身符从脖子上解下来",
+    "label": {
+      "op": "remove",
+      "target": "三角形护身符"
+    }
+  },
+  {
+    "group": "new",
+    "text": "调出背包里那瓶粉红色药水的详情",
+    "label": {
+      "op": "inspect",
+      "target": "粉红色药水"
+    }
+  },
+  {
+    "group": "new",
+    "text": "单看一下物品栏中这根玻璃魔杖的说明",
+    "label": {
+      "op": "inspect",
+      "target": "玻璃魔杖"
+    }
+  },
+  {
+    "group": "new",
+    "text": "拿手蹭几下那盏黄铜灯",
+    "label": {
+      "op": "rub",
+      "target": "黄铜灯"
+    }
+  },
+  {
+    "group": "new",
+    "text": "这盏油灯，搓它两下试试",
+    "label": {
+      "op": "rub",
+      "target": "油灯"
+    }
+  },
+  {
+    "group": "new",
+    "text": "身上的白色宝石一颗不留全塞进麻袋",
+    "label": {
+      "op": "stash",
+      "target": "白色宝石"
+    }
+  },
+  {
+    "group": "new",
+    "text": "麻袋里收一下我这整摞空白卷轴",
+    "label": {
+      "op": "stash",
+      "target": "空白卷轴"
+    }
+  },
+  {
+    "group": "new",
+    "text": "背包里的红苹果有多少往麻袋里装多少",
+    "label": {
+      "op": "stash",
+      "target": "红苹果"
+    }
+  },
+  {
+    "group": "new",
+    "text": "麻袋里那一沓鉴定卷轴全拿出来",
+    "label": {
+      "op": "retrieve",
+      "target": "鉴定卷轴"
+    }
+  },
+  {
+    "group": "new",
+    "text": "把橙色药水统统从麻袋掏回背包",
+    "label": {
+      "op": "retrieve",
+      "target": "橙色药水"
+    }
+  },
+  {
+    "group": "new",
+    "text": "从麻袋里取出整叠薄煎饼",
+    "label": {
+      "op": "retrieve",
+      "target": "薄煎饼"
+    }
+  },
+  {
+    "group": "new",
+    "text": "脚边放两瓶深绿色药水",
+    "label": {
+      "op": "drop_some",
+      "target": "深绿色药水",
+      "count": 2
+    }
+  },
+  {
+    "group": "new",
+    "text": "这些幸运饼干，留三块在地上",
+    "label": {
+      "op": "drop_some",
+      "target": "幸运饼干",
+      "count": 3
+    }
+  },
+  {
+    "group": "new",
+    "text": "往地上丢五颗蓝色玻璃珠",
+    "label": {
+      "op": "drop_some",
+      "target": "蓝色玻璃珠",
+      "count": 5
+    }
+  },
+  {
+    "group": "new",
+    "text": "跟紧挨着我正北边的家伙搭句话",
+    "label": {
+      "op": "talk",
+      "direction": "n"
+    }
+  },
+  {
+    "group": "new",
+    "text": "西南角相邻那格有个人，跟他聊聊",
+    "label": {
+      "op": "talk",
+      "direction": "sw"
+    }
+  },
+  {
+    "group": "new",
+    "text": "找东边挨着我的那位说说话",
+    "label": {
+      "op": "talk",
+      "direction": "e"
+    }
+  },
+  {
+    "group": "new",
+    "text": "朝西北紧邻那格的怪物打个招呼",
+    "label": {
+      "op": "talk",
+      "direction": "nw"
+    }
+  },
+  {
+    "group": "new",
+    "text": "我右下方一格那位，跟他搭个话",
+    "label": {
+      "op": "talk",
+      "direction": "se"
+    }
+  },
+  {
+    "group": "new",
+    "text": "我兜里还剩几个金币啊？",
+    "label": {
+      "op": "balance"
+    }
+  },
+  {
+    "group": "new",
+    "text": "就现在，向我的神祈祷！",
+    "label": {
+      "op": "pray"
+    }
+  },
+  {
+    "group": "new",
+    "text": "快把我脸上的脏东西抹掉",
+    "label": {
+      "op": "wipe"
+    }
+  },
+  {
+    "group": "new",
+    "text": "找店老板把欠他的账结清",
+    "label": {
+      "op": "pay"
+    }
+  },
+  {
+    "group": "new",
+    "text": "瞧瞧我随身带的麻袋里都有啥",
+    "label": {
+      "op": "sack_contents"
+    }
+  },
+  {
+    "group": "new",
+    "text": "调出来看看我到现在都认出了哪些物品",
+    "label": {
+      "op": "discoveries"
+    }
+  },
+  {
+    "group": "new",
+    "text": "翻翻我脚底下那个箱子",
+    "label": {
+      "op": "loot"
+    }
+  },
+  {
+    "group": "new",
+    "text": "就地坐会儿吧",
+    "label": {
+      "op": "sit"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "银戒指戴上会不会反倒掉属性？",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "刚才那句“把圆形护身符挂上”是举例。",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "两枚戒指看着一样，摘哪个好呢",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "别急着解下脖子上的护身符啊",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "物品栏里有两瓶不同的药水，帮我细看其中一瓶",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "难道刚才没看过玻璃魔杖的详情吗？",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "要是油灯还能用就再搓搓",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "我说的是擦灯罩，没让你搓神灯。",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "拿出黄铜灯再用手蹭蹭",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "给我往麻袋里挪三张空白卷轴",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "红苹果装一半进麻袋就够了",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "留两瓶橙色药水在外面，其余的收进麻袋",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "先别把麻袋里的那摞鉴定卷轴取出来",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "从麻袋掏一块幸运饼干给我",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "麻袋里有白宝石的话，拿出来放脚边",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "那几颗宝石要么装麻袋，要么扔地上吧",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "我想知道扔两瓶深绿色药水在地上能减多少重量",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "就在脚边放……算了，手滑。",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "跟东边还是西边的人搭话来着？",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "等西北那人再走近些就喊他一声",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "先往南走一格，跟身旁的店主聊聊",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "他说“看看身上还剩多少金币”，我没听懂。",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "现在祈祷是不是早了点儿",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "下回脸上再沾东西就帮我擦掉",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "这账要是结了，店老板就能放我走了吧？",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "我身上两个麻袋，打开其中一个看看装的啥",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "物品鉴定记录里也会列出我没捡过的东西吗？",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "脚下这只箱子先查过陷阱再翻",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "要不就在这坐下？我还没想好。",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "坐下前顺便看看麻袋里还有什么",
+    "label": {
+      "op": "unknown"
+    }
+  }
+]

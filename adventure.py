@@ -114,6 +114,7 @@ class Adviser:
     # Keep all MLX calls on one thread. The game and its item letters never enter the prompt.
     def __init__(self, model, *, checkpoint=None):
         self.model = predictors.NAMES[model]
+        self.extended = model == "mini5"
         self.context = model in ("context-mini", "context-qwen", "hybrid")
         self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="nl")
         self.loader = self.pool.submit(predictors.build, model, checkpoint=checkpoint)
@@ -359,13 +360,25 @@ class Adventure:
             if request:
                 return {"op": "unsafe"}, "中文"
         topic = queries.topic(text) if intent["op"] in ("info", "unknown") and text else None
+        extended = getattr(self.adviser, "extended", False) is True
+        if extended and intent["op"] in ("info", "unknown"):
+            from experiments.round5.policy import EXTRA, scope
+
+            # A question can request a matching read-only view, never a mutation.
+            view = scope(text)
+            if intent["op"] == "info" and view:
+                topic = view
         if (intent["op"] == "unknown" or topic) and self.adviser and text:
             try:
                 suggestion = clock.measure("model_ms", self.adviser.suggest, text)
                 if suggestion.get("op") in ("drop", "pickup") and intents.has_amount(text):
                     return {"op": "unsafe"}, "模型"
-                if topic and suggestion != {"op": topic}:
+                if topic and suggestion.get("op") != topic:
                     return {"op": "info"}, "模型"
+                if extended and suggestion["op"] in EXTRA:
+                    # Resolve the proposed action with the player *before* any
+                    # inventory, sack menu, or gameplay keys are sent.
+                    suggestion = dict(suggestion, clause=text, model_review=True)
                 return suggestion, "模型"
             except Exception as error:
                 return {"op": "unknown", "error": type(error).__name__}, "模型"
@@ -511,6 +524,10 @@ class Adventure:
                     return "请核对提取出的指令，输入「确定」或「取消」。"
                 chosen = question["intent"].copy()
                 chosen.pop("clause")
+                if chosen.pop("model_review", False):
+                    self.intent = chosen
+                    self.source = "确认"
+                    return self.execute(chosen, model=chosen["op"] in ITEMS)
                 # Only approve the interpretation. Item and game confirmations
                 # must still run in the ordinary command path.
                 return self.interpret("", {"intent": chosen, "source": "确认"})
@@ -556,6 +573,8 @@ class Adventure:
             desc = " · ".join(p for p in parts if p)
             if "count" in intent:
                 desc += f" × {intent['count']}"
+            if intent.get("model_review"):
+                return f"模型建议「{desc}」。确定要继续吗？尚未发送按键。"
             return f"只处理「{intent['clause']}」吗？预计动作是{desc}。尚未发送按键。"
         if op == "around" or (not cache and surroundings.match(text)):
             self.intent = {"op": "around"}

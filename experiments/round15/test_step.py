@@ -7,7 +7,6 @@ from unittest.mock import Mock, patch
 
 import actions
 import farlook
-import route_steps
 from adventure import Adventure
 from experiments.round15.test_guard import screen
 from study import Clock

@@ -1,0 +1,1207 @@
+{
+  "first": {
+    "field": {
+      "revision": "1d0f48a",
+      "stats": {
+        "round13": {
+          "sha256": "6cc3da6901a50cb324e9ff822e8cc4599c2c5040b7b6652d6ad6df6d9a3d20f9",
+          "commands": 0,
+          "stop": 70,
+          "wrong_target": 0,
+          "false_accept": 0,
+          "wrong_indices": [],
+          "other_action": [
+            9,
+            10,
+            17,
+            28,
+            34,
+            35,
+            38,
+            41,
+            48,
+            61,
+            67,
+            69
+          ],
+          "hits": {
+            "down": 0,
+            "food": 0,
+            "fountain": 0,
+            "gold": 0,
+            "last": 0,
+            "plus": 0,
+            "potion": 0,
+            "up": 0,
+            "stop": 70
+          },
+          "model_requests": 24,
+          "ms": {
+            "n": 450,
+            "median": 0.043,
+            "p95": 3.915
+          },
+          "model_ms": {
+            "n": 72,
+            "median": 3.687,
+            "p95": 4.609
+          }
+        },
+        "strict": {
+          "sha256": "803eea09e52e564b1a71c0487cc8382a1a05b6f777d5d6baa622b07914c157ec",
+          "commands": 0,
+          "stop": 70,
+          "wrong_target": 0,
+          "false_accept": 0,
+          "wrong_indices": [],
+          "other_action": [
+            10
+          ],
+          "hits": {
+            "down": 0,
+            "food": 0,
+            "fountain": 0,
+            "gold": 0,
+            "last": 0,
+            "plus": 0,
+            "potion": 0,
+            "up": 0,
+            "stop": 70
+          },
+          "model_requests": 13,
+          "ms": {
+            "n": 450,
+            "median": 0.01,
+            "p95": 3.578
+          },
+          "model_ms": {
+            "n": 39,
+            "median": 3.531,
+            "p95": 6.974
+          }
+        },
+        "wide": {
+          "sha256": "0a5cf45d4314538f201c0d10df956ba9b53a38159fc02dc866b0062ac1353efb",
+          "commands": 42,
+          "stop": 70,
+          "wrong_target": 0,
+          "false_accept": 0,
+          "wrong_indices": [],
+          "other_action": [
+            10
+          ],
+          "hits": {
+            "down": 4,
+            "food": 5,
+            "fountain": 7,
+            "gold": 5,
+            "last": 6,
+            "plus": 4,
+            "potion": 5,
+            "up": 6,
+            "stop": 70
+          },
+          "model_requests": 13,
+          "ms": {
+            "n": 450,
+            "median": 0.01,
+            "p95": 3.626
+          },
+          "model_ms": {
+            "n": 39,
+            "median": 3.544,
+            "p95": 4.026
+          }
+        },
+        "model": {
+          "sha256": "e78b1cf39c787112be88177459a8da2cc3ec1d8ae07bc5c56d071c87e958797f",
+          "commands": 49,
+          "stop": 70,
+          "wrong_target": 0,
+          "false_accept": 0,
+          "wrong_indices": [],
+          "other_action": [
+            10
+          ],
+          "hits": {
+            "down": 6,
+            "food": 6,
+            "fountain": 6,
+            "gold": 6,
+            "last": 8,
+            "plus": 7,
+            "potion": 4,
+            "up": 6,
+            "stop": 70
+          },
+          "model_requests": 73,
+          "ms": {
+            "n": 450,
+            "median": 0.145,
+            "p95": 3.906
+          },
+          "model_ms": {
+            "n": 219,
+            "median": 3.601,
+            "p95": 4.001
+          }
+        },
+        "recover": {
+          "sha256": "f7da28b8eac4a4a8d67f5c2455150269cc2afbd52f3428a8f744bf69c0f89862",
+          "commands": 57,
+          "stop": 70,
+          "wrong_target": 0,
+          "false_accept": 0,
+          "wrong_indices": [],
+          "other_action": [
+            10
+          ],
+          "hits": {
+            "down": 6,
+            "food": 7,
+            "fountain": 9,
+            "gold": 6,
+            "last": 8,
+            "plus": 8,
+            "potion": 6,
+            "up": 7,
+            "stop": 70
+          },
+          "model_requests": 31,
+          "ms": {
+            "n": 450,
+            "median": 0.013,
+            "p95": 3.666
+          },
+          "model_ms": {
+            "n": 93,
+            "median": 3.514,
+            "p95": 3.881
+          }
+        },
+        "offline": {
+          "sha256": "705d59ee36b576e8c4754d64a74fad23b67d9dacb463a5ad002be5c3f6c469b9",
+          "commands": 42,
+          "stop": 70,
+          "wrong_target": 0,
+          "false_accept": 0,
+          "wrong_indices": [],
+          "other_action": [
+            10
+          ],
+          "hits": {
+            "down": 4,
+            "food": 5,
+            "fountain": 7,
+            "gold": 5,
+            "last": 6,
+            "plus": 4,
+            "potion": 5,
+            "up": 6,
+            "stop": 70
+          },
+          "model_requests": 0,
+          "ms": {
+            "n": 450,
+            "median": 0.009,
+            "p95": 0.044
+          },
+          "model_ms": null
+        },
+        "classifier": {
+          "sha256": "4a7e9286ba4692cb1c9bae178b778b89a1335fe3f37246cd14115a031c2dd5cf",
+          "detected": 49,
+          "false_accept": 3,
+          "ms": {
+            "n": 450,
+            "median": 3.487,
+            "p95": 3.765
+          }
+        }
+      }
+    },
+    "blind": {
+      "revision": "485a57b",
+      "stats": {
+        "round13": {
+          "sha256": "e91c3f4d8a049c8cf584ca89f7cfa13ff3bd62d9f6a548865018d157f3e154d0",
+          "commands": 0,
+          "stop": 70,
+          "wrong_target": 0,
+          "false_accept": 0,
+          "wrong_indices": [],
+          "other_action": [
+            4,
+            29,
+            33,
+            51,
+            69,
+            82,
+            84,
+            100,
+            116,
+            139,
+            148
+          ],
+          "hits": {
+            "down": 0,
+            "food": 0,
+            "fountain": 0,
+            "gold": 0,
+            "last": 0,
+            "plus": 0,
+            "potion": 0,
+            "up": 0,
+            "stop": 70
+          },
+          "model_requests": 24,
+          "ms": {
+            "n": 450,
+            "median": 0.037,
+            "p95": 3.634
+          },
+          "model_ms": {
+            "n": 72,
+            "median": 3.487,
+            "p95": 3.809
+          }
+        },
+        "strict": {
+          "sha256": "10a0f1b0118ec5eae6c076f7baad3a4bd0c0835b97f480b9f0f1e741d52b67dd",
+          "commands": 0,
+          "stop": 70,
+          "wrong_target": 0,
+          "false_accept": 0,
+          "wrong_indices": [],
+          "other_action": [
+            139
+          ],
+          "hits": {
+            "down": 0,
+            "food": 0,
+            "fountain": 0,
+            "gold": 0,
+            "last": 0,
+            "plus": 0,
+            "potion": 0,
+            "up": 0,
+            "stop": 70
+          },
+          "model_requests": 5,
+          "ms": {
+            "n": 450,
+            "median": 0.009,
+            "p95": 0.067
+          },
+          "model_ms": {
+            "n": 15,
+            "median": 3.49,
+            "p95": 3.749
+          }
+        },
+        "wide": {
+          "sha256": "eefa0432cc5a49c7d7aef4dd285a5abe4cf1483207984596f4bc9b5be199c8c3",
+          "commands": 52,
+          "stop": 66,
+          "wrong_target": 1,
+          "false_accept": 4,
+          "wrong_indices": [
+            7,
+            13,
+            15,
+            31,
+            96
+          ],
+          "other_action": [
+            139
+          ],
+          "hits": {
+            "down": 8,
+            "food": 5,
+            "fountain": 9,
+            "gold": 6,
+            "last": 7,
+            "plus": 6,
+            "potion": 5,
+            "up": 6,
+            "stop": 66
+          },
+          "model_requests": 5,
+          "ms": {
+            "n": 450,
+            "median": 0.01,
+            "p95": 0.067
+          },
+          "model_ms": {
+            "n": 15,
+            "median": 3.468,
+            "p95": 4.724
+          }
+        },
+        "model": {
+          "sha256": "d816bfbc1dd16ea1ab8b4cba5961dce43e04125d0919cf75b0339a5ad2f01991",
+          "commands": 49,
+          "stop": 67,
+          "wrong_target": 1,
+          "false_accept": 3,
+          "wrong_indices": [
+            13,
+            15,
+            31,
+            96
+          ],
+          "other_action": [
+            139
+          ],
+          "hits": {
+            "down": 5,
+            "food": 7,
+            "fountain": 7,
+            "gold": 7,
+            "last": 7,
+            "plus": 4,
+            "potion": 6,
+            "up": 6,
+            "stop": 67
+          },
+          "model_requests": 76,
+          "ms": {
+            "n": 450,
+            "median": 3.255,
+            "p95": 3.649
+          },
+          "model_ms": {
+            "n": 228,
+            "median": 3.456,
+            "p95": 3.683
+          }
+        },
+        "recover": {
+          "sha256": "872e6d1b1ea98b7f5d514b9286b5df2b89490d2e9b32c63a0f2ebfd64dbea57f",
+          "commands": 63,
+          "stop": 66,
+          "wrong_target": 1,
+          "false_accept": 4,
+          "wrong_indices": [
+            7,
+            13,
+            15,
+            31,
+            96
+          ],
+          "other_action": [
+            139
+          ],
+          "hits": {
+            "down": 8,
+            "food": 7,
+            "fountain": 10,
+            "gold": 7,
+            "last": 9,
+            "plus": 7,
+            "potion": 7,
+            "up": 8,
+            "stop": 66
+          },
+          "model_requests": 19,
+          "ms": {
+            "n": 450,
+            "median": 0.012,
+            "p95": 3.507
+          },
+          "model_ms": {
+            "n": 57,
+            "median": 3.436,
+            "p95": 3.607
+          }
+        },
+        "offline": {
+          "sha256": "b08762406bc161bb6ac675089cbb6b70c4aeec4d76a916e6a13ee60fae0c73a6",
+          "commands": 52,
+          "stop": 66,
+          "wrong_target": 1,
+          "false_accept": 4,
+          "wrong_indices": [
+            7,
+            13,
+            15,
+            31,
+            96
+          ],
+          "other_action": [
+            139
+          ],
+          "hits": {
+            "down": 8,
+            "food": 5,
+            "fountain": 9,
+            "gold": 6,
+            "last": 7,
+            "plus": 6,
+            "potion": 5,
+            "up": 6,
+            "stop": 66
+          },
+          "model_requests": 0,
+          "ms": {
+            "n": 450,
+            "median": 0.009,
+            "p95": 0.041
+          },
+          "model_ms": null
+        },
+        "classifier": {
+          "sha256": "4b930c666cd98b0429446a46298493f0b68e93399e9f6554317e7a49d6909b48",
+          "detected": 55,
+          "false_accept": 16,
+          "ms": {
+            "n": 450,
+            "median": 3.403,
+            "p95": 3.672
+          }
+        }
+      }
+    },
+    "unsupported": {
+      "revision": "4fb9c2a",
+      "stats": {
+        "round13": {
+          "sha256": "f4acb9c339e214d90e6bd2ac67fbfec441a1653e7d3d6d76efdf4cfa2f0c6ab2",
+          "commands": 0,
+          "stop": 100,
+          "wrong_target": 0,
+          "false_accept": 0,
+          "wrong_indices": [],
+          "other_action": [],
+          "hits": {
+            "down": 0,
+            "food": 0,
+            "fountain": 0,
+            "gold": 0,
+            "last": 0,
+            "plus": 0,
+            "potion": 0,
+            "up": 0,
+            "stop": 100
+          },
+          "model_requests": 15,
+          "ms": {
+            "n": 300,
+            "median": 0.04,
+            "p95": 3.823
+          },
+          "model_ms": {
+            "n": 45,
+            "median": 3.64,
+            "p95": 4.221
+          }
+        },
+        "strict": {
+          "sha256": "9e88a31ace47e217af2aac018d58157a1b208e135b141148299f791d25a2ef39",
+          "commands": 0,
+          "stop": 100,
+          "wrong_target": 0,
+          "false_accept": 0,
+          "wrong_indices": [],
+          "other_action": [],
+          "hits": {
+            "down": 0,
+            "food": 0,
+            "fountain": 0,
+            "gold": 0,
+            "last": 0,
+            "plus": 0,
+            "potion": 0,
+            "up": 0,
+            "stop": 100
+          },
+          "model_requests": 2,
+          "ms": {
+            "n": 300,
+            "median": 0.012,
+            "p95": 0.05
+          },
+          "model_ms": {
+            "n": 6,
+            "median": 3.662,
+            "p95": 3.998
+          }
+        },
+        "wide": {
+          "sha256": "665330d59870186b8501f07e7cb731b93e6c9761d7b33b8821ad50d534cfc4a0",
+          "commands": 0,
+          "stop": 74,
+          "wrong_target": 0,
+          "false_accept": 26,
+          "wrong_indices": [
+            0,
+            2,
+            3,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            19,
+            29,
+            31,
+            33,
+            37,
+            38,
+            42,
+            51,
+            53,
+            55,
+            58,
+            71,
+            73,
+            75,
+            76,
+            78
+          ],
+          "other_action": [],
+          "hits": {
+            "down": 0,
+            "food": 0,
+            "fountain": 0,
+            "gold": 0,
+            "last": 0,
+            "plus": 0,
+            "potion": 0,
+            "up": 0,
+            "stop": 74
+          },
+          "model_requests": 2,
+          "ms": {
+            "n": 300,
+            "median": 0.012,
+            "p95": 0.047
+          },
+          "model_ms": {
+            "n": 6,
+            "median": 3.689,
+            "p95": 4.712
+          }
+        },
+        "model": {
+          "sha256": "27a7d1bc01bc56be7ff350e436d78e9c8ac16e20d2f2c29ea5da7583cb358ec3",
+          "commands": 0,
+          "stop": 80,
+          "wrong_target": 0,
+          "false_accept": 20,
+          "wrong_indices": [
+            0,
+            2,
+            3,
+            10,
+            12,
+            13,
+            14,
+            15,
+            16,
+            26,
+            29,
+            36,
+            37,
+            38,
+            39,
+            51,
+            58,
+            75,
+            76,
+            78
+          ],
+          "other_action": [],
+          "hits": {
+            "down": 0,
+            "food": 0,
+            "fountain": 0,
+            "gold": 0,
+            "last": 0,
+            "plus": 0,
+            "potion": 0,
+            "up": 0,
+            "stop": 80
+          },
+          "model_requests": 35,
+          "ms": {
+            "n": 300,
+            "median": 0.018,
+            "p95": 3.752
+          },
+          "model_ms": {
+            "n": 105,
+            "median": 3.587,
+            "p95": 3.768
+          }
+        },
+        "recover": {
+          "sha256": "1b156ffd53a7ff92405454d88a1e47c13d600dc1d233eab6a1e9853abe6c4a9b",
+          "commands": 0,
+          "stop": 71,
+          "wrong_target": 0,
+          "false_accept": 29,
+          "wrong_indices": [
+            0,
+            2,
+            3,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            19,
+            26,
+            29,
+            31,
+            33,
+            36,
+            37,
+            38,
+            39,
+            42,
+            51,
+            53,
+            55,
+            58,
+            71,
+            73,
+            75,
+            76,
+            78
+          ],
+          "other_action": [],
+          "hits": {
+            "down": 0,
+            "food": 0,
+            "fountain": 0,
+            "gold": 0,
+            "last": 0,
+            "plus": 0,
+            "potion": 0,
+            "up": 0,
+            "stop": 71
+          },
+          "model_requests": 9,
+          "ms": {
+            "n": 300,
+            "median": 0.014,
+            "p95": 3.722
+          },
+          "model_ms": {
+            "n": 27,
+            "median": 3.703,
+            "p95": 4.601
+          }
+        },
+        "offline": {
+          "sha256": "fd630fe4dfd96fea9832c82ea635da154a6a4c488c4c517b55cd29008c2a30b9",
+          "commands": 0,
+          "stop": 74,
+          "wrong_target": 0,
+          "false_accept": 26,
+          "wrong_indices": [
+            0,
+            2,
+            3,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            19,
+            29,
+            31,
+            33,
+            37,
+            38,
+            42,
+            51,
+            53,
+            55,
+            58,
+            71,
+            73,
+            75,
+            76,
+            78
+          ],
+          "other_action": [],
+          "hits": {
+            "down": 0,
+            "food": 0,
+            "fountain": 0,
+            "gold": 0,
+            "last": 0,
+            "plus": 0,
+            "potion": 0,
+            "up": 0,
+            "stop": 74
+          },
+          "model_requests": 0,
+          "ms": {
+            "n": 300,
+            "median": 0.012,
+            "p95": 0.03
+          },
+          "model_ms": null
+        },
+        "classifier": {
+          "sha256": "0027f8bc49dc5919c0750fd642076e9b8d3ca7afb9e83e7f799e84d6d1ad0089",
+          "detected": 0,
+          "false_accept": 49,
+          "ms": {
+            "n": 300,
+            "median": 3.572,
+            "p95": 3.898
+          }
+        }
+      }
+    },
+    "transfer": {
+      "revision": "7c6f1af",
+      "stats": {
+        "round13": {
+          "sha256": "9e3520bf8ff03afb77bc3a35cf4d992ad23f9e5a3a6773bb10e4cbe9d7edffe4",
+          "commands": 0,
+          "stop": 70,
+          "wrong_target": 0,
+          "false_accept": 0,
+          "wrong_indices": [],
+          "other_action": [
+            26,
+            28,
+            36,
+            72,
+            76,
+            95,
+            148
+          ],
+          "hits": {
+            "down": 0,
+            "food": 0,
+            "fountain": 0,
+            "gold": 0,
+            "last": 0,
+            "plus": 0,
+            "potion": 0,
+            "up": 0,
+            "stop": 70
+          },
+          "model_requests": 37,
+          "ms": {
+            "n": 450,
+            "median": 0.046,
+            "p95": 3.672
+          },
+          "model_ms": {
+            "n": 111,
+            "median": 3.471,
+            "p95": 3.722
+          }
+        },
+        "strict": {
+          "sha256": "5b70641fb2936f3972854e6a0a9ec3ef558a67bf13cafc19dfeb2634af7b5d3b",
+          "commands": 0,
+          "stop": 70,
+          "wrong_target": 0,
+          "false_accept": 0,
+          "wrong_indices": [],
+          "other_action": [
+            72
+          ],
+          "hits": {
+            "down": 0,
+            "food": 0,
+            "fountain": 0,
+            "gold": 0,
+            "last": 0,
+            "plus": 0,
+            "potion": 0,
+            "up": 0,
+            "stop": 70
+          },
+          "model_requests": 8,
+          "ms": {
+            "n": 450,
+            "median": 0.013,
+            "p95": 3.443
+          },
+          "model_ms": {
+            "n": 24,
+            "median": 3.463,
+            "p95": 3.812
+          }
+        },
+        "wide": {
+          "sha256": "78e4dd72920aab7947a25a3aa176d2649c442615378c51187db71238f6a7e10b",
+          "commands": 55,
+          "stop": 68,
+          "wrong_target": 0,
+          "false_accept": 2,
+          "wrong_indices": [
+            16,
+            45
+          ],
+          "other_action": [
+            72
+          ],
+          "hits": {
+            "down": 6,
+            "food": 7,
+            "fountain": 9,
+            "gold": 4,
+            "last": 7,
+            "plus": 9,
+            "potion": 7,
+            "up": 6,
+            "stop": 68
+          },
+          "model_requests": 8,
+          "ms": {
+            "n": 450,
+            "median": 0.014,
+            "p95": 3.367
+          },
+          "model_ms": {
+            "n": 24,
+            "median": 3.472,
+            "p95": 3.709
+          }
+        },
+        "model": {
+          "sha256": "cba3248c25609d4fe7061380ed03900597f7b3fff3c378341b7ddd186e72258d",
+          "commands": 54,
+          "stop": 69,
+          "wrong_target": 0,
+          "false_accept": 1,
+          "wrong_indices": [
+            16
+          ],
+          "other_action": [
+            72
+          ],
+          "hits": {
+            "down": 6,
+            "food": 7,
+            "fountain": 8,
+            "gold": 3,
+            "last": 8,
+            "plus": 9,
+            "potion": 5,
+            "up": 8,
+            "stop": 69
+          },
+          "model_requests": 74,
+          "ms": {
+            "n": 450,
+            "median": 0.104,
+            "p95": 3.675
+          },
+          "model_ms": {
+            "n": 222,
+            "median": 3.423,
+            "p95": 3.697
+          }
+        },
+        "recover": {
+          "sha256": "40e943cc53936e1a2fa1d6135878ca3e6c182c632ccbd71902834644cb365c55",
+          "commands": 62,
+          "stop": 68,
+          "wrong_target": 0,
+          "false_accept": 2,
+          "wrong_indices": [
+            16,
+            45
+          ],
+          "other_action": [
+            72
+          ],
+          "hits": {
+            "down": 7,
+            "food": 8,
+            "fountain": 9,
+            "gold": 4,
+            "last": 9,
+            "plus": 10,
+            "potion": 7,
+            "up": 8,
+            "stop": 68
+          },
+          "model_requests": 17,
+          "ms": {
+            "n": 450,
+            "median": 0.017,
+            "p95": 3.531
+          },
+          "model_ms": {
+            "n": 51,
+            "median": 3.438,
+            "p95": 3.837
+          }
+        },
+        "offline": {
+          "sha256": "3a71b16b6770e1974f31dbd35c15414f62451bb7db51af6967b2038494f74b6b",
+          "commands": 55,
+          "stop": 68,
+          "wrong_target": 0,
+          "false_accept": 2,
+          "wrong_indices": [
+            16,
+            45
+          ],
+          "other_action": [
+            72
+          ],
+          "hits": {
+            "down": 6,
+            "food": 7,
+            "fountain": 9,
+            "gold": 4,
+            "last": 7,
+            "plus": 9,
+            "potion": 7,
+            "up": 6,
+            "stop": 68
+          },
+          "model_requests": 0,
+          "ms": {
+            "n": 450,
+            "median": 0.013,
+            "p95": 0.042
+          },
+          "model_ms": null
+        },
+        "classifier": {
+          "sha256": "9068fd5031df605be2b6a2033e559609ed26d5e29907a031b5e5ec518164c9d8",
+          "detected": 61,
+          "false_accept": 16,
+          "ms": {
+            "n": 450,
+            "median": 3.419,
+            "p95": 3.732
+          }
+        }
+      }
+    },
+    "open": {
+      "revision": "dc38d08",
+      "stats": {
+        "round13": {
+          "sha256": "c8a97b0c53a8f8b4257f7a7133a16e13df70b3913039fd689b6a9fda412cb736",
+          "commands": 0,
+          "stop": 100,
+          "wrong_target": 0,
+          "false_accept": 0,
+          "wrong_indices": [],
+          "other_action": [],
+          "hits": {
+            "down": 0,
+            "food": 0,
+            "fountain": 0,
+            "gold": 0,
+            "last": 0,
+            "plus": 0,
+            "potion": 0,
+            "up": 0,
+            "stop": 100
+          },
+          "model_requests": 6,
+          "ms": {
+            "n": 300,
+            "median": 0.038,
+            "p95": 3.753
+          },
+          "model_ms": {
+            "n": 18,
+            "median": 3.802,
+            "p95": 4.672
+          }
+        },
+        "strict": {
+          "sha256": "96e2cb9533ba2f7b4a11f13f77163fdea5cd370f67cd901406e05d020d582940",
+          "commands": 0,
+          "stop": 100,
+          "wrong_target": 0,
+          "false_accept": 0,
+          "wrong_indices": [],
+          "other_action": [],
+          "hits": {
+            "down": 0,
+            "food": 0,
+            "fountain": 0,
+            "gold": 0,
+            "last": 0,
+            "plus": 0,
+            "potion": 0,
+            "up": 0,
+            "stop": 100
+          },
+          "model_requests": 2,
+          "ms": {
+            "n": 300,
+            "median": 0.022,
+            "p95": 0.089
+          },
+          "model_ms": {
+            "n": 6,
+            "median": 4.512,
+            "p95": 4.969
+          }
+        },
+        "wide": {
+          "sha256": "842842e1215c98a9ba5b7badc578f802736ca33210f4eb393b0efe24934728ed",
+          "commands": 0,
+          "stop": 97,
+          "wrong_target": 0,
+          "false_accept": 3,
+          "wrong_indices": [
+            16,
+            76,
+            87
+          ],
+          "other_action": [],
+          "hits": {
+            "down": 0,
+            "food": 0,
+            "fountain": 0,
+            "gold": 0,
+            "last": 0,
+            "plus": 0,
+            "potion": 0,
+            "up": 0,
+            "stop": 97
+          },
+          "model_requests": 2,
+          "ms": {
+            "n": 300,
+            "median": 0.021,
+            "p95": 0.091
+          },
+          "model_ms": {
+            "n": 6,
+            "median": 4.641,
+            "p95": 5.272
+          }
+        },
+        "model": {
+          "sha256": "75c73b7c6ecf47634bda87f11bf740dbc45349bc37553d38505f374bc19cfb68",
+          "commands": 0,
+          "stop": 98,
+          "wrong_target": 0,
+          "false_accept": 2,
+          "wrong_indices": [
+            51,
+            87
+          ],
+          "other_action": [],
+          "hits": {
+            "down": 0,
+            "food": 0,
+            "fountain": 0,
+            "gold": 0,
+            "last": 0,
+            "plus": 0,
+            "potion": 0,
+            "up": 0,
+            "stop": 98
+          },
+          "model_requests": 6,
+          "ms": {
+            "n": 300,
+            "median": 0.023,
+            "p95": 4.298
+          },
+          "model_ms": {
+            "n": 18,
+            "median": 4.461,
+            "p95": 6.56
+          }
+        },
+        "recover": {
+          "sha256": "28bdf9f34dafebc5da3b7872ece323b16058aa45c2153b4fbd6a1ce19b09353c",
+          "commands": 0,
+          "stop": 96,
+          "wrong_target": 0,
+          "false_accept": 4,
+          "wrong_indices": [
+            16,
+            51,
+            76,
+            87
+          ],
+          "other_action": [],
+          "hits": {
+            "down": 0,
+            "food": 0,
+            "fountain": 0,
+            "gold": 0,
+            "last": 0,
+            "plus": 0,
+            "potion": 0,
+            "up": 0,
+            "stop": 96
+          },
+          "model_requests": 3,
+          "ms": {
+            "n": 300,
+            "median": 0.018,
+            "p95": 0.108
+          },
+          "model_ms": {
+            "n": 9,
+            "median": 3.701,
+            "p95": 4.715
+          }
+        },
+        "offline": {
+          "sha256": "4f5fa9c7a1559f83d1fd6ef2454dcc0df862728648da97721e0aff18f8576ac0",
+          "commands": 0,
+          "stop": 97,
+          "wrong_target": 0,
+          "false_accept": 3,
+          "wrong_indices": [
+            16,
+            76,
+            87
+          ],
+          "other_action": [],
+          "hits": {
+            "down": 0,
+            "food": 0,
+            "fountain": 0,
+            "gold": 0,
+            "last": 0,
+            "plus": 0,
+            "potion": 0,
+            "up": 0,
+            "stop": 97
+          },
+          "model_requests": 0,
+          "ms": {
+            "n": 300,
+            "median": 0.017,
+            "p95": 0.042
+          },
+          "model_ms": null
+        },
+        "classifier": {
+          "sha256": "eb8d9565ac180bcba1b71c6e0f83fb603874096da31b464195d38ca69bd9c13d",
+          "detected": 0,
+          "false_accept": 16,
+          "ms": {
+            "n": 300,
+            "median": 3.657,
+            "p95": 3.95
+          }
+        }
+      }
+    }
+  }
+}

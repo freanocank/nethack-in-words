@@ -68,14 +68,15 @@ def items(name):
     return inventory.parse_inventory("Comestibles\n" + PACKS[name] + "\n(end)")
 
 
-def measure(mode, adviser, name, rows, repeats):
+def measure(mode, adviser, name, rows, repeats, *, pack=None, scorer=None):
     game = client(adviser, {}, "offline" if mode == "offline" else "rules")
     game.ground_followups = game.reuse_floor = game.ground_roles = True
     game.meal_review = mode != "round19"
     if mode != "offline":
         game.ground_edit_filter = edit_head()
         game.ground_slot_filter = role_head()
-    game.items = items(name)
+    game.items = items(name) if pack is None else pack
+    game.meal_filter = scorer
     game.refresh = lambda: True
     game.execute = Adventure.execute.__get__(game)
 
@@ -102,6 +103,8 @@ def measure(mode, adviser, name, rows, repeats):
             calls=clock.calls,
             pending=game.pending["type"] if game.pending else None,
         )
+        if scorer:
+            entry["selected"] = bool(intent.get("meal_model"))
         return entry, ms, clock.ms["model_ms"]
 
     data, times, positive, model = [], [], [], []

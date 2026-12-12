@@ -239,6 +239,7 @@ class Adventure:
     ground_snapshot = None
     ground_edit_filter = None
     meal_review = False
+    meal_filter = None
     meal_blocked = None
     meal_receipt = None
     ground_roles = False
@@ -291,10 +292,12 @@ class Adventure:
         reuse_floor=False,
         ground_edit_filter=None,
         meal_review=False,
+        meal_filter=None,
         ground_roles=False,
         ground_slot_filter=None,
     ):
         self.meal_review = meal_review
+        self.meal_filter = meal_filter
         self.ground_roles = ground_roles
         self.ground_slot_filter = ground_slot_filter
         self.reuse_floor = reuse_floor
@@ -466,7 +469,8 @@ class Adventure:
             label=None,
             timing=self.clock.snapshot(),
             model=(
-                "本地数量角色分类器" if intent.get("slot_model") and self.clock.ms["model_ms"]
+                "本地进食分类器" if intent.get("meal_model") and self.clock.ms["model_ms"]
+                else "本地数量角色分类器" if intent.get("slot_model") and self.clock.ms["model_ms"]
                 else "本地拾取改量分类器" if intent.get("ground_edit_model") and self.clock.ms["model_ms"]
                 else "本地拾取分类器" if intent.get("pickup_filter_used") and self.clock.ms["model_ms"]
                 else "本地单步分类器" if intent.get("light_step") and self.clock.ms["model_ms"]
@@ -696,10 +700,26 @@ class Adventure:
         except Exception as error:
             return dict(ground_words.reject(), error=type(error).__name__), "模型"
 
+    def _meal(self, text, clock):
+        if known := clock.measure("parse_ms", meals.parse, text):
+            return known, "中文"
+        if self.meal_filter:
+            import meal_words
+
+            candidate = clock.measure("parse_ms", meal_words.proposal, text)
+            if candidate:
+                masked, meal = candidate
+                try:
+                    if clock.measure("model_ms", self.meal_filter, masked) >= self.meal_filter.threshold:
+                        return meal, "模型"
+                except Exception as error:
+                    return dict(op="unsafe", meal_error=True, error=type(error).__name__), "模型"
+        return None
+
     def understand(self, text, clock):
         """Only the live game can bind a reference. Practice uses recognize directly."""
-        if self.meal_review and (plan := clock.measure("parse_ms", meals.parse, text)):
-            return plan, "中文"
+        if self.dialogue_mode and self.meal_review and (plan := self._meal(text, clock)):
+            return plan
         if self.ground_followups and (proposal := clock.measure(
             "parse_ms", ground_dialogue.selection, text, self.ground_snapshot, self.frame
         )):
@@ -749,8 +769,8 @@ class Adventure:
         return self._recognize(text, clock)
 
     def recognize(self, text, clock):
-        if self.meal_review and (plan := clock.measure("parse_ms", meals.parse, text)):
-            return plan, "中文"
+        if self.meal_review and (plan := self._meal(text, clock)):
+            return plan
         if self.route_steps and (plan := self._step(text, clock)):
             return plan
         if self.routes and (plan := self._path(text, clock)):

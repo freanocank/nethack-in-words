@@ -107,6 +107,13 @@ class Frame:
             return "direction"
         if re.search(r"(?:[Ww]hat|[Ww]hich).*\?.*\[", self.prompt):
             return "item"
+        # Far look starts on the hero square. An @ under the cursor alone
+        # does not mean the game is ready to accept a movement command.
+        if self.message in (
+            "Pick a monster, object or location.",
+            "Move cursor to a monster, object or location:",
+        ):
+            return "prompt"
         if re.search(
             r"(?:pick|choose|select) (?:a |an |the )?(?:location|target|position|object)|move the cursor|where do you want to",
             self.message,

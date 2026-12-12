@@ -1154,7 +1154,7 @@ function render() {
     say.placeholder = data.ground_count === 1 ? "可说「多拿一个」，核对后确定" : "可说「只拿一个」，核对后确定";
   else if (pickupPending() && !raw) say.placeholder = "输入「确定」拾取，或「取消」";
   else if (stepPending() && !raw) say.placeholder = "输入「确定」试走一步，或「取消」";
-  else if (data.ground_pickups && ev.ground && !raw)
+  else if (data.ground_pickups && ev.ground?.some((item) => item.request) && !raw)
     say.placeholder = data.ground_followups ? "试试「捡第一项」，或说出物品名" : "说出物品和数量，或点选上方物品";
   else if (stepDirection()) say.placeholder = "试试「沿路线走一步」";
   else if (data.routes === true && !raw && !data.pending && f.mode === "play")

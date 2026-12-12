@@ -105,11 +105,18 @@ def _same(before, after):
     )
 
 
-def _read(game):
+def _can_look(game):
+    effect = game.frame.stats.get("effects")
+    return effect == "" or (
+        getattr(game, "meal_review", False) and effect in ("Satiated", "Hungry", "Weak")
+    )
+
+
+def _read(game, *, look_only=False):
     before = game.frame
     if (
         before.mode != "play"
-        or before.stats.get("effects") != ""
+        or not (_can_look(game) if look_only else before.stats.get("effects") == "")
         or not before.stats.get("turn")
     ):
         return ()
@@ -277,17 +284,18 @@ def describe(game):
     """Expose only the nouns the player can see. Shortcuts require a new offer."""
     import ground_words
 
-    rows = _read(game)
+    rows = _read(game, look_only=True)
     if not rows:
         if game.frame.mode != "play":
             return game.hint()
-        if game.frame.stats.get("effects") != "":
+        if not _can_look(game):
             return "角色有特殊状态，暂不自动查看脚下。"
         if game.native == "You see no objects here.":
             return "脚下没有物品。"
         if PREFIX.fullmatch(game.native):
             return "脚下有楼梯，没看到物品。"
         return game.native or LOST
+    readonly = game.frame.stats.get("effects") != ""
     items = []
     for row in rows:
         item = stack(row)
@@ -297,7 +305,8 @@ def describe(game):
         request = "捡起" + target
         parsed = ground_words.parse(request)
         usable = (
-            parsed
+            not readonly
+            and parsed
             and parsed.get("ground")
             and not parsed.get("uncertain")
             and parsed.get("target") == target
@@ -307,6 +316,10 @@ def describe(game):
             dict(name=item.name, count=item.count, request=request if usable else "")
         )
     game.ground_info = items
+    if readonly:
+        game.ground_snapshot = None
+        names = "、".join(f"{i['name']} × {i['count']}" for i in items)
+        return f"脚下有{names}。当前只查看，未开启指定拾取。"
     if game.ground_followups:
         import ground_dialogue
 

@@ -11,8 +11,8 @@ import sacks
 COUNTED = actions.RESERVES | actions.PORTIONS | {"drop_some"}
 VERBS = {"stash": "存", "retrieve": "取", "drop": "放下"}
 MOVE = {
-    "stash": r"(?:放|装|塞|收|存|搁)(?:进|到|入|回|在)?B|(?:放|装|塞|收|存)进去|(?:装|收|存|放|入)袋|装|存|塞|收|放|搁",
-    "retrieve": r"(?:拿|取|掏|摸)(?:出(?:来)?|回来?|走|到S|回S)?|往外(?:取|拿|掏)",
+    "stash": r"(?:放|装|塞|收|存|搁)(?:进|到|入|回|在)?B|(?:放|装|塞|收|存)(?:进去|起来)|进B|(?:装|收|存|放|入)袋|装|存|塞|收|放|搁",
+    "retrieve": r"(?:拿|取|掏|摸)(?:出(?:来)?|回S|回来?|走|到S)?|往外(?:取|拿|掏)",
     "drop": r"(?:放|丢|扔|搁|落)(?:到|在)?G|放下|丢下|扔下|扔掉|丢掉|丢|扔|搁下",
 }
 # Qualifiers must match a complete clause. An unrecognised word cannot be
@@ -20,13 +20,13 @@ MOVE = {
 INTRO = re.compile(
     r"^(?:(?:哎|啊|呃|哎呀|嗯|诶),?|算了,(?=改|还是|换)|"
     r"(?:(?:我|先)?(?:刚才|刚刚|刚)?(?:稍等一下|等等|等下|等一下|等会儿?|更正一下|更正下?|不对|搞反了?|"
-    r"改主意了|说反了?|说岔了?|说错了?|点错了?|没说对|改口|重来|重算一下|重新来|重新说|想了想|想好了|这样吧|"
+    r"改主意了|说反了?|说岔了?|说错了?|点错了?|没说对|改口|重来|重算一下|重新来|重新说|想了想|想了下|想好了|这样吧|纠正一下|纠正下|"
     r"数量改一下|换个数|换一下|改一下|改下|口误了?)),?|(?:刚才|先前)说的那?数不对,){0,3}"
 )
 PREFIX = re.compile(
     r"^(?:改为|改成|换成|改到|调成|改|换为|应该是|我要的是|我说的是|我是说|我的意思是|其实是|是|还是|"
     r"这次|这回|现在|那就|那|就|给自己|给我|帮我|替我|请|我想|我要|只要|只想|我|只(?!带)|把|将|先|一共|总共|总计|直接|只需|"
-    r"数量|数目|份数|总数|最后|麻烦你?|该是|让|,){0,10}"
+    r"数量|数目|份数|总数|最后|麻烦你?|该是|让|决定|,){0,10}"
 )
 TAIL = re.compile(
     r"(?:就够了?|才对|就好|就行了?|就可以了?|就成|就够|为止|好了|够了|即可|而已|吧|哈|啊|呀|哦|"
@@ -35,12 +35,15 @@ TAIL = re.compile(
 )
 REMAINDER = re.compile(r",?(其余的?|剩下的?|多的|多出来的?|余下的?|别的|其他的?|剩的)")
 QUANTITY = re.compile(rf"({dialogue.COUNT})(?:{dialogue.UNIT})?|(俩|仨)")
-DELTA = re.compile(r"再|[多少](?!的|出|余)|增[加多]|减[少去]|[加减]上?")
+# Do not reinterpret "说少了，改成三份" or "太多，改成两份" as deltas.
+DELTA = re.compile(
+    r"再(?!想)|(?<![太点说报])(?:多(?!的|出|余|说)|少(?!说|拿点))|增[加多]|减[少去]|[加减]上?"
+)
 CHANGE = re.compile(
     r"(?:比我?(?:原来|之前|刚才|刚刚|现在|上次|原先)(?:说的|的|那样)?)?(?:再)?([多少])"
 )
 LOCATION = re.compile(
-    r"麻袋外面?|口袋里?|带在身上|身上|背包里?|手里|手上|手头|兜里|随身|外面|外头|身边"
+    r"麻袋外面?|口袋里?|带在身上|我?身上|背包里?|手里|手上|手头|兜里|随身|外面|外头|身边"
 )
 KEEP = r"保留|留下来|留下|留着|留住|留出|留|只剩下?|还要剩|要剩|剩下?|自己带|只带|带着"
 REPLACE = r"的?(?:数量|数目|份数|总数|量)?(?:一共|总共|总计)?(?:改成|改为|改到|换成|换为|调成|调整为|是|为|到|只要|就要|要|该是|应该是)?"
@@ -58,11 +61,12 @@ def _locations(s):
     s = re.sub("麻袋底|袋底", "B", s)
     s = portions._BAG.sub("B", s)
     s = re.sub("里头|里面|袋内|袋里|袋中", "B", s)
-    return re.sub("地面上?|地上|脚边|脚下|原地|就地|这里", "G", s)
+    return re.sub("地面上?|地上|脚边|脚下|原地|就地|这里|这儿|(?<=在)这$", "G", s)
 
 
 def _verb(s, direction):
     """Bind both compact and split verbs such as 拿两份出来 to the prior transfer."""
+    s = re.sub(r"([多少])(往[BG])", r"\2\1", s)
     if direction == "stash":
         s = re.sub(
             r"^(再?)(?:(?:往|向)?B的?|往里)(?=.{0,6}(?:放|塞|收|装|存|搁))", r"\1", s
@@ -102,6 +106,16 @@ def _delta(s):
 
 def _role(s, direction):
     """Return which displayed number is edited, plus the sign of any explicit delta."""
+    # Resolve one explicit reference to the current proposal. Never drop a
+    # verb naming another destination from an apparent introductory clause.
+    if prior := re.fullmatch(
+        r"(?:刚才|之前|原来)(?:说)?要(.+?)的,?((?:再)?[多少].+)", s
+    ):
+        if _verb(prior[1], direction) == "M":
+            s = prior[2]
+    if tail := re.fullmatch(r"(.+Q)再(.+?)(?:剩下的?|其余的?)", s):
+        if _verb(tail[2], direction) == "M":
+            s = tail[1] + ",其余" + tail[2]
     # A continuation after '其余' must describe the same movement.
     rest = REMAINDER.split(s, maxsplit=1)
     if len(rest) > 1:
@@ -203,6 +217,12 @@ def parse(text, prior):
     if len(found) > 2 or any(m[0] != prior["target"] for m in found):
         return None, False
     if found:
+        s = re.sub(
+            r"^(?:B的?)?这批" + re.escape(prior["target"]) + ",",
+            "B" if s.startswith("B") else "",
+            s,
+        )
+        s = re.sub(r"^" + re.escape(prior["target"]) + "嘛,", "", s)
         s = re.sub(r"^就刚(?:才)?说的那些" + re.escape(prior["target"]) + ",", "", s)
     s = portions._NOUN.sub("", s).replace("一共", "总共")
     quant = list(QUANTITY.finditer(s))

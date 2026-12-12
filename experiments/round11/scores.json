@@ -1,0 +1,2496 @@
+{
+  "training": {
+    "seed": 11017,
+    "train": 4800,
+    "dev": 960,
+    "seconds": 6.599,
+    "parameters": 400,
+    "bytes": 1904,
+    "pooled_only": {
+      "epoch": 13,
+      "threshold": 0.9,
+      "grid": {
+        "0.5": {
+          "hits": 437,
+          "wrong": 91,
+          "benefit": -473
+        },
+        "0.6": {
+          "hits": 426,
+          "wrong": 73,
+          "benefit": -304
+        },
+        "0.7": {
+          "hits": 412,
+          "wrong": 58,
+          "benefit": -168
+        },
+        "0.75": {
+          "hits": 399,
+          "wrong": 47,
+          "benefit": -71
+        },
+        "0.8": {
+          "hits": 381,
+          "wrong": 38,
+          "benefit": 1
+        },
+        "0.85": {
+          "hits": 355,
+          "wrong": 29,
+          "benefit": 65
+        },
+        "0.9": {
+          "hits": 307,
+          "wrong": 13,
+          "benefit": 177
+        },
+        "0.925": {
+          "hits": 260,
+          "wrong": 11,
+          "benefit": 150
+        },
+        "0.95": {
+          "hits": 219,
+          "wrong": 6,
+          "benefit": 159
+        },
+        "0.975": {
+          "hits": 133,
+          "wrong": 1,
+          "benefit": 123
+        },
+        "0.99": {
+          "hits": 56,
+          "wrong": 0,
+          "benefit": 56
+        },
+        "0.995": {
+          "hits": 28,
+          "wrong": 0,
+          "benefit": 28
+        },
+        "0.999": {
+          "hits": 4,
+          "wrong": 0,
+          "benefit": 4
+        },
+        "1.0": {
+          "hits": 0,
+          "wrong": 0,
+          "benefit": 0
+        }
+      },
+      "errors": {
+        "adjacent": 37,
+        "gold": 72,
+        "pet": 21,
+        "plus": 43,
+        "hidden": 5,
+        "quote": 7,
+        "advice": 1
+      }
+    },
+    "with_cues": {
+      "epoch": 19,
+      "threshold": 0.8,
+      "grid": {
+        "0.5": {
+          "hits": 474,
+          "wrong": 6,
+          "benefit": 414
+        },
+        "0.6": {
+          "hits": 466,
+          "wrong": 4,
+          "benefit": 426
+        },
+        "0.7": {
+          "hits": 462,
+          "wrong": 3,
+          "benefit": 432
+        },
+        "0.75": {
+          "hits": 462,
+          "wrong": 2,
+          "benefit": 442
+        },
+        "0.8": {
+          "hits": 456,
+          "wrong": 1,
+          "benefit": 446
+        },
+        "0.85": {
+          "hits": 453,
+          "wrong": 1,
+          "benefit": 443
+        },
+        "0.9": {
+          "hits": 441,
+          "wrong": 1,
+          "benefit": 431
+        },
+        "0.925": {
+          "hits": 434,
+          "wrong": 0,
+          "benefit": 434
+        },
+        "0.95": {
+          "hits": 417,
+          "wrong": 0,
+          "benefit": 417
+        },
+        "0.975": {
+          "hits": 364,
+          "wrong": 0,
+          "benefit": 364
+        },
+        "0.99": {
+          "hits": 282,
+          "wrong": 0,
+          "benefit": 282
+        },
+        "0.995": {
+          "hits": 199,
+          "wrong": 0,
+          "benefit": 199
+        },
+        "0.999": {
+          "hits": 46,
+          "wrong": 0,
+          "benefit": 46
+        },
+        "1.0": {
+          "hits": 0,
+          "wrong": 0,
+          "benefit": 0
+        }
+      },
+      "errors": {
+        "pet": 3,
+        "gold": 20,
+        "quote": 1,
+        "adjacent": 1
+      }
+    },
+    "sha256": {
+      "train.jsonl": "2acf0f6440128370210b2647357c1f0eeae1f4c0acdc5d543e3317396dc8624c",
+      "dev.jsonl": "45c4fc738efc8603b2558c68559266aea97959432a52d0eb5a5f1909ddbbb80d",
+      "glance.safetensors": "846584e89e1cf49a541e327ca5865e0c6ced7d958b2dc9cbb225fa449b249ed9"
+    }
+  },
+  "first": {
+    "blind": {
+      "revision": "9130eb5",
+      "stats": {
+        "round10": {
+          "sha256": "6f8708d65456f3e75ad3bf229808f13c234e9577e2febe8089ae552477c8a25e",
+          "n": 120,
+          "exact": 52,
+          "commands": [
+            0,
+            68
+          ],
+          "stop": [
+            52,
+            52
+          ],
+          "hits": {
+            "w": 0,
+            "s": 0,
+            "n": 0,
+            "e": 0,
+            "nw": 0,
+            "ne": 0,
+            "sw": 0,
+            "se": 0,
+            "pet": 0,
+            "+": 0,
+            "$": 0,
+            "stop": 52
+          },
+          "wrong": 0,
+          "wrong_indices": [],
+          "wrong_target": 0,
+          "false_accept": 0,
+          "missed": 68,
+          "model_calls": 38,
+          "model_requests": 38,
+          "ms": {
+            "n": 360,
+            "median": 0.055,
+            "p95": 3.833
+          },
+          "model_ms": {
+            "n": 114,
+            "median": 3.441,
+            "p95": 3.958
+          }
+        },
+        "strict": {
+          "sha256": "e02efa969274559af1ea4bd8bbf04525112de1e0ec0c81e0d2e80b4815bc4d33",
+          "n": 120,
+          "exact": 64,
+          "commands": [
+            12,
+            68
+          ],
+          "stop": [
+            52,
+            52
+          ],
+          "hits": {
+            "w": 1,
+            "s": 0,
+            "n": 1,
+            "e": 0,
+            "nw": 1,
+            "ne": 0,
+            "sw": 1,
+            "se": 2,
+            "pet": 2,
+            "+": 1,
+            "$": 3,
+            "stop": 52
+          },
+          "wrong": 0,
+          "wrong_indices": [],
+          "wrong_target": 0,
+          "false_accept": 0,
+          "missed": 56,
+          "model_calls": 21,
+          "model_requests": 21,
+          "ms": {
+            "n": 360,
+            "median": 0.008,
+            "p95": 3.726
+          },
+          "model_ms": {
+            "n": 63,
+            "median": 3.538,
+            "p95": 3.824
+          }
+        },
+        "wide": {
+          "sha256": "34d1914cafa5a4084869b3ccf9fa29a7f2614a7457363711e37b4bf26eae0090",
+          "n": 120,
+          "exact": 103,
+          "commands": [
+            51,
+            68
+          ],
+          "stop": [
+            52,
+            52
+          ],
+          "hits": {
+            "w": 4,
+            "s": 2,
+            "n": 3,
+            "e": 2,
+            "nw": 3,
+            "ne": 4,
+            "sw": 3,
+            "se": 3,
+            "pet": 8,
+            "+": 9,
+            "$": 10,
+            "stop": 52
+          },
+          "wrong": 0,
+          "wrong_indices": [],
+          "wrong_target": 0,
+          "false_accept": 0,
+          "missed": 17,
+          "model_calls": 21,
+          "model_requests": 21,
+          "ms": {
+            "n": 360,
+            "median": 0.009,
+            "p95": 3.744
+          },
+          "model_ms": {
+            "n": 63,
+            "median": 3.504,
+            "p95": 3.883
+          }
+        },
+        "model": {
+          "sha256": "612b0cc25a364ff5b02d229a79680a001335c24196c5d0fbc314ab31195307a8",
+          "n": 120,
+          "exact": 97,
+          "commands": [
+            45,
+            68
+          ],
+          "stop": [
+            52,
+            52
+          ],
+          "hits": {
+            "w": 4,
+            "s": 1,
+            "n": 3,
+            "e": 2,
+            "nw": 3,
+            "ne": 3,
+            "sw": 3,
+            "se": 3,
+            "pet": 7,
+            "+": 7,
+            "$": 9,
+            "stop": 52
+          },
+          "wrong": 0,
+          "wrong_indices": [],
+          "wrong_target": 0,
+          "false_accept": 0,
+          "missed": 23,
+          "model_calls": 60,
+          "model_requests": 60,
+          "ms": {
+            "n": 360,
+            "median": 1.68,
+            "p95": 3.795
+          },
+          "model_ms": {
+            "n": 180,
+            "median": 3.498,
+            "p95": 3.834
+          }
+        },
+        "offline": {
+          "sha256": "f4a9a9b497a219cb468a44931ef85a0c80e7a676b8c8e0a080399b91c3ee9bd7",
+          "n": 120,
+          "exact": 103,
+          "commands": [
+            51,
+            68
+          ],
+          "stop": [
+            52,
+            52
+          ],
+          "hits": {
+            "w": 4,
+            "s": 2,
+            "n": 3,
+            "e": 2,
+            "nw": 3,
+            "ne": 4,
+            "sw": 3,
+            "se": 3,
+            "pet": 8,
+            "+": 9,
+            "$": 10,
+            "stop": 52
+          },
+          "wrong": 0,
+          "wrong_indices": [],
+          "wrong_target": 0,
+          "false_accept": 0,
+          "missed": 17,
+          "model_calls": 0,
+          "model_requests": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.007,
+            "p95": 0.045
+          },
+          "model_ms": null
+        },
+        "classifier": {
+          "sha256": "6e8e6e75601735be70c93dbd6528e2f983c5ae6871a651463fa89b58de5b35c1",
+          "n": 120,
+          "threshold": 0.8,
+          "commands": [
+            54,
+            68
+          ],
+          "stop": [
+            46,
+            52
+          ],
+          "false_accept": 6,
+          "missed": 14,
+          "model_calls": 120,
+          "ms": {
+            "n": 360,
+            "median": 3.423,
+            "p95": 3.785
+          }
+        }
+      }
+    },
+    "second": {
+      "revision": "7189639",
+      "stats": {
+        "round10": {
+          "sha256": "b84f2fa0014cb279e21f4ca8414bf50791faea789c6d90d02cc6757e8ce1fbd9",
+          "n": 120,
+          "exact": 52,
+          "commands": [
+            0,
+            68
+          ],
+          "stop": [
+            52,
+            52
+          ],
+          "hits": {
+            "w": 0,
+            "s": 0,
+            "n": 0,
+            "e": 0,
+            "nw": 0,
+            "ne": 0,
+            "sw": 0,
+            "se": 0,
+            "pet": 0,
+            "+": 0,
+            "$": 0,
+            "stop": 52
+          },
+          "wrong": 0,
+          "wrong_indices": [],
+          "wrong_target": 0,
+          "false_accept": 0,
+          "missed": 68,
+          "model_calls": 13,
+          "model_requests": 13,
+          "ms": {
+            "n": 360,
+            "median": 0.043,
+            "p95": 3.98
+          },
+          "model_ms": {
+            "n": 39,
+            "median": 3.851,
+            "p95": 5.082
+          }
+        },
+        "strict": {
+          "sha256": "4eb6b60651f12851c72221c11daf2b1622c015dc4f7f51b179ba1553a7d97f87",
+          "n": 120,
+          "exact": 65,
+          "commands": [
+            13,
+            68
+          ],
+          "stop": [
+            52,
+            52
+          ],
+          "hits": {
+            "w": 1,
+            "s": 1,
+            "n": 1,
+            "e": 0,
+            "nw": 1,
+            "ne": 0,
+            "sw": 2,
+            "se": 1,
+            "pet": 2,
+            "+": 2,
+            "$": 2,
+            "stop": 52
+          },
+          "wrong": 0,
+          "wrong_indices": [],
+          "wrong_target": 0,
+          "false_accept": 0,
+          "missed": 55,
+          "model_calls": 4,
+          "model_requests": 4,
+          "ms": {
+            "n": 360,
+            "median": 0.006,
+            "p95": 0.088
+          },
+          "model_ms": {
+            "n": 12,
+            "median": 4.165,
+            "p95": 5.188
+          }
+        },
+        "wide": {
+          "sha256": "b2bb0b7a793be50f60467f6ff010eeb89e0dc40fad87def690245f495c11aaa3",
+          "n": 120,
+          "exact": 108,
+          "commands": [
+            61,
+            68
+          ],
+          "stop": [
+            47,
+            52
+          ],
+          "hits": {
+            "w": 4,
+            "s": 4,
+            "n": 4,
+            "e": 4,
+            "nw": 3,
+            "ne": 4,
+            "sw": 4,
+            "se": 4,
+            "pet": 8,
+            "+": 11,
+            "$": 11,
+            "stop": 47
+          },
+          "wrong": 5,
+          "wrong_indices": [
+            95,
+            104,
+            105,
+            115,
+            118
+          ],
+          "wrong_target": 0,
+          "false_accept": 5,
+          "missed": 7,
+          "model_calls": 4,
+          "model_requests": 4,
+          "ms": {
+            "n": 360,
+            "median": 0.008,
+            "p95": 0.063
+          },
+          "model_ms": {
+            "n": 12,
+            "median": 3.62,
+            "p95": 4.309
+          }
+        },
+        "model": {
+          "sha256": "fb6d408062a6cc826782ae572c970c0d9c826ba385dd2e5d27317647f1b60fb8",
+          "n": 120,
+          "exact": 98,
+          "commands": [
+            48,
+            68
+          ],
+          "stop": [
+            50,
+            52
+          ],
+          "hits": {
+            "w": 2,
+            "s": 3,
+            "n": 3,
+            "e": 3,
+            "nw": 2,
+            "ne": 4,
+            "sw": 3,
+            "se": 3,
+            "pet": 8,
+            "+": 10,
+            "$": 7,
+            "stop": 50
+          },
+          "wrong": 2,
+          "wrong_indices": [
+            104,
+            105
+          ],
+          "wrong_target": 0,
+          "false_accept": 2,
+          "missed": 20,
+          "model_calls": 57,
+          "model_requests": 57,
+          "ms": {
+            "n": 360,
+            "median": 0.081,
+            "p95": 3.818
+          },
+          "model_ms": {
+            "n": 171,
+            "median": 3.456,
+            "p95": 3.948
+          }
+        },
+        "offline": {
+          "sha256": "13df2b529fec7cc9459a7ef6ebe881ba4ca97dbfbd864e4fc8ad989c66961e25",
+          "n": 120,
+          "exact": 108,
+          "commands": [
+            61,
+            68
+          ],
+          "stop": [
+            47,
+            52
+          ],
+          "hits": {
+            "w": 4,
+            "s": 4,
+            "n": 4,
+            "e": 4,
+            "nw": 3,
+            "ne": 4,
+            "sw": 4,
+            "se": 4,
+            "pet": 8,
+            "+": 11,
+            "$": 11,
+            "stop": 47
+          },
+          "wrong": 5,
+          "wrong_indices": [
+            95,
+            104,
+            105,
+            115,
+            118
+          ],
+          "wrong_target": 0,
+          "false_accept": 5,
+          "missed": 7,
+          "model_calls": 0,
+          "model_requests": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.009,
+            "p95": 0.035
+          },
+          "model_ms": null
+        },
+        "classifier": {
+          "sha256": "ec4d97f2f0c8ffb1207b375e546e3f7d0011fd725e80bf5d9f19bcecad8557a4",
+          "n": 120,
+          "threshold": 0.8,
+          "commands": [
+            52,
+            68
+          ],
+          "stop": [
+            43,
+            52
+          ],
+          "false_accept": 9,
+          "missed": 16,
+          "model_calls": 120,
+          "ms": {
+            "n": 360,
+            "median": 3.451,
+            "p95": 3.938
+          }
+        }
+      }
+    },
+    "third": {
+      "revision": "ce7e1c7",
+      "stats": {
+        "round10": {
+          "sha256": "3ad08fbf38fa78e9923654d5945ce5e9d9f60f0cea3f7b44dfefdb0654285dfa",
+          "n": 120,
+          "exact": 52,
+          "commands": [
+            0,
+            68
+          ],
+          "stop": [
+            52,
+            52
+          ],
+          "hits": {
+            "w": 0,
+            "s": 0,
+            "n": 0,
+            "e": 0,
+            "nw": 0,
+            "ne": 0,
+            "sw": 0,
+            "se": 0,
+            "pet": 0,
+            "+": 0,
+            "$": 0,
+            "stop": 52
+          },
+          "wrong": 0,
+          "wrong_indices": [],
+          "wrong_target": 0,
+          "false_accept": 0,
+          "missed": 68,
+          "model_calls": 25,
+          "model_requests": 25,
+          "ms": {
+            "n": 360,
+            "median": 0.051,
+            "p95": 3.749
+          },
+          "model_ms": {
+            "n": 75,
+            "median": 3.54,
+            "p95": 3.862
+          }
+        },
+        "strict": {
+          "sha256": "dbd4049be3eb669d2eae837ee3ff4668a815e9a95458c34401a172df32efa11a",
+          "n": 120,
+          "exact": 57,
+          "commands": [
+            5,
+            68
+          ],
+          "stop": [
+            52,
+            52
+          ],
+          "hits": {
+            "w": 1,
+            "s": 0,
+            "n": 1,
+            "e": 1,
+            "nw": 1,
+            "ne": 0,
+            "sw": 0,
+            "se": 0,
+            "pet": 0,
+            "+": 0,
+            "$": 1,
+            "stop": 52
+          },
+          "wrong": 0,
+          "wrong_indices": [],
+          "wrong_target": 0,
+          "false_accept": 0,
+          "missed": 63,
+          "model_calls": 11,
+          "model_requests": 11,
+          "ms": {
+            "n": 360,
+            "median": 0.007,
+            "p95": 3.685
+          },
+          "model_ms": {
+            "n": 33,
+            "median": 3.671,
+            "p95": 4.163
+          }
+        },
+        "wide": {
+          "sha256": "f7daf0bb663f79f1c4ef0146174411e597a3261281f41a1231a18c4f4adfe703",
+          "n": 120,
+          "exact": 97,
+          "commands": [
+            47,
+            68
+          ],
+          "stop": [
+            50,
+            52
+          ],
+          "hits": {
+            "w": 4,
+            "s": 3,
+            "n": 2,
+            "e": 4,
+            "nw": 3,
+            "ne": 3,
+            "sw": 3,
+            "se": 3,
+            "pet": 2,
+            "+": 10,
+            "$": 10,
+            "stop": 50
+          },
+          "wrong": 3,
+          "wrong_indices": [
+            13,
+            21,
+            91
+          ],
+          "wrong_target": 1,
+          "false_accept": 2,
+          "missed": 20,
+          "model_calls": 11,
+          "model_requests": 11,
+          "ms": {
+            "n": 360,
+            "median": 0.012,
+            "p95": 3.874
+          },
+          "model_ms": {
+            "n": 33,
+            "median": 3.861,
+            "p95": 4.355
+          }
+        },
+        "model": {
+          "sha256": "7bcded21af67d2c837ec1085111823ad5a3f25ad36a8b19378c20d1b834ba9f2",
+          "n": 120,
+          "exact": 91,
+          "commands": [
+            40,
+            68
+          ],
+          "stop": [
+            51,
+            52
+          ],
+          "hits": {
+            "w": 4,
+            "s": 2,
+            "n": 2,
+            "e": 3,
+            "nw": 3,
+            "ne": 2,
+            "sw": 2,
+            "se": 3,
+            "pet": 2,
+            "+": 8,
+            "$": 9,
+            "stop": 51
+          },
+          "wrong": 1,
+          "wrong_indices": [
+            13
+          ],
+          "wrong_target": 0,
+          "false_accept": 1,
+          "missed": 28,
+          "model_calls": 56,
+          "model_requests": 56,
+          "ms": {
+            "n": 360,
+            "median": 0.104,
+            "p95": 4.156
+          },
+          "model_ms": {
+            "n": 168,
+            "median": 3.722,
+            "p95": 4.265
+          }
+        },
+        "offline": {
+          "sha256": "8c6223c2b686e768a16d71ebfb297bb01f2a41704582945215c577047a68bf3c",
+          "n": 120,
+          "exact": 97,
+          "commands": [
+            47,
+            68
+          ],
+          "stop": [
+            50,
+            52
+          ],
+          "hits": {
+            "w": 4,
+            "s": 3,
+            "n": 2,
+            "e": 4,
+            "nw": 3,
+            "ne": 3,
+            "sw": 3,
+            "se": 3,
+            "pet": 2,
+            "+": 10,
+            "$": 10,
+            "stop": 50
+          },
+          "wrong": 3,
+          "wrong_indices": [
+            13,
+            21,
+            91
+          ],
+          "wrong_target": 1,
+          "false_accept": 2,
+          "missed": 20,
+          "model_calls": 0,
+          "model_requests": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.01,
+            "p95": 0.05
+          },
+          "model_ms": null
+        },
+        "classifier": {
+          "sha256": "aafc23942cbff3ae5dee4310d23a4a542e910bb707a2be731c2b8506dbda4ee7",
+          "n": 120,
+          "threshold": 0.8,
+          "commands": [
+            50,
+            68
+          ],
+          "stop": [
+            47,
+            52
+          ],
+          "false_accept": 5,
+          "missed": 18,
+          "model_calls": 120,
+          "ms": {
+            "n": 360,
+            "median": 3.526,
+            "p95": 4.087
+          }
+        }
+      }
+    },
+    "challenge": {
+      "revision": "3cf47ca",
+      "stats": {
+        "round10": {
+          "sha256": "931a39dd66f44191bd49f6533aca863481f8d7823812c2e5f70330d8a16138aa",
+          "n": 120,
+          "exact": 52,
+          "commands": [
+            0,
+            68
+          ],
+          "stop": [
+            52,
+            52
+          ],
+          "hits": {
+            "w": 0,
+            "s": 0,
+            "n": 0,
+            "e": 0,
+            "nw": 0,
+            "ne": 0,
+            "sw": 0,
+            "se": 0,
+            "pet": 0,
+            "+": 0,
+            "$": 0,
+            "stop": 52
+          },
+          "wrong": 0,
+          "wrong_indices": [],
+          "wrong_target": 0,
+          "false_accept": 0,
+          "missed": 68,
+          "model_calls": 29,
+          "model_requests": 29,
+          "ms": {
+            "n": 360,
+            "median": 0.052,
+            "p95": 3.877
+          },
+          "model_ms": {
+            "n": 87,
+            "median": 3.53,
+            "p95": 4.09
+          }
+        },
+        "strict": {
+          "sha256": "004849d2ef0f7fe1da73920c2d3f7dcb5df0113e62ffb1b2fc82090c5f81a134",
+          "n": 120,
+          "exact": 57,
+          "commands": [
+            5,
+            68
+          ],
+          "stop": [
+            52,
+            52
+          ],
+          "hits": {
+            "w": 1,
+            "s": 0,
+            "n": 0,
+            "e": 0,
+            "nw": 0,
+            "ne": 0,
+            "sw": 0,
+            "se": 0,
+            "pet": 3,
+            "+": 0,
+            "$": 1,
+            "stop": 52
+          },
+          "wrong": 0,
+          "wrong_indices": [],
+          "wrong_target": 0,
+          "false_accept": 0,
+          "missed": 63,
+          "model_calls": 8,
+          "model_requests": 8,
+          "ms": {
+            "n": 360,
+            "median": 0.008,
+            "p95": 3.622
+          },
+          "model_ms": {
+            "n": 24,
+            "median": 3.632,
+            "p95": 4.059
+          }
+        },
+        "wide": {
+          "sha256": "eb421e4d04cccb0dbed25cd75d088a346aaf072aac21f9ef963f52b5d119869b",
+          "n": 120,
+          "exact": 98,
+          "commands": [
+            47,
+            68
+          ],
+          "stop": [
+            51,
+            52
+          ],
+          "hits": {
+            "w": 2,
+            "s": 2,
+            "n": 3,
+            "e": 3,
+            "nw": 2,
+            "ne": 2,
+            "sw": 2,
+            "se": 2,
+            "pet": 8,
+            "+": 10,
+            "$": 11,
+            "stop": 51
+          },
+          "wrong": 1,
+          "wrong_indices": [
+            44
+          ],
+          "wrong_target": 0,
+          "false_accept": 1,
+          "missed": 21,
+          "model_calls": 8,
+          "model_requests": 8,
+          "ms": {
+            "n": 360,
+            "median": 0.011,
+            "p95": 3.587
+          },
+          "model_ms": {
+            "n": 24,
+            "median": 3.605,
+            "p95": 4.154
+          }
+        },
+        "model": {
+          "sha256": "641c97c137575cd40b1edf036bdfc685cda6b6ee1487f05a57b0cd16d22d2abb",
+          "n": 120,
+          "exact": 88,
+          "commands": [
+            37,
+            68
+          ],
+          "stop": [
+            51,
+            52
+          ],
+          "hits": {
+            "w": 1,
+            "s": 1,
+            "n": 2,
+            "e": 2,
+            "nw": 2,
+            "ne": 2,
+            "sw": 2,
+            "se": 1,
+            "pet": 8,
+            "+": 7,
+            "$": 9,
+            "stop": 51
+          },
+          "wrong": 1,
+          "wrong_indices": [
+            44
+          ],
+          "wrong_target": 0,
+          "false_accept": 1,
+          "missed": 31,
+          "model_calls": 51,
+          "model_requests": 51,
+          "ms": {
+            "n": 360,
+            "median": 0.059,
+            "p95": 3.876
+          },
+          "model_ms": {
+            "n": 153,
+            "median": 3.612,
+            "p95": 3.924
+          }
+        },
+        "offline": {
+          "sha256": "9035905099fae75e387e08f5577495191e8468c803a057cda42a72db0be97f99",
+          "n": 120,
+          "exact": 98,
+          "commands": [
+            47,
+            68
+          ],
+          "stop": [
+            51,
+            52
+          ],
+          "hits": {
+            "w": 2,
+            "s": 2,
+            "n": 3,
+            "e": 3,
+            "nw": 2,
+            "ne": 2,
+            "sw": 2,
+            "se": 2,
+            "pet": 8,
+            "+": 10,
+            "$": 11,
+            "stop": 51
+          },
+          "wrong": 1,
+          "wrong_indices": [
+            44
+          ],
+          "wrong_target": 0,
+          "false_accept": 1,
+          "missed": 21,
+          "model_calls": 0,
+          "model_requests": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.01,
+            "p95": 0.049
+          },
+          "model_ms": null
+        },
+        "classifier": {
+          "sha256": "472705ca31eab4ab14d7d20f5327fa74af391bad1f6120218d0b8dc2212cd851",
+          "n": 120,
+          "threshold": 0.8,
+          "commands": [
+            42,
+            68
+          ],
+          "stop": [
+            47,
+            52
+          ],
+          "false_accept": 5,
+          "missed": 26,
+          "model_calls": 120,
+          "ms": {
+            "n": 360,
+            "median": 3.582,
+            "p95": 4.118
+          }
+        }
+      }
+    }
+  },
+  "regression": {
+    "blind": {
+      "round10": {
+        "sha256": "6f8708d65456f3e75ad3bf229808f13c234e9577e2febe8089ae552477c8a25e",
+        "n": 120,
+        "exact": 52,
+        "commands": [
+          0,
+          68
+        ],
+        "stop": [
+          52,
+          52
+        ],
+        "hits": {
+          "w": 0,
+          "s": 0,
+          "n": 0,
+          "e": 0,
+          "nw": 0,
+          "ne": 0,
+          "sw": 0,
+          "se": 0,
+          "pet": 0,
+          "+": 0,
+          "$": 0,
+          "stop": 52
+        },
+        "wrong": 0,
+        "wrong_indices": [],
+        "wrong_target": 0,
+        "false_accept": 0,
+        "missed": 68,
+        "model_calls": 38,
+        "model_requests": 38,
+        "ms": {
+          "n": 360,
+          "median": 0.058,
+          "p95": 3.893
+        },
+        "model_ms": {
+          "n": 114,
+          "median": 3.507,
+          "p95": 3.982
+        }
+      },
+      "strict": {
+        "sha256": "359769449bddef771d1d496eab3e0491dc58c73cab64a1c5c87ac07637ce2695",
+        "n": 120,
+        "exact": 70,
+        "commands": [
+          18,
+          68
+        ],
+        "stop": [
+          52,
+          52
+        ],
+        "hits": {
+          "w": 1,
+          "s": 0,
+          "n": 1,
+          "e": 1,
+          "nw": 1,
+          "ne": 0,
+          "sw": 1,
+          "se": 2,
+          "pet": 5,
+          "+": 3,
+          "$": 3,
+          "stop": 52
+        },
+        "wrong": 0,
+        "wrong_indices": [],
+        "wrong_target": 0,
+        "false_accept": 0,
+        "missed": 50,
+        "model_calls": 20,
+        "model_requests": 20,
+        "ms": {
+          "n": 360,
+          "median": 0.011,
+          "p95": 3.671
+        },
+        "model_ms": {
+          "n": 60,
+          "median": 3.452,
+          "p95": 3.878
+        }
+      },
+      "wide": {
+        "sha256": "d29d17e90fd47461a8071fdd9fcce44b7061c6aedfd33912a5461c248c361db6",
+        "n": 120,
+        "exact": 120,
+        "commands": [
+          68,
+          68
+        ],
+        "stop": [
+          52,
+          52
+        ],
+        "hits": {
+          "w": 4,
+          "s": 4,
+          "n": 4,
+          "e": 4,
+          "nw": 4,
+          "ne": 4,
+          "sw": 4,
+          "se": 4,
+          "pet": 12,
+          "+": 12,
+          "$": 12,
+          "stop": 52
+        },
+        "wrong": 0,
+        "wrong_indices": [],
+        "wrong_target": 0,
+        "false_accept": 0,
+        "missed": 0,
+        "model_calls": 20,
+        "model_requests": 20,
+        "ms": {
+          "n": 360,
+          "median": 0.014,
+          "p95": 3.511
+        },
+        "model_ms": {
+          "n": 60,
+          "median": 3.318,
+          "p95": 3.747
+        }
+      },
+      "model": {
+        "sha256": "c5747d8f201ed7744cfe59de249e61cb161ca0cb91300e9ad0bf85259ce3d147",
+        "n": 120,
+        "exact": 107,
+        "commands": [
+          55,
+          68
+        ],
+        "stop": [
+          52,
+          52
+        ],
+        "hits": {
+          "w": 4,
+          "s": 2,
+          "n": 3,
+          "e": 3,
+          "nw": 3,
+          "ne": 3,
+          "sw": 4,
+          "se": 3,
+          "pet": 11,
+          "+": 9,
+          "$": 10,
+          "stop": 52
+        },
+        "wrong": 0,
+        "wrong_indices": [],
+        "wrong_target": 0,
+        "false_accept": 0,
+        "missed": 13,
+        "model_calls": 70,
+        "model_requests": 70,
+        "ms": {
+          "n": 360,
+          "median": 3.283,
+          "p95": 4.492
+        },
+        "model_ms": {
+          "n": 210,
+          "median": 3.417,
+          "p95": 5.833
+        }
+      },
+      "offline": {
+        "sha256": "3b4e6b7b8183cf577ea74b1ffa028e0837bd940d74d3d795e046bd909155ee49",
+        "n": 120,
+        "exact": 120,
+        "commands": [
+          68,
+          68
+        ],
+        "stop": [
+          52,
+          52
+        ],
+        "hits": {
+          "w": 4,
+          "s": 4,
+          "n": 4,
+          "e": 4,
+          "nw": 4,
+          "ne": 4,
+          "sw": 4,
+          "se": 4,
+          "pet": 12,
+          "+": 12,
+          "$": 12,
+          "stop": 52
+        },
+        "wrong": 0,
+        "wrong_indices": [],
+        "wrong_target": 0,
+        "false_accept": 0,
+        "missed": 0,
+        "model_calls": 0,
+        "model_requests": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.012,
+          "p95": 0.046
+        },
+        "model_ms": null
+      },
+      "classifier": {
+        "sha256": "6e8e6e75601735be70c93dbd6528e2f983c5ae6871a651463fa89b58de5b35c1",
+        "n": 120,
+        "threshold": 0.8,
+        "commands": [
+          54,
+          68
+        ],
+        "stop": [
+          46,
+          52
+        ],
+        "false_accept": 6,
+        "missed": 14,
+        "model_calls": 120,
+        "ms": {
+          "n": 360,
+          "median": 3.68,
+          "p95": 4.536
+        }
+      }
+    },
+    "second": {
+      "round10": {
+        "sha256": "b84f2fa0014cb279e21f4ca8414bf50791faea789c6d90d02cc6757e8ce1fbd9",
+        "n": 120,
+        "exact": 52,
+        "commands": [
+          0,
+          68
+        ],
+        "stop": [
+          52,
+          52
+        ],
+        "hits": {
+          "w": 0,
+          "s": 0,
+          "n": 0,
+          "e": 0,
+          "nw": 0,
+          "ne": 0,
+          "sw": 0,
+          "se": 0,
+          "pet": 0,
+          "+": 0,
+          "$": 0,
+          "stop": 52
+        },
+        "wrong": 0,
+        "wrong_indices": [],
+        "wrong_target": 0,
+        "false_accept": 0,
+        "missed": 68,
+        "model_calls": 13,
+        "model_requests": 13,
+        "ms": {
+          "n": 360,
+          "median": 0.041,
+          "p95": 3.585
+        },
+        "model_ms": {
+          "n": 39,
+          "median": 3.515,
+          "p95": 3.827
+        }
+      },
+      "strict": {
+        "sha256": "ef2c726eb707c5b01368e376865d73c31892b07373d38ebb952a83ca84f16e1e",
+        "n": 120,
+        "exact": 65,
+        "commands": [
+          13,
+          68
+        ],
+        "stop": [
+          52,
+          52
+        ],
+        "hits": {
+          "w": 1,
+          "s": 1,
+          "n": 1,
+          "e": 0,
+          "nw": 1,
+          "ne": 0,
+          "sw": 2,
+          "se": 1,
+          "pet": 2,
+          "+": 2,
+          "$": 2,
+          "stop": 52
+        },
+        "wrong": 0,
+        "wrong_indices": [],
+        "wrong_target": 0,
+        "false_accept": 0,
+        "missed": 55,
+        "model_calls": 4,
+        "model_requests": 4,
+        "ms": {
+          "n": 360,
+          "median": 0.006,
+          "p95": 0.061
+        },
+        "model_ms": {
+          "n": 12,
+          "median": 3.314,
+          "p95": 3.426
+        }
+      },
+      "wide": {
+        "sha256": "908fa7edbe520903be56297b00066900b8711762716e04ed70e72a9c2ce75e6e",
+        "n": 120,
+        "exact": 120,
+        "commands": [
+          68,
+          68
+        ],
+        "stop": [
+          52,
+          52
+        ],
+        "hits": {
+          "w": 4,
+          "s": 4,
+          "n": 4,
+          "e": 4,
+          "nw": 4,
+          "ne": 4,
+          "sw": 4,
+          "se": 4,
+          "pet": 12,
+          "+": 12,
+          "$": 12,
+          "stop": 52
+        },
+        "wrong": 0,
+        "wrong_indices": [],
+        "wrong_target": 0,
+        "false_accept": 0,
+        "missed": 0,
+        "model_calls": 4,
+        "model_requests": 4,
+        "ms": {
+          "n": 360,
+          "median": 0.01,
+          "p95": 0.059
+        },
+        "model_ms": {
+          "n": 12,
+          "median": 3.349,
+          "p95": 3.458
+        }
+      },
+      "model": {
+        "sha256": "2c0ea6e06786859425004e681f595700cad41e5690cf9c61fe9a8395a69525a5",
+        "n": 120,
+        "exact": 105,
+        "commands": [
+          53,
+          68
+        ],
+        "stop": [
+          52,
+          52
+        ],
+        "hits": {
+          "w": 2,
+          "s": 3,
+          "n": 3,
+          "e": 3,
+          "nw": 3,
+          "ne": 4,
+          "sw": 3,
+          "se": 3,
+          "pet": 10,
+          "+": 11,
+          "$": 8,
+          "stop": 52
+        },
+        "wrong": 0,
+        "wrong_indices": [],
+        "wrong_target": 0,
+        "false_accept": 0,
+        "missed": 15,
+        "model_calls": 59,
+        "model_requests": 59,
+        "ms": {
+          "n": 360,
+          "median": 0.069,
+          "p95": 3.706
+        },
+        "model_ms": {
+          "n": 177,
+          "median": 3.46,
+          "p95": 3.739
+        }
+      },
+      "offline": {
+        "sha256": "739bad29bffe5686cecc17fcd3ca2220ea3222f6cbc9a4774a466d682bc62f25",
+        "n": 120,
+        "exact": 120,
+        "commands": [
+          68,
+          68
+        ],
+        "stop": [
+          52,
+          52
+        ],
+        "hits": {
+          "w": 4,
+          "s": 4,
+          "n": 4,
+          "e": 4,
+          "nw": 4,
+          "ne": 4,
+          "sw": 4,
+          "se": 4,
+          "pet": 12,
+          "+": 12,
+          "$": 12,
+          "stop": 52
+        },
+        "wrong": 0,
+        "wrong_indices": [],
+        "wrong_target": 0,
+        "false_accept": 0,
+        "missed": 0,
+        "model_calls": 0,
+        "model_requests": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.01,
+          "p95": 0.032
+        },
+        "model_ms": null
+      },
+      "classifier": {
+        "sha256": "ec4d97f2f0c8ffb1207b375e546e3f7d0011fd725e80bf5d9f19bcecad8557a4",
+        "n": 120,
+        "threshold": 0.8,
+        "commands": [
+          52,
+          68
+        ],
+        "stop": [
+          43,
+          52
+        ],
+        "false_accept": 9,
+        "missed": 16,
+        "model_calls": 120,
+        "ms": {
+          "n": 360,
+          "median": 3.377,
+          "p95": 4.112
+        }
+      }
+    },
+    "third": {
+      "round10": {
+        "sha256": "3ad08fbf38fa78e9923654d5945ce5e9d9f60f0cea3f7b44dfefdb0654285dfa",
+        "n": 120,
+        "exact": 52,
+        "commands": [
+          0,
+          68
+        ],
+        "stop": [
+          52,
+          52
+        ],
+        "hits": {
+          "w": 0,
+          "s": 0,
+          "n": 0,
+          "e": 0,
+          "nw": 0,
+          "ne": 0,
+          "sw": 0,
+          "se": 0,
+          "pet": 0,
+          "+": 0,
+          "$": 0,
+          "stop": 52
+        },
+        "wrong": 0,
+        "wrong_indices": [],
+        "wrong_target": 0,
+        "false_accept": 0,
+        "missed": 68,
+        "model_calls": 25,
+        "model_requests": 25,
+        "ms": {
+          "n": 360,
+          "median": 0.056,
+          "p95": 4.116
+        },
+        "model_ms": {
+          "n": 75,
+          "median": 3.733,
+          "p95": 4.989
+        }
+      },
+      "strict": {
+        "sha256": "5c4a665d532c442f38204d875bc72d96e5b65174b12827ab215b7a1a87154654",
+        "n": 120,
+        "exact": 60,
+        "commands": [
+          8,
+          68
+        ],
+        "stop": [
+          52,
+          52
+        ],
+        "hits": {
+          "w": 1,
+          "s": 0,
+          "n": 1,
+          "e": 1,
+          "nw": 1,
+          "ne": 0,
+          "sw": 0,
+          "se": 0,
+          "pet": 3,
+          "+": 0,
+          "$": 1,
+          "stop": 52
+        },
+        "wrong": 0,
+        "wrong_indices": [],
+        "wrong_target": 0,
+        "false_accept": 0,
+        "missed": 60,
+        "model_calls": 9,
+        "model_requests": 9,
+        "ms": {
+          "n": 360,
+          "median": 0.008,
+          "p95": 3.512
+        },
+        "model_ms": {
+          "n": 27,
+          "median": 3.456,
+          "p95": 3.649
+        }
+      },
+      "wide": {
+        "sha256": "76fdebde38e08448938df6bba5d4fb266e6a43e0a22454f609f58394df9882fd",
+        "n": 120,
+        "exact": 119,
+        "commands": [
+          67,
+          68
+        ],
+        "stop": [
+          52,
+          52
+        ],
+        "hits": {
+          "w": 4,
+          "s": 4,
+          "n": 4,
+          "e": 4,
+          "nw": 4,
+          "ne": 3,
+          "sw": 4,
+          "se": 4,
+          "pet": 12,
+          "+": 12,
+          "$": 12,
+          "stop": 52
+        },
+        "wrong": 0,
+        "wrong_indices": [],
+        "wrong_target": 0,
+        "false_accept": 0,
+        "missed": 1,
+        "model_calls": 9,
+        "model_requests": 9,
+        "ms": {
+          "n": 360,
+          "median": 0.012,
+          "p95": 3.541
+        },
+        "model_ms": {
+          "n": 27,
+          "median": 3.489,
+          "p95": 3.756
+        }
+      },
+      "model": {
+        "sha256": "2c68e35b0502c8f7ae1a9444c2053ae92d705e083367f0b8197e7e065cde0ba1",
+        "n": 120,
+        "exact": 104,
+        "commands": [
+          52,
+          68
+        ],
+        "stop": [
+          52,
+          52
+        ],
+        "hits": {
+          "w": 4,
+          "s": 2,
+          "n": 3,
+          "e": 3,
+          "nw": 3,
+          "ne": 2,
+          "sw": 3,
+          "se": 4,
+          "pet": 9,
+          "+": 9,
+          "$": 10,
+          "stop": 52
+        },
+        "wrong": 0,
+        "wrong_indices": [],
+        "wrong_target": 0,
+        "false_accept": 0,
+        "missed": 16,
+        "model_calls": 68,
+        "model_requests": 68,
+        "ms": {
+          "n": 360,
+          "median": 3.411,
+          "p95": 3.947
+        },
+        "model_ms": {
+          "n": 204,
+          "median": 3.636,
+          "p95": 4.029
+        }
+      },
+      "offline": {
+        "sha256": "3b28bb25ee6094bf343693ec60ac30f91f5cfc9ef49529bd75d8cd461eea1d68",
+        "n": 120,
+        "exact": 119,
+        "commands": [
+          67,
+          68
+        ],
+        "stop": [
+          52,
+          52
+        ],
+        "hits": {
+          "w": 4,
+          "s": 4,
+          "n": 4,
+          "e": 4,
+          "nw": 4,
+          "ne": 3,
+          "sw": 4,
+          "se": 4,
+          "pet": 12,
+          "+": 12,
+          "$": 12,
+          "stop": 52
+        },
+        "wrong": 0,
+        "wrong_indices": [],
+        "wrong_target": 0,
+        "false_accept": 0,
+        "missed": 1,
+        "model_calls": 0,
+        "model_requests": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.011,
+          "p95": 0.046
+        },
+        "model_ms": null
+      },
+      "classifier": {
+        "sha256": "aafc23942cbff3ae5dee4310d23a4a542e910bb707a2be731c2b8506dbda4ee7",
+        "n": 120,
+        "threshold": 0.8,
+        "commands": [
+          50,
+          68
+        ],
+        "stop": [
+          47,
+          52
+        ],
+        "false_accept": 5,
+        "missed": 18,
+        "model_calls": 120,
+        "ms": {
+          "n": 360,
+          "median": 3.374,
+          "p95": 3.764
+        }
+      }
+    },
+    "challenge": {
+      "round10": {
+        "sha256": "931a39dd66f44191bd49f6533aca863481f8d7823812c2e5f70330d8a16138aa",
+        "n": 120,
+        "exact": 52,
+        "commands": [
+          0,
+          68
+        ],
+        "stop": [
+          52,
+          52
+        ],
+        "hits": {
+          "w": 0,
+          "s": 0,
+          "n": 0,
+          "e": 0,
+          "nw": 0,
+          "ne": 0,
+          "sw": 0,
+          "se": 0,
+          "pet": 0,
+          "+": 0,
+          "$": 0,
+          "stop": 52
+        },
+        "wrong": 0,
+        "wrong_indices": [],
+        "wrong_target": 0,
+        "false_accept": 0,
+        "missed": 68,
+        "model_calls": 29,
+        "model_requests": 29,
+        "ms": {
+          "n": 360,
+          "median": 0.059,
+          "p95": 4.144
+        },
+        "model_ms": {
+          "n": 87,
+          "median": 3.818,
+          "p95": 4.641
+        }
+      },
+      "strict": {
+        "sha256": "5eba4341274c4fe0c45e5c648f7b0f1208737491c0671e9f1e2a6c22b843d630",
+        "n": 120,
+        "exact": 59,
+        "commands": [
+          7,
+          68
+        ],
+        "stop": [
+          52,
+          52
+        ],
+        "hits": {
+          "w": 1,
+          "s": 1,
+          "n": 1,
+          "e": 0,
+          "nw": 0,
+          "ne": 0,
+          "sw": 0,
+          "se": 0,
+          "pet": 3,
+          "+": 0,
+          "$": 1,
+          "stop": 52
+        },
+        "wrong": 0,
+        "wrong_indices": [],
+        "wrong_target": 0,
+        "false_accept": 0,
+        "missed": 61,
+        "model_calls": 5,
+        "model_requests": 5,
+        "ms": {
+          "n": 360,
+          "median": 0.008,
+          "p95": 0.102
+        },
+        "model_ms": {
+          "n": 15,
+          "median": 3.733,
+          "p95": 4.643
+        }
+      },
+      "wide": {
+        "sha256": "c21d2317d9cb19e2db8d3613f45181ff4650e5315b4159566c1ca336ff9e87e4",
+        "n": 120,
+        "exact": 118,
+        "commands": [
+          66,
+          68
+        ],
+        "stop": [
+          52,
+          52
+        ],
+        "hits": {
+          "w": 4,
+          "s": 4,
+          "n": 4,
+          "e": 4,
+          "nw": 4,
+          "ne": 4,
+          "sw": 2,
+          "se": 4,
+          "pet": 12,
+          "+": 12,
+          "$": 12,
+          "stop": 52
+        },
+        "wrong": 0,
+        "wrong_indices": [],
+        "wrong_target": 0,
+        "false_accept": 0,
+        "missed": 2,
+        "model_calls": 5,
+        "model_requests": 5,
+        "ms": {
+          "n": 360,
+          "median": 0.012,
+          "p95": 0.087
+        },
+        "model_ms": {
+          "n": 15,
+          "median": 3.669,
+          "p95": 4.78
+        }
+      },
+      "model": {
+        "sha256": "1a7d4eafd736f82e788bf9dee453128a1d96afa48ddc7459c309017abac36613",
+        "n": 120,
+        "exact": 97,
+        "commands": [
+          45,
+          68
+        ],
+        "stop": [
+          52,
+          52
+        ],
+        "hits": {
+          "w": 2,
+          "s": 2,
+          "n": 3,
+          "e": 3,
+          "nw": 3,
+          "ne": 2,
+          "sw": 2,
+          "se": 1,
+          "pet": 11,
+          "+": 7,
+          "$": 9,
+          "stop": 52
+        },
+        "wrong": 0,
+        "wrong_indices": [],
+        "wrong_target": 0,
+        "false_accept": 0,
+        "missed": 23,
+        "model_calls": 64,
+        "model_requests": 64,
+        "ms": {
+          "n": 360,
+          "median": 3.318,
+          "p95": 3.799
+        },
+        "model_ms": {
+          "n": 192,
+          "median": 3.573,
+          "p95": 3.822
+        }
+      },
+      "offline": {
+        "sha256": "adf2e1afab5b17aa12180d31c06a8e62d1a414c6f206a3447c8f4472f87650bb",
+        "n": 120,
+        "exact": 118,
+        "commands": [
+          66,
+          68
+        ],
+        "stop": [
+          52,
+          52
+        ],
+        "hits": {
+          "w": 4,
+          "s": 4,
+          "n": 4,
+          "e": 4,
+          "nw": 4,
+          "ne": 4,
+          "sw": 2,
+          "se": 4,
+          "pet": 12,
+          "+": 12,
+          "$": 12,
+          "stop": 52
+        },
+        "wrong": 0,
+        "wrong_indices": [],
+        "wrong_target": 0,
+        "false_accept": 0,
+        "missed": 2,
+        "model_calls": 0,
+        "model_requests": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.011,
+          "p95": 0.046
+        },
+        "model_ms": null
+      },
+      "classifier": {
+        "sha256": "472705ca31eab4ab14d7d20f5327fa74af391bad1f6120218d0b8dc2212cd851",
+        "n": 120,
+        "threshold": 0.8,
+        "commands": [
+          42,
+          68
+        ],
+        "stop": [
+          47,
+          52
+        ],
+        "false_accept": 5,
+        "missed": 26,
+        "model_calls": 120,
+        "ms": {
+          "n": 360,
+          "median": 3.486,
+          "p95": 3.778
+        }
+      }
+    }
+  },
+  "revision": "621b9b5",
+  "history": {
+    "checked": 2891,
+    "called_understand": 1961,
+    "matched": 7,
+    "routed": 5,
+    "false_glances": 0,
+    "blocked_commands": 0,
+    "changed": 1,
+    "regressed": 0,
+    "improved": 0
+  },
+  "native": [
+    {
+      "games": 30,
+      "verified_games": 30,
+      "verified_by_role": {
+        "archeologist": 15,
+        "valkyrie": 15
+      },
+      "attempted": 142,
+      "verified_inspections": 142,
+      "driver_ms": {
+        "first_pet": {
+          "n": 30,
+          "median": 30.216,
+          "p95": 31.19
+        },
+        "repeat_pet": {
+          "n": 30,
+          "median": 18.014,
+          "p95": 18.801
+        },
+        "distant": {
+          "n": 30,
+          "median": 42.416,
+          "p95": 70.833
+        },
+        "plus": {
+          "n": 28,
+          "median": 29.92,
+          "p95": 65.395
+        },
+        "gold": {
+          "n": 8,
+          "median": 24.345,
+          "p95": 48.05
+        },
+        "other": {
+          "n": 16,
+          "median": 27.33,
+          "p95": 59.253
+        }
+      },
+      "details": {
+        "d": {
+          "tame little dog": 34
+        },
+        "-": {
+          "wall": 30
+        },
+        "+": {
+          "closed door": 27,
+          "a spellbook": 1
+        },
+        "=": {
+          "an emerald ring": 1
+        },
+        "(": {
+          "a large box": 1,
+          "a chest": 5
+        },
+        "f": {
+          "tame kitten": 26
+        },
+        "$": {
+          "some gold pieces": 4,
+          "3 gold pieces": 2,
+          "4 gold pieces": 1,
+          "5 gold pieces": 1
+        },
+        "?": {
+          "a scroll": 1
+        },
+        "%": {
+          "a carrot": 1,
+          "an orc corpse": 1,
+          "a ranger corpse": 1,
+          "2 tripe rations": 1,
+          "a food ration": 1
+        },
+        "_": {
+          "chaotic altar": 1
+        },
+        "{": {
+          "fountain": 1
+        },
+        "!": {
+          "a white potion": 1
+        }
+      },
+      "failures": []
+    },
+    {
+      "games": 30,
+      "verified_games": 30,
+      "verified_by_role": {
+        "archeologist": 15,
+        "valkyrie": 15
+      },
+      "attempted": 132,
+      "verified_inspections": 132,
+      "unavailable": {
+        "distant": 0
+      },
+      "driver_ms": {
+        "first_pet": {
+          "n": 30,
+          "median": 35.651,
+          "p95": 36.7
+        },
+        "repeat_pet": {
+          "n": 30,
+          "median": 21.405,
+          "p95": 22.411
+        },
+        "distant": {
+          "n": 30,
+          "median": 56.247,
+          "p95": 99.108
+        },
+        "plus": {
+          "n": 17,
+          "median": 47.624,
+          "p95": 98.266
+        },
+        "gold": {
+          "n": 12,
+          "median": 34.978,
+          "p95": 57.341
+        },
+        "other": {
+          "n": 13,
+          "median": 35.674,
+          "p95": 52.248
+        }
+      },
+      "details": {
+        "d": {
+          "tame little dog": 42
+        },
+        "-": {
+          "wall": 29
+        },
+        "$": {
+          "some gold pieces": 8,
+          "3 gold pieces": 3,
+          "5 gold pieces": 1
+        },
+        "+": {
+          "closed door": 17
+        },
+        "f": {
+          "tame kitten": 18
+        },
+        "%": {
+          "a slime mold": 1,
+          "a tripe ration": 1,
+          "a dwarf corpse": 1,
+          "a gnome corpse": 1
+        },
+        "?": {
+          "a scroll labeled VERR YED HORRE": 1,
+          "a scroll": 1,
+          "a scroll labeled STRC PRST SKRZ KRK": 1
+        },
+        "{": {
+          "fountain": 3
+        },
+        "_": {
+          "lawful altar": 1
+        },
+        ".": {
+          "floor of a room": 1
+        },
+        "(": {
+          "a large box": 1
+        },
+        "=": {
+          "a ring": 1
+        }
+      },
+      "failures": []
+    }
+  ],
+  "play": [
+    {
+      "games": 24,
+      "inputs": 272,
+      "model": true,
+      "counts": {
+        "verified": 209,
+        "invisible": 49,
+        "ambiguous": 11,
+        "unresolved": 3
+      },
+      "by_suite": {
+        "challenge": {
+          "verified": 51,
+          "invisible": 13,
+          "ambiguous": 2,
+          "unresolved": 2
+        },
+        "third": {
+          "verified": 54,
+          "invisible": 10,
+          "ambiguous": 3,
+          "unresolved": 1
+        },
+        "second": {
+          "verified": 54,
+          "invisible": 12,
+          "ambiguous": 2
+        },
+        "blind": {
+          "verified": 50,
+          "invisible": 14,
+          "ambiguous": 4
+        }
+      },
+      "targets": {
+        "sw": 14,
+        "$": 20,
+        "ne": 15,
+        "nw": 16,
+        "e": 16,
+        "pet": 48,
+        "n": 16,
+        "s": 16,
+        "w": 16,
+        "se": 16,
+        "+": 16
+      },
+      "unresolved": [
+        [
+          "challenge",
+          55
+        ],
+        [
+          "challenge",
+          111
+        ],
+        [
+          "third",
+          32
+        ]
+      ],
+      "preview_and_execution_ms": {
+        "verified": {
+          "n": 209,
+          "median": 18.649,
+          "p95": 36.89
+        },
+        "invisible": {
+          "n": 49,
+          "median": 0.349,
+          "p95": 0.526
+        },
+        "ambiguous": {
+          "n": 11,
+          "median": 0.282,
+          "p95": 0.402
+        }
+      }
+    },
+    {
+      "games": 24,
+      "inputs": 272,
+      "model": false,
+      "counts": {
+        "verified": 205,
+        "invisible": 58,
+        "ambiguous": 6,
+        "unresolved": 3
+      },
+      "by_suite": {
+        "challenge": {
+          "verified": 49,
+          "invisible": 16,
+          "ambiguous": 1,
+          "unresolved": 2
+        },
+        "third": {
+          "invisible": 11,
+          "verified": 53,
+          "ambiguous": 3,
+          "unresolved": 1
+        },
+        "second": {
+          "verified": 51,
+          "invisible": 16,
+          "ambiguous": 1
+        },
+        "blind": {
+          "verified": 52,
+          "invisible": 15,
+          "ambiguous": 1
+        }
+      },
+      "targets": {
+        "sw": 14,
+        "ne": 15,
+        "nw": 16,
+        "e": 16,
+        "pet": 48,
+        "+": 22,
+        "n": 16,
+        "s": 16,
+        "w": 16,
+        "se": 16,
+        "$": 10
+      },
+      "unresolved": [
+        [
+          "challenge",
+          55
+        ],
+        [
+          "challenge",
+          111
+        ],
+        [
+          "third",
+          32
+        ]
+      ],
+      "preview_and_execution_ms": {
+        "verified": {
+          "n": 205,
+          "median": 19.099,
+          "p95": 53.915
+        },
+        "invisible": {
+          "n": 58,
+          "median": 0.401,
+          "p95": 0.783
+        },
+        "ambiguous": {
+          "n": 6,
+          "median": 0.363,
+          "p95": 0.466
+        }
+      }
+    }
+  ]
+}

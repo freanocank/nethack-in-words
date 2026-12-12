@@ -50,6 +50,10 @@ Movement, waiting and searching accept counts from 1 to 20. The map can contain 
 
 If a sentence goes unrecognized, choose **修改原句** to edit it. For some longer inputs, **只填入** copies the second part into the command field. Review the text and press Enter to submit it.
 
+### Inspect a map symbol
+
+Open [远看试玩.command](experiments/round11/远看试玩.command) to start the [map inspection trial](http://127.0.0.1:18780/). Ask `右上角是什么` (what’s one square northeast?) or `看看宠物` (look at my pet). You can also click a visible symbol. A `+` might be a door or a spellbook. The client checks that square in NetHack and displays the original description alongside a Chinese gloss when available. If several squares match, click one. The trial has a separate save in `.local/远看试玩/`. See the [tests and limitations](experiments/round11/README.md).
+
 ### Try a carried sack
 
 Double-click [麻袋试玩.command](experiments/scenarios/麻袋试玩.command) to [start an Archeologist](http://127.0.0.1:18769/) with a separate save in `.local/麻袋试玩/`. Type `把口粮放进麻袋` to stash the rations, `看看麻袋里有什么？` to inspect the contents and `从麻袋里拿出口粮` to retrieve them. You confirm each transfer. This works without a model and supports a single identified ordinary sack, a single menu page and whole stacks. See the [play test and limits](experiments/scenarios/README.md).

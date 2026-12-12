@@ -193,6 +193,8 @@ def ask(game, intent, rows, item):
     )
     mode = "整组" if "count" not in intent and count > 1 else f"地上有 {item.count}"
     if game.ground_followups:
+        if item.count == 1:
+            return f"只拿{item.name} × 1。点「确定」拾取，或「取消」。"
         return f"只拿{item.name} × {count}，地上留 {item.count - count}。可以改数量，点「确定」拾取。"
     return f"只捡起{item.name} × {count}（{mode}）？请点「确定」或「取消」。"
 

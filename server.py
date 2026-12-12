@@ -184,6 +184,8 @@ def main():
     p.add_argument("--dialogue", action="store_true", help="Allow reviewed edits and inventory references")
     p.add_argument("--reserves", action="store_true", help="Keep an explicit amount and move the rest")
     p.add_argument("--ground-pickups", action="store_true", help="Review one named stack on the current tile")
+    p.add_argument("--ground-roles", action="store_true", help="Check paired amounts in a pending pickup edit")
+    p.add_argument("--light-ground-roles", action="store_true", help="Locally classify quantity roles after explicit checks")
     p.add_argument("--reuse-floor", action="store_true", help="Reuse a displayed floor list once, before confirmation only")
     p.add_argument("--ground-followups", action="store_true", help="Use the last floor list and revise one proposed quantity")
     p.add_argument("--light-ground-edits", action="store_true", help="Classify uncertain pickup quantity edits locally")
@@ -204,7 +206,14 @@ def main():
     p.add_argument("--open", action="store_true")
     args = p.parse_args()
     ground_edit_filter = None
-    if args.reuse_floor:
+    ground_slot_filter = None
+    if args.light_ground_roles:
+        if args.no_ai or not args.ground_roles:
+            p.error("--light-ground-roles requires --ground-roles and cannot be used with --no-ai")
+        from experiments.round19.slots import load_light
+
+        ground_slot_filter = load_light()
+    if args.reuse_floor or args.ground_roles:
         args.ground_followups = True
     if args.ground_followups:
         args.ground_pickups = True
@@ -271,6 +280,8 @@ def main():
         pickup_filter=pickup_filter,
         ground_followups=args.ground_followups,
         reuse_floor=args.reuse_floor,
+        ground_roles=args.ground_roles,
+        ground_slot_filter=ground_slot_filter,
         ground_edit_filter=ground_edit_filter,
         routes=args.routes,
         check_routes=args.check_routes,

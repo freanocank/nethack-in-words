@@ -11,7 +11,7 @@ import quantity_edit
 # These exclusions also run before any local classifier. The classifier cannot
 # authorize inventory operations, another tile, a question or a later turn.
 VETO = re.compile(
-    r"没|听|聊天|提醒|记下|提到|发言|转告|复读|告诉|叫你|叫我|觉得|差点|打比方|模拟|好还是|都行|两种|是不是|同意|试一下|聊天框|快要|之后|等到|等我|打算等|再留|再剩|给它|给我的|喂|负重|走[0-9一二三四五六七八九十两]|去掉不了|"
+    r"没|听|聊天|提醒|记下|提到|发言|转告|复读|告诉|叫你|叫我|觉得|差点|打比方|模拟|好还是|都行|两种|是不是|同意|试一下|聊天框|快要|之后|等到|等我|打算等|再留|再剩|给它|给我的|喂|负重|(?<![捡拿取带收拾拣])走[0-9一二三四五六七八九十两]|去掉不了|"
     r"或|吗|呢|么|咋|怎|是否|能否|可否|如何|为啥|哪|谁|多少|该不|想想|真要|建议|好不好|行不|够不|能不|要不|"
     r"如果|假如|假设|万一|除非|要是|的话|再说|等一下|等下|等会|以后|待会|晚点|下回|下次|稍|过会|过一|"
     r"可能|好像|也许|至少|至多|最少|最多|左右|随便|大约|大概|差不多|几|约莫|大致|以上|以内|超过|一半|分之|半|"
@@ -58,6 +58,12 @@ def parse(text, q):
     ]
     parts = [words.NOUN.sub("", part) for part in parts]
     a, b, c = parts
+    if re.search(r"(?:拿|捡|取|拾|收|带)(?:过|走了|了)$", a):
+        return None
+    if (re.search("加到|增至|升到", b) and values[1] <= q["count"]) or (
+        re.search("减到|减成|降到|减至", b) and values[1] >= q["count"]
+    ):
+        return None
     if not b or not TAKE.search(s) or re.search("和|以及|还是拿?哪|到处|、", b):
         return None
     if re.search("不够|太多|太少|有点多|有点少", c):
@@ -77,10 +83,8 @@ DEPART = (
     r"(?:捡起来|捡走|捡起|捡掉|捡|拾取|拿上|拿走|拿|带上|带走|带|取走|取|收走|收|要)"
 )
 TAIL = r"(?:了|啊|呀|吧|啦|哈|哦|就好|就够了?|够了|即可|好了|就行了?|正好|就成){0,2}"
-FILL = rf"(?:我|给我|我要|只|就|想|把|先|直接|现在|改成|改为|其余|剩下的?|另外|其中|最后|都|全|{SCOPE})"
-CHANGE_TO = (
-    r"(?:总共|合计|加起来|合起来|凑够|凑到|凑成|一共|总数(?:改成|是|要)?|总计|共)"
-)
+FILL = rf"(?:我|给我|给地上|我要|只|就|想|把|先|直接|现在|改成|改为|其余|剩下的?|另外|其中|最后|也|照旧|都|全|{SCOPE})"
+CHANGE_TO = r"(?:总共|合计|合共|加起来|合起来|凑够|凑到|凑成|让它变|一共|总数(?:改成|是|要)?|总计|共)"
 
 
 def amount_role(s):
@@ -131,6 +135,39 @@ def simple(pair, q):
     x, y = pair.values
     old, total = q["count"], q["item"].count
     c = re.sub(rf"{TAIL}$", "", c)
+    # A retraction must contain a second, unambiguous instruction. A generic
+    # denial or a statement about someone else's request cannot trigger it.
+    if (
+        not c
+        and re.fullmatch(r"(?:我)?(?:捡|拿|取|要|拿走)?", a)
+        and re.fullmatch(
+            r"(?:,?(?:啊|哦)?(?:说错了?|不对|口误),?)(?:我|就|改成|还是|只|要){0,3}(?:拿|捡|取|要|拿走)",
+            b,
+        )
+    ):
+        return "move", y
+    if (
+        not c
+        and re.fullmatch(r"(?:我)?不是(?:要|拿|捡|取)?", a)
+        and re.fullmatch(r",?(?:而)?(?:是|我要|我拿|我捡)(?:拿|捡|取)?", b)
+    ):
+        return "move", y
+    if (
+        x == y
+        and re.fullmatch(r"(?:我)?(?:改成|捡|拿|取|要|拿走)", a)
+        and re.fullmatch(r",(?:我说的是|就是|重复一次|没错就)", b)
+        and not c
+    ):
+        return "move", x
+    if (
+        x == old
+        and re.fullmatch(rf"(?:把|从)?(?:我)?{OLD}?(?:说|选|定|填)?的?", a)
+        and re.fullmatch(
+            r"(?:这个数|那个数|的|,)?(?:调成|调到|换成|改到|改成|改为|减成|变成|改)", b
+        )
+        and not c
+    ):
+        return "move", y
     if (
         x == old
         and re.fullmatch(r"(?:从|刚才的?|原来的?)?", a)
@@ -142,17 +179,19 @@ def simple(pair, q):
         rf"(?:从)?(?:{SCOPE})?(?:那|这|的|共|一共|有|总共)?", a
     ):
         tail = re.sub(r"^(?:里面|里头|中|里)?(?:的)?(?:,)?", "", b)
-        tail = re.sub(r"^(?:给我|我|就|想|只|来|还得|要|先|那就){0,4}", "", tail)
+        tail = re.sub(r"^(?:给我|我|就|想|只|来|还得|要|先|那就|把){0,4}", "", tail)
         if re.fullmatch(r"(?:留|留下|剩|剩下|保留)", tail) and re.fullmatch(
             rf"(?:在?{SCOPE}|别动|别捡|,剩下的?(?:我)?都?{DEPART})?", c
         ):
             return "keep", y
-        if re.fullmatch(DEPART, tail) and re.fullmatch(r"(?:走|起来|回来|带走)?", c):
+        if re.fullmatch(DEPART + "(?:其中)?", tail) and re.fullmatch(
+            r"(?:走|起来|回来|带走)?", c
+        ):
             return "move", y
     if not re.fullmatch(r"(?:才对)?", c):
         return None
     if re.fullmatch(
-        rf"(?:我)?{OLD}(?:我)?(?:说|要|准备|选|想|定|想要|说要)?(?:拿|捡|取|带走)?(?:的|的是|了|是)?",
+        rf"(?:我)?{OLD}(?:我)?(?:说|要|准备|选|想|定|想要|说要)?(?:拿|捡|取|带走)?(?:的|的是|是)?",
         a,
     ):
         if x != q["count"]:
@@ -169,6 +208,43 @@ def simple(pair, q):
     return None
 
 
+# A model may interpret a colloquial instruction, not skip unrecognised clauses.
+# Only a complete reference to a stated count can be discarded.
+PRIOR = re.compile(
+    rf"(?:改口,?)?(?:把|从|比|在|按)?(?:我)?{OLD}?(?:我)?(?:说|报|提|准备|要|想|定|选|填|点|打算|计划|说要|想要)?(?:拿|捡|带|取|拾取)?(?:的|的是|那|那个|的那个|的那|是)?"
+)
+PILE_TOTAL = re.compile(
+    rf"(?:从|在)?{FLOOR}?(?:那堆|这堆)?(?:一共|总共|总量|全部|共)?(?:有|只有|是|的)?(?:那|这)?"
+)
+TRAILING = re.compile(
+    rf"(?:吧|啊|就行|就好|了)?,(?:我)?{OLD}(?:我)?(?:说|报|选|想|准备|想要|要|定|填)?(?:拿|捡|带|取)?(?:的|的是|是|那)?"
+)
+REMAINDER = re.compile(
+    rf"(?:在?{SCOPE})?(?:,?(?:剩下|其余|别的)的?(?:我)?(?:全|都)?{DEPART})?{TAIL}"
+)
+# Tokenize left to right once. Do not stitch two unsupported fragments into
+# a recognised phrase by erasing the content between them.
+CONNECTORS = re.compile(
+    rf"^(?:来着|有点多|有点少|太多|太少|太重|偏多|偏少|不够|不对|"
+    rf"说多了|说少了|报多了|报少了|口误|说错了?|改口|那个数|这个数|"
+    rf"的基础上|基础上|上面|里面|里头|里|上|中|的|,|"
+    rf"这次|这回|现在|改成|改为|改到|换成|换为|设成|调成|调到|更新成|改|换|"
+    rf"给我|帮我|麻烦|我说的是|我想要|我想|我要|我|"
+    rf"还是|那就|那|其实|应该|再|直接|只|就|总共|一共|总计|最后|其中|"
+    rf"增加|减少|去掉|减去|扣掉|加上|减掉|补上|加到|减到|扣|多|少|加|减|添|补|"
+    rf"{SCOPE}|{DEPART}|留下|留|还得|保留|剩下|剩|装|是|只需|来|从|把)"
+)
+
+
+def complete(s):
+    while s:
+        m = CONNECTORS.match(s)
+        if not m:
+            return False
+        s = s[m.end() :]
+    return True
+
+
 def verify(pair, q, index, role):
     """Guard the ignored value and directional arithmetic independently."""
     if (
@@ -181,95 +257,51 @@ def verify(pair, q, index, role):
     a, b, c = pair.clauses
     n, other = pair.values[index], pair.values[1 - index]
     action = b if index else a
-    if re.search("全|都拿|都捡|拿光|捡完", action + c) and not (
-        n == total and role == "move"
-    ):
-        return None
-    if re.search(
-        r"转述|提起|想象|本来是|之前是|谁说|见过|想问|当时|回忆|能不能|叫|喊|例子|差一点|手滑|当成|误以为|刚刚才",
-        a + b + c,
-    ):
-        return None
     if index:
-        if "说的是" in a and not REVISION.search(b):
+        if not REMAINDER.fullmatch(c):
             return None
-        floor = bool(
-            re.search(FLOOR + "|总共|一共|总量|共有|这$", a)
-        ) and not re.search("留|剩", a)
-        reference = bool(
-            re.search(OLD, a) or re.search("原定|原数|说的|想拿|准备|刚报", a)
-        )
-        correction = bool(re.search("说错|口误|不对|不是", a + b))
-        if re.search(r"给|留|剩", a) and not re.search(r"给我(?:拿|捡|取|带)", a):
-            return None
-        if re.search(r"少拿|多拿|加|减|再拿|再捡|扣", a):
-            return None
-        if floor:
+        # Bare initial numbers are the old proposal unless the input says
+        # this is a total on the floor or retracts the first clause.
+        if a and PILE_TOTAL.fullmatch(a):
             if other != total or not re.search("拿|捡|取|要|收|留|剩|带|改", b):
                 return None
-        elif reference or (
-            not correction and re.search(CHANGE + "|再|多|少|减|加|扣", b)
-        ):
-            if (
-                other != old
-                or re.search("加到|增至", b)
-                and n <= old
-                or re.search("减到|降到", b)
-                and n >= old
-            ):
-                return None
-        elif not correction:
-            return None
-        if (
-            not correction
-            and not floor
-            and not (REVISION.search(b) or DELTA.search(b) or re.search("留|剩", b))
-        ):
-            return None
-        if re.search(r"说错|不对|还是|不要|再", c):
-            return None
-    else:
-        # A trailing reference must name its owner. Plain alternatives and
-        # competing instructions are not evidence for the first number.
-        if re.search("有人|你说|人家|朋友|别人|据说|他说|她说|要求", b):
-            return None
-        if re.search(OLD, b):
+        elif PRIOR.fullmatch(a):
             if other != old:
                 return None
-        elif re.search(FLOOR, b) and not re.search("留|剩", b):
-            if other != total:
-                return None
-        else:
-            return None
-        if (
-            not TAKE.search(a)
-            or REVISION.search(c)
-            or DELTA.search(c)
-            or re.search("留|剩|拿|捡", c)
+        elif not (
+            re.fullmatch(r"(?:我)?(?:不是|不是要|不是拿|不是捡)", a)
+            and re.match(",?(?:我)?(?:是|要|拿|捡)", b)
         ):
             return None
-    if re.search("多拿|多捡|再加|再拿|再捡", action) and role != "more":
+        if not (REVISION.search(b) or DELTA.search(b) or TAKE.search(b)):
+            return None
+    else:
+        if other != old or not TRAILING.fullmatch(b) or not re.fullmatch(TAIL, c):
+            return None
+    if not complete(action) or not TAKE.search(action):
         return None
-    if re.search("少拿|少捡|再减|减去", action) and role != "less":
+    # Remove explanations of why the *previous* amount was wrong before
+    # checking the direction. "太少" is not an instruction to decrease.
+    action = re.sub(
+        r"^(?:有点多|有点少|太多|太少|偏多|偏少|不够|说多了|说少了|报多了|报少了),?",
+        "",
+        action,
+    )
+    if re.search("留|剩", action):
+        if role != "keep" or re.search("多|少|加|减|再", action):
+            return None
+    elif role == "keep":
         return None
-    if re.search("留|剩", action) and role != "keep":
-        return None
-    if role == "keep" and not re.search("留|剩", action):
-        return None
-    if role in ("more", "less") and (TOTAL.search(action) or not DELTA.search(action)):
-        return None
-    if (
-        role == "move"
-        and re.search("多拿|少拿|再拿|再捡|再加|再减|加上|减掉", action)
-        and not TOTAL.search(action)
-    ):
-        return None
-    if (
-        role == "more"
-        and re.search("少|减|扣", action)
-        or role == "less"
-        and re.search("多|加|添|增", action)
-    ):
+    if TOTAL.search(action):
+        if role != "move":
+            return None
+    elif re.search("再|多|加|添|补|增", action):
+        if role != "more" or re.search("少|减|扣", action):
+            return None
+    elif re.search("少|减|扣", action):
+        if role != "less":
+            return None
+    elif role in ("more", "less"):
         return None
     return role, n
 

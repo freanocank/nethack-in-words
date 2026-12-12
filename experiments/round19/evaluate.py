@@ -19,18 +19,20 @@ from experiments.round19 import slots
 
 HERE = Path(__file__).resolve().parent
 SCENES = {
+    "final": (4, ("10 uncursed apples", "a key")),
     "pressure": (5, ("9 uncursed apples", "an oil lamp")),
     "carrot": (2, ("6 uncursed carrots", "an oil lamp")),
     "field": (3, ("7 uncursed food rations", "an empty uncursed sack")),
     "extra": (5, ("9 uncursed apples", "an oil lamp")),
 }
 HASHES = {
+    "final": "aa687758c884a241d5968d03a921fe5e9c0298004a5ca993622386044ae48237",
     "pressure": "bf9441f19fae552233055bd037f84c958070f989b91b71000967760ba61f4581",
     "carrot": "4d2b0df7199ee9a76ddc765aef1f03d844e5e8c840c653dfbc56aff16d246fdb",
     "field": "40a8ec57f436175b26ffdbc2b69c6d6f5331aef4519dd91c67e0a533558f583c",
     "extra": "f8ec84c423910d8ffef13e455895d9f1676e831fe6b0f2e4328dd564042e110b",
 }
-SIZES = {"pressure": 120, "carrot": 100, "field": 120, "extra": 120}
+SIZES = {"final": 120, "pressure": 120, "carrot": 100, "field": 120, "extra": 120}
 MODES = ("round18", "offline", "rules", "char", "light", "mini")
 
 

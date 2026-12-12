@@ -521,6 +521,7 @@ class Adventure:
             "reserves": self.reserves,
             "revisions": self.revisions,
             "glances": self.glances,
+            "ground_roles": self.ground_roles,
             "reuse_floor": self.reuse_floor,
             "ground_followups": self.ground_followups,
             "ground_count": panel["count"] if panel.get("type") == "ground_pickup" else 0,

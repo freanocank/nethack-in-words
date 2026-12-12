@@ -113,6 +113,15 @@ function mapReady() {
 function stepPending() {
   return data?.route_steps === true && data.pending === "route_step";
 }
+function pickupPending() {
+  return data?.ground_pickups === true && data.pending === "ground_pickup";
+}
+function reviewPending() {
+  return pickupPending() || stepPending();
+}
+function canApprove() {
+  return pickupPending() ? !!data.ground_summary : !!stepDirection();
+}
 function stepDirection() {
   if (data?.route_steps !== true || !data.step_direction || !data.map || raw || data.frame.mode !== "play")
     return "";
@@ -158,6 +167,14 @@ function instruction() {
       el("p", "青色虚线是根据现有地图估计的路线，金框标出目标。加号和喷泉的路线只到旁边。预览不会移动角色。"),
     );
     for (const cmd of ["到下楼梯怎么走", "到刚才那格怎么走"]) example(cmd, true);
+  }
+  if (data?.ground_pickups) {
+    box.append(
+      el("h3", "只捡指定物品"),
+      el("p", "先看脚下，再说名称和数量。点物品也会先显示数量，核对后再确定。没有写数量时会选整组。"),
+      el("small", "同名多组或原版菜单无法核对时会停下。「捡起来」仍使用原版拾取流程。"),
+    );
+    for (const cmd of ["看看脚下", "捡起一份口粮", "捡起麻袋"]) example(cmd, true);
   }
   if (data?.route_steps === true) {
     box.append(
@@ -452,7 +469,7 @@ function draw() {
   const glance = data.glances && data.events.at(-1)?.glance;
   const mapHeight = h - 31;
   function inspect(ev) {
-    if (stepPending()) return;
+    if (reviewPending()) return;
     const col = Math.round((ev.offsetX - sx) / size),
       row = Math.round((ev.offsetY - sy) / size);
     const c = rows[row]?.[col],
@@ -555,7 +572,7 @@ $("zoom").onclick = () => {
 function renderFollowup() {
   const box = $("followup"), current = data.followup;
   box.replaceChildren();
-  box.hidden = raw || data.frame.mode === "ended" || stepPending() || !current?.summary;
+  box.hidden = raw || data.frame.mode === "ended" || reviewPending() || !current?.summary;
   if (box.hidden) return;
   const summary = el("span", current.summary);
   summary.title = current.summary;
@@ -582,13 +599,15 @@ function renderFollowup() {
   }
 }
 function renderChoices(f) {
+  const picks = $("groundPicks");
+  picks.replaceChildren();
   const editReply = $("editReply");
   editReply.replaceChildren();
   const box = $("replies");
   box.replaceChildren();
   const option = (s, cls) => button(box, s, () => send(s), cls);
   if (raw || f.mode === "ended") return;
-  if (data.pending === "route_step") return;
+  if (reviewPending()) return;
   if (data.pending === "confirm" || data.pending === "clause" || f.mode === "yesno") {
     if (data.followup?.transfer) {
       button(box, "确定", () => {
@@ -646,6 +665,21 @@ function renderChoices(f) {
     button(box, "用原版按键", toggleRaw);
   } else if (f.mode === "play") {
     const event = data.events.at(-1);
+    if (data.ground_pickups && event.ground && !data.pending) {
+      const propose = (label, request) => {
+        const control = button(picks, label, () => {
+          if (event !== data.events.at(-1) || !mapReady() || guide.open) return;
+          void send(request);
+        });
+        control.title = request + "，核对后再确定";
+      };
+      for (const item of event.ground) {
+        if (!item.request) continue;
+        const noun = item.request.slice(2);
+        propose("捡" + noun + (item.count > 1 ? " ×" + item.count : ""), item.request);
+        if (item.count > 1) propose("只捡" + noun + " ×1", "捡起1个" + noun);
+      }
+    }
     if (event.reviewable && event.prediction?.op === "unknown") {
       // Editing is entirely local. The player must submit the new text
       // through the normal preview, target checks and confirmations.
@@ -987,6 +1021,7 @@ function feedbackBadge(ev) {
   if (data.pending === "keep_destination") return "选位置";
   if (data.pending) return "请确认";
   if (data.frame.mode !== "play") return "提示";
+  if (data.ground_pickups && ev.ground) return "脚下";
   if (data.routes === true && ev.path) return "路线";
   if (data.locates === true && ev.locate) return "定位";
   return data.glances && ev.glance ? "远看" : "回显";
@@ -1078,7 +1113,9 @@ function render() {
             ? "试试「把一份口粮放进麻袋」"
             : "想做什么？试试「往右走两步」"
         : data.hint;
-  if (stepPending() && !raw) say.placeholder = "输入「确定」试走一步，或「取消」";
+  if (pickupPending() && !raw) say.placeholder = "输入「确定」拾取，或「取消」";
+  else if (stepPending() && !raw) say.placeholder = "输入「确定」试走一步，或「取消」";
+  else if (data.ground_pickups && ev.ground && !raw) say.placeholder = "说出物品和数量，或点选上方物品";
   else if (stepDirection()) say.placeholder = "试试「沿路线走一步」";
   else if (data.routes === true && !raw && !data.pending && f.mode === "play")
     say.placeholder = routeContext() ? "试试「到刚才那格怎么走」" : "试试「到下楼梯怎么走」";
@@ -1122,19 +1159,22 @@ function updateSendButton() {
   $("routeStep").hidden = !step || !!data.pending;
   $("routeStep").disabled = !step || !mapReady();
   if (step) $("routeStep").textContent = "走一步 · " + step;
-  $("stepDecision").hidden = !stepPending() || raw || data.frame.mode !== "play";
-  if (stepPending()) {
+  for (const b of $("groundPicks").querySelectorAll("button")) b.disabled = !mapReady();
+  $("stepDecision").hidden = !reviewPending() || raw || data.frame.mode !== "play";
+  if (reviewPending()) {
     $("stepSummary").textContent = hasDraftInHistory()
       ? "按 ↓ 取回草稿"
       : say.value || composing
         ? "回车发送，Esc 清空"
-        : step
-          ? "只向" + step + "走一步"
-          : "路线已变化，请取消";
+        : pickupPending()
+          ? "只捡" + data.ground_summary
+          : step
+            ? "只向" + step + "走一步"
+            : "路线已变化，请取消";
   }
   $("confirmStep").title = $("stepSummary").textContent;
-  $("confirmStep").disabled = !stepPending() || !step || !mapIdle();
-  $("cancelStep").disabled = !stepPending() || !mapIdle();
+  $("confirmStep").disabled = !reviewPending() || !canApprove() || !mapIdle();
+  $("cancelStep").disabled = !reviewPending() || !mapIdle();
   if (!ready) {
     canvas.title = "";
     canvas.style.cursor = "";
@@ -1256,18 +1296,18 @@ function measureDisplay(entry, start, priorMs) {
 async function send(
   text,
   kind = "say",
-  { typed = false, preview_id, priorMs = 0, review_only, stepApproval } = {},
+  { typed = false, preview_id, priorMs = 0, review_only, approvalEvent } = {},
 ) {
   if (!data || waiting) return;
-  if (stepPending() && kind === "say") {
+  if (reviewPending() && kind === "say") {
     if (!text || composing || raw || guide.open) return;
     if ((say.value && text !== say.value.trim()) || hasDraftInHistory()) {
       notify("还有未发的草稿。请先清空，或按下箭头取回草稿。");
       return;
     }
-    // A stale generic confirmation must never authorize a route step.
+    // Only the current proposal can receive approval.
     if (text.trim() === "确定") {
-      if (text !== "确定" || !stepDirection() || stepApproval !== data.events.at(-1)) return;
+      if (text !== "确定" || !canApprove() || approvalEvent !== data.events.at(-1)) return;
     }
   }
   const start = performance.now();
@@ -1316,7 +1356,7 @@ async function send(
 }
 function toggleRaw() {
   if (waiting || !data || data.frame.mode === "ended") return;
-  if (stepPending()) return void send("取消");
+  if (reviewPending()) return void send("取消");
   raw = !raw;
   render();
   if (raw) $("tty").focus();
@@ -1341,7 +1381,7 @@ $("previewRoute").onclick = () => {
   pressedRoute = undefined;
   if (event && sameTarget && !guide.open && mapReady()) void send("到刚才那格怎么走");
 };
-function bindStepButton(id, text, pending) {
+function bindReviewButton(id, text, pending) {
   const control = $(id);
   let pressed;
   control.onpointerdown = () => {
@@ -1355,17 +1395,17 @@ function bindStepButton(id, text, pending) {
     const fresh = !e.detail || (e.detail === 1 && pressed === current);
     pressed = undefined;
     if (!fresh || !current || control.disabled || control.hidden || guide.open || !mapIdle()) return;
-    if (pending !== stepPending() || (!pending && data.pending)) return;
-    if (text !== "取消" && !stepDirection()) return;
-    void send(text, "say", { stepApproval: text === "确定" ? current : undefined });
+    if (pending !== reviewPending() || (!pending && data.pending)) return;
+    if (text !== "取消" && !(pending ? canApprove() : stepDirection())) return;
+    void send(text, "say", { approvalEvent: text === "确定" ? current : undefined });
   };
 }
-bindStepButton("routeStep", "沿路线走一步", false);
-bindStepButton("confirmStep", "确定", true);
-bindStepButton("cancelStep", "取消", true);
-let stepInput, stepComposition;
+bindReviewButton("routeStep", "沿路线走一步", false);
+bindReviewButton("confirmStep", "确定", true);
+bindReviewButton("cancelStep", "取消", true);
+let approvalInput, approvalComposition;
 $("send").onpointerdown = () => {
-  if (!composing) stepComposition = undefined;
+  if (!composing) approvalComposition = undefined;
 };
 say.addEventListener("compositionstart", () => {
   composing = true;
@@ -1374,36 +1414,36 @@ say.addEventListener("compositionstart", () => {
 say.addEventListener("compositionend", () => {
   composing = false;
   // Choosing an IME candidate with Enter is not a second Enter to submit it.
-  stepComposition = stepPending() ? data.events.at(-1) : undefined;
+  approvalComposition = reviewPending() ? data.events.at(-1) : undefined;
   updateSendButton();
 });
 say.oninput = () => {
   typedInput = true;
-  stepInput = stepPending() ? data.events.at(-1) : undefined;
-  if (previewEnabled || data?.glances || data?.routes || data?.route_steps) updateSendButton();
+  approvalInput = reviewPending() ? data.events.at(-1) : undefined;
+  if (previewEnabled || data?.glances || data?.routes || data?.route_steps || data?.ground_pickups) updateSendButton();
 };
 $("commands").onsubmit = (e) => {
   e.preventDefault();
   if (raw || waiting || composing) return;
-  if (stepPending() && stepComposition === data.events.at(-1)) return;
+  if (reviewPending() && approvalComposition === data.events.at(-1)) return;
   const text = say.value.trim();
-  if (stepPending() && text === "确定") {
-    if (stepInput !== data.events.at(-1) || say.value !== text) {
+  if (reviewPending() && text === "确定") {
+    if (approvalInput !== data.events.at(-1) || say.value !== text) {
       notify("请清空输入框，重新输入「确定」或点击本次的确定按钮。");
       return;
     }
-    return void send(text, "say", { stepApproval: stepInput });
+    return void send(text, "say", { approvalEvent: approvalInput });
   }
   if (text && shouldPreview()) void preview(text);
   else void send(text, "say", { typed: typedCommand() });
 };
 say.onkeydown = (e) => {
-  if (stepPending() && e.key === "Enter" && e.repeat) return e.preventDefault();
+  if (reviewPending() && e.key === "Enter" && e.repeat) return e.preventDefault();
   if (waiting || composing || e.isComposing || e.keyCode === 229) return;
-  if (e.key === "Enter") stepComposition = undefined;
+  if (e.key === "Enter") approvalComposition = undefined;
   if (e.key === "ArrowUp" || e.key === "ArrowDown") {
     e.preventDefault();
-    stepInput = undefined;
+    approvalInput = undefined;
     if (index === historyList.length) draft = { text: say.value, typed: typedInput };
     index = Math.max(0, Math.min(historyList.length, index + (e.key === "ArrowUp" ? -1 : 1)));
     const item = historyList[index] ?? draft;

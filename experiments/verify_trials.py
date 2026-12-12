@@ -124,6 +124,7 @@ class Trials:
                     "ms",
                     "model_ms",
                     "step_ms",
+                    "positive_ms",
                 }:
                     if saved[key] != result[key]:
                         raise ValueError(f"Mismatch in {suite}/{mode}/{key}")

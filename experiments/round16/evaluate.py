@@ -20,12 +20,19 @@ from experiments.round16 import head
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "caution": "ce2ab80a876317d1714626594b63f25a152cabdad761c7c51d3c92f4b0e912d3",
     "pile": "0ca8ad59bff7b90e76a761b377b2f4cee85d4c90670e8dbdddd8098ac8c38716",
     "transfer": "9123ea1d14c3c49e0866b7292be963172f06565970bf7cc1a03ecedb7dde0d2c",
     "field": "30619b073e2d2fd68d4f077853807cdcb686fb93bf830e0992d715d119888813",
     "counts": "a48fd5a7ea3244d379a9c67a47935e89bbd1613d02c3b62309d0677146fd5f9f",
 }
 SCENES = {
+    "caution": {
+        "food ration": "4 uncursed food rations",
+        "sack": "an empty uncursed sack",
+        "apple": "an apple",
+        "pick-axe": "a +0 pick-axe",
+    },
     "pile": {
         "ration_1": "2 uncursed food rations",
         "ration_2": "3 blessed food rations",
@@ -93,7 +100,8 @@ def suites():
                 ):
                     raise ValueError(f"Bad target in {name}[{i}]")
             rows.append(dict(index=i, text=text, target=label))
-        if Counter(bool(r["target"]) for r in rows) != {True: 50, False: 70}:
+        expected = {False: 100} if name == "caution" else {True: 50, False: 70}
+        if Counter(bool(r["target"]) for r in rows) != expected:
             raise ValueError(name)
         result[name] = rows
     return result

@@ -318,8 +318,33 @@ aside {
 .feedback {
   min-width: 0;
 }
+#groundPicks:empty,
 #editReply:empty {
   display: none;
+}
+#groundPicks {
+  display: flex;
+  align-self: center;
+  margin-left: auto;
+  min-width: 0;
+  max-width: 54%;
+  gap: 6px;
+  overflow: auto;
+  flex-shrink: 0;
+}
+#groundPicks button {
+  white-space: nowrap;
+  padding-inline: 10px;
+}
+@media (max-width: 740px) {
+  .reading:has(#groundPicks:not(:empty)) {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  #groundPicks {
+    max-width: 100%;
+    margin-left: 0;
+  }
 }
 #editReply,
 #previewRoute,
@@ -328,6 +353,7 @@ aside {
   margin-left: auto;
   align-self: center;
 }
+#groundPicks button,
 #editReply button,
 #previewRoute,
 #routeStep {

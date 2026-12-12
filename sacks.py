@@ -53,6 +53,9 @@ def parse(compact):
         return None
     if re.fullmatch(rf"(?:打开{_SACK}|把{_SACK}打开)(?:的?菜单)?(?:[，,]?(?:让)?我自己选)?", compact):
         return {"op": "apply", "target": "麻袋"}
+    # The sack itself can be the object of a drop. A transfer needs a destination.
+    if re.fullmatch(rf"(?:放下{_SACK}|(?:把|将)?{_SACK}放(?:下|到地上|在地上|地上))", compact):
+        return {"op": "drop", "target": "麻袋"}
     if _VIEW.fullmatch(compact):
         return {"op": "sack_contents"}
     # These endings describe the transfer without requesting a second action.

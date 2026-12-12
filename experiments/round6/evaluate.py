@@ -140,13 +140,14 @@ def summarize(rows):
 
 def measure(mode, sets, repeats):
     game = Adventure.__new__(Adventure)
-    game.dialogue_mode, game.review_context = mode == "mini6", True
+    game.dialogue_mode, game.review_context = mode in ("rules6", "mini6"), True
     game.frame = Frame("\n @", 1, 1)
     game.frame.mode = "play"
     game.items, game.press = inventory.parse_inventory(PACK), no_keys
-    game.adviser = Adviser(mode)
+    game.adviser = Adviser(mode) if mode != "rules6" else None
     try:
-        game.adviser.loader.result()
+        if game.adviser:
+            game.adviser.loader.result()
         for text in ("查钱包", "往北移动一格", "比划一下", "检查背包"):
             predict(game, {"text": text})
         reports = {}
@@ -178,7 +179,8 @@ def measure(mode, sets, repeats):
             reports[name] = dict(stats=summary, rows=output)
         return reports
     finally:
-        game.adviser.pool.shutdown()
+        if game.adviser:
+            game.adviser.pool.shutdown()
 
 
 def main():
@@ -187,13 +189,14 @@ def main():
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--holdout", action="store_true")
     parser.add_argument("--validation", action="store_true")
+    parser.add_argument("--rules-only", action="store_true", help="Measure the new client with no model")
     args = parser.parse_args()
     if args.repeats < 1:
         parser.error("Invalid repetition count")
     os.environ.update(HF_HUB_OFFLINE="1", TOKENIZERS_PARALLELISM="false")
     sets = datasets(args.holdout, args.validation)
     args.output.mkdir(exist_ok=False, parents=True)
-    for mode in ("mini5", "mini6"):
+    for mode in ("rules6",) if args.rules_only else ("mini5", "mini6"):
         report = measure(mode, sets, args.repeats)
         (args.output / f"{mode}.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
 

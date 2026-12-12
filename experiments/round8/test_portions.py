@@ -234,4 +234,4 @@ class SealedTests(unittest.TestCase):
                 if result["predicted"]["op"] != "unknown":
                     self.assertEqual(result["predicted"], row["label"], (name, i))
                     hits += 1
-            self.assertGreaterEqual(hits, {"blind": 60, "field": 58, "last": 25, "independent": 0}[name])
+            self.assertGreaterEqual(hits, {"blind": 60, "field": 58, "last": 25, "independent": 40}[name])

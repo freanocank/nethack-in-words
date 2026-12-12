@@ -430,7 +430,7 @@ class Adventure:
                 break
             if view.mode != "menu":
                 break
-            view = self.press(" " if "of" in view.prompt else "\x1b")
+            view = self.press(" " if re.search(r"\(\d+ of \d+\)\s*$", view.prompt) else "\x1b")
         if view.mode != "play":
             return False
         self.items = list({it["letter"]: it for it in found}.values())

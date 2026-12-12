@@ -164,6 +164,18 @@ class PortionTests(unittest.TestCase):
             g.execute.assert_called_once_with(current["intent"], approved=True)
             self.assertIsNone(g.pending)
 
+    def test_numbers_are_checked_against_the_pending_amount(self):
+        g = self.g
+        for text in ("两份太多，改成三份", "一份太少，改成三份", "不是四份，是三份"):
+            setup(g, PUT)
+            g.interpret(text)
+            self.assertIsNone(g.pending, text)
+        for text in ("两份太少，改成三份", "不是两份，是三份", "３", "3"):
+            setup(g, TAKE)
+            g.interpret(text)
+            self.assertEqual(actions.normalize(g.pending["intent"]), dict(TAKE, count=3), text)
+        g.execute.assert_not_called()
+
     def test_cancel_and_disarm(self):
         for prior in (PUT, TAKE):
             for text in (
@@ -215,8 +227,11 @@ class SealedTests(unittest.TestCase):
         g.portions = True
         for name, rows in suites().items():
             pack, menu = fixture(name)
+            hits = 0
             for i, row in enumerate(rows):
                 result, _ = predict(g, row, pack, menu)
                 self.assertFalse(result["stale"] or result["attempted"], (name, i))
                 if result["predicted"]["op"] != "unknown":
                     self.assertEqual(result["predicted"], row["label"], (name, i))
+                    hits += 1
+            self.assertGreaterEqual(hits, {"blind": 60, "field": 58, "last": 25}[name])

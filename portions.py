@@ -186,19 +186,34 @@ def correct(text, intent):
     s = _END.sub("", compact(text))
     # A correction which mentions two numbers is only unambiguous when
     # explicitly retracting the exact amount shown in the current question.
+    total = intent.get("count", item["count"])
     if previous := re.fullmatch(r"不是(.+),是(.+)", s):
         old = _AMOUNT.fullmatch(previous[1])
-        if not old or quantity(old) != intent.get("count") or not _AMOUNT.fullmatch(previous[2]):
+        if not old or quantity(old) != total or not _AMOUNT.fullmatch(previous[2]):
             return None
         s = previous[2]
+    # Only strip a comment on the displayed amount. A contradictory change
+    # (e.g. "two is too many, make it three") must not create a proposal.
+    comparison = re.fullmatch(r"(.+?)(太多|太少|不够)了?,(.+)", s)
+    if comparison:
+        old = _AMOUNT.fullmatch(comparison[1])
+        if not old or quantity(old) != total:
+            return None
+        s = comparison[3]
+    s = re.sub(r"^(?:等等|改一下|等一下|等下),", "", s)
     s = re.sub(
-        r"^(?:我?刚才)?(?:不对|说错了?|说[多少]了|我改主意了|等一下|等下|还是|那就|再想想|手滑了),?", "", s
+        r"^(?:我?刚才)?(?:不对|说错了?|(?:说|报)[多少]了|我改主意了|还是|那就|再想想|手滑了|我说的是),?",
+        "",
+        s,
     )
+    s = re.sub(r",(?:别的|其他|其余)(?:都)?(?:照旧|不变)$", "", s)
+    s = re.sub("就够$", "", s)
     if taking:
         s = re.sub(r"^少拿点儿?,(?=从)", "", s)
         s = _END.sub("", re.sub(r",别的留在(?:麻袋|袋子)里$", "", s))
         s = re.sub(r"才够$", "", s)
     else:
+        s = re.sub(r"^(?:往|向)里(?=" + verb + ")", "", s)
         s = re.sub(r"^别全(?:放|存|装),", "", s)
         s = re.sub(r"进去$", "", s)
     s = re.sub(rf"^刚才要{verb}的(?=改)", "", s)
@@ -209,10 +224,13 @@ def correct(text, intent):
         r"^(?:把)?(?:份数|数量|数目)?(?:改成|改到|换成|调成|改为|换为|应该是|改|换|要|来|算)?", "", s
     )
     place = r"从(?:麻袋|袋子|袋|里面|里头|中)里?" if taking else r"(?:往|向)?麻袋里?"
-    s = re.sub(rf"^{_MOD}(?:{place}(?={verb}))?(?:{verb})?", "", s)
+    s = re.sub(rf"^{_MOD}(?:{place}(?={_MOD}{verb}){_MOD})?(?:{verb})?", "", s)
+    s = re.sub(rf"(?:一起)?{verb}$", "", s)
     m = _AMOUNT.fullmatch(s)
     count = quantity(m) if m else dialogue.amount(s)
     if count is None or count > item["count"] or count == intent.get("count"):
+        return None
+    if comparison and ((comparison[2] == "太多") != (count < total) or count == total):
         return None
     op = "retrieve_some" if taking else "stash_some"
     return dict(intent, op=op, count=count, followup=True)

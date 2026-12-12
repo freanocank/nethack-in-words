@@ -101,7 +101,7 @@ function instruction() {
       el("h3", "只存取一部分"),
       el("small", "把一份口粮放进麻袋 → 改成两份 → 确定"),
       el("small", "从麻袋里拿出一份口粮 → 取消"),
-      el("p", "每次只选一组物品，数量为 1 到 20。取出前会打开原版菜单核对库存，取消就会退出。"),
+      el("p", "每次只选一组物品，数量为 1 到 20。等确认时也可以直接输入新数量。取出前会打开原版菜单核对库存，取消就会退出。"),
     );
   }
   if (data?.dialogue) {
@@ -761,11 +761,15 @@ function render() {
   say.placeholder = raw
     ? "按键直达原版游戏"
     : data.pending
-      ? data.followup
-        ? "输入你的回复，或点上方选项"
-        : "选择上方选项，或输入「取消」"
+      ? data.followup?.transfer
+        ? "直接输入新数量，或点「确定」「取消」"
+        : data.followup
+          ? "输入你的回复，或点上方选项"
+          : "选择上方选项，或输入「取消」"
       : f.mode === "play"
-        ? data.portions ? "试试「把一份口粮放进麻袋」" : "想做什么？试试「往右走两步」"
+        ? data.portions
+          ? "试试「把一份口粮放进麻袋」"
+          : "想做什么？试试「往右走两步」"
         : data.hint;
   renderChoices(f);
   renderFollowup();

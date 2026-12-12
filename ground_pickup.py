@@ -60,7 +60,8 @@ def resolve(rows, target, count=None):
         for o in objects
         if target == o.noun
         or target == o.name.replace(" ", "")
-        or (target == "灯" and o.noun in ("油灯", "魔灯"))
+        or (target == "灯" and o.noun.endswith("灯"))
+        or (target == "钥匙" and o.noun in ("钥匙", "万能钥匙"))
         or (target == "袋子" and o.noun.endswith(("袋", "袋子")))
         or (
             target in inventory.CATEGORIES.get(o.category, ())
@@ -134,9 +135,9 @@ def valid(intent):
         isinstance(intent.get("target"), str)
         and bool(intent["target"].strip())
         and (
-            (intent["op"] == "pickup" and "count" not in intent)
+            (intent.get("op") == "pickup" and "count" not in intent)
             or (
-                intent["op"] == "pickup_some"
+                intent.get("op") == "pickup_some"
                 and type(intent.get("count")) is int
                 and 1 <= intent["count"] <= 20
             )
@@ -237,3 +238,41 @@ def feedback(game, item, n, carried, turn):
     ):
         return f"已捡起{item.name} × {n}。"
     return "未能核实拾取数量，请查看背包和原版消息。" + game.hint()
+
+
+def describe(game):
+    """Expose only the nouns the player can see. Shortcuts require a new offer."""
+    import ground_words
+
+    rows = _read(game)
+    if not rows:
+        if game.frame.mode != "play":
+            return game.hint()
+        if game.frame.stats.get("effects") != "":
+            return "角色有特殊状态，暂不自动查看脚下。"
+        if game.native == "You see no objects here.":
+            return "脚下没有物品。"
+        if PREFIX.fullmatch(game.native):
+            return "脚下有楼梯，没看到物品。"
+        return game.native or LOST
+    items = []
+    for row in rows:
+        item = stack(row)
+        if not item:
+            return game.native or LOST
+        target = item.noun
+        request = "捡起" + target
+        parsed = ground_words.parse(request)
+        usable = (
+            parsed
+            and parsed.get("ground")
+            and not parsed.get("uncertain")
+            and parsed.get("target") == target
+            and resolve(rows, target) == item
+        )
+        items.append(
+            dict(name=item.name, count=item.count, request=request if usable else "")
+        )
+    game.ground_info = items
+    names = "、".join(f"{i['name']} × {i['count']}" for i in items)
+    return f"脚下有{names}。"

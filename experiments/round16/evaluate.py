@@ -20,11 +20,20 @@ from experiments.round16 import head
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "pile": "0ca8ad59bff7b90e76a761b377b2f4cee85d4c90670e8dbdddd8098ac8c38716",
     "transfer": "9123ea1d14c3c49e0866b7292be963172f06565970bf7cc1a03ecedb7dde0d2c",
     "field": "30619b073e2d2fd68d4f077853807cdcb686fb93bf830e0992d715d119888813",
     "counts": "a48fd5a7ea3244d379a9c67a47935e89bbd1613d02c3b62309d0677146fd5f9f",
 }
 SCENES = {
+    "pile": {
+        "ration_1": "2 uncursed food rations",
+        "ration_2": "3 blessed food rations",
+        "oil lamp": "an oil lamp",
+        "magic lamp": "a magic lamp",
+        "carrot": "2 uncursed carrots",
+        "skeleton key": "a skeleton key",
+    },
     "transfer": {
         "apple": "3 uncursed apples",
         "stethoscope": "a stethoscope",

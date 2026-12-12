@@ -231,6 +231,7 @@ class Adventure:
     quick_cursor = False
     walk_plan = None
     ground_receipt = None
+    ground_info = None
     ground_pickups = False
     pickup_filter = None
     route_steps = False
@@ -318,6 +319,7 @@ class Adventure:
         self.walk_plan = None
         self.map_focus = None
         self.path_info = None
+        self.ground_info = None
         self.locate_info = None
         self.glance_info = None
         self.focus = None
@@ -448,6 +450,8 @@ class Adventure:
             reply=reply,
             message=self.native,
         )
+        if self.ground_info:
+            event["ground"] = self.ground_info
         if self.path_info:
             event["path"] = self.path_info
         if self.locate_info:
@@ -497,6 +501,7 @@ class Adventure:
             "revisions": self.revisions,
             "glances": self.glances,
             "ground_pickups": self.ground_pickups,
+            "ground_summary": f"{panel['item'].name} × {panel['count']}" if panel.get("type") == "ground_pickup" else "",
             "route_steps": self.route_steps,
             "light_steps": self.step_filter is not None,
             "step_direction": stepping.direction(self),
@@ -654,8 +659,6 @@ class Adventure:
         """Only the live game can bind a reference. Practice uses recognize directly."""
         if not self.dialogue_mode:
             return self.recognize(text, clock)
-        if self.ground_pickups and (plan := self._ground(text, clock)):
-            return plan
         if self.route_steps and (plan := self._step(text, clock, live=True)):
             return plan
         if self.routes and (plan := self._path(text, clock, live=True)):
@@ -664,6 +667,8 @@ class Adventure:
             return plan
         if self.glances and (plan := self._glance(text, clock)):
             return plan
+        if self.ground_pickups and ground_words.TRIGGER.search(text) and (plan := self._ground(text, clock)):
+            return plan
         if self.reserves and (plan := self._reserve(text, clock, live=True)):
             return plan
         if self.portions and "袋" in text:
@@ -671,6 +676,8 @@ class Adventure:
             portion = clock.measure("parse_ms", transfers.parse, text, focus, self.items)
             if portion:
                 return portion, "指代" if portion.get("followup") else "中文"
+        if self.ground_pickups and not ground_words.TRIGGER.search(text) and (plan := self._ground(text, clock)):
+            return plan
         referred = clock.measure("parse_ms", dialogue.is_reference, text)
         if self.supports_replies() and not referred and self.focus:
             import reply_policy
@@ -695,8 +702,6 @@ class Adventure:
         return self._recognize(text, clock)
 
     def recognize(self, text, clock):
-        if self.ground_pickups and (plan := self._ground(text, clock)):
-            return plan
         if self.route_steps and (plan := self._step(text, clock)):
             return plan
         if self.routes and (plan := self._path(text, clock)):
@@ -705,11 +710,15 @@ class Adventure:
             return plan
         if self.glances and (plan := self._glance(text, clock)):
             return plan
+        if self.ground_pickups and ground_words.TRIGGER.search(text) and (plan := self._ground(text, clock)):
+            return plan
         if self.reserves and (plan := self._reserve(text, clock)):
             return plan
         if self.portions and "袋" in text:
             if portion := clock.measure("parse_ms", transfers.parse, text):
                 return portion, "中文"
+        if self.ground_pickups and not ground_words.TRIGGER.search(text) and (plan := self._ground(text, clock)):
+            return plan
         return self._recognize(text, clock)
 
     def _recognize(self, text, clock):
@@ -839,6 +848,7 @@ class Adventure:
                 raise ValueError("预览已变化或失效，请重新预览。")
         self.preview_cache = None
         self.path_info = None
+        self.ground_info = None
         self.locate_info = None
         self.glance_info = None
         self.clock = Clock(cache["timing"] if cache else None)
@@ -1176,6 +1186,8 @@ class Adventure:
         direction = intent.get("direction", "")
         target = intent.get("target", "")
         count = intent.get("count", 1)
+        if self.ground_pickups and op == "look":
+            return ground_pickup.describe(self)
         if self.ground_pickups and op in ("pickup", "pickup_some"):
             if target and intent.get("ground"):
                 return ground_pickup.offer(self, intent)

@@ -3,6 +3,7 @@
 import re
 import unicodedata
 
+import contextual
 import intents
 import inventory
 
@@ -16,7 +17,7 @@ OTHER = re.compile(TAKE)
 TRIGGER = re.compile(r"捡|拾|拣")
 PREFIX = r"(?:请|麻烦|帮我|替我|劳驾|请你|给我|我想|我要|就|只|仅|光|先|现在|直接|把|将|一下|我|来|优先|顺手|只要|只想|仅仅|只用|就要|想要|给)"
 TAIL = r"(?:吧|啊|呀|啦|就行了?|即可|就好|了|一下|来|给我|够了|就够了?)"
-UNIT = r"[个件把只瓶卷张块份枚条双根面顶颗本柄支套盏袋粒盒本包]"
+UNIT = r"[个件把只瓶卷张块份枚条双根面顶颗本柄支套盏袋粒盒副包]"
 AMOUNT = re.compile(
     rf"(?P<value>[0-9零〇一二两三四五六七八九十百千万几半]+)(?P<unit>{UNIT})?"
 )
@@ -38,6 +39,14 @@ for _en, _zh in inventory.QUALIFIERS.items():
         NAMES.setdefault(_zh + _suffix, _zh + _suffix)
 NAMES.update(
     {
+        "紫色的药水": "紫色的药水",
+        "魔法灯": "魔灯",
+        "万能钥匙": "万能钥匙",
+        "皮衣": "皮夹克",
+        "皮外套": "皮夹克",
+        "夹克衫": "皮夹克",
+        "夹克": "皮夹克",
+        "钱": "金币",
         "食物口粮": "口粮",
         "干粮": "口粮",
         "粮食": "口粮",
@@ -72,6 +81,11 @@ def parse(text):
     if line.startswith("pickup"):
         line = "捡起" + line[6:].removeprefix("the")
     if not TRIGGER.search(line):
+        if re.search(
+            r"门|从.{0,10}袋|袋子?里|(?:进|到|入|在|回|放|装)(?:麻袋|袋子)|拿.{0,6}(?:吃(?!的)|扔|丢|放地上|出来)|取出",
+            line,
+        ):
+            return None
         if not OTHER.search(line):
             return None
         if not re.search(WHERE, line):
@@ -81,16 +95,50 @@ def parse(text):
             ):
                 return None
             if not re.search(
-                r"拿走|带(?:走|上)|收(?:了|下|走)|装包|进背包|给我收|拿上|取走|只拿|俩|仨|(?:拿|收|带)[0-9一二三四五六七八九十两]",
+                r"拿走|带(?:走|上)|收(?:了|下|走)|装(?:背)?包|进背包|捞起|给我收|拿上|取走|只拿|俩|仨|(?:拿|收|带)[0-9一二三四五六七八九十两]",
                 line,
             ):
                 return None
+    if re.search(
+        r"(?:刚|刚才|已经)捡|先不捡|(?:不|不要|不用|别)捡|捡.{0,16}(?:查看|看看|列一下|翻翻)",
+        line,
+    ) and re.search(r"看|列|翻|查|瞧|读", line):
+        return None
     if not text.isprintable() or len(line) > 100:
         return reject()
+    if re.fullmatch(
+        rf"(?:顺手|帮我|请)?(?:{VERB}{WHERE}的?物件|(?:把)?{WHERE}的?(?:东西|物品)(?:拿上|捡起来|拾取|捡了))",
+        line,
+    ):
+        return dict(op="pickup", plain_pickup=True)
     if GENERIC.fullmatch(line) or re.fullmatch(
         r"(?:把|将)(?:脚下|地上)的(?:东西|物品)(?:放|收|装)进(?:背包|包)里", line
     ):
         return dict(op="pickup", plain_pickup=True)
+    if (
+        "," in line
+        and (scene := contextual.candidate(text))
+        and scene["op"] == "pickup"
+        and scene.get("target")
+    ):
+        clause = scene["clause"]
+        if len(clause) < len(text):
+            candidate = parse(clause)
+            if (
+                candidate
+                and candidate.get("ground")
+                and candidate.get("target") == scene["target"]
+            ):
+                return dict(candidate, background=True)
+    if request := intents.request_after_background(text):
+        if TRIGGER.search(request) and not TRIGGER.search(line.split(",")[0]):
+            line = (
+                unicodedata.normalize("NFKC", request)
+                .casefold()
+                .replace(" ", "")
+                .strip("。!~")
+            )
+    line = line.replace("这些金币", "金币").replace("那些金币", "金币")
     nouns = list(NOUN.finditer(line))
     if len(nouns) != 1:
         return reject()
@@ -103,9 +151,21 @@ def parse(text):
         rest,
     )
     rest = re.sub(r"(?<=[捡拿拾拣走收])个(?=@)", "一个", rest)
+    rest = re.sub(r"^哎[,，]?|^诶|,?(?:谢谢|谢啦|备用)$", "", rest)
+    rest = re.sub(r"^就地|^让我|^帮忙|^来,|^麻烦你|^咱们", "", rest)
+    rest = re.sub(
+        r"(?<=[@])(?:的话|也|要)(?=我|帮|只|拿|收|[0-9两一二三四五六七八九十])",
+        "",
+        rest,
+    )
     rest = rest.replace("俩", "2").replace("仨", "3")
     rest = re.sub(r"(?<=@)[x×](?=[0-9])", "", rest)
-    rest = rest.replace("一下", "").replace("这一格", "这格")
+    rest = (
+        rest.replace("一下", "")
+        .replace("这一格", "这格")
+        .replace("这一堆", "这堆")
+        .replace("这一堆里", "这堆里")
+    )
     rest = re.sub(r"数量(?:设为)?([0-9零一二两三四五六七八九十]+)$", r"\1个", rest)
     if (
         rest.count("@") != 1
@@ -140,7 +200,13 @@ def parse(text):
     ):
         return intent
     rest = re.sub(SOURCE, "", rest)
-    rest = re.sub(r"^就地|^让我", "", rest)
+    rest = re.sub(r"^就地|^让我|^掉在|^掉的|^掉", "", rest)
+    rest = (
+        rest.replace("收回", "收")
+        .replace("收到包里", "收")
+        .replace("捡下", "捡")
+        .replace("捡着", "捡")
+    )
     if len(PICK.findall(rest)) + len(OTHER.findall(rest)) != 1:
         return reject()
     if re.fullmatch(

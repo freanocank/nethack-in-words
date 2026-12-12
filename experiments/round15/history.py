@@ -12,7 +12,11 @@ from experiments.round14.history import groups
 from experiments.round15.head import load_light
 
 
-def audit():
+def switch(game, enabled):
+    game.route_steps = enabled
+
+
+def audit(toggle=switch):
     counts = Counter(
         checked=0, unlabeled=0, changed=0, regressed=0, improved=0, steps=0
     )
@@ -48,9 +52,9 @@ def audit():
         )
         for suite, rows, evaluate, args in groups():
             for i, row in enumerate(rows):
-                game.route_steps = False
+                toggle(game, False)
                 old = replay(game, row, evaluate, args, True)
-                game.route_steps = True
+                toggle(game, True)
                 new = replay(game, row, evaluate, args, True)
                 record(
                     suite,
@@ -67,9 +71,9 @@ def audit():
     game.step_filter = load_light()
     try:
         for suite, rows in routes.suites().items():
-            game.route_steps = False
+            toggle(game, False)
             old = routes.measure(game, rows, 1)["rows"]
-            game.route_steps = True
+            toggle(game, True)
             new = routes.measure(game, rows, 1)["rows"]
             for i, (a, b) in enumerate(zip(old, new)):
                 label = (

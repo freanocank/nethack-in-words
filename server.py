@@ -183,6 +183,8 @@ def main():
     )
     p.add_argument("--dialogue", action="store_true", help="Allow reviewed edits and inventory references")
     p.add_argument("--reserves", action="store_true", help="Keep an explicit amount and move the rest")
+    p.add_argument("--ground-pickups", action="store_true", help="Review one named stack on the current tile")
+    p.add_argument("--light-pickups", action="store_true", help="Score uncertain floor requests locally")
     p.add_argument("--route-steps", action="store_true", help="Offer one reviewed step on the last route")
     p.add_argument("--light-steps", action="store_true", help="Use a local character classifier for step requests")
     p.add_argument("--routes", action="store_true", help="Preview a path on the current map without moving")
@@ -198,6 +200,13 @@ def main():
     p.add_argument("--fast-tty", action="store_true")
     p.add_argument("--open", action="store_true")
     args = p.parse_args()
+    pickup_filter = None
+    if args.light_pickups:
+        if args.no_ai or not args.ground_pickups:
+            p.error("--light-pickups requires --ground-pickups and cannot be used with --no-ai")
+        from experiments.round16.head import load_light
+
+        pickup_filter = load_light()
     step_filter = None
     if args.light_steps:
         if args.no_ai or not args.route_steps or args.model == "mini15":
@@ -244,6 +253,8 @@ def main():
         glances=args.glances,
         route_steps=args.route_steps,
         step_filter=step_filter,
+        ground_pickups=args.ground_pickups,
+        pickup_filter=pickup_filter,
         routes=args.routes,
         check_routes=args.check_routes,
         locates=args.locates,

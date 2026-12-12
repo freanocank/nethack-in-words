@@ -12,6 +12,7 @@ NAMES = {
     "mini": "MiniLM · 118M",
     "mini2": "MiniLM · 118M · 第二轮",
     "mini7fast": "MiniLM · 118M · 快速追问",
+    "mini9": "MiniLM · 118M · 余量分类",
     "mini7": "MiniLM · 118M · 口语",
     "mini6": "MiniLM · 118M · 对话",
     "mini5": "MiniLM · 118M · 36 动作",
@@ -26,7 +27,7 @@ def build(name, *, checkpoint=None):
     if name == "qwen":
         return local_ai.build_parser()
     context = name in ("context-mini", "context-qwen", "hybrid")
-    if name in ("mini", "mini2", "mini5", "mini6", "mini7", "mini7fast") or context:
+    if name in ("mini", "mini2", "mini5", "mini6", "mini7", "mini7fast", "mini9") or context:
         import torch
 
         from experiments.encoder.model import BASE, load_model
@@ -35,7 +36,7 @@ def build(name, *, checkpoint=None):
         weights = (
             "round2/candidate/fluent/frozen.safetensors" if name != "mini" else "encoder/frozen.safetensors"
         )
-        if name in ("mini5", "mini6", "mini7", "mini7fast"):
+        if name in ("mini5", "mini6", "mini7", "mini7fast", "mini9"):
             from experiments.round5.head import WEIGHTS
             from experiments.round5.head import build as build_wide
 
@@ -60,11 +61,16 @@ def build(name, *, checkpoint=None):
             return {"op": "unknown"}
         return candidate
 
-    if name == "mini7":
+    if name in ("mini7", "mini9"):
         from experiments.round7.head import build as build_reply
 
         suggest.reply = build_reply(encoder)
         suggest.reply("wait", "改成两回合")
+    if name == "mini9":
+        from experiments.round9.head import load
+
+        suggest.keep = load(encoder)
+        suggest.keep("口粮留一份，其余的放到地上")
     if context:
         from contextual import build_router
 

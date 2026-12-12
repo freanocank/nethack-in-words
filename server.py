@@ -182,6 +182,7 @@ def main():
         "--review-context", action="store_true", help="Review single requests after a description"
     )
     p.add_argument("--dialogue", action="store_true", help="Allow reviewed edits and inventory references")
+    p.add_argument("--reserves", action="store_true", help="Keep an explicit amount and move the rest")
     p.add_argument("--portions", action="store_true", help="Counted sack transfers with confirmation")
     p.add_argument("--practice", action="store_true", help="Open the optional practice dialog")
     p.add_argument("--model", choices=tuple(predictors.NAMES), default="qwen")
@@ -215,6 +216,7 @@ def main():
         review_context=args.review_context,
         dialogue_mode=args.dialogue or args.portions,
         portions=args.portions,
+        reserves=args.reserves,
     )
     s.practice = Practice(s.game.study, s.game.recognize)
     print(

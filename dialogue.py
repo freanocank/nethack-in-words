@@ -300,6 +300,10 @@ def reference(text, focus, items, suggest=None):
 def describe(intent):
     op = intent["op"]
     item = intent.get("expected")
+    if op in actions.RESERVES and item:
+        import reserve
+
+        return reserve.describe(intent)
     parts = [actions.NAMES[op]]
     if direction := DIR_CN.get(intent.get("direction")):
         parts.append(direction)
@@ -316,6 +320,17 @@ def describe(intent):
 
 def panel(game):
     question = game.pending
+    if (
+        game.reserves
+        and question
+        and question["type"] == "confirm"
+        and question["intent"]["op"] in actions.RESERVES
+        and question["at"] == game.frame.fingerprint
+        and question["intent"].get("expected")
+    ):
+        import reserve
+
+        return reserve.panel(question["intent"])
     if (
         game.portions
         and question

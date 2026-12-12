@@ -160,6 +160,10 @@ def _finish(game, item, change):
 
 
 def _propose(game, intent, item, bag, *, putting):
+    if intent["op"] in actions.RESERVES:
+        import reserve
+
+        return reserve.offer(game, intent, item, bag)
     count = intent.get("count")
     what = f"整组「{_description(item)}」"
     if count is not None:
@@ -202,6 +206,10 @@ def _counted(game, intent, items, *, putting):
 def execute(game, intent, approved, apply_key, question_matches):
     """Drive one bounded transaction. Leave unexpected screens to the player."""
     op, target = intent["op"], intent.get("target")
+    if op in actions.RESERVES:
+        if approved or op == "drop_keep":
+            return "请重新确认保留数量。"
+        op = op.removesuffix("_keep") + "_some"
     if op in OPS and not target:
         return "请指明要存取的物品。"
     count = intent.get("count")

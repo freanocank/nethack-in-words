@@ -17,6 +17,7 @@ import menu_page
 import portions as transfers
 import predictors
 import queries
+import reserve
 import sacks
 import surroundings
 from actions import ITEMS, NAMES
@@ -118,8 +119,9 @@ class Adviser:
     # Keep all MLX calls on one thread. The game and its item letters never enter the prompt.
     def __init__(self, model, *, checkpoint=None):
         self.model = predictors.NAMES[model]
-        self.extended = model in ("mini5", "mini6", "mini7", "mini7fast")
-        self.replies = model in ("mini7", "mini7fast")
+        self.extended = model in ("mini5", "mini6", "mini7", "mini7fast", "mini9")
+        self.replies = model in ("mini7", "mini7fast", "mini9")
+        self.reserves = model == "mini9"
         self.fast_replies = model == "mini7fast"
         self.context = model in ("context-mini", "context-qwen", "hybrid")
         self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="nl")
@@ -137,6 +139,14 @@ class Adviser:
 
     def reply(self, op, text):
         return self.pool.submit(lambda: self.loader.result().reply(op, text)).result(timeout=35)
+
+    def keep(self, text):
+        def classify():
+            head = self.loader.result().keep
+            kind, score = head(text)
+            return kind if score >= head.threshold else "stop"
+
+        return self.pool.submit(classify).result(timeout=5)
 
     def route(self, text):
         return self.pool.submit(lambda: self.loader.result().route(text)).result(timeout=35)
@@ -172,6 +182,8 @@ class Adventure:
     review_context = False
     dialogue_mode = False
     portions = False
+    reserves = False
+    broad_reserves = True
     focus = None
 
     def __init__(
@@ -185,10 +197,12 @@ class Adventure:
         review_context=False,
         dialogue_mode=False,
         portions=False,
+        reserves=False,
     ):
         self.review_context = review_context
-        self.dialogue_mode = dialogue_mode or portions
-        self.portions = portions
+        self.dialogue_mode = dialogue_mode or portions or reserves
+        self.portions = portions or reserves
+        self.reserves = reserves
         self.tty = Tty(home, player, persistent=fast_tty, role=role)
         self.logs = self.tty.home / "记录"
         self.logs.mkdir(exist_ok=True, mode=0o700)
@@ -230,6 +244,8 @@ class Adventure:
             welcome = "试试「把口粮放进麻袋」，确认后输入「看看麻袋里有什么」或「从麻袋里拿出口粮」。"
             if self.portions:
                 welcome = "试试「把一份口粮放进麻袋」，再说「改成两份」。确认后，可以「从麻袋里取出一份口粮」。"
+            if self.reserves:
+                welcome = "试试「身上留一份口粮，剩下的放进麻袋」，再说「改成留两份」。核对要留和要存的数量后再确认。"
         self.record(
             "进入地城",
             before,
@@ -349,7 +365,12 @@ class Adventure:
             "saved": frame.dead and self.tty.has_save(),
             "model": self.adviser.model if self.adviser else "离线规则",
             "portions": self.portions,
-            "actions": actions.ACTIONS if self.portions else [a for a in actions.ACTIONS if a["op"] not in actions.PORTIONS],
+            "reserves": self.reserves,
+            "actions": [
+                a for a in actions.ACTIONS
+                if (self.reserves or a["op"] not in actions.RESERVES)
+                and (self.portions or a["op"] not in actions.PORTIONS)
+            ],
             "availability": self.adviser.status() if self.adviser else "仅规则",
             "log": self.path.name,
         }
@@ -391,10 +412,25 @@ class Adventure:
             elapsed = 1000 * (monotonic() - started)
             clock.ms["parse_ms"] += max(0, elapsed - (clock.ms["model_ms"] - model_before))
 
+    def _reserve(self, text, clock):
+        plan = clock.measure("parse_ms", reserve.parse, text, self.broad_reserves)
+        if not plan:
+            return None
+        if plan.get("broad") and getattr(self.adviser, "reserves", False) is True:
+            try:
+                if clock.measure("model_ms", self.adviser.keep, text) != plan["op"]:
+                    return reserve.rejected(), "模型"
+            except Exception as error:
+                return dict(reserve.rejected(), error=type(error).__name__), "模型"
+            return dict(plan, learned=True), "模型"
+        return plan, "中文"
+
     def understand(self, text, clock):
         """Only the live game can bind a reference. Practice uses recognize directly."""
         if not self.dialogue_mode:
             return self.recognize(text, clock)
+        if self.reserves and (plan := self._reserve(text, clock)):
+            return plan
         if self.portions and "袋" in text:
             focus = self.focus if self.focus and self.focus["at"] == self.frame.fingerprint else None
             portion = clock.measure("parse_ms", transfers.parse, text, focus, self.items)
@@ -424,6 +460,8 @@ class Adventure:
         return self._recognize(text, clock)
 
     def recognize(self, text, clock):
+        if self.reserves and (plan := self._reserve(text, clock)):
+            return plan
         if self.portions and "袋" in text:
             if portion := clock.measure("parse_ms", transfers.parse, text):
                 return portion, "中文"
@@ -649,6 +687,9 @@ class Adventure:
             if self.frame.fingerprint != question["at"]:
                 return "画面有变化，请重新选择。"
             prior = question["intent"]
+            if self.reserves and question["type"] == "confirm" and reserve.handles(prior, text):
+                if text not in ("确定", "确认"):
+                    return reserve.reply(self, text, prior, op)
             if self.portions and question["type"] == "confirm" and prior["op"] in sacks.OPS:
                 taking = prior["op"] in ("retrieve", "retrieve_some")
                 if taking and not sacks._menu(self.frame, "Take out what?"):
@@ -754,6 +795,8 @@ class Adventure:
             self.native_menu = False
         if self.frame.mode != "play":
             return self.answer(text, op, intent)
+        if intent.get("reserve_error"):
+            return "没有移动物品。请说清留在哪里、留几份、其余放到哪里。例如「口粮留一份，其余的放到地上」。"
         if intent.get("portion_error"):
             return "没有移动物品。请说清一项物品和存取数量，例如「把两份口粮放进麻袋」。"
         if intent.get("followup"):
@@ -863,6 +906,17 @@ class Adventure:
             )
         if op == "status":
             return short_status(self.frame)
+        if op in actions.RESERVES:
+            if not self.reserves:
+                return "请在余量试玩中使用保留数量。"
+            if approved:
+                move = reserve.movement(intent)
+                if not move:
+                    return "无法核实要移动的数量，已停止。"
+                return self.execute(move, approved=True)
+            if op == "drop_keep":
+                return reserve.offer_drop(self, intent)
+            return sacks.execute(self, intent, False, KEYS["apply"], question_matches)
         if op in sacks.COUNTED and not self.portions:
             return "请在分装试玩中按数量存取物品。"
         if op in sacks.OPS or op == "sack_contents":
@@ -1021,8 +1075,10 @@ class Adventure:
                     change = f" 防御 AC {ac} → {result.stats['ac']}。"
                 return f"已{NAMES[op]}{item['name']}。" + change
             return line or "未确认装备发生变化，请查看游戏消息。"
-        if item and op in ("drop", "drop_some"):
+        if item and op in ("drop", "drop_some", "drop_keep"):
             count = self.intent.get("count", item["count"])
+            if op == "drop_keep":
+                count = item["count"] - count
             remaining = next((i["count"] for i in self.items if i["letter"] == item["letter"]), 0)
             if item["count"] - remaining == count:
                 return f"已放下{item['name']} × {count}，该组还剩 {remaining}。"

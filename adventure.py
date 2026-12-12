@@ -497,7 +497,8 @@ class Adventure:
             label=None,
             timing=self.clock.snapshot(),
             model=(
-                "本地进食分类器" if (intent.get("meal_model") or meal_only) and self.clock.ms["model_ms"]
+                "本地门指令分类器" if intent.get("door_model") and self.clock.ms["model_ms"]
+                else "本地进食分类器" if (intent.get("meal_model") or meal_only) and self.clock.ms["model_ms"]
                 else "本地数量角色分类器" if intent.get("slot_model") and self.clock.ms["model_ms"]
                 else "本地拾取改量分类器" if intent.get("ground_edit_model") and self.clock.ms["model_ms"]
                 else "本地拾取分类器" if intent.get("pickup_filter_used") and self.clock.ms["model_ms"]
@@ -573,6 +574,7 @@ class Adventure:
             "revisions": self.revisions,
             "glances": self.glances,
             "door_review": self.door_review,
+            "light_doors": self.door_filter is not None,
             "door_blocked": self.door_blocked and frame.mode == "direction",
             "door_summary": panel.get("summary", "") if panel.get("type") == "door" else "",
             "door_action": doors.action(self) if self.door_review else "",
@@ -781,8 +783,9 @@ class Adventure:
                     try:
                         score = clock.measure("model_ms", self.door_filter, text)
                         clock.door_score = score
+                        plan = dict(plan, door_model=True)
                         if self.door_filter.threshold <= score <= 1.0:
-                            return extra, "模型"
+                            return dict(extra, door_model=True), "模型"
                     except Exception as error:
                         return dict(plan, error=type(error).__name__), "模型"
             return plan, "指代" if plan.get("door_reference") else "中文"

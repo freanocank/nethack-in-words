@@ -15,15 +15,21 @@ from experiments.round21.head import load_light
 from experiments.round22 import evaluate as listing
 
 
-def _list_rows(adviser, rows, name, enabled):
+def _list_rows(adviser, rows, name, enabled, door_filter):
     with (
-        patch.object(Adventure, "door_review", enabled),
+        patch.object(Adventure, "door_review", enabled or door_filter is not None),
+        patch.object(
+            Adventure,
+            "door_filter",
+            staticmethod(door_filter) if enabled and door_filter else None,
+        ),
         patch("adventure.Clock", listing.Meter),
     ):
         return listing.measure(rows, "current", adviser, 1, name)["rows"]
 
 
-def run():
+def run(*, door_filter=None):
+    base = "round23" if door_filter is not None else "round22"
     step, edit, role, meal = step_head(), edit_head(), role_head(), load_light()
 
     def toggle(g, enabled):
@@ -35,7 +41,8 @@ def run():
         g.ground_slot_filter = role
         g.meal_filter = meal
         g.meal_list = True
-        g.door_review = enabled
+        g.door_review = enabled or door_filter is not None
+        g.door_filter = door_filter if enabled else None
         g.pending = g.ground_snapshot = g.ground_info = g.meal_snapshot = None
 
     result = history.run(toggle=toggle)
@@ -49,10 +56,21 @@ def run():
                     previous.items(name) if module is previous else current.pack(name)
                 )
                 runs = {}
-                for mode in ("round22", "current"):
+                for mode in (base, "current"):
                     with (
                         patch.object(Adventure, "meal_list", True),
-                        patch.object(Adventure, "door_review", mode == "current"),
+                        patch.object(
+                            Adventure,
+                            "door_review",
+                            mode == "current" or door_filter is not None,
+                        ),
+                        patch.object(
+                            Adventure,
+                            "door_filter",
+                            staticmethod(door_filter)
+                            if mode == "current" and door_filter
+                            else None,
+                        ),
                     ):
                         runs[mode] = current.measure(
                             adviser, {"fast": meal}, "fast", name, rows, 1, pack
@@ -65,7 +83,7 @@ def run():
                     for mode, d in runs.items()
                 }
                 for a, b in zip(
-                    runs["round22"]["rows"], runs["current"]["rows"], strict=True
+                    runs[base]["rows"], runs["current"]["rows"], strict=True
                 ):
                     if a["actual"] != b["actual"] or a["prediction"] != b["prediction"]:
                         result["meal_changes"].append(
@@ -84,7 +102,8 @@ def run():
         result["list_checked"] = 0
         for name, rows in listing.suites().items():
             old, new = (
-                _list_rows(adviser, rows, name, enabled) for enabled in (False, True)
+                _list_rows(adviser, rows, name, enabled, door_filter)
+                for enabled in (False, True)
             )
             for a, b in zip(old, new, strict=True):
                 result["list_checked"] += 1

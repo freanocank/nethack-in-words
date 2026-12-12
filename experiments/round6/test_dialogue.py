@@ -278,7 +278,16 @@ class RealTurns(unittest.TestCase):
         with isolated_game("archeologist") as g:
             g.dialogue_mode = True
             before = summary(g)
-            for reply in ("再确认一下", "取消", "改成五份", "不要了", "如果安全就改成两份"):
+            # Starting rations can vary. Test both sides of this game's stack limit.
+            count = next(item["count"] for item in g.items if "food ration" in item["raw"])
+            self.assertGreater(count, 1)
+            g.act("放下一份口粮")
+            g.act(f"改成{count}份")
+            self.assertEqual(g.pending["intent"]["count"], count)
+            self.assertFalse(g.steps)
+            g.act("取消")
+            self.assertEqual(summary(g), before)
+            for reply in ("再确认一下", "取消", f"改成{count + 1}份", "不要了", "如果安全就改成两份"):
                 g.act("放下一份口粮")
                 self.assertEqual(g.state()["pending"], "confirm")
                 g.act(reply)

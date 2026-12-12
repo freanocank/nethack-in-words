@@ -522,6 +522,13 @@ class Adventure:
     def state(self):
         frame = self.frame
         panel = self.pending or {}
+        meal_pending = self.meal_review and panel.get("intent", {}).get("op") == "eat"
+        food = panel.get("intent", {}).get("expected") if meal_pending else None
+        meal_summary = ""
+        if (food and panel.get("type") == "confirm" and panel["at"] == frame.fingerprint
+                and panel["intent"].get("count", 1) == 1 and food in self.items
+                and meals.ready(frame) and meals.supported(food)):
+            meal_summary = f"只吃背包 {item_label(food)} × 1，跳过地上的食物"
         symbols = set("".join(self.map_frame.rows[1:22])) if self.map_frame else set()
         return {
             "revision": self.revision,
@@ -546,8 +553,10 @@ class Adventure:
             "revisions": self.revisions,
             "glances": self.glances,
             "meal_review": self.meal_review,
+            "light_meals": self.meal_filter is not None,
             "meal_question": self.meal_review and meals.meal_question(self),
-            "meal_pending": self.meal_review and panel.get("intent", {}).get("op") == "eat",
+            "meal_pending": meal_pending,
+            "meal_summary": meal_summary,
             "ground_roles": self.ground_roles,
             "reuse_floor": self.reuse_floor,
             "ground_followups": self.ground_followups,
@@ -1137,7 +1146,7 @@ class Adventure:
                 if question["type"] != "choose" or not re.fullmatch(r"[a-zA-Z$]", text):
                     return "没有确认新的动作，原提议已取消。请重新说完整指令。"
             if (
-                self.dialogue_mode
+                (self.dialogue_mode or self.meal_review and prior["op"] == "eat")
                 and question["type"] == "confirm"
                 and op == "yes"
                 and text not in ("确定", "确认")

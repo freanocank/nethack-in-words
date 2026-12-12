@@ -65,6 +65,7 @@ def offer(game, row):
 def trial(game, row, model):
     game.meal_review = True
     game.meal_filter = model
+    game.fast_meals = True
     check(game.adviser is None, "unexpected_general_model")
     # Rotate each phrase across every floor arrangement. Keep the direct
     # request from round 20 for its independent post-meal satiation check.

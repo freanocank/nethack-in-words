@@ -16,6 +16,7 @@ from meal_words import NAME
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "voice": "f6451e1c603d3c56aca89697ee67417a321d43a753ff5a1814a70807e7dcb127",
     "intent": "838bb5265aacbb8f8a431f882d931eb9baf01f63b9a13a9e12c0bec9c758d6dc",
     "field": "c53aea679aa1ad852937eb052ebe68542f7dad220f1470bad5a1b395445da899",
     "transfer": "80319d892510ccdee54f4b284a3d71e199217829122765b99ecb148e91a0c5c9",
@@ -24,6 +25,7 @@ HASHES = {
     "challenge": "d9644206364fbe68f9f8f47d354fc33b2463f49a57d4e39760d2404db78bffca",
 }
 PACKS = {
+    "voice": "d - 3 uncursed food rations\ne - 2 uncursed pears\nf - 2 uncursed bananas",
     "intent": "d - 2 uncursed food rations\ne - 2 uncursed apples\nf - 2 uncursed carrots",
     "field": "d - 3 uncursed food rations\ne - 2 uncursed fortune cookies\nf - 2 uncursed bananas",
     "transfer": "d - 3 uncursed carrots\ne - 2 uncursed oranges\nf - an uncursed pear",

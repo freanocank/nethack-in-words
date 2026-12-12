@@ -1071,6 +1071,343 @@
           "novel_error": 0
         }
       }
+    },
+    "intent": {
+      "revision": "efa2fde",
+      "stats": {
+        "round20": {
+          "sha256": "efbb10d9ab9a80b9c29e47fb7e956cbbb35acb1e1bea1a24db7431ecfb34c42e",
+          "hits": 14,
+          "false_accept": 11,
+          "wrong": 0,
+          "false_indices": [
+            9,
+            15,
+            20,
+            25,
+            26,
+            36,
+            54,
+            61,
+            72,
+            94,
+            101
+          ],
+          "wrong_indices": [],
+          "calls": 44,
+          "ms": {
+            "n": 360,
+            "median": 0.182,
+            "p95": 4.161
+          },
+          "model_ms": {
+            "n": 132,
+            "median": 3.757,
+            "p95": 4.368
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.157,
+            "p95": 4.0
+          },
+          "selected": 0,
+          "novel_positive": 60,
+          "novel_negative": 60,
+          "novel_hit": 14,
+          "novel_error": 11
+        },
+        "offline": {
+          "sha256": "de213f261d7e10a9ef21fd92898945c8c64ab1aed14a0e2944010602041b8e7d",
+          "hits": 2,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "calls": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.057,
+            "p95": 0.131
+          },
+          "model_ms": null,
+          "positive_ms": {
+            "n": 180,
+            "median": 0.058,
+            "p95": 0.133
+          },
+          "selected": 0,
+          "novel_positive": 60,
+          "novel_negative": 60,
+          "novel_hit": 2,
+          "novel_error": 0
+        },
+        "char": {
+          "sha256": "b3fd955a403904d21e7357815a31850bba60e58f49d13e22c85c34062b5d4a4a",
+          "hits": 17,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "calls": 61,
+          "ms": {
+            "n": 360,
+            "median": 0.161,
+            "p95": 4.081
+          },
+          "model_ms": {
+            "n": 168,
+            "median": 3.614,
+            "p95": 4.051
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.145,
+            "p95": 3.979
+          },
+          "selected": 12,
+          "novel_positive": 60,
+          "novel_negative": 60,
+          "novel_hit": 17,
+          "novel_error": 0
+        },
+        "light": {
+          "sha256": "e2fd355ca0adc68e64b989fa44607651c775e6066fe9e98b5abcab26ebe30c1a",
+          "hits": 18,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "calls": 59,
+          "ms": {
+            "n": 360,
+            "median": 0.157,
+            "p95": 4.01
+          },
+          "model_ms": {
+            "n": 168,
+            "median": 3.563,
+            "p95": 3.95
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.126,
+            "p95": 3.988
+          },
+          "selected": 15,
+          "novel_positive": 60,
+          "novel_negative": 60,
+          "novel_hit": 18,
+          "novel_error": 0
+        },
+        "mini": {
+          "sha256": "099ba4255e867e7ab2b57e75bcb5761fe58dbdd7dfe619bf48b54d33089e2509",
+          "hits": 18,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "calls": 60,
+          "ms": {
+            "n": 360,
+            "median": 0.239,
+            "p95": 4.921
+          },
+          "model_ms": {
+            "n": 168,
+            "median": 3.89,
+            "p95": 7.671
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.258,
+            "p95": 7.529
+          },
+          "selected": 12,
+          "novel_positive": 60,
+          "novel_negative": 60,
+          "novel_hit": 18,
+          "novel_error": 0
+        },
+        "only_light": {
+          "sha256": "9eb9fa5a699c0305b3338439fbb00ed48d34e6db13c2b115902dcf510eeb5c9d",
+          "hits": 17,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "calls": 23,
+          "ms": {
+            "n": 360,
+            "median": 0.065,
+            "p95": 0.147
+          },
+          "model_ms": {
+            "n": 69,
+            "median": 0.015,
+            "p95": 0.026
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.064,
+            "p95": 0.151
+          },
+          "selected": 15,
+          "novel_positive": 60,
+          "novel_negative": 60,
+          "novel_hit": 17,
+          "novel_error": 0
+        },
+        "guarded": {
+          "sha256": "24b6a65c79d26a2960a712b4cac42c9c43ca422e43cb59d4a025d72d5dde1a50",
+          "hits": 10,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "calls": 43,
+          "ms": {
+            "n": 360,
+            "median": 0.177,
+            "p95": 4.458
+          },
+          "model_ms": {
+            "n": 129,
+            "median": 3.885,
+            "p95": 5.355
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.166,
+            "p95": 4.412
+          },
+          "selected": 0,
+          "novel_positive": 60,
+          "novel_negative": 60,
+          "novel_hit": 10,
+          "novel_error": 0
+        },
+        "unscored": {
+          "sha256": "d9caf60236c58438fbe69c0ae136d38bbb8a9c10620e215e6e70d7efb5af86de",
+          "hits": 23,
+          "false_accept": 2,
+          "wrong": 0,
+          "false_indices": [
+            30,
+            93
+          ],
+          "wrong_indices": [],
+          "calls": 56,
+          "ms": {
+            "n": 360,
+            "median": 0.142,
+            "p95": 4.064
+          },
+          "model_ms": {
+            "n": 168,
+            "median": 3.489,
+            "p95": 4.076
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.081,
+            "p95": 3.878
+          },
+          "selected": 23,
+          "novel_positive": 60,
+          "novel_negative": 60,
+          "novel_hit": 23,
+          "novel_error": 2
+        },
+        "fast": {
+          "sha256": "396bf073ebc66b980cedffed56c01497ff6ccc0499914dc9dc917a6222b9c8ec",
+          "hits": 18,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "calls": 34,
+          "ms": {
+            "n": 360,
+            "median": 0.077,
+            "p95": 3.849
+          },
+          "model_ms": {
+            "n": 93,
+            "median": 0.026,
+            "p95": 4.069
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.073,
+            "p95": 3.66
+          },
+          "selected": 15,
+          "novel_positive": 60,
+          "novel_negative": 60,
+          "novel_hit": 18,
+          "novel_error": 0
+        },
+        "words": {
+          "sha256": "2988ec61e7846df12d380cd71d2f3053d682bf965a1260bfbba4c556d32301bd",
+          "hits": 23,
+          "false_accept": 2,
+          "wrong": 0,
+          "false_indices": [
+            30,
+            93
+          ],
+          "wrong_indices": [],
+          "calls": 8,
+          "ms": {
+            "n": 360,
+            "median": 0.076,
+            "p95": 4.178
+          },
+          "model_ms": {
+            "n": 24,
+            "median": 4.151,
+            "p95": 4.876
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.071,
+            "p95": 0.205
+          },
+          "selected": 23,
+          "novel_positive": 60,
+          "novel_negative": 60,
+          "novel_hit": 23,
+          "novel_error": 2
+        },
+        "only_words": {
+          "sha256": "62d5da1087a5de12146b8a9ac2782d6f99fb0c57e6e64d43b9d6d2476024900c",
+          "hits": 23,
+          "false_accept": 2,
+          "wrong": 0,
+          "false_indices": [
+            30,
+            93
+          ],
+          "wrong_indices": [],
+          "calls": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.063,
+            "p95": 0.163
+          },
+          "model_ms": null,
+          "positive_ms": {
+            "n": 180,
+            "median": 0.059,
+            "p95": 0.151
+          },
+          "selected": 23,
+          "novel_positive": 60,
+          "novel_negative": 60,
+          "novel_hit": 23,
+          "novel_error": 2
+        }
+      }
     }
   }
 }

@@ -14,12 +14,14 @@ FIRST = dict(
     pressure="85a7fcc",
     transfer="c575ddc",
     field="d9e09f9",
+    intent="efa2fde",
 )
 BASIC = ("round20", "offline", "char", "light", "mini", "only_light")
 EXTRA = dict(
     pressure=("guarded",),
     transfer=("guarded", "unscored"),
     field=("guarded", "unscored", "fast"),
+    intent=("guarded", "unscored", "fast", "words", "only_words"),
 )
 FILES = (
     *EARLIER,

@@ -123,6 +123,10 @@ class Corrections(unittest.TestCase):
 
     def test_ambiguous_clears(self):
         for text in (
+            "等下再加一个",
+            "等会儿，减一个",
+            "等一下再拿一个",
+            "晚点加两个",
             "改成两三个",
             "一两个",
             "我想吃三个",

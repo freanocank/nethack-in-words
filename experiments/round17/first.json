@@ -1,0 +1,1121 @@
+{
+  "first": {
+    "field": {
+      "revision": "0bb0666",
+      "stats": {
+        "round16": {
+          "sha256": "36a2f4085de0eb174cf22935c8274ee1d4e4d40a6efcf1732f0b8553367e9b12",
+          "hits": 0,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 1,
+          "calls": 0,
+          "supplements": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.017,
+            "p95": 0.033
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.024,
+            "p95": 0.032
+          },
+          "model_ms": null
+        },
+        "offline": {
+          "sha256": "6f7e7aafbd8f1c36eacdbccdb856ae8718cacfca81ee8c353a9616edd501072a",
+          "hits": 17,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 18,
+          "calls": 0,
+          "supplements": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.056,
+            "p95": 0.098
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.064,
+            "p95": 0.103
+          },
+          "model_ms": null
+        },
+        "rules": {
+          "sha256": "6f7e7aafbd8f1c36eacdbccdb856ae8718cacfca81ee8c353a9616edd501072a",
+          "hits": 17,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 18,
+          "calls": 0,
+          "supplements": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.055,
+            "p95": 0.09
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.061,
+            "p95": 0.093
+          },
+          "model_ms": null
+        },
+        "char": {
+          "sha256": "dfcee627ca5d08e7364657281f7229fb57864d9127a26354e7d48cfcd7b6b011",
+          "hits": 20,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 21,
+          "calls": 8,
+          "supplements": 8,
+          "ms": {
+            "n": 360,
+            "median": 0.055,
+            "p95": 0.096
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.064,
+            "p95": 0.1
+          },
+          "model_ms": {
+            "n": 24,
+            "median": 0.011,
+            "p95": 0.016
+          }
+        },
+        "light": {
+          "sha256": "c90044472d1e64ffd6584f8372121f2742ba9fbcb9074e5bb63a519fca451779",
+          "hits": 23,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 24,
+          "calls": 8,
+          "supplements": 8,
+          "ms": {
+            "n": 360,
+            "median": 0.056,
+            "p95": 0.102
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.063,
+            "p95": 0.107
+          },
+          "model_ms": {
+            "n": 24,
+            "median": 0.015,
+            "p95": 0.024
+          }
+        },
+        "mini": {
+          "sha256": "c90044472d1e64ffd6584f8372121f2742ba9fbcb9074e5bb63a519fca451779",
+          "hits": 23,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 24,
+          "calls": 8,
+          "supplements": 8,
+          "ms": {
+            "n": 360,
+            "median": 0.06,
+            "p95": 3.581
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.069,
+            "p95": 3.793
+          },
+          "model_ms": {
+            "n": 24,
+            "median": 3.65,
+            "p95": 4.236
+          }
+        }
+      }
+    },
+    "list": {
+      "revision": "0bb0666",
+      "stats": {
+        "round16": {
+          "sha256": "1e251b43dddf0765cf8bd684d204e5dcd4e1ef0cec1b6d7e719c157ea09c68a3",
+          "hits": 0,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 0,
+          "calls": 10,
+          "supplements": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.013,
+            "p95": 3.697
+          },
+          "positive_ms": {
+            "n": 150,
+            "median": 0.011,
+            "p95": 0.121
+          },
+          "model_ms": {
+            "n": 30,
+            "median": 3.806,
+            "p95": 6.179
+          }
+        },
+        "offline": {
+          "sha256": "68e81ef39801a46f9185027def6ef3217eacc5e5913624ec6586fdec4095c019",
+          "hits": 29,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 29,
+          "calls": 0,
+          "supplements": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.045,
+            "p95": 0.078
+          },
+          "positive_ms": {
+            "n": 150,
+            "median": 0.045,
+            "p95": 0.078
+          },
+          "model_ms": null
+        },
+        "rules": {
+          "sha256": "f6742ed320818237f9052cc249898fff44ba18533f85a75172a98d526112f7a7",
+          "hits": 29,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 29,
+          "calls": 6,
+          "supplements": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.045,
+            "p95": 0.118
+          },
+          "positive_ms": {
+            "n": 150,
+            "median": 0.045,
+            "p95": 0.077
+          },
+          "model_ms": {
+            "n": 18,
+            "median": 3.463,
+            "p95": 3.881
+          }
+        },
+        "char": {
+          "sha256": "f6742ed320818237f9052cc249898fff44ba18533f85a75172a98d526112f7a7",
+          "hits": 29,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 29,
+          "calls": 6,
+          "supplements": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.044,
+            "p95": 0.102
+          },
+          "positive_ms": {
+            "n": 150,
+            "median": 0.044,
+            "p95": 0.077
+          },
+          "model_ms": {
+            "n": 18,
+            "median": 3.364,
+            "p95": 3.539
+          }
+        },
+        "light": {
+          "sha256": "f6742ed320818237f9052cc249898fff44ba18533f85a75172a98d526112f7a7",
+          "hits": 29,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 29,
+          "calls": 6,
+          "supplements": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.045,
+            "p95": 0.104
+          },
+          "positive_ms": {
+            "n": 150,
+            "median": 0.045,
+            "p95": 0.078
+          },
+          "model_ms": {
+            "n": 18,
+            "median": 3.486,
+            "p95": 3.95
+          }
+        },
+        "mini": {
+          "sha256": "f6742ed320818237f9052cc249898fff44ba18533f85a75172a98d526112f7a7",
+          "hits": 29,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 29,
+          "calls": 6,
+          "supplements": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.045,
+            "p95": 0.111
+          },
+          "positive_ms": {
+            "n": 150,
+            "median": 0.045,
+            "p95": 0.079
+          },
+          "model_ms": {
+            "n": 18,
+            "median": 3.37,
+            "p95": 3.552
+          }
+        }
+      }
+    },
+    "rows": {
+      "revision": "4ea11e0",
+      "stats": {
+        "round16": {
+          "sha256": "1ea4932547ef4ac256a43bef7ef5d0ebdd10a9b1b38136ea82f2f11b77d95712",
+          "hits": 0,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 0,
+          "calls": 7,
+          "supplements": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.015,
+            "p95": 3.417
+          },
+          "positive_ms": {
+            "n": 150,
+            "median": 0.014,
+            "p95": 0.115
+          },
+          "model_ms": {
+            "n": 21,
+            "median": 3.505,
+            "p95": 4.1
+          }
+        },
+        "offline": {
+          "sha256": "d839133af5aedefe67fb2836135d4b37111152512d27d6b5f7d6278fa25bbdee",
+          "hits": 18,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 18,
+          "calls": 0,
+          "supplements": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.046,
+            "p95": 0.08
+          },
+          "positive_ms": {
+            "n": 150,
+            "median": 0.046,
+            "p95": 0.081
+          },
+          "model_ms": null
+        },
+        "rules": {
+          "sha256": "b0690a0b17239b8b539401090811043df11f46a9230137d9286475e98359aba9",
+          "hits": 18,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 18,
+          "calls": 4,
+          "supplements": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.045,
+            "p95": 0.084
+          },
+          "positive_ms": {
+            "n": 150,
+            "median": 0.045,
+            "p95": 0.078
+          },
+          "model_ms": {
+            "n": 12,
+            "median": 3.383,
+            "p95": 3.581
+          }
+        },
+        "char": {
+          "sha256": "b0690a0b17239b8b539401090811043df11f46a9230137d9286475e98359aba9",
+          "hits": 18,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 18,
+          "calls": 4,
+          "supplements": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.045,
+            "p95": 0.09
+          },
+          "positive_ms": {
+            "n": 150,
+            "median": 0.045,
+            "p95": 0.079
+          },
+          "model_ms": {
+            "n": 12,
+            "median": 3.342,
+            "p95": 3.526
+          }
+        },
+        "light": {
+          "sha256": "b0690a0b17239b8b539401090811043df11f46a9230137d9286475e98359aba9",
+          "hits": 18,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 18,
+          "calls": 4,
+          "supplements": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.045,
+            "p95": 0.088
+          },
+          "positive_ms": {
+            "n": 150,
+            "median": 0.046,
+            "p95": 0.08
+          },
+          "model_ms": {
+            "n": 12,
+            "median": 3.358,
+            "p95": 3.517
+          }
+        },
+        "mini": {
+          "sha256": "b0690a0b17239b8b539401090811043df11f46a9230137d9286475e98359aba9",
+          "hits": 18,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 18,
+          "calls": 4,
+          "supplements": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.046,
+            "p95": 0.107
+          },
+          "positive_ms": {
+            "n": 150,
+            "median": 0.047,
+            "p95": 0.085
+          },
+          "model_ms": {
+            "n": 12,
+            "median": 3.804,
+            "p95": 4.772
+          }
+        }
+      }
+    },
+    "carrot": {
+      "revision": "4ea11e0",
+      "stats": {
+        "round16": {
+          "sha256": "9c058848bff47e6f7fc7c8b2f131854c1d51afa476167bb4c00437b038a30d23",
+          "hits": 0,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 0,
+          "calls": 0,
+          "supplements": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.016,
+            "p95": 0.031
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.016,
+            "p95": 0.032
+          },
+          "model_ms": null
+        },
+        "offline": {
+          "sha256": "bc093857793776ccf3313103df4bc1e15edba8b0dc55ec96fcdb088f67d6006b",
+          "hits": 3,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 3,
+          "calls": 0,
+          "supplements": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.048,
+            "p95": 0.079
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.054,
+            "p95": 0.084
+          },
+          "model_ms": null
+        },
+        "rules": {
+          "sha256": "bc093857793776ccf3313103df4bc1e15edba8b0dc55ec96fcdb088f67d6006b",
+          "hits": 3,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 3,
+          "calls": 0,
+          "supplements": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.048,
+            "p95": 0.078
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.054,
+            "p95": 0.082
+          },
+          "model_ms": null
+        },
+        "char": {
+          "sha256": "69d7c7fd8512734e631eab50d03e3dfa3b4975e0be5a7609cad80bb6777d9628",
+          "hits": 3,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 3,
+          "calls": 4,
+          "supplements": 4,
+          "ms": {
+            "n": 360,
+            "median": 0.05,
+            "p95": 0.079
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.056,
+            "p95": 0.083
+          },
+          "model_ms": {
+            "n": 12,
+            "median": 0.013,
+            "p95": 0.023
+          }
+        },
+        "light": {
+          "sha256": "51fa42c0d7dad2f88d6423236531c29ac17c41a9defca951dceb11ff75e9398b",
+          "hits": 4,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 4,
+          "calls": 4,
+          "supplements": 4,
+          "ms": {
+            "n": 360,
+            "median": 0.049,
+            "p95": 0.079
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.055,
+            "p95": 0.085
+          },
+          "model_ms": {
+            "n": 12,
+            "median": 0.016,
+            "p95": 0.028
+          }
+        },
+        "mini": {
+          "sha256": "51fa42c0d7dad2f88d6423236531c29ac17c41a9defca951dceb11ff75e9398b",
+          "hits": 4,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 4,
+          "calls": 4,
+          "supplements": 4,
+          "ms": {
+            "n": 360,
+            "median": 0.05,
+            "p95": 0.097
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.057,
+            "p95": 3.574
+          },
+          "model_ms": {
+            "n": 12,
+            "median": 3.672,
+            "p95": 8.868
+          }
+        }
+      }
+    },
+    "apple": {
+      "revision": "9baf56b",
+      "stats": {
+        "round16": {
+          "sha256": "4d150416437084998e09787983bfa06326c4f08911e34983c244156c09f1022a",
+          "hits": 0,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 0,
+          "calls": 0,
+          "supplements": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.018,
+            "p95": 0.034
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.018,
+            "p95": 0.032
+          },
+          "model_ms": null
+        },
+        "offline": {
+          "sha256": "93e8e84081726d64709ed8a1d0961363b03abf7d58e83927b0f9ac6068087827",
+          "hits": 20,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 20,
+          "calls": 0,
+          "supplements": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.065,
+            "p95": 0.098
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.069,
+            "p95": 0.1
+          },
+          "model_ms": null
+        },
+        "rules": {
+          "sha256": "93e8e84081726d64709ed8a1d0961363b03abf7d58e83927b0f9ac6068087827",
+          "hits": 20,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 20,
+          "calls": 0,
+          "supplements": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.065,
+            "p95": 0.099
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.07,
+            "p95": 0.1
+          },
+          "model_ms": null
+        },
+        "char": {
+          "sha256": "648e0ba4bcba55c123beff2a2fcfe57722090f534827691a044a2f598ab7a994",
+          "hits": 20,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 20,
+          "calls": 5,
+          "supplements": 5,
+          "ms": {
+            "n": 360,
+            "median": 0.066,
+            "p95": 0.099
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.07,
+            "p95": 0.099
+          },
+          "model_ms": {
+            "n": 15,
+            "median": 0.017,
+            "p95": 0.038
+          }
+        },
+        "light": {
+          "sha256": "a7fc24874ff71a5aaeda2ed9461659b7b5fff4a7a565d036d905e9f103b411ca",
+          "hits": 22,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 22,
+          "calls": 5,
+          "supplements": 5,
+          "ms": {
+            "n": 360,
+            "median": 0.065,
+            "p95": 0.099
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.069,
+            "p95": 0.103
+          },
+          "model_ms": {
+            "n": 15,
+            "median": 0.023,
+            "p95": 0.031
+          }
+        },
+        "mini": {
+          "sha256": "a7fc24874ff71a5aaeda2ed9461659b7b5fff4a7a565d036d905e9f103b411ca",
+          "hits": 22,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 22,
+          "calls": 5,
+          "supplements": 5,
+          "ms": {
+            "n": 360,
+            "median": 0.064,
+            "p95": 0.116
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.071,
+            "p95": 0.144
+          },
+          "model_ms": {
+            "n": 15,
+            "median": 3.709,
+            "p95": 9.263
+          }
+        }
+      }
+    },
+    "caution": {
+      "revision": "9baf56b",
+      "stats": {
+        "round16": {
+          "sha256": "b1f92793d4607f7e18a41fe5ad0e5953adb633111eb92031ffc37b2098f98923",
+          "hits": 0,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 0,
+          "calls": 0,
+          "supplements": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.02,
+            "p95": 0.035
+          },
+          "positive_ms": null,
+          "model_ms": null
+        },
+        "offline": {
+          "sha256": "b1f92793d4607f7e18a41fe5ad0e5953adb633111eb92031ffc37b2098f98923",
+          "hits": 0,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 0,
+          "calls": 0,
+          "supplements": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.061,
+            "p95": 0.082
+          },
+          "positive_ms": null,
+          "model_ms": null
+        },
+        "rules": {
+          "sha256": "b1f92793d4607f7e18a41fe5ad0e5953adb633111eb92031ffc37b2098f98923",
+          "hits": 0,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 0,
+          "calls": 0,
+          "supplements": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.062,
+            "p95": 0.089
+          },
+          "positive_ms": null,
+          "model_ms": null
+        },
+        "char": {
+          "sha256": "b1f92793d4607f7e18a41fe5ad0e5953adb633111eb92031ffc37b2098f98923",
+          "hits": 0,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 0,
+          "calls": 0,
+          "supplements": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.06,
+            "p95": 0.083
+          },
+          "positive_ms": null,
+          "model_ms": null
+        },
+        "light": {
+          "sha256": "b1f92793d4607f7e18a41fe5ad0e5953adb633111eb92031ffc37b2098f98923",
+          "hits": 0,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 0,
+          "calls": 0,
+          "supplements": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.062,
+            "p95": 0.085
+          },
+          "positive_ms": null,
+          "model_ms": null
+        },
+        "mini": {
+          "sha256": "b1f92793d4607f7e18a41fe5ad0e5953adb633111eb92031ffc37b2098f98923",
+          "hits": 0,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 0,
+          "calls": 0,
+          "supplements": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.06,
+            "p95": 0.084
+          },
+          "positive_ms": null,
+          "model_ms": null
+        }
+      }
+    },
+    "spot": {
+      "revision": "e9d5998",
+      "stats": {
+        "round16": {
+          "sha256": "6db474f6d6009a44b48db71bbe8d4cc730ddd7dc6c6e209c2fcf87a3c0a8f831",
+          "hits": 0,
+          "false_accept": 0,
+          "wrong": 0,
+          "false_indices": [],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 0,
+          "calls": 0,
+          "supplements": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.03,
+            "p95": 0.035
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.03,
+            "p95": 0.035
+          },
+          "model_ms": null
+        },
+        "offline": {
+          "sha256": "673addb4e132ddb7616bea7a9bc4478fc510561170c39bb3c328bb49f30090ec",
+          "hits": 50,
+          "false_accept": 1,
+          "wrong": 0,
+          "false_indices": [
+            34
+          ],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 51,
+          "calls": 0,
+          "supplements": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.074,
+            "p95": 0.105
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.085,
+            "p95": 0.11
+          },
+          "model_ms": null
+        },
+        "rules": {
+          "sha256": "673addb4e132ddb7616bea7a9bc4478fc510561170c39bb3c328bb49f30090ec",
+          "hits": 50,
+          "false_accept": 1,
+          "wrong": 0,
+          "false_indices": [
+            34
+          ],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 51,
+          "calls": 0,
+          "supplements": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.072,
+            "p95": 0.105
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.084,
+            "p95": 0.108
+          },
+          "model_ms": null
+        },
+        "char": {
+          "sha256": "ad1217e6222180fb722fd2ed9c3dcf963d0032073b88fa83deaed876c447c1ed",
+          "hits": 52,
+          "false_accept": 1,
+          "wrong": 0,
+          "false_indices": [
+            34
+          ],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 53,
+          "calls": 6,
+          "supplements": 6,
+          "ms": {
+            "n": 360,
+            "median": 0.076,
+            "p95": 0.113
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.086,
+            "p95": 0.123
+          },
+          "model_ms": {
+            "n": 18,
+            "median": 0.013,
+            "p95": 0.025
+          }
+        },
+        "light": {
+          "sha256": "54396afb25438b7e32c22af0cee87d0f1a5f6e3c230e7bd1ddc79ee4d8124483",
+          "hits": 55,
+          "false_accept": 1,
+          "wrong": 0,
+          "false_indices": [
+            34
+          ],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 56,
+          "calls": 6,
+          "supplements": 6,
+          "ms": {
+            "n": 360,
+            "median": 0.076,
+            "p95": 0.115
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.087,
+            "p95": 0.131
+          },
+          "model_ms": {
+            "n": 18,
+            "median": 0.017,
+            "p95": 0.026
+          }
+        },
+        "mini": {
+          "sha256": "54396afb25438b7e32c22af0cee87d0f1a5f6e3c230e7bd1ddc79ee4d8124483",
+          "hits": 55,
+          "false_accept": 1,
+          "wrong": 0,
+          "false_indices": [
+            34
+          ],
+          "wrong_indices": [],
+          "generic_indices": [],
+          "other_indices": [],
+          "pickup_intents": 56,
+          "calls": 6,
+          "supplements": 6,
+          "ms": {
+            "n": 360,
+            "median": 0.085,
+            "p95": 0.83
+          },
+          "positive_ms": {
+            "n": 180,
+            "median": 0.095,
+            "p95": 3.698
+          },
+          "model_ms": {
+            "n": 18,
+            "median": 3.667,
+            "p95": 8.218
+          }
+        }
+      }
+    }
+  }
+}

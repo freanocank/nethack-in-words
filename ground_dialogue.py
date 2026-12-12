@@ -256,7 +256,14 @@ def _edit(text, question):
         return None
     if not compatible(s, question["item"]):
         return None
+    # A request deferred to a later turn cannot amend this proposal.
+    if re.search(
+        r"等下|等一下|等会|待会|过会|稍后|以后|晚点|下回|下次",
+        s,
+    ):
+        return None
     s = quantity_edit.INTRO.sub("", s)
+    s = re.sub(rf"^({PLACE})给我(?=留)", r"\1", s)
     # Inspect the speaker and location *before* stripping polite prefixes.
     if re.search(
         r"给(?:我|自己)(?:只|再|多|少)?留|我(?:现在|还|只|就|才|一共|总共|手上|身上)*剩|我还?有|我自己留|留给|我这(?:里|儿|边)",
@@ -268,6 +275,7 @@ def _edit(text, question):
         s,
     ):
         return None
+    s = re.sub(rf"^({PLACE})(?:那堆|那一堆)(?=留)", r"\1", s)
     if re.search(rf"{PLACE}(?:就|才|只|一共|有)+{NUMBER}", s):
         return None
     if re.search(
@@ -324,7 +332,9 @@ def _edit(text, question):
         )
     if len(list(QUANTITY.finditer(s))) >= 2:
         return explicit(s, question)
-    if keep := re.fullmatch(rf"(?:{PLACE})?{KEEP}{QUANTITY.pattern}不(?:捡|拿)", s):
+    if keep := re.fullmatch(
+        rf"(?:{PLACE})?{KEEP}{QUANTITY.pattern}(?:不|别)(?:捡|拿)", s
+    ):
         return ("keep", number(keep[1])) if number(keep[1]) else None
     if BLOCK.search(s):
         return None
@@ -359,7 +369,7 @@ def _edit(text, question):
     ):
         return "keep", n
     if re.fullmatch(
-        rf"(?:(?:{MOVE}(?:的?(?:总)?数量)?(?:改成|改为|到|要|总共|一共)?|要|拿到|改拿)?#(?:起来|走|,?够用了|合适)?|#{MOVE}|按#来|设为#|重新设为#|(?:捡|拿)的是#|(?:加到|调到|调为|降到|减到)#)",
+        rf"(?:(?:{MOVE}(?:的?(?:总)?数量)?(?:改成|改为|到|要|总共|一共)?|要|拿到|改拿)?#(?:起来|走|,?够用了|合适|得了|够啦)?|#{MOVE}|按#来|设为#|重新设为#|(?:捡|拿)的是#|(?:加到|调到|调为|降到|减到)#)",
         s,
     ):
         return "move", n

@@ -115,8 +115,9 @@ class Adviser:
     # Keep all MLX calls on one thread. The game and its item letters never enter the prompt.
     def __init__(self, model, *, checkpoint=None):
         self.model = predictors.NAMES[model]
-        self.extended = model in ("mini5", "mini6", "mini7")
-        self.replies = model == "mini7"
+        self.extended = model in ("mini5", "mini6", "mini7", "mini7fast")
+        self.replies = model in ("mini7", "mini7fast")
+        self.fast_replies = model == "mini7fast"
         self.context = model in ("context-mini", "context-qwen", "hybrid")
         self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="nl")
         self.loader = self.pool.submit(predictors.build, model, checkpoint=checkpoint)
@@ -350,13 +351,15 @@ class Adventure:
                 return event
         raise ValueError("找不到可标注的独立中文指令。")
 
-    def has_reply_model(self):
+    def supports_replies(self):
         return self.dialogue_mode and getattr(self.adviser, "replies", False) is True
 
-    def _learned(self, text, prior, clock, focus=None):
+    def _recover_reply(self, text, prior, clock, focus=None):
         import reply_policy
 
         try:
+            if getattr(self.adviser, "fast_replies", False) is True:
+                return clock.measure("parse_ms", reply_policy.resolve, text, prior, self.items, focus)
             return self._propose(clock, reply_policy.resolve, text, prior, self.items, focus, reply=True)
         except Exception as error:
             return dict(op="unsafe", followup=True, error=type(error).__name__)
@@ -381,7 +384,7 @@ class Adventure:
         if not self.dialogue_mode:
             return self.recognize(text, clock)
         referred = clock.measure("parse_ms", dialogue.is_reference, text)
-        if self.has_reply_model() and not referred and self.focus:
+        if self.supports_replies() and not referred and self.focus:
             import reply_policy
 
             referred = clock.measure("parse_ms", reply_policy.references, text)
@@ -394,10 +397,10 @@ class Adventure:
                     return dict(op="unsafe", followup=True, error=type(error).__name__), "模型"
                 if proposal:
                     return dict(proposal, followup=True), "模型" if proposal.get("via_model") else "指代"
-                if self.has_reply_model():
-                    extra = self._learned(text, dict(op="inspect"), clock, focus)
+                if self.supports_replies():
+                    extra = self._recover_reply(text, dict(op="inspect"), clock, focus)
                     if extra:
-                        return extra, "模型"
+                        return extra, "模型" if extra.get("learned") or "error" in extra else "指代"
             return dict(op="unsafe", followup=True), "指代"
         return self.recognize(text, clock)
 
@@ -635,8 +638,8 @@ class Adventure:
                     self.items,
                     question["choices"],
                 )
-                if not updated and question["type"] != "choose" and self.has_reply_model():
-                    updated = self._learned(text, question["intent"], self.clock)
+                if not updated and question["type"] != "choose" and self.supports_replies():
+                    updated = self._recover_reply(text, question["intent"], self.clock)
                     if updated and "error" in updated:
                         self.source, self.intent = "模型", updated
                         return "口语模型暂时不可用，原提议已取消。"

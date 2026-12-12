@@ -11,7 +11,7 @@ from experiments.pilot import key
 from experiments.round3.compare import timing
 from experiments.round5.data import digest
 from experiments.round6.evaluate import PACK, no_keys, predict, summarize
-from experiments.round7.corpus import CLASSES, OUT, frozen, historical
+from experiments.round7.corpus import OUT, frozen, historical
 from nhtty import Frame
 
 TRANSFER = "Comestibles\n a - 6 oranges\n b - 6 carrots\n c - 6 bananas\nTools\n d - an empty uncursed sack\n (end)"
@@ -50,20 +50,8 @@ def build(mode):
     g.frame = Frame("\n @", 1, 1)
     g.frame.mode = "play"
     g.items, g.press = [], no_keys
-    g.adviser = Adviser("mini6" if mode == "mini6" else "mini7")
+    g.adviser = Adviser("mini7fast" if mode == "checks" else mode)
     g.adviser.loader.result()
-    if mode == "checks":
-        # Offline ablation: try every relation. Abstain unless exactly one
-        # satisfies the same constraints. This cannot be selected in-game.
-        def enumerate_types(text, prior, clock, focus=None):
-            options = [
-                reply_policy.resolve(text, prior, g.items, focus, lambda *_: (kind, 1.0))
-                for kind in CLASSES[1:]
-            ]
-            unique = [opt for opt in options if opt]
-            return unique[0] if len(unique) == 1 else None
-
-        g._learned = enumerate_types
     return g
 
 
@@ -95,7 +83,8 @@ def measure(mode, sets, repeats):
                 for i, r in enumerate(rows):
                     result, ms, model = predict(g, r, TRANSFER if name == "transfer" else PACK)
                     result["learned"] = bool(g.intent.get("learned")) if "prior" in r else False
-                    if result["learned"]:
+                    result["fallback"] = bool(g.intent.get("recovered_reply")) if "prior" in r else False
+                    if result["fallback"]:
                         learned.append(ms)
                     elapsed.append(ms)
                     record = {**r, **result, "index": i}

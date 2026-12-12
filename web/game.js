@@ -306,7 +306,7 @@ function renderChoices(f) {
   box.replaceChildren();
   const option = (s, cls) => button(box, s, () => send(s), cls);
   if (raw || f.mode === "ended") return;
-  if (data.pending === "confirm" || f.mode === "yesno") {
+  if (data.pending === "confirm" || data.pending === "clause" || f.mode === "yesno") {
     option("确定", "primary");
     option("取消");
   } else if (data.pending === "choose") {

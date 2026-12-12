@@ -149,6 +149,7 @@ def main():
     p.add_argument("--profile", type=Path, default=PROFILE)
     p.add_argument("--role", choices=tuple(ROLES), default="valkyrie", help="Starting role for a new game")
     p.add_argument("--no-ai", action="store_true")
+    p.add_argument("--review-context", action="store_true", help="Review single requests after a description")
     p.add_argument("--model", choices=tuple(predictors.NAMES), default="qwen")
     p.add_argument("--fast-tty", action="store_true")
     p.add_argument("--open", action="store_true")
@@ -170,7 +171,10 @@ def main():
     s.address = address
     s.lock = threading.Lock()
     s.token = secrets.token_hex(24)
-    s.game = Adventure(args.profile, ai=not args.no_ai, model=args.model, fast_tty=args.fast_tty, role=args.role)
+    s.game = Adventure(
+        args.profile, ai=not args.no_ai, model=args.model, fast_tty=args.fast_tty,
+        role=args.role, review_context=args.review_context,
+    )
     print(
         "NetHack in Words · NetHack 5.0.0  "
         + url

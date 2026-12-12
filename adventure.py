@@ -9,6 +9,7 @@ from pathlib import Path
 from time import monotonic
 
 import actions
+import contextual
 import intents
 import inventory
 import menu_page
@@ -113,6 +114,7 @@ class Adviser:
     # Keep all MLX calls on one thread. The game and its item letters never enter the prompt.
     def __init__(self, model, *, checkpoint=None):
         self.model = predictors.NAMES[model]
+        self.context = model in ("context-mini", "context-qwen", "hybrid")
         self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="nl")
         self.loader = self.pool.submit(predictors.build, model, checkpoint=checkpoint)
 
@@ -125,6 +127,9 @@ class Adviser:
 
     def suggest(self, text):
         return self.pool.submit(lambda: self.loader.result()(text)).result(timeout=35)
+
+    def route(self, text):
+        return self.pool.submit(lambda: self.loader.result().route(text)).result(timeout=35)
 
 
 def item_label(i):
@@ -154,7 +159,11 @@ def short_status(frame):
 
 
 class Adventure:
-    def __init__(self, home=PROFILE, ai=True, player=None, model="qwen", fast_tty=False, role="valkyrie"):
+    review_context = False
+
+    def __init__(self, home=PROFILE, ai=True, player=None, model="qwen", fast_tty=False, role="valkyrie",
+                 review_context=False):
+        self.review_context = review_context
         self.tty = Tty(home, player, persistent=fast_tty, role=role)
         self.logs = self.tty.home / "记录"
         self.logs.mkdir(exist_ok=True, mode=0o700)
@@ -328,6 +337,20 @@ class Adventure:
                 if actions.normalize(candidate)["op"] != "unknown":
                     candidate["background"] = True
                     return candidate, "中文"
+            gated = self.adviser and getattr(self.adviser, "context", False) is True
+            if gated or self.review_context:
+                proposal = clock.measure("parse_ms", contextual.candidate, text)
+                if proposal:
+                    if not gated:
+                        return dict(proposal, route={"accepted": True}), "中文"
+                    try:
+                        route = clock.measure("model_ms", self.adviser.route, text)
+                    except Exception as error:
+                        return {"op": "unknown", "error": type(error).__name__}, "模型"
+                    if route["accepted"]:
+                        return dict(proposal, route=route), "模型"
+                    return {"op": "unsafe", "route": route}, "模型"
+            if request:
                 return {"op": "unsafe"}, "中文"
         topic = queries.topic(text) if intent["op"] in ("info", "unknown") and text else None
         if (intent["op"] == "unknown" or topic) and self.adviser and text:
@@ -474,6 +497,17 @@ class Adventure:
             self.pending = None
             if self.frame.fingerprint != question["at"]:
                 return "画面有变化，请重新选择。"
+            if question["type"] == "clause":
+                if op in ("no", "cancel"):
+                    return "已取消，没有执行。"
+                if text not in ("确定", "确认"):
+                    self.pending = question
+                    return "请核对提取出的指令，输入「确定」或「取消」。"
+                chosen = question["intent"].copy()
+                chosen.pop("clause")
+                # Only approve the interpretation. Item and game confirmations
+                # must still run in the ordinary command path.
+                return self.interpret("", {"intent": chosen, "source": "确认"})
             if question["type"] == "confirm" and op != "yes":
                 if op not in ("no", "cancel"):
                     self.pending = question
@@ -510,6 +544,13 @@ class Adventure:
             self.native_menu = False
         if self.frame.mode != "play":
             return self.answer(text, op, intent)
+        if intent.get("clause"):
+            self.ask("clause", intent)
+            parts = [NAMES[op], DIR_CN.get(intent.get("direction")), intent.get("target")]
+            if "count" in intent:
+                parts.append(f"× {intent['count']}")
+            desc = " · ".join(p for p in parts if p)
+            return f"只处理「{intent['clause']}」吗？预计动作是{desc}。尚未发送按键。"
         if op == "around" or (not cache and surroundings.match(text)):
             self.intent = {"op": "around"}
             return surroundings.describe(self.frame)

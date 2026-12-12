@@ -11,6 +11,9 @@ NAMES = {
     "qwen": local_ai.MODEL_NAME,
     "mini": "MiniLM · 118M",
     "mini2": "MiniLM · 118M · 第二轮",
+    "context-mini": "MiniLM · 118M · 语境",
+    "context-qwen": "MiniLM + Qwen 0.5B · 语境",
+    "hybrid": "MiniLM + Qwen 0.5B · 分流",
     "lora": "Qwen2.5 · 0.5B LoRA",
 }
 
@@ -18,18 +21,20 @@ NAMES = {
 def build(name, *, checkpoint=None):
     if name == "qwen":
         return local_ai.build_parser()
-    if name in ("mini", "mini2"):
+    context = name in ("context-mini", "context-qwen", "hybrid")
+    if name in ("mini", "mini2") or context:
         import torch
 
-        from experiments.encoder.model import load_predictor
+        from experiments.encoder.model import BASE, load_model
 
         torch.set_num_threads(1)
         weights = (
             "round2/candidate/fluent/frozen.safetensors"
-            if name == "mini2"
+            if name != "mini"
             else "encoder/frozen.safetensors"
         )
-        predictor = load_predictor(checkpoint or RUN / weights, guarded=True)
+        encoder = load_model(checkpoint or RUN / weights, BASE)
+        predictor = encoder.predict
     elif name == "lora":
         from experiments.lora.pilot import build_parser
 
@@ -46,6 +51,10 @@ def build(name, *, checkpoint=None):
             return {"op": "unknown"}
         return candidate
 
+    if context:
+        from contextual import build_router
+
+        suggest.route = build_router(name, encoder)
     # Warm up separately from the first in-game request.
     suggest("看看背包")
     return suggest

@@ -12,6 +12,7 @@ from time import perf_counter
 
 ROOT = Path(__file__).resolve().parents[2]
 LOCKED = {
+    "audit": "c5dd87d94335e5857bb12207cb05ca583813cf970a6ab823da1d78a0195d8662",
     "mixed": "95174cd2a22af715efa30a0cffcc566805270fa8e1a93c39bfd03ccdae11e3c6",
     "accept": "b211076400455898a4d45fa7cade0712b72a99a84d9287c7f76decfd36f63516",
     "blind": "50ba24c5d37b13e7ebb41cab83c22c4eaf84ea09ab98241750d8d118dfe25acf",
@@ -50,13 +51,16 @@ def rows(suite):
 
 def summary(results):
     stats = {}
-    for name in ("model", "client"):
+    for name in ("rules", "model", "client"):
         summary = {}
         for group in sorted(set(r["group"] for r in results)):
             sub = [r for r in results if r["group"] == group]
             summary[group] = [sum(r[name] == r["label"] for r in sub), len(sub)]
-        ms = sorted(r[f"{name}_ms"] for r in results)
-        summary.update(p50=round(statistics.median(ms), 3), p95=round(ms[math.ceil(0.95 * len(ms)) - 1], 3))
+        if name != "rules":
+            ms = sorted(r[f"{name}_ms"] for r in results)
+            summary.update(
+                p50=round(statistics.median(ms), 3), p95=round(ms[math.ceil(0.95 * len(ms)) - 1], 3)
+            )
         stats[name] = summary
     stats["fallback"] = sum(r["source"] == "模型" for r in results)
     return stats
@@ -86,6 +90,8 @@ def main():
             raise ValueError("Overlap with training inputs")
     agent = Adventure.__new__(Adventure)
     agent.adviser = Adviser("mini", checkpoint=args.weights) if args.weights else Adviser("mini")
+    rules = Adventure.__new__(Adventure)
+    rules.adviser = None
     results = []
     try:
         agent.adviser.loader.result()
@@ -105,6 +111,7 @@ def main():
             results.append(
                 dict(
                     r,
+                    rules=actions.normalize(rules.recognize(text, Clock())[0]),
                     model=model,
                     client=actions.normalize(intent),
                     source=source,

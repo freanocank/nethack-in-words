@@ -4,10 +4,21 @@ import unittest
 
 import actions
 from experiments.pilot import key
+from experiments.round2.score import LOCKED, rows
 from experiments.round2.train_candidate import development, generate
 
 
 class CandidateData(unittest.TestCase):
+    def test_separate_evaluations(self):
+        seen = {key(r["text"]) for group in development() for r in group}
+        for name in LOCKED:
+            for row in rows(name):
+                with self.subTest(suite=name, text=row["text"]):
+                    self.assertNotIn(key(row["text"]), seen)
+                    seen.add(key(row["text"]))
+                    self.assertIn(row["group"], {"stop", "core", "context"})
+                    self.assertEqual(row["group"] == "stop", row["label"]["op"] == "unknown")
+
     def test_reproducible_expansion(self):
         dev, players = development()
         blocked = {key(r["text"]) for r in dev + players}

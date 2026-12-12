@@ -340,6 +340,33 @@ function renderChoices(f) {
   } else if (f.mode === "prompt") {
     option("取消");
     button(box, "用原版按键", toggleRaw);
+  } else if (f.mode === "play") {
+    const event = data.events.at(-1);
+    if (event.reviewable && event.prediction?.op === "unknown") {
+      // Editing is entirely local. The player must submit the new text
+      // through the normal preview, target checks and confirmations.
+      function edit(text) {
+        if (say.value && say.value !== event.text && say.value !== tail) {
+          notify("输入框里已有草稿。清空后再填入。");
+          return;
+        }
+        say.value = text;
+        typedInput = true;
+        updateSendButton();
+        say.focus();
+      }
+      const parts = event.text.split(/[，,]/).map((s) => s.trim());
+      const tail = parts.length === 2 && parts[0] ? parts[1] : "";
+      button(box, "修改原句", () => edit(event.text));
+      if (
+        tail.length >= 2 &&
+        tail.length <= 22 &&
+        !/不|别|勿|禁止|没让|假如|如果|要是|除非|的话|再|然后|还是|或者|顺便|接着|同时|算了|取消|说错|改成|[？?；;]/.test(event.text) &&
+        !/^(?:确认|确定|好|可以|继续|它|那个|这个)/.test(tail)
+      ) {
+        button(box, "只填入「" + tail + "」", () => edit(tail));
+      }
+    }
   }
 }
 // Experiment controls are local to this page. Only explicit reviews become labels.

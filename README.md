@@ -42,9 +42,13 @@ The gold `@` marks your character. Click a symbol for its Chinese description or
 | `往东走两步` | Move two squares east | Moves one step at a time. Walls and creatures may interrupt movement. |
 | `脱下盾牌` | Take off the shield | Checks the equipment change and reports any change in armor class. |
 | `喝棕色药水` | Drink the brown potion | Checks the visible description and asks for confirmation. |
+| `看看背包里的口粮` | Count carried rations | Shows matching stacks and their inventory letters without spending a turn. |
+| `放下一份口粮` | Drop one ration | Shows the proposed amount and stack size. Confirm to drop one. |
 | `打开箱子` | Open a container underfoot | Starts the original interaction. Follow-up menus may need manual input. |
 
 Movement, waiting and searching accept counts from 1 to 20. The map can contain remembered terrain. Interruptions do not guarantee safety.
+
+If a sentence goes unrecognized, choose **修改原句** to edit it. For some longer inputs, **只填入** copies the second part into the command field. Review the text and press Enter to submit it.
 
 ### Try a carried sack
 
@@ -52,7 +56,7 @@ Double-click [麻袋试玩.command](experiments/scenarios/麻袋试玩.command) 
 
 ## Prompts and limits
 
-Check the proposed action and target before pressing **确定**. Choose **取消** to cancel a pending choice. Item letters are case-sensitive. Press Enter or **继续** for the next page. Switch to **原版按键** for complex menus, cursor positioning or naming, then **返回中文** to resume. Original messages remain in English. Completed actions cannot be undone.
+Check the proposed action, item and quantity before pressing **确定**. Choose **取消** to cancel a pending choice. Item letters are case-sensitive. Press Enter or **继续** at a message break. On supported item menus, **全选本页** checks just the current page. **下一页** only advances when another page exists. Choose **确认提交** to submit. Switch to **原版按键** for other menus, cursor positioning or naming, then **返回中文** to resume. Original messages remain in English. Completed actions cannot be undone.
 
 ## Saves and privacy
 
@@ -83,6 +87,8 @@ On 74 Chinese development examples, Qwen3.5-4B matched 51 before validation and 
 
 After [preparing MiniLM and training the task heads](experiments/encoder/README.md), double-click **低延迟实验.command** to open a [separate session](http://127.0.0.1:18768/). Its saves and labels live in `.local/低延迟实验/`. The standard launcher keeps its own model and profile.
 
+For the latest trial, double-click [优化试玩.command](experiments/round2/优化试玩.command) to open the [Archeologist session](http://127.0.0.1:18770/). It uses a separate save and prefers the second MiniLM checkpoint, falling back to the first checkpoint or local rules. Try `包太重了，放下一份口粮`. See the [training instructions, first attempts and regression results](experiments/round2/README.md).
+
 Use **实验** to preview predictions, see timings and export reviewed JSONL examples. In **记录**, mark a prediction as correct or correct the label. Preview mode also lets you label without executing. See the [action schema](docs/actions.md) and [model evaluation](experiments/README.md).
 
 ## Development
@@ -90,7 +96,7 @@ Use **实验** to preview predictions, see timings and export reviewed JSONL exa
 With `NH_REAL=1`, integration tests start temporary NetHack games and clean them up afterwards.
 
 ```sh
-NH_REAL=1 python3 -B -m unittest -v test_readme test_sacks test_client test_study test_real test_intents test_inventory test_surroundings eval.test_model_contract
+NH_REAL=1 python3 -B -m unittest -v test_readme test_sacks test_client test_study test_real test_intents test_inventory test_surroundings test_conversation test_menu_page eval.test_model_contract
 node --check web/game.js
 ```
 

@@ -44,9 +44,13 @@ cd nethack-in-words
 | `往东走两步` | 向东走两格 | 逐步执行，可能遇到墙壁或生物 |
 | `脱下盾牌` | 卸下护具 | 核对装备状态，防御 AC 变化时会显示前后数值 |
 | `喝棕色药水` | 按颜色选药水 | 核对外观，喝之前需要确认 |
+| `看看背包里的口粮` | 清点口粮 | 显示匹配的物品编号和数量，不消耗回合 |
+| `放下一份口粮` | 只放下一份 | 先显示本次放下多少和整组数量，确认后才放下 |
 | `打开箱子` | 打开脚下的容器 | 进入原版交互，后续菜单可能需要手动操作 |
 
 每句描述一个动作。移动、等待和搜索可指定 1 至 20 次，途中遇到提示或阻挡等情况会提前停。输入「观察周围」只读画面，输入「搜索」会花游戏回合。自动停下不能保证角色安全。
+
+指令没被识别时，可以点「修改原句」。部分长句也可以用「只填入」把逗号后的文字放回输入框。核对或修改后再按回车发送。
 
 ### 试试随身麻袋
 
@@ -56,7 +60,7 @@ cd nethack-in-words
 
 - 有多个合适物品时，点击物品或者输入对应字母。区分大小写。输入「取消」放弃尚未执行的选择。
 - 看到模型建议，核对动作和目标后再点「确定」。不要用空回车确认消耗物品。
-- 原版如果停在翻页提示，按回车或点「继续」。复杂菜单、光标定位、英文命名等可切到「原版按键」直接输入，切回用「返回中文」。部分原版提示只能用原版处理。已发生的行动无法撤回。
+- 原版消息出现 `--More--` 时，按回车或点「继续」。在支持的物品菜单里，「全选本页」只勾选当前页，确有后续页时才可以点「下一页」。核对完点「确认提交」。其他菜单、光标定位、英文命名等可切到「原版按键」，切回用「返回中文」。已发生的行动无法撤回。
 - 游戏的原始消息保留英文。普通地图按原版字符绘制，颜色经过重排，符号可有多种含义。地图包含角色记忆，不能保证每个格子仍与上次看到时一样。
 
 ## 存档与隐私
@@ -88,6 +92,8 @@ python3 -m venv ~/venvs/mlx-vlm
 
 安装好 [MiniLM 依赖并完成任务头训练](experiments/encoder/README.md) 后，双击 **低延迟实验.command** 打开 [实验局](http://127.0.0.1:18768/)。使用单独的 `.local/低延迟实验/` 存档和标注。常规启动器维持原来的模型选择和目录。
 
+体验本轮改进可双击[优化试玩.command](experiments/round2/优化试玩.command)，进入[独立存档的考古学家试玩局](http://127.0.0.1:18770/)。优先加载第二轮 MiniLM 权重，缺失时依次尝试第一轮权重和本地规则。试试「包太重了，放下一份口粮」。详见[训练步骤、首次测试与修正后结果](experiments/round2/README.md)。
+
 在「实验」中可启用预览、查看各阶段耗时和导出人工标注。在「记录」中选择「识别正确」或「纠错」。也可以在预览中直接点「纠错，不执行」。详见[动作协议和标注说明](docs/actions.md)及[小模型实测与已知问题](experiments/README.md)。
 
 ## 开发与测试
@@ -95,7 +101,7 @@ python3 -m venv ~/venvs/mlx-vlm
 开发验证可执行以下命令。设置 NH_REAL 后使用随机临时目录里的独立原版对局，测试结束后释放该对局。
 
 ```sh
-NH_REAL=1 python3 -B -m unittest -v test_readme test_sacks test_client test_study test_real test_intents test_inventory test_surroundings eval.test_model_contract
+NH_REAL=1 python3 -B -m unittest -v test_readme test_sacks test_client test_study test_real test_intents test_inventory test_surroundings test_conversation test_menu_page eval.test_model_contract
 node --check web/game.js
 ```
 

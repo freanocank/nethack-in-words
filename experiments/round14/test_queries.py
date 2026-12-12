@@ -124,6 +124,20 @@ class Queries(unittest.TestCase):
         self.assertIn("error", self.game.understand(text, Clock())[0])
         self.game.press.assert_not_called()
 
+    def test_location_queries_and_unclear_destinations(self):
+        self.assertEqual(self.say("所有画成加号的格子给我标一下")["op"], "locate")
+        for text in (
+            "从出生点去照着金币走这条路",
+            "到金币的路上有怪物吗",
+            "帮我画条去喷泉的路线，再告诉我怎么喝水",
+            "从刚才点的那格到金币怎么走",
+            "请给我画一条到金币旁边那只猫的路",
+            "按这条路线往前走",
+            "到上楼梯和喷泉怎么走",
+        ):
+            self.assertNotIn("path", self.say(text), text)
+        self.game.press.assert_not_called()
+
     def test_directions(self):
         self.assertEqual(
             route_words.directions((0, 1), [(1, 1), (2, 1), (3, 2), (3, 3)]),

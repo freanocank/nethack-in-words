@@ -4,11 +4,14 @@ cd "${0:A:h}"
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
 export TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1
 [[ -x .local/NetHack-5.0.0/nethack ]] || ./setup.sh
-args=(server.py --role archeologist --profile .local/最新试玩 --port 18781 --fast-tty --review-context --dialogue --locates --open)
+args=(server.py --role archeologist --profile .local/最新试玩 --port 18781 --fast-tty --review-context --dialogue --routes --open)
 py=.local/encoder/venv/bin/python
 if [[ -x "$py" && -f .local/round2/candidate/fluent/frozen.safetensors ]]; then
     if [[ -f .local/round5/wide.safetensors ]]; then
         if [[ -f .local/round7/reply.safetensors ]]; then
+            if [[ -f .local/round14/model/path.safetensors ]]; then
+                exec "$py" -B "${args[@]}" --model mini14
+            fi
             exec "$py" -B "${args[@]}" --model mini7
         fi
         exec "$py" -B "${args[@]}" --model mini6

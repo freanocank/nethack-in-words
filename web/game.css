@@ -370,6 +370,40 @@ input::placeholder {
   color: var(--jade);
   font-size: 13px;
 }
+#followup,
+#followup div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#followup {
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+#followup div {
+  max-width: 100%;
+  color: var(--dim);
+  font-size: 12px;
+}
+#followup span,
+#followup button {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#followup button {
+  display: block;
+  padding: 5px 9px;
+  background: #20343a;
+  color: var(--jade);
+  font-size: 13px;
+}
+@media (max-width: 740px), (max-height: 790px) {
+  .surface:has(#followup:not([hidden])) .stage {
+    min-height: 120px;
+  }
+}
 aside {
   display: grid;
   grid-template-rows: auto minmax(150px, 1fr) auto;

@@ -1,0 +1,550 @@
+[
+  {
+    "group": "request",
+    "text": "那枚翡翠戒指，帮我戴到手上吧",
+    "label": {
+      "op": "puton",
+      "target": "翡翠戒指"
+    }
+  },
+  {
+    "group": "request",
+    "text": "把菱形护身符给我戴上",
+    "label": {
+      "op": "puton",
+      "target": "菱形护身符"
+    }
+  },
+  {
+    "group": "request",
+    "text": "脖子还空着呢，给我挂上那条六角形护身符",
+    "label": {
+      "op": "puton",
+      "target": "六角形护身符"
+    }
+  },
+  {
+    "group": "request",
+    "text": "我想戴上背包里的黑玛瑙戒指",
+    "label": {
+      "op": "puton",
+      "target": "黑玛瑙戒指"
+    }
+  },
+  {
+    "group": "request",
+    "text": "快把我戴着的圆形护身符取下来",
+    "label": {
+      "op": "remove",
+      "target": "圆形护身符"
+    }
+  },
+  {
+    "group": "request",
+    "text": "左手那枚珍珠戒指，给我摘了吧",
+    "label": {
+      "op": "remove",
+      "target": "珍珠戒指"
+    }
+  },
+  {
+    "group": "request",
+    "text": "摘掉脖子上的生命护身符",
+    "label": {
+      "op": "remove",
+      "target": "生命护身符"
+    }
+  },
+  {
+    "group": "request",
+    "text": "手指有点肿了，帮我取下那枚铜戒指",
+    "label": {
+      "op": "remove",
+      "target": "铜戒指"
+    }
+  },
+  {
+    "group": "request",
+    "text": "那盏黄铜油灯，拿来搓几下",
+    "label": {
+      "op": "rub",
+      "target": "黄铜油灯"
+    }
+  },
+  {
+    "group": "request",
+    "text": "帮我擦一擦背包里的魔灯",
+    "label": {
+      "op": "rub",
+      "target": "魔灯"
+    }
+  },
+  {
+    "group": "request",
+    "text": "油灯就在我身上，替我摩擦一下它",
+    "label": {
+      "op": "rub",
+      "target": "油灯"
+    }
+  },
+  {
+    "group": "request",
+    "text": "试着搓搓这盏魔法灯吧",
+    "label": {
+      "op": "rub",
+      "target": "魔法灯"
+    }
+  },
+  {
+    "group": "request",
+    "text": "给我调出物品栏里那瓶粉红色药水的详细信息",
+    "label": {
+      "op": "inspect",
+      "target": "粉红色药水"
+    }
+  },
+  {
+    "group": "request",
+    "text": "包里的白色宝石，我想单独看看它的详情",
+    "label": {
+      "op": "inspect",
+      "target": "白色宝石"
+    }
+  },
+  {
+    "group": "request",
+    "text": "看一下随身带的那本羊皮纸魔法书的物品说明",
+    "label": {
+      "op": "inspect",
+      "target": "羊皮纸魔法书"
+    }
+  },
+  {
+    "group": "request",
+    "text": "物品栏里那双高筒靴，展开详细资料给我瞧瞧",
+    "label": {
+      "op": "inspect",
+      "target": "高筒靴"
+    }
+  },
+  {
+    "group": "request",
+    "text": "这些口粮，都给我装进随身的麻袋里",
+    "label": {
+      "op": "stash",
+      "target": "口粮"
+    }
+  },
+  {
+    "group": "request",
+    "text": "把整摞空白卷轴塞进我带着的麻袋",
+    "label": {
+      "op": "stash",
+      "target": "空白卷轴"
+    }
+  },
+  {
+    "group": "request",
+    "text": "手里这堆红色宝石，全都收进身上那个麻袋吧",
+    "label": {
+      "op": "stash",
+      "target": "红色宝石"
+    }
+  },
+  {
+    "group": "request",
+    "text": "将所有治疗药水放到我背着的麻袋里",
+    "label": {
+      "op": "stash",
+      "target": "治疗药水"
+    }
+  },
+  {
+    "group": "request",
+    "text": "从随身带的麻袋中取出全部蜡烛",
+    "label": {
+      "op": "retrieve",
+      "target": "蜡烛"
+    }
+  },
+  {
+    "group": "request",
+    "text": "我身上麻袋里的那沓鉴定卷轴，统统拿出来",
+    "label": {
+      "op": "retrieve",
+      "target": "鉴定卷轴"
+    }
+  },
+  {
+    "group": "request",
+    "text": "帮我把背着的麻袋里的苹果一个不剩地掏出来",
+    "label": {
+      "op": "retrieve",
+      "target": "苹果"
+    }
+  },
+  {
+    "group": "request",
+    "text": "那堆绿色宝石，从我随身的麻袋里全取出来吧",
+    "label": {
+      "op": "retrieve",
+      "target": "绿色宝石"
+    }
+  },
+  {
+    "group": "request",
+    "text": "橙色药水，往脚边放一瓶",
+    "label": {
+      "op": "drop_some",
+      "target": "橙色药水",
+      "count": 1
+    }
+  },
+  {
+    "group": "request",
+    "text": "丢两块松饼到地上",
+    "label": {
+      "op": "drop_some",
+      "target": "松饼",
+      "count": 2
+    }
+  },
+  {
+    "group": "request",
+    "text": "背包有点沉，把三本空白魔法书放在地上吧",
+    "label": {
+      "op": "drop_some",
+      "target": "空白魔法书",
+      "count": 3
+    }
+  },
+  {
+    "group": "request",
+    "text": "把4张传送卷轴丢在脚下",
+    "label": {
+      "op": "drop_some",
+      "target": "传送卷轴",
+      "count": 4
+    }
+  },
+  {
+    "group": "request",
+    "text": "这堆金币，拿五枚扔地上就好",
+    "label": {
+      "op": "drop_some",
+      "target": "金币",
+      "count": 5
+    }
+  },
+  {
+    "group": "request",
+    "text": "请往地上搁两颗蓝色宝石",
+    "label": {
+      "op": "drop_some",
+      "target": "蓝色宝石",
+      "count": 2
+    }
+  },
+  {
+    "group": "request",
+    "text": "跟正北紧挨我的那个人聊聊",
+    "label": {
+      "op": "talk",
+      "direction": "n"
+    }
+  },
+  {
+    "group": "request",
+    "text": "东北角挨着我的那位，跟他打个招呼吧",
+    "label": {
+      "op": "talk",
+      "direction": "ne"
+    }
+  },
+  {
+    "group": "request",
+    "text": "和东边相邻格的店主说句话",
+    "label": {
+      "op": "talk",
+      "direction": "e"
+    }
+  },
+  {
+    "group": "request",
+    "text": "我东南紧邻那格有个矮人，找他聊两句",
+    "label": {
+      "op": "talk",
+      "direction": "se"
+    }
+  },
+  {
+    "group": "request",
+    "text": "跟我正南边紧挨着的祭司搭话",
+    "label": {
+      "op": "talk",
+      "direction": "s"
+    }
+  },
+  {
+    "group": "request",
+    "text": "西南边跟我斜挨着的那个人，跟他说说话",
+    "label": {
+      "op": "talk",
+      "direction": "sw"
+    }
+  },
+  {
+    "group": "request",
+    "text": "找西边相邻那一格的家伙聊个天",
+    "label": {
+      "op": "talk",
+      "direction": "w"
+    }
+  },
+  {
+    "group": "request",
+    "text": "西北紧邻的那格站了个精灵，跟他搭个话",
+    "label": {
+      "op": "talk",
+      "direction": "nw"
+    }
+  },
+  {
+    "group": "request",
+    "text": "查查我现在身上有多少金币",
+    "label": {
+      "op": "balance"
+    }
+  },
+  {
+    "group": "request",
+    "text": "我快记不清了，报一下我还剩多少钱",
+    "label": {
+      "op": "balance"
+    }
+  },
+  {
+    "group": "request",
+    "text": "关于物品鉴定，列一下我已经认出来的物品种类",
+    "label": {
+      "op": "discoveries"
+    }
+  },
+  {
+    "group": "request",
+    "text": "看看我随身带的麻袋里都装了啥",
+    "label": {
+      "op": "sack_contents"
+    }
+  },
+  {
+    "group": "request",
+    "text": "背着的那个麻袋，把里面的东西列给我看看",
+    "label": {
+      "op": "sack_contents"
+    }
+  },
+  {
+    "group": "request",
+    "text": "把我的脸擦干净",
+    "label": {
+      "op": "wipe"
+    }
+  },
+  {
+    "group": "request",
+    "text": "这地方挺好，就在原地坐下吧",
+    "label": {
+      "op": "sit"
+    }
+  },
+  {
+    "group": "request",
+    "text": "现在就向神祈祷吧",
+    "label": {
+      "op": "pray"
+    }
+  },
+  {
+    "group": "request",
+    "text": "脚下地上有口箱子，搜刮一下里面的东西",
+    "label": {
+      "op": "loot"
+    }
+  },
+  {
+    "group": "request",
+    "text": "帮我把账付给店主",
+    "label": {
+      "op": "pay"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "如果手上有空位，就把翡翠戒指戴上",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "等离开这层再取下护身符",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "要是油灯没点着，帮我擦两下",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "店主刚才说的是「把账付给我」吗？",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "旁边那人让我跟东边的祭司聊聊",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "纸条上写着把所有口粮塞进麻袋",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "别摘那条菱形护身符",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "我没说要看白色宝石的详细信息",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "这会儿可千万别祈祷",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "身上的两个麻袋，看看其中一个装了什么",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "帮我把它从手指上摘下来",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "跟旁边那两位里的一个搭个话",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "那堆苹果，拿一半放进随身的麻袋",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "从我背着的麻袋里拿出两瓶治疗药水就够了",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "口粮给我留一份，其余都装进我身上的麻袋",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "我现在坐下会不会有危险？",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "你觉得值得花钱跟店主结账吗？",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "脸上有东西，该怎么擦掉？",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "把三枚金币放地上，再数数我还剩多少钱",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "先把油灯从麻袋里拿出来搓一搓",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "看完鉴定过的物品列表就去祈祷",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "是该搜脚下的箱子还是查随身的麻袋？",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "那一摞空白卷轴，往地上扔个两三张吧",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "等西北边那个精灵走到我旁边再跟他说话",
+    "label": {
+      "op": "unknown"
+    }
+  }
+]

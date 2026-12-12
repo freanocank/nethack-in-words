@@ -1,0 +1,725 @@
+[
+  {
+    "group": "edit",
+    "prior": {
+      "op": "drop_some",
+      "target": "口粮",
+      "count": 1
+    },
+    "text": "手滑少说了一份，改成两份吧。",
+    "label": {
+      "op": "drop_some",
+      "target": "口粮",
+      "count": 2
+    }
+  },
+  {
+    "group": "edit",
+    "prior": {
+      "op": "drop_some",
+      "target": "口粮",
+      "count": 2
+    },
+    "text": "一个就够了，别的留着。",
+    "label": {
+      "op": "drop_some",
+      "target": "口粮",
+      "count": 1
+    }
+  },
+  {
+    "group": "edit",
+    "prior": {
+      "op": "wait",
+      "count": 1
+    },
+    "text": "还是三回合吧",
+    "label": {
+      "op": "wait",
+      "count": 3
+    }
+  },
+  {
+    "group": "edit",
+    "prior": {
+      "op": "wait",
+      "count": 5
+    },
+    "text": "没必要那么久，一回合就行。",
+    "label": {
+      "op": "wait",
+      "count": 1
+    }
+  },
+  {
+    "group": "edit",
+    "prior": {
+      "op": "search",
+      "count": 2
+    },
+    "text": "次数往上调到四次",
+    "label": {
+      "op": "search",
+      "count": 4
+    }
+  },
+  {
+    "group": "edit",
+    "prior": {
+      "op": "search",
+      "count": 5
+    },
+    "text": "改两次得了。",
+    "label": {
+      "op": "search",
+      "count": 2
+    }
+  },
+  {
+    "group": "edit",
+    "prior": {
+      "op": "move",
+      "direction": "nw",
+      "count": 4
+    },
+    "text": "就一步，再远可不行",
+    "label": {
+      "op": "move",
+      "direction": "nw",
+      "count": 1
+    }
+  },
+  {
+    "group": "edit",
+    "prior": {
+      "op": "move",
+      "direction": "s",
+      "count": 2
+    },
+    "text": "步数我报错了，是五步。",
+    "label": {
+      "op": "move",
+      "direction": "s",
+      "count": 5
+    }
+  },
+  {
+    "group": "edit",
+    "prior": {
+      "op": "move",
+      "direction": "se",
+      "count": 3
+    },
+    "text": "搞反了，应该往左上。",
+    "label": {
+      "op": "move",
+      "direction": "nw",
+      "count": 3
+    }
+  },
+  {
+    "group": "edit",
+    "prior": {
+      "op": "move",
+      "direction": "w",
+      "count": 4
+    },
+    "text": "换个方向，正北。",
+    "label": {
+      "op": "move",
+      "direction": "n",
+      "count": 4
+    }
+  },
+  {
+    "group": "edit",
+    "prior": {
+      "op": "move",
+      "direction": "ne",
+      "count": 1
+    },
+    "text": "我指的是右下角那头",
+    "label": {
+      "op": "move",
+      "direction": "se",
+      "count": 1
+    }
+  },
+  {
+    "group": "edit",
+    "prior": {
+      "op": "open",
+      "direction": "w"
+    },
+    "text": "说的是右边那扇呀。",
+    "label": {
+      "op": "open",
+      "direction": "e"
+    }
+  },
+  {
+    "group": "edit",
+    "prior": {
+      "op": "open",
+      "direction": "s"
+    },
+    "text": "换东北那边的",
+    "label": {
+      "op": "open",
+      "direction": "ne"
+    }
+  },
+  {
+    "group": "edit",
+    "prior": {
+      "op": "close",
+      "direction": "e"
+    },
+    "text": "是下面那扇才对",
+    "label": {
+      "op": "close",
+      "direction": "s"
+    }
+  },
+  {
+    "group": "edit",
+    "prior": {
+      "op": "talk",
+      "direction": "n"
+    },
+    "text": "找错人了，左下方那位。",
+    "label": {
+      "op": "talk",
+      "direction": "sw"
+    }
+  },
+  {
+    "group": "edit",
+    "prior": {
+      "op": "eat",
+      "target": "苹果"
+    },
+    "text": "我想了下，还是口粮吧。",
+    "label": {
+      "op": "eat",
+      "target": "口粮"
+    }
+  },
+  {
+    "group": "edit",
+    "prior": {
+      "op": "eat",
+      "target": "口粮"
+    },
+    "text": "说岔了，是梨。",
+    "label": {
+      "op": "eat",
+      "target": "梨"
+    }
+  },
+  {
+    "group": "edit",
+    "prior": {
+      "op": "drop",
+      "target": "梨"
+    },
+    "text": "换成苹果好了",
+    "label": {
+      "op": "drop",
+      "target": "苹果"
+    }
+  },
+  {
+    "group": "edit",
+    "prior": {
+      "op": "drop_some",
+      "target": "口粮",
+      "count": 2
+    },
+    "text": "东西选错了，要的是梨。",
+    "label": {
+      "op": "drop_some",
+      "target": "梨",
+      "count": 2
+    }
+  },
+  {
+    "group": "edit",
+    "prior": {
+      "op": "drop_some",
+      "target": "苹果",
+      "count": 1
+    },
+    "text": "刚才那样换成口粮",
+    "label": {
+      "op": "drop_some",
+      "target": "口粮",
+      "count": 1
+    }
+  },
+  {
+    "group": "refer",
+    "prior": {
+      "op": "inspect",
+      "target": "梨"
+    },
+    "text": "那就吃它吧。",
+    "label": {
+      "op": "eat",
+      "target": "梨"
+    }
+  },
+  {
+    "group": "refer",
+    "prior": {
+      "op": "inspect",
+      "target": "苹果"
+    },
+    "text": "刚瞧过的那个，啃一个。",
+    "label": {
+      "op": "eat",
+      "target": "苹果"
+    }
+  },
+  {
+    "group": "refer",
+    "prior": {
+      "op": "inspect",
+      "target": "口粮"
+    },
+    "text": "就吃这个，填填肚子",
+    "label": {
+      "op": "eat",
+      "target": "口粮"
+    }
+  },
+  {
+    "group": "refer",
+    "prior": {
+      "op": "inspect",
+      "target": "梨"
+    },
+    "text": "从刚才看的那堆里拿一个吃掉吧",
+    "label": {
+      "op": "eat",
+      "target": "梨"
+    }
+  },
+  {
+    "group": "refer",
+    "prior": {
+      "op": "inspect",
+      "target": "口粮"
+    },
+    "text": "这堆全搁地上。",
+    "label": {
+      "op": "drop",
+      "target": "口粮"
+    }
+  },
+  {
+    "group": "refer",
+    "prior": {
+      "op": "inspect",
+      "target": "苹果"
+    },
+    "text": "把它们通通扔地上吧",
+    "label": {
+      "op": "drop",
+      "target": "苹果"
+    }
+  },
+  {
+    "group": "refer",
+    "prior": {
+      "op": "inspect",
+      "target": "梨"
+    },
+    "text": "刚检查的那种，全丢地上，一颗也不留。",
+    "label": {
+      "op": "drop",
+      "target": "梨"
+    }
+  },
+  {
+    "group": "refer",
+    "prior": {
+      "op": "inspect",
+      "target": "苹果"
+    },
+    "text": "这个我不要了，全扔了",
+    "label": {
+      "op": "drop",
+      "target": "苹果"
+    }
+  },
+  {
+    "group": "refer",
+    "prior": {
+      "op": "inspect",
+      "target": "口粮"
+    },
+    "text": "刚看的那个，扔掉两份就行。",
+    "label": {
+      "op": "drop_some",
+      "target": "口粮",
+      "count": 2
+    }
+  },
+  {
+    "group": "refer",
+    "prior": {
+      "op": "inspect",
+      "target": "梨"
+    },
+    "text": "它嘛，丢一个到地上。",
+    "label": {
+      "op": "drop_some",
+      "target": "梨",
+      "count": 1
+    }
+  },
+  {
+    "group": "refer",
+    "prior": {
+      "op": "inspect",
+      "target": "苹果"
+    },
+    "text": "从这堆里扔仨",
+    "label": {
+      "op": "drop_some",
+      "target": "苹果",
+      "count": 3
+    }
+  },
+  {
+    "group": "refer",
+    "prior": {
+      "op": "inspect",
+      "target": "梨"
+    },
+    "text": "把刚才那种丢两个吧",
+    "label": {
+      "op": "drop_some",
+      "target": "梨",
+      "count": 2
+    }
+  },
+  {
+    "group": "refer",
+    "prior": {
+      "op": "inspect",
+      "target": "苹果"
+    },
+    "text": "把它们都装进我带的麻袋里。",
+    "label": {
+      "op": "stash",
+      "target": "苹果"
+    }
+  },
+  {
+    "group": "refer",
+    "prior": {
+      "op": "inspect",
+      "target": "口粮"
+    },
+    "text": "刚翻出来的这些，全塞麻袋里去",
+    "label": {
+      "op": "stash",
+      "target": "口粮"
+    }
+  },
+  {
+    "group": "refer",
+    "prior": {
+      "op": "inspect",
+      "target": "梨"
+    },
+    "text": "这堆整个收进麻袋吧。",
+    "label": {
+      "op": "stash",
+      "target": "梨"
+    }
+  },
+  {
+    "group": "refer",
+    "prior": {
+      "op": "inspect",
+      "target": "口粮"
+    },
+    "text": "麻袋里还有空，把它们全放进去。",
+    "label": {
+      "op": "stash",
+      "target": "口粮"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "move",
+      "direction": "n",
+      "count": 3
+    },
+    "text": "东边或者西边，改哪边我还没想好。",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "wait",
+      "count": 4
+    },
+    "text": "可别给我改成两回合啊。",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "open",
+      "direction": "ne"
+    },
+    "text": "要是左边那扇没上锁，就换左边的。",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "search",
+      "count": 2
+    },
+    "text": "次数改成……哎，等我算算。",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "close",
+      "direction": "s"
+    },
+    "text": "他刚说的原话是“换成上面那扇”。",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "eat",
+      "target": "苹果"
+    },
+    "text": "你觉得换口粮吃更值吗？",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "move",
+      "direction": "sw",
+      "count": 2
+    },
+    "text": "方向改成正西，步数也改到四步。",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "drop_some",
+      "target": "梨",
+      "count": 2
+    },
+    "text": "数目改成一份，东西也换成口粮。",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "drop_some",
+      "target": "口粮",
+      "count": 1
+    },
+    "text": "刚才说少了，改成五份。",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "talk",
+      "direction": "e"
+    },
+    "text": "换成旁边那个。",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "drop",
+      "target": "苹果"
+    },
+    "text": "换梨还是换口粮来着？",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "move",
+      "direction": "e",
+      "count": 1
+    },
+    "text": "如果前面安全的话才改三步。",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "口粮"
+    },
+    "text": "刚才看那种是吃了好还是丢了好？",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "苹果"
+    },
+    "text": "可别把它吃了。",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "梨"
+    },
+    "text": "要是它没烂就吃一个吧。",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "苹果"
+    },
+    "text": "这堆里边，帮我扔掉其中的……",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "口粮"
+    },
+    "text": "记录上写着“把它全收进麻袋”，这句我看到了。",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "梨"
+    },
+    "text": "现在吃它会不会太浪费了？",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "苹果"
+    },
+    "text": "它们扔两个，另两个塞麻袋里。",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "口粮"
+    },
+    "text": "把它丢六份到地上。",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "梨"
+    },
+    "text": "从刚看过的那堆里扔五个。",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "苹果"
+    },
+    "text": "这个扔掉几个，留点给我。",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "梨"
+    },
+    "text": "麻袋里要是还装得下，就把这些全收进去。",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "口粮"
+    },
+    "text": "刚才那种，别扔两份啊。",
+    "label": {
+      "op": "unknown"
+    }
+  }
+]

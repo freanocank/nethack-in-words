@@ -10,6 +10,7 @@ from time import monotonic
 
 import actions
 import contextual
+import dialogue
 import intents
 import inventory
 import menu_page
@@ -114,7 +115,7 @@ class Adviser:
     # Keep all MLX calls on one thread. The game and its item letters never enter the prompt.
     def __init__(self, model, *, checkpoint=None):
         self.model = predictors.NAMES[model]
-        self.extended = model == "mini5"
+        self.extended = model in ("mini5", "mini6")
         self.context = model in ("context-mini", "context-qwen", "hybrid")
         self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="nl")
         self.loader = self.pool.submit(predictors.build, model, checkpoint=checkpoint)
@@ -161,12 +162,15 @@ def short_status(frame):
 
 class Adventure:
     review_context = False
+    dialogue_mode = False
+    focus = None
 
     def __init__(
         self, home=PROFILE, ai=True, player=None, model="qwen", fast_tty=False, role="valkyrie",
-        review_context=False,
+        review_context=False, dialogue_mode=False,
     ):
         self.review_context = review_context
+        self.dialogue_mode = dialogue_mode
         self.tty = Tty(home, player, persistent=fast_tty, role=role)
         self.logs = self.tty.home / "记录"
         self.logs.mkdir(exist_ok=True, mode=0o700)
@@ -185,6 +189,7 @@ class Adventure:
         self.start()
 
     def start(self):
+        self.focus = None
         self.clock = Clock()
         self.pickup_page = None
         self.last_look = None
@@ -315,6 +320,8 @@ class Adventure:
             "hint": self.hint(),
             "choices": panel.get("choices", []),
             "pending": panel.get("type"),
+            "dialogue": self.dialogue_mode,
+            "followup": dialogue.panel(self) if self.dialogue_mode else None,
             "select_page": frame.mode == "menu" and menu_page.supported(self),
             "saved": frame.dead and self.tty.has_save(),
             "model": self.adviser.model if self.adviser else "离线规则",
@@ -332,7 +339,38 @@ class Adventure:
                 return event
         raise ValueError("找不到可标注的独立中文指令。")
 
+    def understand(self, text, clock):
+        """Only the live game can bind a reference. Practice uses recognize directly."""
+        if self.dialogue_mode and dialogue.is_reference(text):
+            focus = self.focus
+            if focus and focus["at"] == self.frame.fingerprint:
+                def suggest(sentence):
+                    return clock.measure("model_ms", self.adviser.suggest, sentence)
+
+                try:
+                    proposal = dialogue.reference(text, focus, self.items, suggest if self.adviser else None)
+                except Exception as error:
+                    return dict(op="unsafe", followup=True, error=type(error).__name__), "模型"
+                if proposal:
+                    return dict(proposal, followup=True), "模型" if proposal.get("via_model") else "指代"
+            return dict(op="unsafe", followup=True), "指代"
+        return self.recognize(text, clock)
+
     def recognize(self, text, clock):
+        result, source = self._single(text, clock)
+        if (self.dialogue_mode and getattr(self.adviser, "extended", False) is True
+                and result["op"] in ("unsafe", "info", "unknown") and "error" not in result):
+            from rephrase import recover
+
+            try:
+                proposal = recover(text, lambda t: clock.measure("model_ms", self.adviser.suggest, t))
+            except Exception as error:
+                return {"op": "unknown", "error": type(error).__name__}, "模型"
+            if proposal:
+                return dict(proposal, clause=text, model_review=True, recovered=True), "模型"
+        return result, source
+
+    def _single(self, text, clock):
         def parse(sentence):
             return {"op": "around"} if surroundings.match(sentence) else intents.parse(sentence)
 
@@ -392,7 +430,7 @@ class Adventure:
         if self.pending or self.frame.mode != "play" or not actions.is_utterance(text):
             raise ValueError("请在地图上输入一条独立的中文指令。")
         clock = Clock()
-        intent, source = self.recognize(text, clock)
+        intent, source = self.understand(text, clock)
         preview_id = secrets.token_hex(16)
         timing = clock.snapshot()
         self.preview_cache = dict(
@@ -441,6 +479,7 @@ class Adventure:
         self.native = ""
         self.source = "中文"
         self.intent = {}
+        self._next_focus = None
         current = self.clock.measure("game_ms", self.tty.read)
         if current.fingerprint != before.fingerprint:
             self.frame = current
@@ -490,6 +529,9 @@ class Adventure:
                 reply = self.interpret(text.strip(), cache)
         else:
             reply = "无效输入。"
+        self.focus = self._next_focus
+        if self.intent.get("followup"):
+            context = None
         self.record(
             text,
             before,
@@ -506,7 +548,7 @@ class Adventure:
         if cache:
             intent, self.source = cache["intent"].copy(), cache["source"]
         elif self.frame.mode == "play" and not self.pending:
-            intent, self.source = self.recognize(text, self.clock)
+            intent, self.source = self.understand(text, self.clock)
         else:
             # A direction, item letter or confirmation is a response to the game.
             intent = intents.parse(text)
@@ -519,6 +561,17 @@ class Adventure:
             self.pending = None
             if self.frame.fingerprint != question["at"]:
                 return "画面有变化，请重新选择。"
+            if (self.dialogue_mode and self.frame.mode == "play"
+                    and question["type"] in ("clause", "confirm", "choose")
+                    and op not in ("no", "cancel", "yes")):
+                updated = dialogue.correction(text, question["intent"], self.items, question["choices"])
+                if updated:
+                    self.intent = dict(updated, followup=True)
+                    self.source = "改口"
+                    self.ask("confirm", self.intent)
+                    return f"改为「{dialogue.describe(updated)}」。请重新确认或取消，尚未执行。"
+                if dialogue.CORRECTION.search(text) or question["intent"].get("followup"):
+                    return "没有确认新的动作，原提议已取消。请重新说完整指令。"
             if question["type"] == "clause":
                 if op in ("no", "cancel"):
                     return "已取消，没有执行。"
@@ -570,6 +623,11 @@ class Adventure:
             self.native_menu = False
         if self.frame.mode != "play":
             return self.answer(text, op, intent)
+        if intent.get("followup"):
+            if not intent.get("bound"):
+                return "没有执行。请先查看一件物品的详情，再明确说要对它做什么。"
+            self.ask("confirm", intent)
+            return f"你指的是「{dialogue.describe(intent)}」吗？请确认或取消，尚未执行。"
         if intent.get("clause"):
             self.ask("clause", intent)
             parts = [NAMES[op], DIR_CN.get(intent.get("direction")), intent.get("target")]
@@ -658,6 +716,8 @@ class Adventure:
             if not self.items:
                 return "没有读到背包物品。"
             if op == "inspect":
+                if self.dialogue_mode and (item := dialogue.resolve_item(self.items, op, target)):
+                    self._next_focus = dict(target=target, item=item.copy(), at=self.frame.fingerprint)
                 return queries.describe(self.items, target)
             if op == "gear":
                 worn = [item_label(i) + "（" + i["slot"] + "）" for i in self.items if i["equipped"]]
@@ -695,6 +755,8 @@ class Adventure:
             if not self.refresh():
                 return self.hint()
             options = inventory.candidates(self.items, op, target)
+            if intent.get("bound") and options != [intent.get("expected")]:
+                return "物品信息已变化，请重新选择。"
             if not options:
                 return f"背包里没有可{NAMES[op]}的「{target or '物品'}」。没有执行。"
             if len(options) > 1 or (not target and op in CONFIRM):

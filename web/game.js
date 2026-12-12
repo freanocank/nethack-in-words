@@ -46,6 +46,7 @@ let data = null,
   raw = false,
   previewEnabled = false,
   typedInput = false,
+  composing = false,
   full = false,
   historyList = [],
   index = 0,
@@ -95,6 +96,14 @@ function showDialog(title) {
 function instruction() {
   const box = showDialog("用中文行动");
   box.append(el("p", "点击例句放入输入框。按回车发送，↑ ↓ 翻阅本次输入。地图上 @ 是你，薄荷色标记是宠物。"));
+  if (data?.dialogue) {
+    box.append(
+      el("h3", "接着上一句说"),
+      el("p", "每次发一句。输入框上方会显示「它」指什么，或哪一步还在等你确认。点「填入」旁的例句可以先改再发。"),
+      el("small", "查看口粮的详情 → 把它放进麻袋 → 取消"),
+      el("small", "放下一份口粮 → 改成两份 → 确定"),
+    );
+  }
   const groups = [
     ["观察", ["包里有啥？", "看看装备", "看看脚下", "观察周围", "查看状态", "搜索三次", "已鉴定物品"]],
     ["走动", ["往右走两步", "左上", "等一回合", "开右边的门", "关门", "上楼", "下楼"]],
@@ -301,6 +310,35 @@ $("zoom").onclick = () => {
   $("zoom").querySelector("span").textContent = full ? "跟随" : "全图";
   draw();
 };
+function renderFollowup() {
+  const box = $("followup"), current = data.followup;
+  box.replaceChildren();
+  box.hidden = raw || data.frame.mode === "ended" || !current?.summary;
+  if (box.hidden) return;
+  const summary = el("span", current.summary);
+  summary.title = current.summary;
+  box.append(summary);
+  const examples = (current.examples || []).slice(0, 2);
+  if (!examples.length) return;
+  const options = el("div", "填入");
+  box.append(options);
+  for (const text of examples) {
+    const b = button(options, text, () => {
+      if (waiting || raw || composing || data.followup !== current) return;
+      if (say.value && (typedInput || !examples.includes(say.value))) {
+        notify("输入框里已有草稿。清空后再填入。");
+        say.focus();
+        return;
+      }
+      say.value = text;
+      typedInput = false;
+      index = historyList.length;
+      updateSendButton();
+      say.focus();
+    });
+    b.title = "填入「" + text + "」，按回车发送";
+  }
+}
 function renderChoices(f) {
   const box = $("replies");
   box.replaceChildren();
@@ -691,11 +729,14 @@ function render() {
   say.placeholder = raw
     ? "按键直达原版游戏"
     : data.pending
-      ? "选择上方选项，或输入「取消」"
+      ? data.followup
+        ? "输入你的回复，或点上方选项"
+        : "选择上方选项，或输入「取消」"
       : f.mode === "play"
         ? "想做什么？试试「往右走两步」"
         : data.hint;
   renderChoices(f);
+  renderFollowup();
   lockControls();
   draw();
 }
@@ -719,7 +760,7 @@ function updateSendButton() {
 }
 function lockControls() {
   const dead = data?.frame.mode === "ended";
-  for (const b of document.querySelectorAll("[data-say],#send,#pad button,#replies button"))
+  for (const b of document.querySelectorAll("[data-say],#send,#pad button,#replies button,#followup button"))
     b.disabled = waiting || raw || dead;
   $("resume").disabled = waiting;
   $("rawButton").disabled = waiting || dead;
@@ -881,19 +922,21 @@ function toggleRaw() {
 $("rawButton").onclick = toggleRaw;
 $("resume").onclick = () => send("继续游戏", "resume");
 for (const b of document.querySelectorAll("[data-say]")) b.onclick = () => send(b.dataset.say);
+say.addEventListener("compositionstart", () => (composing = true));
+say.addEventListener("compositionend", () => (composing = false));
 say.oninput = () => {
   typedInput = true;
   if (previewEnabled) updateSendButton();
 };
 $("commands").onsubmit = (e) => {
   e.preventDefault();
-  if (raw || waiting) return;
+  if (raw || waiting || composing) return;
   const text = say.value.trim();
   if (text && shouldPreview()) void preview(text);
   else void send(text, "say", { typed: typedCommand() });
 };
 say.onkeydown = (e) => {
-  if (waiting || e.isComposing || e.keyCode === 229) return;
+  if (waiting || composing || e.isComposing || e.keyCode === 229) return;
   if (e.key === "ArrowUp" || e.key === "ArrowDown") {
     e.preventDefault();
     if (index === historyList.length) draft = { text: say.value, typed: typedInput };

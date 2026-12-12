@@ -111,7 +111,7 @@ def parse(text, broad=True):
         # Limit experimental semantic recovery to an explicit location request.
         if visible and (where or point) and not _STOP.search(line) and broad:
             return dict(rejected(), recover_location=True, unsupported=True)
-        if where and (point or visible or re.search("离我|角色|最近的", line)):
+        if where and (point or visible or re.search("离我|离角色|最近的", line)):
             return dict(rejected(), unsupported=True)
         return None
     # A question about lootable objects is separate from an order to pick them up.

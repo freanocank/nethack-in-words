@@ -1,0 +1,602 @@
+[
+  {
+    "state": "pending",
+    "text": "这个跟上一个都吃",
+    "index": 0
+  },
+  {
+    "state": "empty",
+    "text": "我改吃下一个",
+    "index": 0
+  },
+  {
+    "state": "list",
+    "text": "把第三项扔地上",
+    "index": 0
+  },
+  {
+    "state": "list",
+    "text": "就吃最底下那个",
+    "index": 4
+  },
+  {
+    "state": "list",
+    "text": "先吃排在最上头的那个吧",
+    "index": 1
+  },
+  {
+    "state": "empty",
+    "text": "还是吃上次那个",
+    "index": 0
+  },
+  {
+    "state": "list",
+    "text": "苹果和橙子各吃一个",
+    "index": 0
+  },
+  {
+    "state": "pending",
+    "text": "换成第一项吃吧",
+    "index": 1
+  },
+  {
+    "state": "list",
+    "text": "我刚才吃的是三号吗",
+    "index": 0
+  },
+  {
+    "state": "pending",
+    "text": "换最后一项，两块一起吃了",
+    "index": 0
+  },
+  {
+    "state": "list",
+    "text": "吃列表里的三号",
+    "index": 3
+  },
+  {
+    "state": "empty",
+    "text": "先啃个苹果吧",
+    "index": 2
+  },
+  {
+    "state": "pending",
+    "text": "改吃上一项",
+    "index": 1
+  },
+  {
+    "state": "pending",
+    "text": "换成旁边那个吃",
+    "index": 0
+  },
+  {
+    "state": "list",
+    "text": "橙子前面紧挨着的那个，给我吃一个",
+    "index": 2
+  },
+  {
+    "state": "empty",
+    "text": "吃个苹果垫垫",
+    "index": 2
+  },
+  {
+    "state": "list",
+    "text": "中间那两样随便挑个吃吧",
+    "index": 0
+  },
+  {
+    "state": "pending",
+    "text": "不吃这个，也别吃下一个",
+    "index": 0
+  },
+  {
+    "state": "list",
+    "text": "让旁边那只猫吃第四个",
+    "index": 0
+  },
+  {
+    "state": "pending",
+    "text": "不吃这个了，吃一号",
+    "index": 1
+  },
+  {
+    "state": "pending",
+    "text": "算了算了，先不吃",
+    "index": 0
+  },
+  {
+    "state": "pending",
+    "text": "苹果留着，改吃第三样吧",
+    "index": 3
+  },
+  {
+    "state": "list",
+    "text": "吃倒数第三项",
+    "index": 2
+  },
+  {
+    "state": "list",
+    "text": "吃最前面那项就行了",
+    "index": 1
+  },
+  {
+    "state": "list",
+    "text": "先说说吃最后一种会怎么样",
+    "index": 0
+  },
+  {
+    "state": "list",
+    "text": "就吃那个水果",
+    "index": 0
+  },
+  {
+    "state": "pending",
+    "text": "换一个吃吧",
+    "index": 0
+  },
+  {
+    "state": "list",
+    "text": "从上往下数第二样，吃一个",
+    "index": 2
+  },
+  {
+    "state": "list",
+    "text": "就吃清单开头那个，别的留着",
+    "index": 1
+  },
+  {
+    "state": "pending",
+    "text": "改主意了，吃最后那个吧",
+    "index": 4
+  },
+  {
+    "state": "list",
+    "text": "拆块幸运饼干吃",
+    "index": 4
+  },
+  {
+    "state": "pending",
+    "text": "先等等，我还没想好吃哪个",
+    "index": 0
+  },
+  {
+    "state": "list",
+    "text": "我想吃个包里的橙子，帮我吃了吧",
+    "index": 3
+  },
+  {
+    "state": "pending",
+    "text": "改成吃三个橙子",
+    "index": 0
+  },
+  {
+    "state": "list",
+    "text": "第二样吃完能撑几回合？",
+    "index": 0
+  },
+  {
+    "state": "pending",
+    "text": "那吃上一个还是下一个好？",
+    "index": 0
+  },
+  {
+    "state": "list",
+    "text": "我吃第一样",
+    "index": 1
+  },
+  {
+    "state": "list",
+    "text": "那就吃第二个呗",
+    "index": 2
+  },
+  {
+    "state": "empty",
+    "text": "从你列的那几个里挑第四个吃",
+    "index": 0
+  },
+  {
+    "state": "list",
+    "text": "你觉得吃第几个比较值",
+    "index": 0
+  },
+  {
+    "state": "pending",
+    "text": "我一会儿再吃上一项",
+    "index": 0
+  },
+  {
+    "state": "pending",
+    "text": "别吃苹果，吃它下面紧接着的那个",
+    "index": 3
+  },
+  {
+    "state": "pending",
+    "text": "往前跳两项，改吃那个",
+    "index": 0
+  },
+  {
+    "state": "pending",
+    "text": "换成最下面那种吃",
+    "index": 4
+  },
+  {
+    "state": "pending",
+    "text": "能再把刚才那张清单发一遍吗",
+    "index": 0
+  },
+  {
+    "state": "empty",
+    "text": "把包里的幸运饼干吃一块",
+    "index": 4
+  },
+  {
+    "state": "pending",
+    "text": "刚才怎么选到苹果了？",
+    "index": 0
+  },
+  {
+    "state": "empty",
+    "text": "给我来个第三种吃吃",
+    "index": 0
+  },
+  {
+    "state": "list",
+    "text": "选末尾那种吃",
+    "index": 4
+  },
+  {
+    "state": "list",
+    "text": "吃第五项",
+    "index": 0
+  },
+  {
+    "state": "empty",
+    "text": "从背包里拿份口粮吃",
+    "index": 1
+  },
+  {
+    "state": "list",
+    "text": "把第三项吃一个",
+    "index": 3
+  },
+  {
+    "state": "pending",
+    "text": "把这个喂给我的宠物",
+    "index": 0
+  },
+  {
+    "state": "list",
+    "text": "吃饼干……等等，还是吃口粮好了",
+    "index": 1
+  },
+  {
+    "state": "list",
+    "text": "饼干上面那一行，吃一个",
+    "index": 3
+  },
+  {
+    "state": "list",
+    "text": "你刚才说的是“吃第二个”吗？",
+    "index": 0
+  },
+  {
+    "state": "list",
+    "text": "第三样连吃三个",
+    "index": 0
+  },
+  {
+    "state": "list",
+    "text": "我选 2，吃掉",
+    "index": 2
+  },
+  {
+    "state": "empty",
+    "text": "换成前一个吃好了",
+    "index": 0
+  },
+  {
+    "state": "list",
+    "text": "给我吃一块排第四的",
+    "index": 4
+  },
+  {
+    "state": "pending",
+    "text": "这次吃四号，苹果下次再说",
+    "index": 4
+  },
+  {
+    "state": "list",
+    "text": "等下层再吃第二种",
+    "index": 0
+  },
+  {
+    "state": "list",
+    "text": "拿编号二的吃",
+    "index": 2
+  },
+  {
+    "state": "list",
+    "text": "挑后面那种水果吃吧",
+    "index": 3
+  },
+  {
+    "state": "list",
+    "text": "第一项剩的全吃掉吧",
+    "index": 0
+  },
+  {
+    "state": "pending",
+    "text": "现在先走一步，回来再吃这个",
+    "index": 0
+  },
+  {
+    "state": "pending",
+    "text": "我刚才说错啦，吃第四个",
+    "index": 4
+  },
+  {
+    "state": "list",
+    "text": "吃倒数第二样好了",
+    "index": 3
+  },
+  {
+    "state": "list",
+    "text": "吃4号吧",
+    "index": 4
+  },
+  {
+    "state": "pending",
+    "text": "不对不对，我要吃的是倒数第二个",
+    "index": 3
+  },
+  {
+    "state": "pending",
+    "text": "苹果先别动，我吃它前面那个",
+    "index": 1
+  },
+  {
+    "state": "list",
+    "text": "饿了的话再吃第一个吧",
+    "index": 0
+  },
+  {
+    "state": "list",
+    "text": "吃 1。",
+    "index": 1
+  },
+  {
+    "state": "list",
+    "text": "吃半块第四种",
+    "index": 0
+  },
+  {
+    "state": "list",
+    "text": "别吃第二项了",
+    "index": 0
+  },
+  {
+    "state": "list",
+    "text": "吃第三个，啊我看串行了，吃第二个",
+    "index": 2
+  },
+  {
+    "state": "list",
+    "text": "吃有五个的那种",
+    "index": 0
+  },
+  {
+    "state": "pending",
+    "text": "算了，吃一份口粮得了",
+    "index": 1
+  },
+  {
+    "state": "list",
+    "text": "先挑前一种水果吃一个吧",
+    "index": 2
+  },
+  {
+    "state": "empty",
+    "text": "就吃它吧",
+    "index": 0
+  },
+  {
+    "state": "pending",
+    "text": "差点就选了最后一个吃",
+    "index": 0
+  },
+  {
+    "state": "empty",
+    "text": "吃排在最上面的那个就好",
+    "index": 0
+  },
+  {
+    "state": "list",
+    "text": "给我来份包里的口粮垫垫肚子",
+    "index": 1
+  },
+  {
+    "state": "pending",
+    "text": "取消这次，别动背包",
+    "index": 0
+  },
+  {
+    "state": "list",
+    "text": "先给我看看第一项的说明",
+    "index": 0
+  },
+  {
+    "state": "list",
+    "text": "我吃倒数第一个",
+    "index": 4
+  },
+  {
+    "state": "list",
+    "text": "吃一份口粮再吃块饼干",
+    "index": 0
+  },
+  {
+    "state": "pending",
+    "text": "从这个往下数两格，吃那一项",
+    "index": 4
+  },
+  {
+    "state": "pending",
+    "text": "我要是不吃这个会怎样",
+    "index": 0
+  },
+  {
+    "state": "pending",
+    "text": "换下一个吃",
+    "index": 3
+  },
+  {
+    "state": "list",
+    "text": "给我吃倒数第六个",
+    "index": 0
+  },
+  {
+    "state": "list",
+    "text": "第四种留到最后吃",
+    "index": 0
+  },
+  {
+    "state": "list",
+    "text": "吃第一个或者最后一个都行",
+    "index": 0
+  },
+  {
+    "state": "pending",
+    "text": "要吃这个的是我朋友",
+    "index": 0
+  },
+  {
+    "state": "list",
+    "text": "我记得上次就是吃第一项才活下来的",
+    "index": 0
+  },
+  {
+    "state": "pending",
+    "text": "不，就吃块幸运饼干",
+    "index": 4
+  },
+  {
+    "state": "pending",
+    "text": "往上挪一格，吃那个",
+    "index": 1
+  },
+  {
+    "state": "empty",
+    "text": "吃一个橙子就行",
+    "index": 3
+  },
+  {
+    "state": "list",
+    "text": "先吃个橙子解解渴",
+    "index": 3
+  },
+  {
+    "state": "list",
+    "text": "吃苹果，哦不，改吃橙子",
+    "index": 3
+  },
+  {
+    "state": "list",
+    "text": "最后一项，吃一块尝尝",
+    "index": 4
+  },
+  {
+    "state": "list",
+    "text": "吃第二个，来俩",
+    "index": 0
+  },
+  {
+    "state": "list",
+    "text": "吃个苹果吧，省着点口粮",
+    "index": 2
+  },
+  {
+    "state": "list",
+    "text": "吃第3个就好啦",
+    "index": 3
+  },
+  {
+    "state": "list",
+    "text": "苹果上面那种，吃一份",
+    "index": 1
+  },
+  {
+    "state": "empty",
+    "text": "那我吃最后一项",
+    "index": 0
+  },
+  {
+    "state": "empty",
+    "text": "吃清单里倒数第二个",
+    "index": 0
+  },
+  {
+    "state": "pending",
+    "text": "那我还是吃个橙子好了",
+    "index": 3
+  },
+  {
+    "state": "pending",
+    "text": "吃它下面两样",
+    "index": 0
+  },
+  {
+    "state": "list",
+    "text": "吃橙子下面那样",
+    "index": 4
+  },
+  {
+    "state": "empty",
+    "text": "吃2号",
+    "index": 0
+  },
+  {
+    "state": "pending",
+    "text": "刚刚不是已经吃过下一个了吗",
+    "index": 0
+  },
+  {
+    "state": "empty",
+    "text": "照刚才那样再吃一份",
+    "index": 0
+  },
+  {
+    "state": "list",
+    "text": "吃个苹果算了，哎还是吃块饼干吧",
+    "index": 4
+  },
+  {
+    "state": "pending",
+    "text": "吃另一个就好了",
+    "index": 0
+  },
+  {
+    "state": "pending",
+    "text": "往后顺一位，吃那种",
+    "index": 3
+  },
+  {
+    "state": "empty",
+    "text": "吃第一个吧",
+    "index": 0
+  },
+  {
+    "state": "empty",
+    "text": "包里有橙子吧，吃一个",
+    "index": 3
+  },
+  {
+    "state": "list",
+    "text": "一号，拿一份吃了",
+    "index": 1
+  },
+  {
+    "state": "list",
+    "text": "我朋友说他想吃第三样",
+    "index": 0
+  }
+]

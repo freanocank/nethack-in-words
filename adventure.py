@@ -18,6 +18,7 @@ import ground_words
 import intents
 import inventory
 import locate
+import meal_choice
 import meals
 import menu_page
 import portions as transfers
@@ -239,6 +240,8 @@ class Adventure:
     ground_snapshot = None
     ground_edit_filter = None
     meal_review = False
+    meal_list = False
+    meal_snapshot = None
     meal_filter = None
     check_meal_spans = False
     meal_words = False
@@ -300,8 +303,10 @@ class Adventure:
         fast_meals=False,
         ground_roles=False,
         ground_slot_filter=None,
+        meal_list=False,
     ):
-        self.meal_review = meal_review
+        self.meal_review = meal_review or meal_list
+        self.meal_list = meal_list
         self.meal_filter = meal_filter
         self.meal_words = meal_words
         self.fast_meals = fast_meals
@@ -350,6 +355,7 @@ class Adventure:
 
     def start(self):
         self.meal_blocked = None
+        self.meal_snapshot = None
         self.meal_receipt = None
         self.walk_plan = None
         self.map_focus = None
@@ -402,6 +408,7 @@ class Adventure:
 
     def press(self, key, *, cursor=False):
         self.meal_blocked = None
+        self.meal_snapshot = None
         self.meal_receipt = None
         self.walk_plan = None
         self.map_focus = None
@@ -557,6 +564,8 @@ class Adventure:
             "meal_question": self.meal_review and meals.meal_question(self),
             "meal_pending": meal_pending,
             "meal_summary": meal_summary,
+            "meal_rows": meal_choice.display(self) if self.meal_list else [],
+            "meal_index": panel["intent"].get("meal_index", 0) if meal_summary else 0,
             "ground_roles": self.ground_roles,
             "reuse_floor": self.reuse_floor,
             "ground_followups": self.ground_followups,
@@ -744,7 +753,11 @@ class Adventure:
 
     def understand(self, text, clock):
         """Only the live game can bind a reference. Practice uses recognize directly."""
-        if self.dialogue_mode and self.meal_review and (plan := self._meal(text, clock)):
+        if self.meal_list and (result := clock.measure("parse_ms", meal_choice.resolve, self, text)):
+            return result, "指代"
+        if (self.dialogue_mode or self.meal_list) and self.meal_review and (plan := self._meal(text, clock)):
+            if self.meal_list and self.meal_snapshot:
+                return meal_choice.named(self, plan[0]), plan[1]
             return plan
         if self.ground_followups and (proposal := clock.measure(
             "parse_ms", ground_dialogue.selection, text, self.ground_snapshot, self.frame
@@ -945,6 +958,7 @@ class Adventure:
 
     def act(self, text, kind="say", *, typed=False, preview_id=None, review_only=False):
         before = self.frame
+        listing = self.meal_snapshot
         cache = None
         if review_only and not preview_id:
             raise ValueError("仅标注需要先预览。")
@@ -978,7 +992,7 @@ class Adventure:
         self.intent = {}
         self._next_focus = None
         current = self.clock.measure("game_ms", self.tty.read)
-        if current.fingerprint != before.fingerprint or ((self.routes or self.ground_followups) and current.pets != before.pets):
+        if current.fingerprint != before.fingerprint or ((self.routes or self.ground_followups or self.meal_list) and current.pets != before.pets):
             self.frame = current
             self.pending = None
             reply = "游戏画面已改变，请重新确认。"
@@ -1028,6 +1042,10 @@ class Adventure:
                 reply = self.interpret(text.strip(), cache)
         else:
             reply = "无效输入。"
+        if self.meal_list and listing is self.meal_snapshot and not (
+            self.pending and self.pending.get("intent", {}).get("meal_index")
+        ):
+            self.meal_snapshot = None
         if self.ground_followups and not self.ground_info:
             self.ground_snapshot = None
         if self.intent.get("floor_reference"):
@@ -1083,6 +1101,14 @@ class Adventure:
                     return "未开启路线单步。"
                 return stepping.confirm(self, question, text)
             prior = question["intent"]
+            if self.meal_list and prior.get("meal_index") and text not in ("确定", "确认"):
+                if op in ("cancel", "no"):
+                    return "已取消，没有进食。"
+                changed = self.clock.measure("parse_ms", meal_choice.resolve, self, text, prior)
+                self.intent, self.source = changed, "改口"
+                if changed.get("list_error"):
+                    return changed["list_error"]
+                return self.execute(changed)
             if self.reserves and question["type"] == "keep_destination":
                 return reserve.destination(self, text, prior)
             if (
@@ -1404,8 +1430,14 @@ class Adventure:
             if op == "drop_some" and (not target or "count" not in intent):
                 return "请指明物品和数量。"
             previous = self.frame
-            if not self.refresh():
+            listed = op == "eat" and "meal_index" in intent
+            listing = self.meal_snapshot if listed and self.meal_list else None
+            if listed and (not listing or not listing.valid(self) or not listing.matches(intent)):
+                return meal_choice.EXPIRED
+            if (not listed or approved) and not self.refresh():
                 return self.hint()
+            if listed and not listing.valid(self):
+                return meal_choice.EXPIRED
             if self.meal_review and op == "eat" and not meals.same_turn(previous, self.frame):
                 return "核对背包时画面发生变化。没有进食。"
             options = inventory.candidates(self.items, op, target)
@@ -1424,7 +1456,7 @@ class Adventure:
                 return "物品信息已变化，请重新选择。"
             if op == "drop_some" and count > item["count"]:
                 return f"只有 {item['name']} × {item['count']}，不足 {count}。没有放下物品。"
-            intent["expected"] = item
+            intent["expected"] = item.copy()
         desc = NAMES[op] + (" " + item_label(item) if item else "")
         if op == "eat" and self.meal_review:
             if intent.get("meal_stock", item["count"]) != item["count"]:

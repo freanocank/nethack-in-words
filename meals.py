@@ -203,6 +203,7 @@ def ready(f):
 
 
 def food_list(game):
+    before = game.frame
     if not game.refresh():
         return game.hint()
     items = inventory.candidates(game.items, "eat", "")
@@ -210,8 +211,18 @@ def food_list(game):
     prefix = ("当前状态为" + status + "。") if status else "原版没有显示饥饿。"
     if not items:
         return prefix + "背包里没有认出的食物。"
+    if game.meal_list:
+        import meal_choice
+
+        if meal_choice.remember(game, before, items):
+            shown = "、".join(
+                f"{n}. {i['letter']} · {i['name']} × {i['count']}"
+                for n, i in enumerate(items, 1)
+            )
+            return prefix + "背包食物有 " + shown + "。清单不保证食物安全。"
     if (
-        len(items) == 1
+        not game.meal_list
+        and len(items) == 1
         and game.dialogue_mode
         and supported(items[0])
         and ready(game.frame)

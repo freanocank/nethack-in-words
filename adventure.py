@@ -415,16 +415,21 @@ class Adventure:
                 if proposal:
                     return dict(proposal, followup=True), "模型" if proposal.get("via_model") else "指代"
                 if self.supports_replies():
+                    if self.portions and "麻袋" in text and not transfers.direct_destination(text):
+                        return dict(op="unsafe", followup=True), "指代"
                     extra = self._recover_reply(text, dict(op="inspect"), clock, focus)
                     if extra:
                         return extra, "模型" if extra.get("learned") or "error" in extra else "指代"
             return dict(op="unsafe", followup=True), "指代"
-        return self.recognize(text, clock)
+        return self._recognize(text, clock)
 
     def recognize(self, text, clock):
         if self.portions and "麻袋" in text:
             if portion := clock.measure("parse_ms", transfers.parse, text):
                 return portion, "中文"
+        return self._recognize(text, clock)
+
+    def _recognize(self, text, clock):
         if not self.dialogue_mode:
             return self._single(text, clock)
         import rephrase

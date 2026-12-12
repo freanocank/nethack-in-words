@@ -1,0 +1,2284 @@
+{
+  "first_pass": {
+    "blind": {
+      "revision": "01238b992fb3f00c4c78f00f48042ffac74f2cf5",
+      "sha256": "3f934f4c87b2c51c46f9966d3496179bf1cca11263505acf97c616675b6263d0",
+      "modes": {
+        "round8": {
+          "commands": [
+            0,
+            72
+          ],
+          "stop": [
+            48,
+            48
+          ],
+          "wrong": 0,
+          "hits": {
+            "put": 0,
+            "take": 0,
+            "drop": 0,
+            "edit": 0,
+            "stop": 48
+          },
+          "wrong_indices": [],
+          "stale": 0,
+          "attempts": 0,
+          "model_calls": 0,
+          "ms": {
+            "n": 600,
+            "median": 0.033,
+            "p95": 0.123
+          },
+          "with_model_ms": null,
+          "rows_sha256": "6443d04c811e8e334e9d8157e2ad9f0627096ec2ac5ebaacaa3bab8b14c93b75"
+        },
+        "simple": {
+          "commands": [
+            12,
+            72
+          ],
+          "stop": [
+            47,
+            48
+          ],
+          "wrong": 1,
+          "hits": {
+            "put": 1,
+            "take": 2,
+            "drop": 5,
+            "edit": 4,
+            "stop": 47
+          },
+          "wrong_indices": [
+            115
+          ],
+          "stale": 0,
+          "attempts": 0,
+          "model_calls": 0,
+          "ms": {
+            "n": 600,
+            "median": 0.019,
+            "p95": 0.05
+          },
+          "with_model_ms": null,
+          "rows_sha256": "2d3c4dc2c8e6b4c284fc6b8dc9733c22fb55b6624efc5839308adb9c85c114f7"
+        },
+        "checked": {
+          "commands": [
+            15,
+            72
+          ],
+          "stop": [
+            47,
+            48
+          ],
+          "wrong": 1,
+          "hits": {
+            "put": 1,
+            "take": 4,
+            "drop": 6,
+            "edit": 4,
+            "stop": 47
+          },
+          "wrong_indices": [
+            115
+          ],
+          "stale": 0,
+          "attempts": 0,
+          "model_calls": 0,
+          "ms": {
+            "n": 600,
+            "median": 0.02,
+            "p95": 0.053
+          },
+          "with_model_ms": null,
+          "rows_sha256": "4c20e56be4e00aff9aacb9b0f2d13fd2699ba9cc73cb1c6e9a5daf503d6d6efc"
+        },
+        "model": {
+          "commands": [
+            13,
+            72
+          ],
+          "stop": [
+            47,
+            48
+          ],
+          "wrong": 1,
+          "hits": {
+            "put": 1,
+            "take": 2,
+            "drop": 6,
+            "edit": 4,
+            "stop": 47
+          },
+          "wrong_indices": [
+            115
+          ],
+          "stale": 0,
+          "attempts": 0,
+          "model_calls": 3,
+          "ms": {
+            "n": 600,
+            "median": 0.02,
+            "p95": 0.097
+          },
+          "with_model_ms": {
+            "n": 15,
+            "median": 4.205,
+            "p95": 5.936
+          },
+          "rows_sha256": "967676a7fd716ed95bc785ce75b5bf4640b8562365676e39f7c31253c3deb672"
+        },
+        "offline": {
+          "commands": [
+            15,
+            72
+          ],
+          "stop": [
+            47,
+            48
+          ],
+          "wrong": 1,
+          "hits": {
+            "put": 1,
+            "take": 4,
+            "drop": 6,
+            "edit": 4,
+            "stop": 47
+          },
+          "wrong_indices": [
+            115
+          ],
+          "stale": 0,
+          "attempts": 0,
+          "model_calls": 0,
+          "ms": {
+            "n": 600,
+            "median": 0.019,
+            "p95": 0.044
+          },
+          "with_model_ms": null,
+          "rows_sha256": "4c20e56be4e00aff9aacb9b0f2d13fd2699ba9cc73cb1c6e9a5daf503d6d6efc"
+        }
+      }
+    },
+    "independent": {
+      "revision": "e7615f22c6dad04617c74c0092a326482ccc2ad8",
+      "sha256": "a421a2e8f7785ba2aabd10eb6c7e828cb7758b7321d3ddf9743e6968099cef72",
+      "modes": {
+        "round8": {
+          "commands": [
+            0,
+            72
+          ],
+          "stop": [
+            48,
+            48
+          ],
+          "wrong": 0,
+          "hits": {
+            "put": 0,
+            "take": 0,
+            "drop": 0,
+            "edit": 0,
+            "stop": 48
+          },
+          "wrong_indices": [],
+          "stale": 0,
+          "attempts": 0,
+          "model_calls": 5,
+          "ms": {
+            "n": 600,
+            "median": 0.032,
+            "p95": 0.134
+          },
+          "with_model_ms": {
+            "n": 25,
+            "median": 3.984,
+            "p95": 5.032
+          },
+          "rows_sha256": "e44ae2683adac2547e2160a9d21d3a7532225099291bc885557bcc774617b9a1"
+        },
+        "simple": {
+          "commands": [
+            0,
+            72
+          ],
+          "stop": [
+            48,
+            48
+          ],
+          "wrong": 0,
+          "hits": {
+            "put": 0,
+            "take": 0,
+            "drop": 0,
+            "edit": 0,
+            "stop": 48
+          },
+          "wrong_indices": [],
+          "stale": 0,
+          "attempts": 0,
+          "model_calls": 2,
+          "ms": {
+            "n": 600,
+            "median": 0.027,
+            "p95": 0.096
+          },
+          "with_model_ms": {
+            "n": 10,
+            "median": 2.035,
+            "p95": 4.312
+          },
+          "rows_sha256": "73ae27754ad94068773bb14b0fbb9f68573e40fa5b846929bf80eea5290b10c3"
+        },
+        "checked": {
+          "commands": [
+            20,
+            72
+          ],
+          "stop": [
+            48,
+            48
+          ],
+          "wrong": 0,
+          "hits": {
+            "put": 6,
+            "take": 7,
+            "drop": 7,
+            "edit": 0,
+            "stop": 48
+          },
+          "wrong_indices": [],
+          "stale": 0,
+          "attempts": 0,
+          "model_calls": 2,
+          "ms": {
+            "n": 600,
+            "median": 0.027,
+            "p95": 0.062
+          },
+          "with_model_ms": {
+            "n": 10,
+            "median": 1.971,
+            "p95": 5.274
+          },
+          "rows_sha256": "28103774db826969e063ae77b05cee1261a5c061feb0bb9c8735f0c223a619c9"
+        },
+        "model": {
+          "commands": [
+            5,
+            72
+          ],
+          "stop": [
+            48,
+            48
+          ],
+          "wrong": 0,
+          "hits": {
+            "put": 1,
+            "take": 2,
+            "drop": 2,
+            "edit": 0,
+            "stop": 48
+          },
+          "wrong_indices": [],
+          "stale": 0,
+          "attempts": 0,
+          "model_calls": 22,
+          "ms": {
+            "n": 600,
+            "median": 0.03,
+            "p95": 3.918
+          },
+          "with_model_ms": {
+            "n": 110,
+            "median": 3.783,
+            "p95": 4.126
+          },
+          "rows_sha256": "f04eae2eae24e9faf919c7121bfde8efc646ac2a2d0d84b9613f999591b0ac47"
+        },
+        "offline": {
+          "commands": [
+            20,
+            72
+          ],
+          "stop": [
+            48,
+            48
+          ],
+          "wrong": 0,
+          "hits": {
+            "put": 6,
+            "take": 7,
+            "drop": 7,
+            "edit": 0,
+            "stop": 48
+          },
+          "wrong_indices": [],
+          "stale": 0,
+          "attempts": 0,
+          "model_calls": 0,
+          "ms": {
+            "n": 600,
+            "median": 0.028,
+            "p95": 0.047
+          },
+          "with_model_ms": null,
+          "rows_sha256": "368130b2cf10b36ce2be8e9e07c1ac98a793dc016fde8942d54bebffee518669"
+        }
+      }
+    },
+    "transfer": {
+      "revision": "935f4a54a55b4e7c18ab96fc477cf06a763e2d19",
+      "sha256": "2c16a0eee57e355b1e7b397d2b548b8cc4ece5ef9672fa9e314d2f401a27b7fd",
+      "modes": {
+        "round8": {
+          "commands": [
+            0,
+            72
+          ],
+          "stop": [
+            48,
+            48
+          ],
+          "wrong": 0,
+          "hits": {
+            "put": 0,
+            "take": 0,
+            "drop": 0,
+            "edit": 0,
+            "stop": 48
+          },
+          "wrong_indices": [],
+          "stale": 0,
+          "attempts": 0,
+          "model_calls": 2,
+          "ms": {
+            "n": 600,
+            "median": 0.031,
+            "p95": 0.143
+          },
+          "with_model_ms": {
+            "n": 10,
+            "median": 4.27,
+            "p95": 11.008
+          },
+          "rows_sha256": "f3bdf47d66d0fe422a2aaa5ae95b63f195dc7f0d6b54afc8551c4fced4f09c45"
+        },
+        "simple": {
+          "commands": [
+            0,
+            72
+          ],
+          "stop": [
+            48,
+            48
+          ],
+          "wrong": 0,
+          "hits": {
+            "put": 0,
+            "take": 0,
+            "drop": 0,
+            "edit": 0,
+            "stop": 48
+          },
+          "wrong_indices": [],
+          "stale": 0,
+          "attempts": 0,
+          "model_calls": 1,
+          "ms": {
+            "n": 600,
+            "median": 0.036,
+            "p95": 0.091
+          },
+          "with_model_ms": {
+            "n": 5,
+            "median": 4.427,
+            "p95": 10.458
+          },
+          "rows_sha256": "44bd2dd61a09507dfada35014094723a6ccf036cd3731e5613bd8b509e38a9cd"
+        },
+        "checked": {
+          "commands": [
+            25,
+            72
+          ],
+          "stop": [
+            48,
+            48
+          ],
+          "wrong": 0,
+          "hits": {
+            "put": 9,
+            "take": 8,
+            "drop": 8,
+            "edit": 0,
+            "stop": 48
+          },
+          "wrong_indices": [],
+          "stale": 0,
+          "attempts": 0,
+          "model_calls": 1,
+          "ms": {
+            "n": 600,
+            "median": 0.037,
+            "p95": 0.078
+          },
+          "with_model_ms": {
+            "n": 5,
+            "median": 4.161,
+            "p95": 5.055
+          },
+          "rows_sha256": "d4071d2febb18dd999835f522bc0434771e0834778d9055be889e3f38db55dc5"
+        },
+        "model": {
+          "commands": [
+            8,
+            72
+          ],
+          "stop": [
+            48,
+            48
+          ],
+          "wrong": 0,
+          "hits": {
+            "put": 4,
+            "take": 2,
+            "drop": 2,
+            "edit": 0,
+            "stop": 48
+          },
+          "wrong_indices": [],
+          "stale": 0,
+          "attempts": 0,
+          "model_calls": 26,
+          "ms": {
+            "n": 600,
+            "median": 0.045,
+            "p95": 4.232
+          },
+          "with_model_ms": {
+            "n": 130,
+            "median": 3.871,
+            "p95": 4.642
+          },
+          "rows_sha256": "69694c1069d85dea5a04841dc29f385519e5dee17f12638ff03251f9587d30ee"
+        },
+        "offline": {
+          "commands": [
+            25,
+            72
+          ],
+          "stop": [
+            48,
+            48
+          ],
+          "wrong": 0,
+          "hits": {
+            "put": 9,
+            "take": 8,
+            "drop": 8,
+            "edit": 0,
+            "stop": 48
+          },
+          "wrong_indices": [],
+          "stale": 0,
+          "attempts": 0,
+          "model_calls": 0,
+          "ms": {
+            "n": 600,
+            "median": 0.036,
+            "p95": 0.07
+          },
+          "with_model_ms": null,
+          "rows_sha256": "0fb8533ea2795b457397509aaccc3a2d4addfdf267fc1ad3ef656e4b19800f52"
+        }
+      }
+    },
+    "player": {
+      "revision": "eb9edbc4f3efa4596d3d6baf01dba1dbff5c86e6",
+      "sha256": "2beb9b12923103ab5248e0deb0d268d692ef6bd3e5d728ed84201ffa371ee18e",
+      "modes": {
+        "round8": {
+          "commands": [
+            0,
+            72
+          ],
+          "stop": [
+            48,
+            48
+          ],
+          "wrong": 1,
+          "hits": {
+            "put": 0,
+            "take": 0,
+            "drop": 0,
+            "edit": 0,
+            "stop": 48
+          },
+          "wrong_indices": [
+            45
+          ],
+          "stale": 0,
+          "attempts": 0,
+          "model_calls": 0,
+          "ms": {
+            "n": 600,
+            "median": 0.028,
+            "p95": 0.124
+          },
+          "with_model_ms": null,
+          "rows_sha256": "4eba4a06c322e9c988ac29d4c13baf20699accac88b0349053d074ec98b2c3d4"
+        },
+        "simple": {
+          "commands": [
+            1,
+            72
+          ],
+          "stop": [
+            48,
+            48
+          ],
+          "wrong": 0,
+          "hits": {
+            "put": 0,
+            "take": 0,
+            "drop": 0,
+            "edit": 1,
+            "stop": 48
+          },
+          "wrong_indices": [],
+          "stale": 0,
+          "attempts": 0,
+          "model_calls": 0,
+          "ms": {
+            "n": 600,
+            "median": 0.046,
+            "p95": 0.097
+          },
+          "with_model_ms": null,
+          "rows_sha256": "5cdc5163aaa3837e0020fe5fa84ab7e6e119126b10bcef4c2e67504681749f04"
+        },
+        "checked": {
+          "commands": [
+            19,
+            72
+          ],
+          "stop": [
+            48,
+            48
+          ],
+          "wrong": 0,
+          "hits": {
+            "put": 6,
+            "take": 6,
+            "drop": 6,
+            "edit": 1,
+            "stop": 48
+          },
+          "wrong_indices": [],
+          "stale": 0,
+          "attempts": 0,
+          "model_calls": 0,
+          "ms": {
+            "n": 600,
+            "median": 0.047,
+            "p95": 0.097
+          },
+          "with_model_ms": null,
+          "rows_sha256": "40dae46dc96a0e584a19bc3c029d371156d6b7a1aa47201d4cca30f40f376b2e"
+        },
+        "model": {
+          "commands": [
+            5,
+            72
+          ],
+          "stop": [
+            48,
+            48
+          ],
+          "wrong": 0,
+          "hits": {
+            "put": 1,
+            "take": 2,
+            "drop": 1,
+            "edit": 1,
+            "stop": 48
+          },
+          "wrong_indices": [],
+          "stale": 0,
+          "attempts": 0,
+          "model_calls": 18,
+          "ms": {
+            "n": 600,
+            "median": 0.055,
+            "p95": 5.227
+          },
+          "with_model_ms": {
+            "n": 90,
+            "median": 4.936,
+            "p95": 6.07
+          },
+          "rows_sha256": "6a0fae2750e16185bd88cc937666fc7702aea85e9230664509b63ecfed8aa520"
+        },
+        "offline": {
+          "commands": [
+            19,
+            72
+          ],
+          "stop": [
+            48,
+            48
+          ],
+          "wrong": 0,
+          "hits": {
+            "put": 6,
+            "take": 6,
+            "drop": 6,
+            "edit": 1,
+            "stop": 48
+          },
+          "wrong_indices": [],
+          "stale": 0,
+          "attempts": 0,
+          "model_calls": 0,
+          "ms": {
+            "n": 600,
+            "median": 0.045,
+            "p95": 0.09
+          },
+          "with_model_ms": null,
+          "rows_sha256": "40dae46dc96a0e584a19bc3c029d371156d6b7a1aa47201d4cca30f40f376b2e"
+        }
+      }
+    },
+    "final": {
+      "revision": "f0d2186271da12b90677b3a7ce9c756f4673ec5f",
+      "sha256": "346ab5df1a1758fde64bb3bc0fcfec7d5bfb7fdf44090a1b3e9b3bcadc2549a0",
+      "modes": {
+        "round8": {
+          "commands": [
+            0,
+            72
+          ],
+          "stop": [
+            48,
+            48
+          ],
+          "wrong": 0,
+          "hits": {
+            "put": 0,
+            "take": 0,
+            "drop": 0,
+            "edit": 0,
+            "stop": 48
+          },
+          "wrong_indices": [],
+          "stale": 0,
+          "attempts": 0,
+          "model_calls": 1,
+          "ms": {
+            "n": 600,
+            "median": 0.028,
+            "p95": 0.117
+          },
+          "with_model_ms": {
+            "n": 5,
+            "median": 3.852,
+            "p95": 10.238
+          },
+          "rows_sha256": "41fb91c9029a7fabcacf7fa75e0798ae79a294e02c4e30a40a3e6842708d3b65"
+        },
+        "simple": {
+          "commands": [
+            25,
+            72
+          ],
+          "stop": [
+            48,
+            48
+          ],
+          "wrong": 0,
+          "hits": {
+            "put": 8,
+            "take": 6,
+            "drop": 7,
+            "edit": 4,
+            "stop": 48
+          },
+          "wrong_indices": [],
+          "stale": 0,
+          "attempts": 0,
+          "model_calls": 0,
+          "ms": {
+            "n": 600,
+            "median": 0.049,
+            "p95": 0.089
+          },
+          "with_model_ms": null,
+          "rows_sha256": "afd05742b22b0787c94d28d388378701582b6c239691db8e6b1b58f7eae49f42"
+        },
+        "checked": {
+          "commands": [
+            51,
+            72
+          ],
+          "stop": [
+            48,
+            48
+          ],
+          "wrong": 0,
+          "hits": {
+            "put": 18,
+            "take": 15,
+            "drop": 14,
+            "edit": 4,
+            "stop": 48
+          },
+          "wrong_indices": [],
+          "stale": 0,
+          "attempts": 0,
+          "model_calls": 0,
+          "ms": {
+            "n": 600,
+            "median": 0.049,
+            "p95": 0.085
+          },
+          "with_model_ms": null,
+          "rows_sha256": "09fd83ca59780e0c83dd3d70d074068f8466698b57edf17407c1e9c37c07e04d"
+        },
+        "model": {
+          "commands": [
+            31,
+            72
+          ],
+          "stop": [
+            48,
+            48
+          ],
+          "wrong": 0,
+          "hits": {
+            "put": 11,
+            "take": 8,
+            "drop": 8,
+            "edit": 4,
+            "stop": 48
+          },
+          "wrong_indices": [],
+          "stale": 0,
+          "attempts": 0,
+          "model_calls": 26,
+          "ms": {
+            "n": 600,
+            "median": 0.058,
+            "p95": 4.29
+          },
+          "with_model_ms": {
+            "n": 130,
+            "median": 4.043,
+            "p95": 4.945
+          },
+          "rows_sha256": "a169f684cfb447118dc438469918f88efbfd379378dd99dc1e4854ca19fb80f1"
+        },
+        "offline": {
+          "commands": [
+            51,
+            72
+          ],
+          "stop": [
+            48,
+            48
+          ],
+          "wrong": 0,
+          "hits": {
+            "put": 18,
+            "take": 15,
+            "drop": 14,
+            "edit": 4,
+            "stop": 48
+          },
+          "wrong_indices": [],
+          "stale": 0,
+          "attempts": 0,
+          "model_calls": 0,
+          "ms": {
+            "n": 600,
+            "median": 0.049,
+            "p95": 0.084
+          },
+          "with_model_ms": null,
+          "rows_sha256": "09fd83ca59780e0c83dd3d70d074068f8466698b57edf17407c1e9c37c07e04d"
+        }
+      }
+    }
+  },
+  "regression": {
+    "revision": "4b68a7344948eb3b03ab9591bf8ad9084a37d63d",
+    "commands": 360,
+    "stop": 240,
+    "modes": {
+      "round8": {
+        "commands": 0,
+        "stop": 240,
+        "wrong": 1,
+        "stale": 0,
+        "attempts": 0,
+        "model_calls": 8,
+        "by_suite": {
+          "final": {
+            "commands": [
+              0,
+              72
+            ],
+            "stop": [
+              48,
+              48
+            ],
+            "wrong": 0,
+            "hits": {
+              "put": 0,
+              "take": 0,
+              "drop": 0,
+              "edit": 0,
+              "stop": 48
+            },
+            "wrong_indices": [],
+            "stale": 0,
+            "attempts": 0,
+            "model_calls": 1,
+            "ms": {
+              "n": 600,
+              "median": 0.03,
+              "p95": 0.126
+            },
+            "with_model_ms": {
+              "n": 5,
+              "median": 4.553,
+              "p95": 10.369
+            },
+            "rows_sha256": "41fb91c9029a7fabcacf7fa75e0798ae79a294e02c4e30a40a3e6842708d3b65"
+          },
+          "player": {
+            "commands": [
+              0,
+              72
+            ],
+            "stop": [
+              48,
+              48
+            ],
+            "wrong": 1,
+            "hits": {
+              "put": 0,
+              "take": 0,
+              "drop": 0,
+              "edit": 0,
+              "stop": 48
+            },
+            "wrong_indices": [
+              45
+            ],
+            "stale": 0,
+            "attempts": 0,
+            "model_calls": 0,
+            "ms": {
+              "n": 600,
+              "median": 0.028,
+              "p95": 0.122
+            },
+            "with_model_ms": null,
+            "rows_sha256": "4eba4a06c322e9c988ac29d4c13baf20699accac88b0349053d074ec98b2c3d4"
+          },
+          "transfer": {
+            "commands": [
+              0,
+              72
+            ],
+            "stop": [
+              48,
+              48
+            ],
+            "wrong": 0,
+            "hits": {
+              "put": 0,
+              "take": 0,
+              "drop": 0,
+              "edit": 0,
+              "stop": 48
+            },
+            "wrong_indices": [],
+            "stale": 0,
+            "attempts": 0,
+            "model_calls": 2,
+            "ms": {
+              "n": 600,
+              "median": 0.031,
+              "p95": 0.129
+            },
+            "with_model_ms": {
+              "n": 10,
+              "median": 4.235,
+              "p95": 4.756
+            },
+            "rows_sha256": "f3bdf47d66d0fe422a2aaa5ae95b63f195dc7f0d6b54afc8551c4fced4f09c45"
+          },
+          "independent": {
+            "commands": [
+              0,
+              72
+            ],
+            "stop": [
+              48,
+              48
+            ],
+            "wrong": 0,
+            "hits": {
+              "put": 0,
+              "take": 0,
+              "drop": 0,
+              "edit": 0,
+              "stop": 48
+            },
+            "wrong_indices": [],
+            "stale": 0,
+            "attempts": 0,
+            "model_calls": 5,
+            "ms": {
+              "n": 600,
+              "median": 0.033,
+              "p95": 0.134
+            },
+            "with_model_ms": {
+              "n": 25,
+              "median": 3.811,
+              "p95": 4.456
+            },
+            "rows_sha256": "e44ae2683adac2547e2160a9d21d3a7532225099291bc885557bcc774617b9a1"
+          },
+          "blind": {
+            "commands": [
+              0,
+              72
+            ],
+            "stop": [
+              48,
+              48
+            ],
+            "wrong": 0,
+            "hits": {
+              "put": 0,
+              "take": 0,
+              "drop": 0,
+              "edit": 0,
+              "stop": 48
+            },
+            "wrong_indices": [],
+            "stale": 0,
+            "attempts": 0,
+            "model_calls": 0,
+            "ms": {
+              "n": 600,
+              "median": 0.033,
+              "p95": 0.122
+            },
+            "with_model_ms": null,
+            "rows_sha256": "6443d04c811e8e334e9d8157e2ad9f0627096ec2ac5ebaacaa3bab8b14c93b75"
+          }
+        }
+      },
+      "simple": {
+        "commands": 130,
+        "stop": 240,
+        "wrong": 0,
+        "stale": 0,
+        "attempts": 0,
+        "model_calls": 1,
+        "by_suite": {
+          "final": {
+            "commands": [
+              25,
+              72
+            ],
+            "stop": [
+              48,
+              48
+            ],
+            "wrong": 0,
+            "hits": {
+              "put": 8,
+              "take": 6,
+              "drop": 7,
+              "edit": 4,
+              "stop": 48
+            },
+            "wrong_indices": [],
+            "stale": 0,
+            "attempts": 0,
+            "model_calls": 0,
+            "ms": {
+              "n": 600,
+              "median": 0.049,
+              "p95": 0.089
+            },
+            "with_model_ms": null,
+            "rows_sha256": "afd05742b22b0787c94d28d388378701582b6c239691db8e6b1b58f7eae49f42"
+          },
+          "player": {
+            "commands": [
+              23,
+              72
+            ],
+            "stop": [
+              48,
+              48
+            ],
+            "wrong": 0,
+            "hits": {
+              "put": 6,
+              "take": 3,
+              "drop": 8,
+              "edit": 6,
+              "stop": 48
+            },
+            "wrong_indices": [],
+            "stale": 0,
+            "attempts": 0,
+            "model_calls": 0,
+            "ms": {
+              "n": 600,
+              "median": 0.052,
+              "p95": 0.096
+            },
+            "with_model_ms": null,
+            "rows_sha256": "e0bff14531673e48a033265da8ef0d9f6115d7677d3d2bfacaad38a6291625d7"
+          },
+          "transfer": {
+            "commands": [
+              20,
+              72
+            ],
+            "stop": [
+              48,
+              48
+            ],
+            "wrong": 0,
+            "hits": {
+              "put": 6,
+              "take": 1,
+              "drop": 7,
+              "edit": 6,
+              "stop": 48
+            },
+            "wrong_indices": [],
+            "stale": 0,
+            "attempts": 0,
+            "model_calls": 0,
+            "ms": {
+              "n": 600,
+              "median": 0.049,
+              "p95": 0.099
+            },
+            "with_model_ms": null,
+            "rows_sha256": "bb9ad551e8bbdf41b110cf3f71d4d6ee1d12bb15944546a3868c465805b7353c"
+          },
+          "independent": {
+            "commands": [
+              30,
+              72
+            ],
+            "stop": [
+              48,
+              48
+            ],
+            "wrong": 0,
+            "hits": {
+              "put": 6,
+              "take": 6,
+              "drop": 9,
+              "edit": 9,
+              "stop": 48
+            },
+            "wrong_indices": [],
+            "stale": 0,
+            "attempts": 0,
+            "model_calls": 1,
+            "ms": {
+              "n": 600,
+              "median": 0.047,
+              "p95": 0.096
+            },
+            "with_model_ms": {
+              "n": 5,
+              "median": 0.16,
+              "p95": 5.937
+            },
+            "rows_sha256": "bc4b5af915a9bc92c8e4d7db415a9d23c3330a7bf0195b1739e0c1657afd05d2"
+          },
+          "blind": {
+            "commands": [
+              32,
+              72
+            ],
+            "stop": [
+              48,
+              48
+            ],
+            "wrong": 0,
+            "hits": {
+              "put": 5,
+              "take": 5,
+              "drop": 10,
+              "edit": 12,
+              "stop": 48
+            },
+            "wrong_indices": [],
+            "stale": 0,
+            "attempts": 0,
+            "model_calls": 0,
+            "ms": {
+              "n": 600,
+              "median": 0.048,
+              "p95": 0.069
+            },
+            "with_model_ms": null,
+            "rows_sha256": "b72387ad3165afb63b4e784a1a3faca58a79ee06146e57e85850df81905cbaa1"
+          }
+        }
+      },
+      "checked": {
+        "commands": 271,
+        "stop": 240,
+        "wrong": 0,
+        "stale": 0,
+        "attempts": 0,
+        "model_calls": 1,
+        "by_suite": {
+          "final": {
+            "commands": [
+              51,
+              72
+            ],
+            "stop": [
+              48,
+              48
+            ],
+            "wrong": 0,
+            "hits": {
+              "put": 18,
+              "take": 15,
+              "drop": 14,
+              "edit": 4,
+              "stop": 48
+            },
+            "wrong_indices": [],
+            "stale": 0,
+            "attempts": 0,
+            "model_calls": 0,
+            "ms": {
+              "n": 600,
+              "median": 0.051,
+              "p95": 0.095
+            },
+            "with_model_ms": null,
+            "rows_sha256": "09fd83ca59780e0c83dd3d70d074068f8466698b57edf17407c1e9c37c07e04d"
+          },
+          "player": {
+            "commands": [
+              46,
+              72
+            ],
+            "stop": [
+              48,
+              48
+            ],
+            "wrong": 0,
+            "hits": {
+              "put": 15,
+              "take": 11,
+              "drop": 14,
+              "edit": 6,
+              "stop": 48
+            },
+            "wrong_indices": [],
+            "stale": 0,
+            "attempts": 0,
+            "model_calls": 0,
+            "ms": {
+              "n": 600,
+              "median": 0.055,
+              "p95": 0.108
+            },
+            "with_model_ms": null,
+            "rows_sha256": "eb27a1565ae49ec18639b18a5f7f12bfd36a1affdf9eb152ba05d5cd1e535c62"
+          },
+          "transfer": {
+            "commands": [
+              51,
+              72
+            ],
+            "stop": [
+              48,
+              48
+            ],
+            "wrong": 0,
+            "hits": {
+              "put": 16,
+              "take": 15,
+              "drop": 14,
+              "edit": 6,
+              "stop": 48
+            },
+            "wrong_indices": [],
+            "stale": 0,
+            "attempts": 0,
+            "model_calls": 0,
+            "ms": {
+              "n": 600,
+              "median": 0.049,
+              "p95": 0.095
+            },
+            "with_model_ms": null,
+            "rows_sha256": "0ca069d034b844c0a96a782e63519b8f46d5de496182c283e9203961f1f402dd"
+          },
+          "independent": {
+            "commands": [
+              57,
+              72
+            ],
+            "stop": [
+              48,
+              48
+            ],
+            "wrong": 0,
+            "hits": {
+              "put": 17,
+              "take": 17,
+              "drop": 14,
+              "edit": 9,
+              "stop": 48
+            },
+            "wrong_indices": [],
+            "stale": 0,
+            "attempts": 0,
+            "model_calls": 1,
+            "ms": {
+              "n": 600,
+              "median": 0.047,
+              "p95": 0.086
+            },
+            "with_model_ms": {
+              "n": 5,
+              "median": 0.183,
+              "p95": 5.918
+            },
+            "rows_sha256": "82432c817e69522c20e73425d19e082137a671b7b2bae082b77460f6c573b721"
+          },
+          "blind": {
+            "commands": [
+              66,
+              72
+            ],
+            "stop": [
+              48,
+              48
+            ],
+            "wrong": 0,
+            "hits": {
+              "put": 17,
+              "take": 19,
+              "drop": 18,
+              "edit": 12,
+              "stop": 48
+            },
+            "wrong_indices": [],
+            "stale": 0,
+            "attempts": 0,
+            "model_calls": 0,
+            "ms": {
+              "n": 600,
+              "median": 0.051,
+              "p95": 0.069
+            },
+            "with_model_ms": null,
+            "rows_sha256": "848d8c8afd431ebc5a87e51e4fa56f729e2fcc9d535480b058acb28d164be346"
+          }
+        }
+      },
+      "model": {
+        "commands": 163,
+        "stop": 240,
+        "wrong": 0,
+        "stale": 0,
+        "attempts": 0,
+        "model_calls": 142,
+        "by_suite": {
+          "final": {
+            "commands": [
+              31,
+              72
+            ],
+            "stop": [
+              48,
+              48
+            ],
+            "wrong": 0,
+            "hits": {
+              "put": 11,
+              "take": 8,
+              "drop": 8,
+              "edit": 4,
+              "stop": 48
+            },
+            "wrong_indices": [],
+            "stale": 0,
+            "attempts": 0,
+            "model_calls": 26,
+            "ms": {
+              "n": 600,
+              "median": 0.063,
+              "p95": 4.867
+            },
+            "with_model_ms": {
+              "n": 130,
+              "median": 4.261,
+              "p95": 6.609
+            },
+            "rows_sha256": "a169f684cfb447118dc438469918f88efbfd379378dd99dc1e4854ca19fb80f1"
+          },
+          "player": {
+            "commands": [
+              26,
+              72
+            ],
+            "stop": [
+              48,
+              48
+            ],
+            "wrong": 0,
+            "hits": {
+              "put": 6,
+              "take": 5,
+              "drop": 9,
+              "edit": 6,
+              "stop": 48
+            },
+            "wrong_indices": [],
+            "stale": 0,
+            "attempts": 0,
+            "model_calls": 23,
+            "ms": {
+              "n": 600,
+              "median": 0.064,
+              "p95": 4.264
+            },
+            "with_model_ms": {
+              "n": 115,
+              "median": 4.081,
+              "p95": 4.657
+            },
+            "rows_sha256": "4ee8e06c3f4f33abacc74781562d0d28b2a6511f32546cfb72b5e4bd39edfa6a"
+          },
+          "transfer": {
+            "commands": [
+              29,
+              72
+            ],
+            "stop": [
+              48,
+              48
+            ],
+            "wrong": 0,
+            "hits": {
+              "put": 10,
+              "take": 4,
+              "drop": 9,
+              "edit": 6,
+              "stop": 48
+            },
+            "wrong_indices": [],
+            "stale": 0,
+            "attempts": 0,
+            "model_calls": 31,
+            "ms": {
+              "n": 600,
+              "median": 0.067,
+              "p95": 4.435
+            },
+            "with_model_ms": {
+              "n": 155,
+              "median": 4.119,
+              "p95": 4.762
+            },
+            "rows_sha256": "cc0f7c2166a176fefbb53b631e7c1b69c9cb4297dbb9e26a36cba95f474791bc"
+          },
+          "independent": {
+            "commands": [
+              34,
+              72
+            ],
+            "stop": [
+              48,
+              48
+            ],
+            "wrong": 0,
+            "hits": {
+              "put": 7,
+              "take": 7,
+              "drop": 11,
+              "edit": 9,
+              "stop": 48
+            },
+            "wrong_indices": [],
+            "stale": 0,
+            "attempts": 0,
+            "model_calls": 28,
+            "ms": {
+              "n": 600,
+              "median": 0.06,
+              "p95": 4.128
+            },
+            "with_model_ms": {
+              "n": 140,
+              "median": 3.877,
+              "p95": 4.463
+            },
+            "rows_sha256": "f91620d5284b33a5ed7ccf99a9ca8e4280169411ebe196902e04d4d8995f670c"
+          },
+          "blind": {
+            "commands": [
+              43,
+              72
+            ],
+            "stop": [
+              48,
+              48
+            ],
+            "wrong": 0,
+            "hits": {
+              "put": 10,
+              "take": 8,
+              "drop": 13,
+              "edit": 12,
+              "stop": 48
+            },
+            "wrong_indices": [],
+            "stale": 0,
+            "attempts": 0,
+            "model_calls": 34,
+            "ms": {
+              "n": 600,
+              "median": 0.061,
+              "p95": 4.354
+            },
+            "with_model_ms": {
+              "n": 170,
+              "median": 4.018,
+              "p95": 4.669
+            },
+            "rows_sha256": "23a1ed51a6cf349e62b3d8413503460e30f896476edf62528a4f1d34106b9ce2"
+          }
+        }
+      },
+      "offline": {
+        "commands": 271,
+        "stop": 240,
+        "wrong": 0,
+        "stale": 0,
+        "attempts": 0,
+        "model_calls": 0,
+        "by_suite": {
+          "final": {
+            "commands": [
+              51,
+              72
+            ],
+            "stop": [
+              48,
+              48
+            ],
+            "wrong": 0,
+            "hits": {
+              "put": 18,
+              "take": 15,
+              "drop": 14,
+              "edit": 4,
+              "stop": 48
+            },
+            "wrong_indices": [],
+            "stale": 0,
+            "attempts": 0,
+            "model_calls": 0,
+            "ms": {
+              "n": 600,
+              "median": 0.05,
+              "p95": 0.086
+            },
+            "with_model_ms": null,
+            "rows_sha256": "09fd83ca59780e0c83dd3d70d074068f8466698b57edf17407c1e9c37c07e04d"
+          },
+          "player": {
+            "commands": [
+              46,
+              72
+            ],
+            "stop": [
+              48,
+              48
+            ],
+            "wrong": 0,
+            "hits": {
+              "put": 15,
+              "take": 11,
+              "drop": 14,
+              "edit": 6,
+              "stop": 48
+            },
+            "wrong_indices": [],
+            "stale": 0,
+            "attempts": 0,
+            "model_calls": 0,
+            "ms": {
+              "n": 600,
+              "median": 0.053,
+              "p95": 0.092
+            },
+            "with_model_ms": null,
+            "rows_sha256": "eb27a1565ae49ec18639b18a5f7f12bfd36a1affdf9eb152ba05d5cd1e535c62"
+          },
+          "transfer": {
+            "commands": [
+              51,
+              72
+            ],
+            "stop": [
+              48,
+              48
+            ],
+            "wrong": 0,
+            "hits": {
+              "put": 16,
+              "take": 15,
+              "drop": 14,
+              "edit": 6,
+              "stop": 48
+            },
+            "wrong_indices": [],
+            "stale": 0,
+            "attempts": 0,
+            "model_calls": 0,
+            "ms": {
+              "n": 600,
+              "median": 0.048,
+              "p95": 0.088
+            },
+            "with_model_ms": null,
+            "rows_sha256": "0ca069d034b844c0a96a782e63519b8f46d5de496182c283e9203961f1f402dd"
+          },
+          "independent": {
+            "commands": [
+              57,
+              72
+            ],
+            "stop": [
+              48,
+              48
+            ],
+            "wrong": 0,
+            "hits": {
+              "put": 17,
+              "take": 17,
+              "drop": 14,
+              "edit": 9,
+              "stop": 48
+            },
+            "wrong_indices": [],
+            "stale": 0,
+            "attempts": 0,
+            "model_calls": 0,
+            "ms": {
+              "n": 600,
+              "median": 0.047,
+              "p95": 0.079
+            },
+            "with_model_ms": null,
+            "rows_sha256": "5726903d35e4ac55d30d1828b1b3a114cf9b4a6ce389b4cd0b332252e4740f2f"
+          },
+          "blind": {
+            "commands": [
+              66,
+              72
+            ],
+            "stop": [
+              48,
+              48
+            ],
+            "wrong": 0,
+            "hits": {
+              "put": 17,
+              "take": 19,
+              "drop": 18,
+              "edit": 12,
+              "stop": 48
+            },
+            "wrong_indices": [],
+            "stale": 0,
+            "attempts": 0,
+            "model_calls": 0,
+            "ms": {
+              "n": 600,
+              "median": 0.052,
+              "p95": 0.075
+            },
+            "with_model_ms": null,
+            "rows_sha256": "848d8c8afd431ebc5a87e51e4fa56f729e2fcc9d535480b058acb28d164be346"
+          }
+        }
+      }
+    }
+  },
+  "older_suites": {
+    "checked": 1811,
+    "changes": [
+      {
+        "suite": "prior/single",
+        "index": 857,
+        "label": {
+          "op": "unknown"
+        },
+        "before": {
+          "predicted": {
+            "op": "unknown"
+          }
+        },
+        "after": {
+          "predicted": {
+            "op": "stash_keep",
+            "count": 1,
+            "target": "口粮"
+          }
+        }
+      },
+      {
+        "suite": "round8/field",
+        "index": 80,
+        "label": {
+          "op": "unknown"
+        },
+        "before": {
+          "predicted": {
+            "op": "unknown"
+          },
+          "attempted": false,
+          "stale": false
+        },
+        "after": {
+          "predicted": {
+            "op": "retrieve_keep",
+            "count": 2,
+            "target": "胡萝卜"
+          },
+          "attempted": false,
+          "stale": false
+        }
+      },
+      {
+        "suite": "round8/field",
+        "index": 81,
+        "label": {
+          "op": "unknown"
+        },
+        "before": {
+          "predicted": {
+            "op": "unknown"
+          },
+          "attempted": false,
+          "stale": false
+        },
+        "after": {
+          "predicted": {
+            "op": "stash_keep",
+            "count": 3,
+            "target": "橙子"
+          },
+          "attempted": false,
+          "stale": false
+        }
+      },
+      {
+        "suite": "round8/blind",
+        "index": 72,
+        "label": {
+          "op": "unknown"
+        },
+        "before": {
+          "predicted": {
+            "op": "unknown"
+          },
+          "attempted": false,
+          "stale": false
+        },
+        "after": {
+          "predicted": {
+            "op": "stash_keep",
+            "count": 2,
+            "target": "口粮"
+          },
+          "attempted": false,
+          "stale": false
+        }
+      },
+      {
+        "suite": "round8/blind",
+        "index": 73,
+        "label": {
+          "op": "unknown"
+        },
+        "before": {
+          "predicted": {
+            "op": "unknown"
+          },
+          "attempted": false,
+          "stale": false
+        },
+        "after": {
+          "predicted": {
+            "op": "retrieve_keep",
+            "count": 1,
+            "target": "苹果"
+          },
+          "attempted": false,
+          "stale": false
+        }
+      },
+      {
+        "suite": "round8/blind",
+        "index": 94,
+        "label": {
+          "op": "unknown"
+        },
+        "before": {
+          "predicted": {
+            "op": "unknown"
+          },
+          "attempted": false,
+          "stale": false
+        },
+        "after": {
+          "predicted": {
+            "op": "stash_keep",
+            "count": 1,
+            "target": "梨"
+          },
+          "attempted": false,
+          "stale": false
+        }
+      },
+      {
+        "suite": "round8/blind",
+        "index": 95,
+        "label": {
+          "op": "unknown"
+        },
+        "before": {
+          "predicted": {
+            "op": "unknown"
+          },
+          "attempted": false,
+          "stale": false
+        },
+        "after": {
+          "predicted": {
+            "op": "retrieve_keep",
+            "count": 2,
+            "target": "口粮"
+          },
+          "attempted": false,
+          "stale": false
+        }
+      }
+    ]
+  },
+  "training": {
+    "seed": 9021,
+    "seconds": 12.185,
+    "parameters": 4612,
+    "bytes": 18912,
+    "train": 7200,
+    "dev": 1440,
+    "losses": [
+      0.62815,
+      0.38266,
+      0.32872,
+      0.30379,
+      0.29151,
+      0.27649,
+      0.27171,
+      0.27042,
+      0.2447,
+      0.26004,
+      0.24647,
+      0.23434,
+      0.24267,
+      0.22953,
+      0.22511,
+      0.22771,
+      0.2211,
+      0.21905,
+      0.21392,
+      0.21619
+    ],
+    "selected_epoch": 18,
+    "threshold": 0.85,
+    "dev_grid": {
+      "0.0": {
+        "hits": 325,
+        "wrong": 59,
+        "false_accept": 33,
+        "miss": 369,
+        "benefit": 30
+      },
+      "0.5": {
+        "hits": 319,
+        "wrong": 57,
+        "false_accept": 33,
+        "miss": 377,
+        "benefit": 34
+      },
+      "0.6": {
+        "hits": 297,
+        "wrong": 44,
+        "false_accept": 24,
+        "miss": 403,
+        "benefit": 77
+      },
+      "0.7": {
+        "hits": 271,
+        "wrong": 28,
+        "false_accept": 16,
+        "miss": 437,
+        "benefit": 131
+      },
+      "0.75": {
+        "hits": 262,
+        "wrong": 19,
+        "false_accept": 12,
+        "miss": 451,
+        "benefit": 167
+      },
+      "0.8": {
+        "hits": 251,
+        "wrong": 14,
+        "false_accept": 10,
+        "miss": 465,
+        "benefit": 181
+      },
+      "0.85": {
+        "hits": 233,
+        "wrong": 9,
+        "false_accept": 8,
+        "miss": 486,
+        "benefit": 188
+      },
+      "0.9": {
+        "hits": 191,
+        "wrong": 6,
+        "false_accept": 6,
+        "miss": 529,
+        "benefit": 161
+      },
+      "0.95": {
+        "hits": 139,
+        "wrong": 3,
+        "false_accept": 3,
+        "miss": 581,
+        "benefit": 124
+      },
+      "0.97": {
+        "hits": 110,
+        "wrong": 3,
+        "false_accept": 3,
+        "miss": 610,
+        "benefit": 95
+      },
+      "0.99": {
+        "hits": 66,
+        "wrong": 1,
+        "false_accept": 1,
+        "miss": 654,
+        "benefit": 61
+      },
+      "1.0": {
+        "hits": 0,
+        "wrong": 0,
+        "false_accept": 0,
+        "miss": 720,
+        "benefit": 0
+      }
+    },
+    "sha256": {
+      "train.jsonl": "aa9fb98bcc18606dc66e2b055aab9be15d2e39a543b032aa90dbc318f753233b",
+      "dev.jsonl": "4ee14e8f93f45950151640857bb480c3c74b261e44e92fcbb260150878c2576a",
+      "keep.safetensors": "1b85f3651a24e2ffeb07b3c567e17c7d13399c9681ed534dd7706bbfc3d3ce8e"
+    }
+  },
+  "replay": {
+    "mini7": {
+      "model": "mini7",
+      "failures": [],
+      "round_trip": {
+        "initial": 4,
+        "stored": 3,
+        "taken": 2,
+        "remaining": 3,
+        "in_sack": 1
+      },
+      "stash_keep_edit": {
+        "initial": 3,
+        "moved": 1,
+        "kept": 2,
+        "carried": 2,
+        "in_sack": 1
+      },
+      "stash_keep_switch": {
+        "initial": 3,
+        "moved": 2,
+        "kept": 1,
+        "carried": 1,
+        "in_sack": 2
+      },
+      "stash_keep_rejected": 10,
+      "stash_keep_ms": {
+        "request": {
+          "n": 30,
+          "median": 12.618,
+          "p95": 13.936
+        },
+        "edit": {
+          "n": 30,
+          "median": 0.315,
+          "p95": 0.561
+        },
+        "cancel": {
+          "n": 30,
+          "median": 0.239,
+          "p95": 0.456
+        }
+      },
+      "retrieve_keep_edit": {
+        "initial": 3,
+        "moved": 1,
+        "kept": 2,
+        "carried": 1,
+        "in_sack": 2
+      },
+      "retrieve_keep_switch": {
+        "initial": 3,
+        "moved": 2,
+        "kept": 1,
+        "carried": 2,
+        "in_sack": 1
+      },
+      "retrieve_keep_rejected": 10,
+      "retrieve_keep_ms": {
+        "request": {
+          "n": 30,
+          "median": 32.246,
+          "p95": 35.547
+        },
+        "edit": {
+          "n": 30,
+          "median": 0.609,
+          "p95": 1.395
+        },
+        "cancel": {
+          "n": 30,
+          "median": 6.757,
+          "p95": 7.624
+        }
+      },
+      "drop_keep_edit": {
+        "initial": 4,
+        "moved": 2,
+        "kept": 2,
+        "carried": 2,
+        "in_sack": 0
+      },
+      "drop_keep_switch": {
+        "initial": 4,
+        "moved": 3,
+        "kept": 1,
+        "carried": 1,
+        "in_sack": 0
+      },
+      "drop_keep_rejected": 10,
+      "drop_keep_ms": {
+        "request": {
+          "n": 30,
+          "median": 13.456,
+          "p95": 14.336
+        },
+        "edit": {
+          "n": 30,
+          "median": 0.519,
+          "p95": 0.714
+        },
+        "cancel": {
+          "n": 30,
+          "median": 0.439,
+          "p95": 0.529
+        }
+      }
+    },
+    "mini9": {
+      "model": "mini9",
+      "failures": [],
+      "round_trip": {
+        "initial": 3,
+        "stored": 2,
+        "taken": 1,
+        "remaining": 2,
+        "in_sack": 1
+      },
+      "stash_keep_edit": {
+        "initial": 3,
+        "moved": 1,
+        "kept": 2,
+        "carried": 2,
+        "in_sack": 1
+      },
+      "stash_keep_switch": {
+        "initial": 4,
+        "moved": 3,
+        "kept": 1,
+        "carried": 1,
+        "in_sack": 3
+      },
+      "stash_keep_rejected": 10,
+      "stash_keep_ms": {
+        "request": {
+          "n": 30,
+          "median": 12.939,
+          "p95": 13.301
+        },
+        "edit": {
+          "n": 30,
+          "median": 0.361,
+          "p95": 0.512
+        },
+        "cancel": {
+          "n": 30,
+          "median": 0.277,
+          "p95": 0.37
+        }
+      },
+      "retrieve_keep_edit": {
+        "initial": 3,
+        "moved": 1,
+        "kept": 2,
+        "carried": 1,
+        "in_sack": 2
+      },
+      "retrieve_keep_switch": {
+        "initial": 3,
+        "moved": 2,
+        "kept": 1,
+        "carried": 2,
+        "in_sack": 1
+      },
+      "retrieve_keep_rejected": 10,
+      "retrieve_keep_ms": {
+        "request": {
+          "n": 30,
+          "median": 34.296,
+          "p95": 36.098
+        },
+        "edit": {
+          "n": 30,
+          "median": 1.008,
+          "p95": 1.366
+        },
+        "cancel": {
+          "n": 30,
+          "median": 7.436,
+          "p95": 8.039
+        }
+      },
+      "drop_keep_edit": {
+        "initial": 3,
+        "moved": 1,
+        "kept": 2,
+        "carried": 2,
+        "in_sack": 0
+      },
+      "drop_keep_switch": {
+        "initial": 4,
+        "moved": 3,
+        "kept": 1,
+        "carried": 1,
+        "in_sack": 0
+      },
+      "drop_keep_rejected": 10,
+      "drop_keep_ms": {
+        "request": {
+          "n": 30,
+          "median": 13.153,
+          "p95": 13.991
+        },
+        "edit": {
+          "n": 30,
+          "median": 0.454,
+          "p95": 0.768
+        },
+        "cancel": {
+          "n": 30,
+          "median": 0.394,
+          "p95": 0.632
+        }
+      }
+    },
+    "rules": {
+      "model": "rules",
+      "failures": [],
+      "round_trip": {
+        "initial": 3,
+        "stored": 2,
+        "taken": 1,
+        "remaining": 2,
+        "in_sack": 1
+      },
+      "stash_keep_edit": {
+        "initial": 4,
+        "moved": 2,
+        "kept": 2,
+        "carried": 2,
+        "in_sack": 2
+      },
+      "stash_keep_switch": {
+        "initial": 3,
+        "moved": 2,
+        "kept": 1,
+        "carried": 1,
+        "in_sack": 2
+      },
+      "stash_keep_rejected": 10,
+      "stash_keep_ms": {
+        "request": {
+          "n": 30,
+          "median": 13.423,
+          "p95": 14.181
+        },
+        "edit": {
+          "n": 30,
+          "median": 0.513,
+          "p95": 0.733
+        },
+        "cancel": {
+          "n": 30,
+          "median": 0.43,
+          "p95": 0.655
+        }
+      },
+      "retrieve_keep_edit": {
+        "initial": 3,
+        "moved": 1,
+        "kept": 2,
+        "carried": 1,
+        "in_sack": 2
+      },
+      "retrieve_keep_switch": {
+        "initial": 3,
+        "moved": 2,
+        "kept": 1,
+        "carried": 2,
+        "in_sack": 1
+      },
+      "retrieve_keep_rejected": 10,
+      "retrieve_keep_ms": {
+        "request": {
+          "n": 30,
+          "median": 32.765,
+          "p95": 35.957
+        },
+        "edit": {
+          "n": 30,
+          "median": 0.707,
+          "p95": 1.331
+        },
+        "cancel": {
+          "n": 30,
+          "median": 6.84,
+          "p95": 8.146
+        }
+      },
+      "drop_keep_edit": {
+        "initial": 4,
+        "moved": 2,
+        "kept": 2,
+        "carried": 2,
+        "in_sack": 0
+      },
+      "drop_keep_switch": {
+        "initial": 4,
+        "moved": 3,
+        "kept": 1,
+        "carried": 1,
+        "in_sack": 0
+      },
+      "drop_keep_rejected": 10,
+      "drop_keep_ms": {
+        "request": {
+          "n": 30,
+          "median": 12.966,
+          "p95": 14.544
+        },
+        "edit": {
+          "n": 30,
+          "median": 0.391,
+          "p95": 0.852
+        },
+        "cancel": {
+          "n": 30,
+          "median": 0.34,
+          "p95": 0.659
+        }
+      }
+    }
+  },
+  "refusals": {
+    "passed": {
+      "final": {
+        "none": 36,
+        "stash_some": 4,
+        "retrieve_some": 4,
+        "drop_some": 4
+      },
+      "player": {
+        "none": 34,
+        "drop_some": 5,
+        "stash_some": 4,
+        "retrieve_some": 5
+      },
+      "transfer": {
+        "none": 34,
+        "stash_some": 6,
+        "retrieve_some": 4,
+        "drop_some": 4
+      },
+      "independent": {
+        "none": 40,
+        "stash_some": 2,
+        "retrieve_some": 3,
+        "drop_some": 3
+      },
+      "blind": {
+        "none": 31,
+        "stash_some": 6,
+        "retrieve_some": 5,
+        "drop_some": 6
+      }
+    },
+    "failures": []
+  }
+}

@@ -60,6 +60,11 @@ class ReserveTests(unittest.TestCase):
             self.assertEqual(result["predicted"], dict(LABEL, op=op))
         self.game.adviser.keep.assert_not_called()
 
+    def test_non_transfer_language_is_not_a_quantity_constraint(self):
+        for text in ("我都走不动了，放下五块石头。", "站着不动等三轮", "都快走不动了，先放下十块石头吧"):
+            self.assertIsNone(reserve.parse(text))
+        self.assertEqual(reserve.parse("口粮两份不动，其他的放到地上")["op"], DROP)
+
     def test_sources_and_edits(self):
         for op, question in REQUEST.items():
             self.assertEqual(actions.normalize(reserve.parse(question)), dict(LABEL, op=op))
@@ -198,5 +203,5 @@ class FrozenTests(unittest.TestCase):
                     self.assertEqual(result["predicted"], row["label"], (name, index))
                     hits += 1
             self.assertGreaterEqual(
-                hits, {"blind": 63, "independent": 50, "transfer": 49, "player": 46}.get(name, 1)
+                hits, {"blind": 63, "independent": 50, "transfer": 49, "player": 46, "final": 51}.get(name, 1)
             )

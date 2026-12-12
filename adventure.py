@@ -198,6 +198,7 @@ class Adventure:
     portions = False
     reserves = False
     broad_reserves = True
+    quick_cursor = False
     glances = False
     broad_glances = True
     glance_info = None
@@ -221,6 +222,7 @@ class Adventure:
         edit_filter=None,
         glances=False,
     ):
+        self.quick_cursor = fast_tty and glances
         self.glances = glances
         revisions = revisions or glances
         self.revisions = revisions
@@ -286,11 +288,17 @@ class Adventure:
             welcome if self.frame.mode == "play" else self.hint(),
         )
 
-    def press(self, key):
+    def press(self, key, *, cursor=False):
         before = self.frame
         self.pickup_page = None
         self.last_look = None
-        self.frame = self.clock.measure("game_ms", self.tty.send, before, key)
+        sender = self.tty.move_cursor if cursor else self.tty.send
+        try:
+            self.frame = self.clock.measure("game_ms", sender, before, key)
+        except TimeoutError:
+            if cursor:
+                self.steps.append({"key": key, "error": "cursor_timeout"})
+            raise
         menu_page.observe(self, before, key, self.frame)
         if self.frame.mode != "menu":
             self.native_menu = False

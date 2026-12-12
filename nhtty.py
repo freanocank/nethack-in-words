@@ -257,19 +257,25 @@ class Tty:
         plain, pets = parse_tty(data)
         return Frame(plain, x, y, bool(dead), pets)
 
-    def settle(self, previous, timeout=0.34):
+    def settle(self, previous, timeout=0.34, *, cursor=False):
         end = time.monotonic() + timeout
         last = None
         # The persistent client can capture a menu without spawning tmux.
         # Startup and saves still get their original settling window.
         fast = self.persistent and previous is not None and timeout <= 0.34
-        delay = 0.0015 if fast else 0.006
+        if cursor and not fast:
+            raise ValueError("Expected a persistent cursor capture")
+        delay = 0.0005 if cursor else 0.0015 if fast else 0.006
+        confirm = 0.001 if cursor else 0.003 if fast else 0.008
         while True:
             # Require two identical changed frames. Poll more slowly on blocked
             # movement, where the terminal may never emit a changed frame.
             time.sleep(delay if self.persistent else 0.023)
             now = self.read()
             if now.dead or time.monotonic() >= end:
+                if cursor:
+                    # A partial frame cannot authorize a second direction key.
+                    raise TimeoutError("Far-look cursor did not settle")
                 return now
             if previous is None:
                 # Under load, a splash or a half drawn map can sit unchanged
@@ -277,10 +283,18 @@ class Tty:
                 changed = now.mode in {"play", "more", "yesno", "menu", "direction", "item"}
             else:
                 changed = now.fingerprint != previous.fingerprint
-            if changed and last == now.fingerprint:
+            identity = (now.fingerprint, now.pets) if cursor else now.fingerprint
+            if changed and last == identity:
                 return now
-            delay = (0.003 if fast else 0.008) if changed else min(delay * 2, 0.030)
-            last = now.fingerprint
+            delay = confirm if changed else min(delay * 2, 0.030)
+            last = identity
+
+    def move_cursor(self, frame, key):
+        """One verified far-look step. Never retry or batch adjacent steps."""
+        if not self.persistent or frame.dead or key not in DIRECTIONS.values():
+            raise ValueError("Invalid cursor step")
+        self.control().send(key)
+        return self.settle(frame, cursor=True)
 
     def send(self, frame, key):
         if frame.dead or not key or len(key) > 32 or not key.isascii():

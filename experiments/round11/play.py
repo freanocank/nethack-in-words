@@ -60,7 +60,7 @@ def trial(game, original, row):
     return "verified", ms
 
 
-def run(games, model):
+def run(games, model, quick=False):
     groups = suites()
     rows = [
         (k, i, r)
@@ -81,6 +81,7 @@ def run(games, model):
                 game.glances = game.dialogue_mode = game.portions = game.reserves = (
                     game.revisions
                 ) = True
+                game.quick_cursor = quick
                 game.adviser = adviser
                 original, pack = game.frame, deepcopy(game.items)
                 try:
@@ -105,6 +106,7 @@ def run(games, model):
         "games": games,
         "inputs": len(rows),
         "model": model,
+        "quick_cursor": quick,
         "counts": counts,
         "by_suite": by_suite,
         "targets": symbols,
@@ -116,6 +118,7 @@ def run(games, model):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--games", type=int, default=18)
+    parser.add_argument("--quick", action="store_true")
     parser.add_argument("--no-ai", action="store_true")
     args = parser.parse_args()
     if not 1 <= args.games <= 68:
@@ -123,4 +126,4 @@ if __name__ == "__main__":
     os.environ.update(
         NH_FAST_TTY="1", HF_HUB_OFFLINE="1", TOKENIZERS_PARALLELISM="false"
     )
-    print(json.dumps(run(args.games, not args.no_ai), ensure_ascii=False, indent=2))
+    print(json.dumps(run(args.games, not args.no_ai, args.quick), ensure_ascii=False, indent=2))

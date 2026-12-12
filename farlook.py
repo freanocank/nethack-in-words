@@ -97,7 +97,11 @@ def inspect_cell(game, x, y):
     while (cx, cy) != (x, y):
         dx, dy = (x > cx) - (x < cx), (y > cy) - (y < cy)
         cx, cy = cx + dx, cy + dy
-        frame = game.press(_KEY[dx, dy])
+        key = _KEY[dx, dy]
+        try:
+            frame = game.press(key, cursor=True) if getattr(game, "quick_cursor", False) else game.press(key)
+        except TimeoutError:
+            return Glance(False, reason="cursor_timeout")
         if (
             frame.mode not in ("prompt", "play")
             or (frame.x, frame.y) != (cx, cy)

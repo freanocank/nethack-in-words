@@ -16,8 +16,8 @@ from farlook import _MOVE, _PICK, inspect_cell
 from nhtty import DIRECTIONS
 from test_real import isolated_game
 
-# The reference uses Tty.settle itself. Only the other two modes replace its
-# waits, for the duration of a cursor direction inside inspect_cell only.
+# The baseline and selected half-millisecond mode use the actual Tty methods.
+# Only the shortest experimental interval replaces the cursor polling loop.
 WAITS_MS = {"stock": (1.5, 3.0), "half": (0.5, 1.0), "short": (0.3, 0.6)}
 ORDERS = tuple(permutations(WAITS_MS))
 
@@ -48,9 +48,11 @@ def measure(game, x, y, variant):
     timings, polls = [], []
     game.steps = []
 
-    def press(key):
+    def press(key, *, cursor=False):
         if key not in DIRECTIONS.values():
+            check(not cursor, "cursor_outside_direction")
             return original_press(key)
+        check(cursor == (variant == "half"), "wrong_cursor_path")
         # Farlook's own exact cursor and map checks run before each invocation.
         # Additionally require a fresh entry prompt before the first direction.
         if not timings:
@@ -68,16 +70,17 @@ def measure(game, x, y, variant):
             captured.append(frame)
             return frame
 
-        def settle(previous, timeout=0.34):
+        def settle(previous, timeout=0.34, *, cursor=False):
             check(previous is game.frame and timeout == 0.34, "unexpected_settle")
-            if variant == "stock":
-                return baseline(previous, timeout)
+            if variant in ("stock", "half"):
+                check(cursor == (variant == "half"), "wrong_polling_path")
+                return baseline(previous, timeout, cursor=cursor)
             return cursor_settle(capture, previous, timeout, WAITS_MS[variant])
 
         before = game.frame
         with patch.object(tty, "settle", settle), patch.object(tty, "read", capture):
             tick = perf_counter()
-            frame = original_press(key)
+            frame = original_press(key, cursor=cursor)
             timings.append(1000 * (perf_counter() - tick))
         check(
             len(captured) >= 2
@@ -90,7 +93,10 @@ def measure(game, x, y, variant):
         polls.append(len(captured))
         return frame
 
-    with patch.object(game, "press", press):
+    with (
+        patch.object(game, "press", press),
+        patch.object(game, "quick_cursor", variant == "half"),
+    ):
         tick = perf_counter()
         result = inspect_cell(game, x, y)
         elapsed = 1000 * (perf_counter() - tick)

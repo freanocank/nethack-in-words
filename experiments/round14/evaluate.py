@@ -18,6 +18,7 @@ from test_surroundings import scene
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parents[1] / ".local/round14/model"
 HASHES = {
+    "open": "7db89e8617276e096f9795ad21bdfa0c43dddaf95189f3de8e6a9282e76e40a3",
     "transfer": "14e3209b06b0c2b895884e358f81df9d75f3139fed535a4fd4d270b5f564c2c7",
     "unsupported": "2de8a6b15de5654f58ba764f487a4f8bb4502ed0e3d00ac06036eda5fa31f247",
     "blind": "31e2880c092b1e38949479fce7a25af84eeb33f54edef748e0872294b874bb6b",
@@ -38,7 +39,7 @@ def suites():
         if digest(path) != sha:
             raise ValueError(f"Changed suite {name}")
         rows = json.loads(path.read_bytes())
-        counts = {"stop": 100} if name == "unsupported" else EXPECTED
+        counts = {"stop": 100} if name in ("unsupported", "open") else EXPECTED
         if Counter(row["target"] for row in rows) != counts:
             raise ValueError(f"Unexpected target counts in {name}")
         for i, row in enumerate(rows):

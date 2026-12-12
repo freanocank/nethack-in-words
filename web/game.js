@@ -973,7 +973,8 @@ function showModel() {
   const model = data.model.replace("-MLX-4bit", "");
   const status = data.availability === "就绪" ? "本地" : data.availability;
   let trial;
-  if (data.routes === true) trial = model.includes("路线") ? "" : "路线";
+  if (data.route_steps) trial = data.light_steps ? "字符单步" : model.includes("单步") ? "" : "单步";
+  else if (data.routes === true) trial = model.includes("路线") ? "" : "路线";
   else if (data.locates === true) trial = "定位";
   else if (data.glances) trial = "远看";
   else if (data.revisions) trial = data.edit_filter ? "改口实验" : "改口";
@@ -1131,6 +1132,7 @@ function updateSendButton() {
           ? "只向" + step + "走一步"
           : "路线已变化，请取消";
   }
+  $("confirmStep").title = $("stepSummary").textContent;
   $("confirmStep").disabled = !stepPending() || !step || !mapIdle();
   $("cancelStep").disabled = !stepPending() || !mapIdle();
   if (!ready) {

@@ -485,6 +485,7 @@ class Adventure:
             "revisions": self.revisions,
             "glances": self.glances,
             "route_steps": self.route_steps,
+            "light_steps": self.step_filter is not None,
             "step_direction": stepping.direction(self),
             "routes": self.routes,
             "locates": self.locates,
@@ -874,6 +875,10 @@ class Adventure:
             self.map_focus = route_words.focus(self)
         if self.route_steps:
             self.walk_plan = stepping.remember(self)
+            if self.walk_plan and self.intent.get("op") == "path":
+                _, reason = stepping.check(self)
+                if reason:
+                    reply += reason
             if self.intent.get("op") == "route_step" or self.intent.get("step_error"):
                 context = None
         if self.intent.get("followup") or (self.intent.get("op") == "path" and self.intent.get("target") == "last"):

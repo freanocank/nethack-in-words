@@ -59,6 +59,11 @@
         </div>
         <div class="reading" aria-live="polite">
           <div class="badge" id="badge">旅途</div>
+          <div id="stepDecision" role="group" aria-labelledby="stepSummary" hidden>
+            <button type="button" id="confirmStep">确定</button>
+            <button type="button" id="cancelStep">取消</button>
+            <span id="stepSummary"></span>
+          </div>
           <div class="feedback">
             <div id="response">正在连接本地游戏…</div>
             <div id="original"></div>
@@ -70,11 +75,6 @@
           <button id="routeStep" type="button" title="先提议走一格，确定后才会尝试移动" hidden></button>
         </div>
         <div class="consolebar">
-          <div id="stepDecision" role="group" aria-labelledby="stepSummary" hidden>
-            <button type="button" id="confirmStep">确定</button>
-            <button type="button" id="cancelStep">取消</button>
-            <span id="stepSummary"></span>
-          </div>
           <div id="replies"></div>
           <div id="followup" aria-live="polite" hidden></div>
           <form id="commands" autocomplete="off">

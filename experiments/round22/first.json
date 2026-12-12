@@ -482,6 +482,167 @@
           }
         }
       }
+    },
+    "pantry": {
+      "revision": "e11062c",
+      "stats": {
+        "round21": {
+          "sha256": "c960f9559ff4b9bf67ccff83a14a790bc01981d820ff2254e63cd7d81f1f5c0c",
+          "positive": 60,
+          "negative": 60,
+          "hits": 13,
+          "wrong": 0,
+          "false_accept": 0,
+          "keys": 41,
+          "silent_hits": 0,
+          "attempted": 1,
+          "calls": 32,
+          "by_state": {
+            "empty": {
+              "positive": 0,
+              "negative": 12,
+              "hits": 0,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 2,
+              "silent_hits": 0,
+              "attempted": 0,
+              "calls": 2
+            },
+            "list": {
+              "positive": 40,
+              "negative": 30,
+              "hits": 13,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 39,
+              "silent_hits": 0,
+              "attempted": 1,
+              "calls": 12
+            },
+            "pending": {
+              "positive": 20,
+              "negative": 18,
+              "hits": 0,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 0,
+              "silent_hits": 0,
+              "attempted": 0,
+              "calls": 18
+            }
+          },
+          "ms": {
+            "n": 360,
+            "median": 0.092,
+            "p95": 4.807
+          }
+        },
+        "offline": {
+          "sha256": "7246685eb7fb1dfdc157766d14cb732c6adf858f37078e6b9608d28d061b7376",
+          "positive": 60,
+          "negative": 60,
+          "hits": 42,
+          "wrong": 0,
+          "false_accept": 0,
+          "keys": 1,
+          "silent_hits": 42,
+          "attempted": 1,
+          "calls": 0,
+          "by_state": {
+            "empty": {
+              "positive": 0,
+              "negative": 12,
+              "hits": 0,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 0,
+              "silent_hits": 0,
+              "attempted": 0,
+              "calls": 0
+            },
+            "list": {
+              "positive": 40,
+              "negative": 30,
+              "hits": 31,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 1,
+              "silent_hits": 31,
+              "attempted": 1,
+              "calls": 0
+            },
+            "pending": {
+              "positive": 20,
+              "negative": 18,
+              "hits": 11,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 0,
+              "silent_hits": 11,
+              "attempted": 0,
+              "calls": 0
+            }
+          },
+          "ms": {
+            "n": 360,
+            "median": 0.044,
+            "p95": 0.096
+          }
+        },
+        "current": {
+          "sha256": "91f3caf4d7d1e6223d37dbdedd28c06b746c557b7c8fd52f94a72e5476d39436",
+          "positive": 60,
+          "negative": 60,
+          "hits": 42,
+          "wrong": 0,
+          "false_accept": 0,
+          "keys": 1,
+          "silent_hits": 42,
+          "attempted": 1,
+          "calls": 4,
+          "by_state": {
+            "empty": {
+              "positive": 0,
+              "negative": 12,
+              "hits": 0,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 0,
+              "silent_hits": 0,
+              "attempted": 0,
+              "calls": 1
+            },
+            "list": {
+              "positive": 40,
+              "negative": 30,
+              "hits": 31,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 1,
+              "silent_hits": 31,
+              "attempted": 1,
+              "calls": 3
+            },
+            "pending": {
+              "positive": 20,
+              "negative": 18,
+              "hits": 11,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 0,
+              "silent_hits": 11,
+              "attempted": 0,
+              "calls": 0
+            }
+          },
+          "ms": {
+            "n": 360,
+            "median": 0.046,
+            "p95": 0.146
+          }
+        }
+      }
     }
   }
 }

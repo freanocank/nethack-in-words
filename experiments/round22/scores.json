@@ -1,0 +1,868 @@
+{
+  "regression": {
+    "round21": {
+      "pantry": {
+        "positive": 60,
+        "negative": 60,
+        "hits": 13,
+        "wrong": 0,
+        "false_accept": 0,
+        "keys": 41,
+        "silent_hits": 0,
+        "attempted": 1,
+        "calls": 32,
+        "ms": {
+          "n": 360,
+          "median": 0.092,
+          "p95": 4.807
+        }
+      },
+      "supper": {
+        "positive": 60,
+        "negative": 60,
+        "hits": 6,
+        "wrong": 0,
+        "false_accept": 0,
+        "keys": 24,
+        "silent_hits": 0,
+        "attempted": 0,
+        "calls": 32,
+        "ms": {
+          "n": 360,
+          "median": 0.083,
+          "p95": 4.182
+        }
+      },
+      "order": {
+        "positive": 60,
+        "negative": 60,
+        "hits": 0,
+        "wrong": 0,
+        "false_accept": 0,
+        "keys": 14,
+        "silent_hits": 0,
+        "attempted": 0,
+        "calls": 17,
+        "ms": {
+          "n": 360,
+          "median": 0.07,
+          "p95": 4.159
+        }
+      },
+      "blind": {
+        "positive": 60,
+        "negative": 60,
+        "hits": 8,
+        "wrong": 0,
+        "false_accept": 0,
+        "keys": 26,
+        "silent_hits": 0,
+        "attempted": 0,
+        "calls": 37,
+        "ms": {
+          "n": 360,
+          "median": 0.101,
+          "p95": 5.117
+        }
+      }
+    },
+    "offline": {
+      "pantry": {
+        "positive": 60,
+        "negative": 60,
+        "hits": 42,
+        "wrong": 0,
+        "false_accept": 0,
+        "keys": 1,
+        "silent_hits": 42,
+        "attempted": 1,
+        "calls": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.044,
+          "p95": 0.096
+        }
+      },
+      "supper": {
+        "positive": 60,
+        "negative": 60,
+        "hits": 52,
+        "wrong": 0,
+        "false_accept": 0,
+        "keys": 0,
+        "silent_hits": 52,
+        "attempted": 0,
+        "calls": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.037,
+          "p95": 0.081
+        }
+      },
+      "order": {
+        "positive": 60,
+        "negative": 60,
+        "hits": 29,
+        "wrong": 0,
+        "false_accept": 0,
+        "keys": 2,
+        "silent_hits": 29,
+        "attempted": 0,
+        "calls": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.033,
+          "p95": 0.076
+        }
+      },
+      "blind": {
+        "positive": 60,
+        "negative": 60,
+        "hits": 48,
+        "wrong": 0,
+        "false_accept": 0,
+        "keys": 12,
+        "silent_hits": 43,
+        "attempted": 0,
+        "calls": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.034,
+          "p95": 0.081
+        }
+      }
+    },
+    "current": {
+      "pantry": {
+        "positive": 60,
+        "negative": 60,
+        "hits": 42,
+        "wrong": 0,
+        "false_accept": 0,
+        "keys": 1,
+        "silent_hits": 42,
+        "attempted": 1,
+        "calls": 4,
+        "ms": {
+          "n": 360,
+          "median": 0.046,
+          "p95": 0.146
+        }
+      },
+      "supper": {
+        "positive": 60,
+        "negative": 60,
+        "hits": 53,
+        "wrong": 0,
+        "false_accept": 0,
+        "keys": 0,
+        "silent_hits": 53,
+        "attempted": 0,
+        "calls": 5,
+        "ms": {
+          "n": 360,
+          "median": 0.041,
+          "p95": 0.131
+        }
+      },
+      "order": {
+        "positive": 60,
+        "negative": 60,
+        "hits": 29,
+        "wrong": 0,
+        "false_accept": 0,
+        "keys": 2,
+        "silent_hits": 29,
+        "attempted": 0,
+        "calls": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.034,
+          "p95": 0.082
+        }
+      },
+      "blind": {
+        "positive": 60,
+        "negative": 60,
+        "hits": 51,
+        "wrong": 0,
+        "false_accept": 0,
+        "keys": 14,
+        "silent_hits": 45,
+        "attempted": 0,
+        "calls": 6,
+        "ms": {
+          "n": 360,
+          "median": 0.035,
+          "p95": 0.113
+        }
+      }
+    }
+  },
+  "history": {
+    "counts": {
+      "checked": 5771,
+      "unlabeled": 1618,
+      "changed": 0,
+      "regressed": 0,
+      "improved": 0,
+      "steps": 145
+    },
+    "meal_changes": [],
+    "meals": {
+      "monk": {
+        "round21": {
+          "hits": 49,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 30
+        },
+        "current": {
+          "hits": 49,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 30
+        }
+      },
+      "stress": {
+        "round21": {
+          "hits": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 11
+        },
+        "current": {
+          "hits": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 11
+        }
+      },
+      "last": {
+        "round21": {
+          "hits": 54,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 32
+        },
+        "current": {
+          "hits": 54,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 31
+        }
+      },
+      "produce": {
+        "round21": {
+          "hits": 57,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 14
+        },
+        "current": {
+          "hits": 57,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 14
+        }
+      },
+      "food": {
+        "round21": {
+          "hits": 50,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 3
+        },
+        "current": {
+          "hits": 50,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 3
+        }
+      },
+      "voice": {
+        "round21": {
+          "hits": 32,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 31
+        },
+        "current": {
+          "hits": 32,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 31
+        }
+      },
+      "intent": {
+        "round21": {
+          "hits": 18,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 31
+        },
+        "current": {
+          "hits": 18,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 31
+        }
+      },
+      "field": {
+        "round21": {
+          "hits": 40,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 34
+        },
+        "current": {
+          "hits": 40,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 34
+        }
+      },
+      "transfer": {
+        "round21": {
+          "hits": 28,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 42
+        },
+        "current": {
+          "hits": 28,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 42
+        }
+      },
+      "pressure": {
+        "round21": {
+          "hits": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 12
+        },
+        "current": {
+          "hits": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 12
+        }
+      },
+      "blind": {
+        "round21": {
+          "hits": 34,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 48
+        },
+        "current": {
+          "hits": 34,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 48
+        }
+      },
+      "challenge": {
+        "round21": {
+          "hits": 43,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 42
+        },
+        "current": {
+          "hits": 43,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 42
+        }
+      }
+    }
+  },
+  "native": {
+    "first": {
+      "games": 36,
+      "successful": 36,
+      "cases": {
+        "clear": 9,
+        "single": 9,
+        "pair": 9,
+        "mixed": 9
+      },
+      "queries": {
+        "我饿了": 72,
+        "看看能吃什么": 72
+      },
+      "confirmed_references": 27,
+      "ambiguous_stops": 36,
+      "failures": [],
+      "floor_declines": 45,
+      "interrupted": 2,
+      "finished_messages": 31,
+      "paged": 10,
+      "extra_floor_objects": [],
+      "satiated_checks": 23,
+      "turns": {
+        "6": 25,
+        "4": 3,
+        "1": 6,
+        "5": 1,
+        "2": 1
+      },
+      "timing_ms": {
+        "reject": {
+          "n": 108,
+          "median": 0.494,
+          "p95": 0.985
+        },
+        "query": {
+          "n": 144,
+          "median": 13.386,
+          "p95": 14.444
+        },
+        "ambiguous": {
+          "n": 36,
+          "median": 0.485,
+          "p95": 0.744
+        },
+        "duplicate": {
+          "n": 167,
+          "median": 0.518,
+          "p95": 0.947
+        },
+        "ordinal": {
+          "n": 81,
+          "median": 0.591,
+          "p95": 0.987
+        },
+        "cancel": {
+          "n": 36,
+          "median": 0.421,
+          "p95": 0.643
+        },
+        "reference": {
+          "n": 27,
+          "median": 0.617,
+          "p95": 0.827
+        },
+        "confirm": {
+          "n": 36,
+          "median": 44.807,
+          "p95": 59.247
+        },
+        "satiated": {
+          "n": 23,
+          "median": 1.11,
+          "p95": 1.458
+        },
+        "edit": {
+          "n": 12,
+          "median": 0.755,
+          "p95": 7.582
+        },
+        "page": {
+          "n": 10,
+          "median": 20.434,
+          "p95": 21.657
+        }
+      },
+      "consumed": {
+        "food ration": 30,
+        "apple": 3,
+        "orange": 3
+      },
+      "final_indices": {
+        "1": 30,
+        "2": 3,
+        "3": 3
+      },
+      "zero_key": {
+        "reject": 108,
+        "ambiguous": 36,
+        "duplicate": 167,
+        "ordinal": 81,
+        "cancel": 36,
+        "reference": 27,
+        "satiated": 23,
+        "edit": 12
+      },
+      "duplicates": 167,
+      "errors": [],
+      "selection_ms": {
+        "n": 120,
+        "median": 0.601,
+        "p95": 0.987
+      }
+    },
+    "second": {
+      "games": 36,
+      "successful": 35,
+      "cases": {
+        "clear": 9,
+        "single": 9,
+        "pair": 9,
+        "mixed": 8
+      },
+      "queries": {
+        "我饿了": 68,
+        "看看能吃什么": 72
+      },
+      "confirmed_references": 27,
+      "ambiguous_stops": 35,
+      "failures": [
+        8
+      ],
+      "floor_declines": 42,
+      "interrupted": 6,
+      "finished_messages": 29,
+      "paged": 4,
+      "extra_floor_objects": [
+        25
+      ],
+      "satiated_checks": 24,
+      "turns": {
+        "6": 23,
+        "1": 5,
+        "5": 1,
+        "2": 4,
+        "3": 1,
+        "4": 1
+      },
+      "timing_ms": {
+        "reject": {
+          "n": 105,
+          "median": 0.444,
+          "p95": 0.818
+        },
+        "query": {
+          "n": 140,
+          "median": 13.138,
+          "p95": 13.746
+        },
+        "ambiguous": {
+          "n": 35,
+          "median": 0.435,
+          "p95": 0.584
+        },
+        "duplicate": {
+          "n": 164,
+          "median": 0.452,
+          "p95": 0.735
+        },
+        "ordinal": {
+          "n": 78,
+          "median": 0.556,
+          "p95": 0.802
+        },
+        "cancel": {
+          "n": 35,
+          "median": 0.385,
+          "p95": 0.561
+        },
+        "reference": {
+          "n": 27,
+          "median": 0.504,
+          "p95": 0.676
+        },
+        "confirm": {
+          "n": 35,
+          "median": 44.052,
+          "p95": 57.078
+        },
+        "satiated": {
+          "n": 24,
+          "median": 0.651,
+          "p95": 1.058
+        },
+        "edit": {
+          "n": 11,
+          "median": 0.596,
+          "p95": 5.14
+        },
+        "page": {
+          "n": 4,
+          "median": 19.035,
+          "p95": 19.393
+        }
+      },
+      "consumed": {
+        "food ration": 30,
+        "orange": 3,
+        "apple": 2
+      },
+      "macintosh": 2,
+      "macintosh_more": 0,
+      "final_indices": {
+        "1": 30,
+        "3": 3,
+        "2": 2
+      },
+      "zero_key": {
+        "reject": 105,
+        "ambiguous": 35,
+        "duplicate": 164,
+        "ordinal": 78,
+        "cancel": 35,
+        "reference": 27,
+        "satiated": 24,
+        "edit": 11
+      },
+      "duplicates": 164,
+      "errors": [
+        {
+          "game": 8,
+          "error": "ValueError: wrong_turn_or_tile"
+        }
+      ],
+      "selection_ms": {
+        "n": 116,
+        "median": 0.546,
+        "p95": 0.8
+      }
+    },
+    "third": {
+      "games": 36,
+      "successful": 35,
+      "cases": {
+        "clear": 9,
+        "single": 8,
+        "pair": 9,
+        "mixed": 9
+      },
+      "queries": {
+        "我饿了": 72,
+        "看看能吃什么": 68
+      },
+      "confirmed_references": 26,
+      "ambiguous_stops": 35,
+      "failures": [
+        26
+      ],
+      "floor_declines": 44,
+      "interrupted": 8,
+      "finished_messages": 27,
+      "paged": 8,
+      "extra_floor_objects": [],
+      "satiated_checks": 23,
+      "turns": {
+        "6": 18,
+        "5": 2,
+        "1": 6,
+        "2": 2,
+        "4": 5,
+        "0": 2
+      },
+      "timing_ms": {
+        "reject": {
+          "n": 105,
+          "median": 0.401,
+          "p95": 0.768
+        },
+        "query": {
+          "n": 140,
+          "median": 12.836,
+          "p95": 13.866
+        },
+        "ambiguous": {
+          "n": 35,
+          "median": 0.316,
+          "p95": 0.674
+        },
+        "duplicate": {
+          "n": 163,
+          "median": 0.355,
+          "p95": 0.677
+        },
+        "ordinal": {
+          "n": 79,
+          "median": 0.453,
+          "p95": 0.989
+        },
+        "cancel": {
+          "n": 35,
+          "median": 0.324,
+          "p95": 0.548
+        },
+        "reference": {
+          "n": 26,
+          "median": 0.404,
+          "p95": 0.738
+        },
+        "confirm": {
+          "n": 35,
+          "median": 43.108,
+          "p95": 56.171
+        },
+        "page": {
+          "n": 10,
+          "median": 18.816,
+          "p95": 19.749
+        },
+        "satiated": {
+          "n": 23,
+          "median": 0.466,
+          "p95": 1.056
+        },
+        "edit": {
+          "n": 12,
+          "median": 0.453,
+          "p95": 4.29
+        }
+      },
+      "consumed": {
+        "food ration": 29,
+        "apple": 3,
+        "orange": 3
+      },
+      "macintosh": 3,
+      "macintosh_more": 0,
+      "same_turn_meals": 2,
+      "final_indices": {
+        "1": 29,
+        "2": 3,
+        "3": 3
+      },
+      "zero_key": {
+        "reject": 105,
+        "ambiguous": 35,
+        "duplicate": 163,
+        "ordinal": 79,
+        "cancel": 35,
+        "reference": 26,
+        "satiated": 23,
+        "edit": 12
+      },
+      "duplicates": 163,
+      "errors": [
+        {
+          "game": 26,
+          "error": "ValueError: list.index(x): x not in list"
+        }
+      ],
+      "selection_ms": {
+        "n": 117,
+        "median": 0.449,
+        "p95": 0.91
+      }
+    },
+    "fourth": {
+      "games": 36,
+      "successful": 36,
+      "cases": {
+        "clear": 9,
+        "single": 9,
+        "pair": 9,
+        "mixed": 9
+      },
+      "queries": {
+        "我饿了": 72,
+        "看看能吃什么": 72
+      },
+      "confirmed_references": 27,
+      "ambiguous_stops": 36,
+      "failures": [],
+      "floor_declines": 45,
+      "interrupted": 6,
+      "finished_messages": 30,
+      "paged": 3,
+      "extra_floor_objects": [],
+      "satiated_checks": 24,
+      "turns": {
+        "6": 22,
+        "3": 3,
+        "1": 5,
+        "2": 3,
+        "5": 1,
+        "0": 2
+      },
+      "timing_ms": {
+        "reject": {
+          "n": 108,
+          "median": 0.346,
+          "p95": 0.677
+        },
+        "query": {
+          "n": 144,
+          "median": 12.775,
+          "p95": 13.324
+        },
+        "ambiguous": {
+          "n": 36,
+          "median": 0.334,
+          "p95": 0.502
+        },
+        "duplicate": {
+          "n": 168,
+          "median": 0.357,
+          "p95": 0.6
+        },
+        "ordinal": {
+          "n": 81,
+          "median": 0.414,
+          "p95": 0.76
+        },
+        "cancel": {
+          "n": 36,
+          "median": 0.317,
+          "p95": 0.521
+        },
+        "reference": {
+          "n": 27,
+          "median": 0.463,
+          "p95": 0.713
+        },
+        "confirm": {
+          "n": 36,
+          "median": 43.218,
+          "p95": 55.75
+        },
+        "satiated": {
+          "n": 24,
+          "median": 0.518,
+          "p95": 0.655
+        },
+        "edit": {
+          "n": 12,
+          "median": 0.417,
+          "p95": 4.278
+        },
+        "page": {
+          "n": 4,
+          "median": 18.233,
+          "p95": 19.07
+        }
+      },
+      "consumed": {
+        "food ration": 30,
+        "apple": 3,
+        "orange": 3
+      },
+      "macintosh": 3,
+      "macintosh_more": 0,
+      "same_turn_meals": 2,
+      "final_indices": {
+        "1": 30,
+        "2": 3,
+        "3": 3
+      },
+      "zero_key": {
+        "reject": 108,
+        "ambiguous": 36,
+        "duplicate": 168,
+        "ordinal": 81,
+        "cancel": 36,
+        "reference": 27,
+        "satiated": 24,
+        "edit": 12
+      },
+      "duplicates": 168,
+      "errors": [],
+      "selection_ms": {
+        "n": 120,
+        "median": 0.43,
+        "p95": 0.765
+      }
+    }
+  }
+}

@@ -540,7 +540,7 @@ class Adventure:
             clock.ms["parse_ms"] += max(0, elapsed - (clock.ms["model_ms"] - model_before))
 
     def _step(self, text, clock, *, live=False):
-        kind = clock.measure("parse_ms", stepping.parse, text)
+        kind = clock.measure("parse_ms", stepping.parse, text, live and self.walk_plan is not None)
         if not kind:
             return None
         if not live or not self.walk_plan:

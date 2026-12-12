@@ -11,36 +11,39 @@ import sacks
 COUNTED = actions.RESERVES | actions.PORTIONS | {"drop_some"}
 VERBS = {"stash": "存", "retrieve": "取", "drop": "放下"}
 MOVE = {
-    "stash": r"放进B|放到B|放入B|存入B?|放进去|装进去|塞进去|收进去|存进去|放进|装进B?|装入B?|存进B?|塞进B?|放回B|装袋|入袋|收进B|装|存|塞|收|放",
+    "stash": r"(?:放|装|塞|收|存|搁)(?:进|到|入|回|在)?B|(?:放|装|塞|收|存)进去|(?:装|收|存|放|入)袋|装|存|塞|收|放|搁",
     "retrieve": r"(?:拿|取|掏|摸)(?:出(?:来)?|回来?|走|到S|回S)?|往外(?:取|拿|掏)",
-    "drop": r"(?:放|丢|扔|搁)(?:到|在)?G|放下|丢下|扔下|扔掉|丢掉|丢|扔|搁下",
+    "drop": r"(?:放|丢|扔|搁|落)(?:到|在)?G|放下|丢下|扔下|扔掉|丢掉|丢|扔|搁下",
 }
 # Qualifiers must match a complete clause. An unrecognised word cannot be
 # removed from a sentence merely because it contains a number and a verb.
 INTRO = re.compile(
-    r"^(?:(?:哎|啊|呃|哎呀)?(?:稍等一下|等等|等下|等一下|等会儿?|更正一下|更正|不对|搞反了?|我改主意了|"
-    r"我?说反了?|我?说错了?|我?刚才说错了?|重来|改一下|改下|口误了?|数量改一下),?|算了,(?=改|还是|换)){0,2}"
+    r"^(?:(?:哎|啊|呃|哎呀|嗯|诶),?|算了,(?=改|还是|换)|"
+    r"(?:(?:我|先)?(?:刚才|刚刚|刚)?(?:稍等一下|等等|等下|等一下|等会儿?|更正一下|更正下?|不对|搞反了?|"
+    r"改主意了|说反了?|说岔了?|说错了?|点错了?|没说对|改口|重来|重算一下|重新来|重新说|想了想|想好了|这样吧|"
+    r"数量改一下|换个数|换一下|改一下|改下|口误了?)),?|(?:刚才|先前)说的那?数不对,){0,3}"
 )
 PREFIX = re.compile(
     r"^(?:改为|改成|换成|改到|调成|改|换为|应该是|我要的是|我说的是|我是说|我的意思是|其实是|是|还是|"
-    r"这次|这回|现在|那就|就|给我|帮我|请|我想|我要|只要|我|只|把|将|先|一共|总共|总计|直接|只需|"
-    r"数量|数目|份数|总数|最后|麻烦你?|,){0,10}"
+    r"这次|这回|现在|那就|那|就|给自己|给我|帮我|替我|请|我想|我要|只要|只想|我|只(?!带)|把|将|先|一共|总共|总计|直接|只需|"
+    r"数量|数目|份数|总数|最后|麻烦你?|该是|让|,){0,10}"
 )
 TAIL = re.compile(
     r"(?:就够了?|才对|就好|就行了?|就可以了?|就成|就够|为止|好了|够了|即可|而已|吧|哈|啊|呀|哦|"
-    r",?(?:其他|其余|剩下|别的)的?(?:都)?(?:照旧|不变)){0,3}$"
+    r"才行|,按这(?:个|数)(?:来|算)|,(?:刚才|之前)的?数?(?:说错|说反)了|"
+    r",?(?:其他|其余|剩下|别的)的?(?:都)?(?:照旧|照办|不变)){0,3}$"
 )
 REMAINDER = re.compile(r",?(其余的?|剩下的?|多的|多出来的?|余下的?|别的|其他的?|剩的)")
 QUANTITY = re.compile(rf"({dialogue.COUNT})(?:{dialogue.UNIT})?|(俩|仨)")
 DELTA = re.compile(r"再|[多少](?!的|出|余)|增[加多]|减[少去]|[加减]上?")
 CHANGE = re.compile(
-    r"(?:比(?:原来|之前|刚才|刚刚|现在|刚才说的|上次|原先|刚才的|原来那样))?(?:再)?([多少])"
+    r"(?:比我?(?:原来|之前|刚才|刚刚|现在|上次|原先)(?:说的|的|那样)?)?(?:再)?([多少])"
 )
 LOCATION = re.compile(
-    r"麻袋外面?|口袋里?|身上|背包里?|手里|手上|手头|兜里|随身|外面|外头"
+    r"麻袋外面?|口袋里?|带在身上|身上|背包里?|手里|手上|手头|兜里|随身|外面|外头|身边"
 )
-KEEP = r"保留|留下来|留下|留着|留出|留|只剩下?|还要剩|要剩|剩下?|只带|带着"
-REPLACE = r"(?:的?(?:数量|数目|份数|总数|量))?(?:改成|改为|改到|换成|换为|调成|调整为|是|为|到|只要|就要)?"
+KEEP = r"保留|留下来|留下|留着|留住|留出|留|只剩下?|还要剩|要剩|剩下?|自己带|只带|带着"
+REPLACE = r"的?(?:数量|数目|份数|总数|量)?(?:一共|总共|总计)?(?:改成|改为|改到|换成|换为|调成|调整为|是|为|到|只要|就要|要|该是|应该是)?"
 
 
 def amounts(intent):
@@ -52,22 +55,30 @@ def amounts(intent):
 
 def _locations(s):
     s = LOCATION.sub("S", s)
+    s = re.sub("麻袋底|袋底", "B", s)
     s = portions._BAG.sub("B", s)
     s = re.sub("里头|里面|袋内|袋里|袋中", "B", s)
-    return re.sub("地面上?|地上|脚边|脚下|原地", "G", s)
+    return re.sub("地面上?|地上|脚边|脚下|原地|就地|这里", "G", s)
 
 
 def _verb(s, direction):
     """Bind both compact and split verbs such as 拿两份出来 to the prior transfer."""
     if direction == "stash":
-        s = re.sub(r"(?:往|向)B(?=.{0,6}(?:放|塞|收|装|存))", "", s)
+        s = re.sub(
+            r"^(再?)(?:(?:往|向)?B的?|往里)(?=.{0,6}(?:放|塞|收|装|存|搁))", r"\1", s
+        )
         s = re.sub(r"(?<=Q)(?:进B|到B|放入B|进去|入B|装袋|放进B)$", "", s)
         s = re.sub(r"(?<=Q)(?:放|存|塞|装)进去$", "M", s)
     elif direction == "retrieve":
-        s = re.sub(r"从B(?:往外)?|往外", "", s)
+        s = re.sub(r"从B(?:往外)?|往外|^B的", "", s)
         s = re.sub(r"(?<=Q)(?:出来|回来|到S|回S|到S来)$", "", s)
     else:
-        s = re.sub(r"往G(?=.{0,6}(?:扔|丢|放|搁))", "", s)
+        located = "G" in s
+        s = re.sub(r"^(再?)(?:往|在)?G(?=.{0,6}(?:扔|丢|放|搁))", r"\1", s)
+        s = re.sub(r"放(?=Q(?:在|到)G$)", "放下", s)
+        if located:
+            s = re.sub(r"^放好$", "放下", s)
+            s = re.sub(r"^(再?[多少]?)(放|搁)(?=Q|的)", r"\1\2下", s)
         s = re.sub(r"(?<=Q)(?:在|到)?G$", "", s)
     return re.sub(MOVE[direction], "M", s)
 
@@ -101,16 +112,38 @@ def _role(s, direction):
         if _verb(tail, direction) != "M":
             return None
     s = PREFIX.sub("", TAIL.sub("", s))
+    if "," in s:
+        before, after = s.split(",", 1)
+        subject = _verb(before, direction)
+        if re.fullmatch(
+            r"M(?:的?数量重新算|以前|之前|以后|之后|的时候|的)|照样M", subject
+        ):
+            s = PREFIX.sub("", after)
+        elif re.fullmatch("按这(?:个|数)M", _verb(after, direction)):
+            s = before
+    if match := re.fullmatch(r"(.+?)的?数量按(.+?)来算", s):
+        if _verb(match[1], direction) == "M":
+            s = match[2]
+    if direction != "retrieve":
+        s = re.sub("(?<=Q)(?:S?带着?|走)$", "", s)
     if direction == "retrieve":
         s = re.sub(r"^(?:取|拿|掏)到(?=B(?:还|只)?剩)", "", s)
+        s = re.sub(r"^(?:取|拿|掏)完B得有", "B留", s)
+        s = re.sub(r"^B的?(?=.+?留)", "B", s)
     keep = _subject(s, direction)
+    keep = re.sub(r"(?<=Q)(?:是指|是要|是|就|我要|要)?留的?$", "留", keep)
     keep = PREFIX.sub("", keep)
-    keep = re.sub(r"^(?:最后|还|就|要|只|给我|我|再给我|在|先){0,4}", "", keep)
+    keep = re.sub(
+        r"^(?:最后|应该|还|就|要|得|只(?!带)|给我|我|自己(?!带)|再给我|在|先){0,4}",
+        "",
+        keep,
+    )
     keep = re.sub(rf"(?:{KEEP})", "K", keep)
     if "K" in keep:
         kind, shape = "keep", keep
     elif len(rest) == 1:
         kind, shape = "move", _verb(s, direction)
+        shape = re.sub(r"^M的(?=[多少]M)", "", shape)
         if direction == "retrieve":
             shape = re.sub(r"^B(?=.{0,6}M)", "", shape)
         shape = PREFIX.sub("", shape).replace("M", "K")
@@ -119,7 +152,7 @@ def _role(s, direction):
     if shape.count("K") != 1:
         return None
     if re.fullmatch(
-        rf"(?:只|就|总共|一共|先)?K{REPLACE}(?:就|只|上|出|下)?Q|Q(?:是|要|给我)?K的?",
+        rf"(?:只|就|总共|一共|先)?K{REPLACE}(?:就|只|上|出|下)?Q|Q(?:是要|都要|是|要|给我|就)?K的?",
         shape,
     ):
         return kind, 0
@@ -169,13 +202,19 @@ def parse(text, prior):
     found = list(portions._NOUN.finditer(s))
     if len(found) > 2 or any(m[0] != prior["target"] for m in found):
         return None, False
-    s = portions._NOUN.sub("", s)
+    if found:
+        s = re.sub(r"^就刚(?:才)?说的那些" + re.escape(prior["target"]) + ",", "", s)
+    s = portions._NOUN.sub("", s).replace("一共", "总共")
     quant = list(QUANTITY.finditer(s))
     if len(quant) != 1:
         return None, False
     m = quant[0]
     n = portions.quantity(m)
     s = TAIL.sub("", s[: m.start()] + "Q" + s[m.end() :])
+    if re.match(r"^我?(?:刚才|刚刚)?说的Q(?:是|指)", s):
+        if prior["count"] != n:
+            return None, False
+        s = s[s.index("Q") :]
     s = PREFIX.sub("", s)
     if s == "Q":
         kind = "keep" if prior["op"] in actions.RESERVES else "move"

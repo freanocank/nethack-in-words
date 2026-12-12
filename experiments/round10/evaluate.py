@@ -23,6 +23,7 @@ HERE = Path(__file__).resolve().parent
 HASHES = {
     "edits": "cea5fa97de6eb98e00a8897090363ea5a67dc223760e1a87c9d40985d68b1dbc",
     "relative": "f4fea97ce6bc15bf8cb54627fc2cb0d4adaeefb80182c1fce406041f963ac949",
+    "mixed": "50100dc72e78f613724b764a8a6419aef8e3e6b9fdf0b24c876bece71e02ad7a",
 }
 MODES = ("round9", "checked", "micro", "offline")
 

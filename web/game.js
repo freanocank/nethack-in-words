@@ -1,6 +1,7 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
 const glyphs = {
+  flask: "M9 3H15 M10 3V9L4 19Q3 21 6 21H18Q21 21 20 19L14 9V3 M7 14H17",
   book: "M12 6Q7 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q17 3 12 6V20",
   save: "M4 3H16L21 8V21H3V3H4 M8 3V9H16V3 M7 21V14H17V21",
   shield: "M12 2L21 6V12Q20 18 12 22Q4 18 3 12V6Z",
@@ -43,10 +44,12 @@ let data = null,
   token = "",
   waiting = false,
   raw = false,
+  previewEnabled = false,
+  typedInput = false,
   full = false,
   historyList = [],
   index = 0,
-  draft = "",
+  draft = { text: "", typed: false },
   toastId;
 function el(tag, value, cls = "") {
   const e = document.createElement(tag);
@@ -79,6 +82,7 @@ function tab(log) {
   $("logs").hidden = !log;
   $("bagTab").classList.toggle("on", !log);
   $("logTab").classList.toggle("on", log);
+  if (log) renderLogs();
 }
 $("bagTab").onclick = () => tab(false);
 $("logTab").onclick = () => tab(true);
@@ -103,6 +107,8 @@ function instruction() {
       button(box, cmd, () => {
         guide.close();
         say.value = cmd;
+        typedInput = false;
+        lockControls();
         say.focus();
       });
   }
@@ -113,12 +119,13 @@ function instruction() {
       "按提示选择方向、物品或确认。模型只为陌生说法提出建议。原版按键模式直接向游戏送键，按 Esc 可取消原版提示，点击「返回中文」退出该模式。",
     ),
   );
-  box.append(el("p", "日志保存在本机 .local/中文游玩/记录/。关掉网页不会存档。退出前请点击「存档」并确认。"));
+  box.append(el("p", "日志保存在本机角色目录的「记录」文件夹。关掉网页不会存档。退出前请点击「存档」并确认。"));
 }
 $("helpButton").onclick = instruction;
 $("dismiss").onclick = () => guide.close();
 guide.onclose = () => {
-  if (!raw) say.focus();
+  if (!raw && !waiting && !guide.open && document.activeElement !== $("logTab"))
+    say.focus({ preventScroll: true });
 };
 function showItem(item) {
   const box = showDialog(item.name);
@@ -328,6 +335,244 @@ function renderChoices(f) {
     button(box, "用原版按键", toggleRaw);
   }
 }
+// Experiment controls are local to this page. Only explicit reviews become labels.
+const headings = { n: "上", ne: "右上", e: "右", se: "右下", s: "下", sw: "左下", w: "左", nw: "左上" };
+const stages = [
+  ["parse_ms", "解析"],
+  ["model_ms", "模型"],
+  ["game_ms", "游戏"],
+  ["total_ms", "服务端"],
+  ["client_ms", "提交到显示"],
+];
+const reviewing = new Set();
+function post(path, body) {
+  return fetch(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Game-Token": token },
+    body: JSON.stringify(body),
+  });
+}
+function describe(label) {
+  if (!label || label.op === "unknown") return "不执行";
+  return [
+    data.actions.find((a) => a.op === label.op)?.name || label.op,
+    headings[label.direction],
+    label.target,
+    label.count && "× " + label.count,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+}
+function sourceName(source, model) {
+  return source === "模型" ? model?.replace("-MLX-4bit", "") || "模型" : source === "中文" ? "规则" : source;
+}
+function ms(n) {
+  if (!Number.isFinite(n)) return "—";
+  return n > 0 && n < 0.01 ? "<0.01" : String(+n.toFixed(n < 1 ? 2 : 1));
+}
+function timingTable(box, events) {
+  const table = el("table", undefined, "times");
+  const head = table.insertRow();
+  for (const name of ["耗时 (ms)", "条数", "中位数", "P95"]) head.append(el("th", name));
+  for (const [key, title] of stages) {
+    const times = events
+      .map((e) => e.timing?.[key])
+      .filter((t) => Number.isFinite(t) && (key !== "model_ms" || t > 0))
+      .sort((a, b) => a - b);
+    const n = times.length;
+    const median = n ? (times[Math.floor(n / 2)] + times[Math.floor((n - 1) / 2)]) / 2 : null;
+    const row = table.insertRow();
+    for (const t of [title, n, ms(median), ms(times[Math.ceil(n * 0.95) - 1])])
+      row.insertCell().textContent = t;
+  }
+  box.append(table);
+}
+async function downloadLabels(control, status) {
+  control.disabled = true;
+  try {
+    const res = await post("/export", {});
+    if (!res.ok) throw new Error((await res.json()).error || "导出失败。");
+    const file = await res.blob();
+    if (!file.size) {
+      status.textContent = "还没有标注。可先到记录里点「识别正确」或「纠错」。";
+      return;
+    }
+    const link = el("a");
+    link.href = URL.createObjectURL(file);
+    link.download = "nethack-in-words-" + new Date().toISOString().slice(0, 10) + ".jsonl";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+    status.textContent = "已请求下载。文件含输入原文，分享前请检查。";
+  } catch (e) {
+    status.textContent = e.message;
+  } finally {
+    control.disabled = false;
+  }
+}
+$("lab").onclick = () => {
+  const box = showDialog("指令实验");
+  const toggle = el("input");
+  toggle.type = "checkbox";
+  toggle.checked = previewEnabled;
+  toggle.onchange = () => {
+    previewEnabled = toggle.checked;
+    lockControls();
+  };
+  const field = el("label", undefined, "preview-option");
+  field.append(toggle, "提交前预览识别结果");
+  const samples = data.events.filter((e) => e.reviewable);
+  box.append(
+    field,
+    el("p", "只预览手动输入的独立指令。快捷操作和游戏提问照常处理。刷新页面后关闭。"),
+    el("h3", "最近 " + data.events.length + " 条记录 · 可标注 " + samples.length + " 条"),
+  );
+  timingTable(box, samples);
+  box.append(
+    el("small", "模型耗时只统计实际调用。提交到显示含预览与执行，不含等待确认的时间。"),
+    el("h3", "本地标注"),
+    el("p", "在记录中核对或纠错。标注不会改动游戏。"),
+    el("small", "导出本角色目录全部已标注指令，含输入原文，不含原版按键、完整屏幕或角色名。"),
+  );
+  const status = el("p", undefined, "lab-status");
+  status.setAttribute("role", "status");
+  button(box, "查看记录", () => {
+    guide.close();
+    tab(true);
+    $("logTab").scrollIntoView({ block: "nearest" });
+    $("logTab").focus({ preventScroll: true });
+  });
+  button(
+    box,
+    "下载 JSONL",
+    (e) => {
+      if (reviewing.size) status.textContent = "请在当前标注保存后重新下载。";
+      else void downloadLabels(e.currentTarget, status);
+    },
+    "primary",
+  );
+  box.append(status);
+};
+async function review(entry, label, dialogStatus = null) {
+  if (reviewing.has(entry.id)) return;
+  reviewing.add(entry.id);
+  const setDisabled = (busy) => {
+    const panel = dialogStatus?.parentNode || document.getElementById("log-" + entry.id);
+    panel?.querySelectorAll("button").forEach((b) => (b.disabled = busy));
+  };
+  setDisabled(true);
+  try {
+    const r = await post("/review", { id: entry.id, label });
+    const result = await r.json();
+    if (!r.ok || result.id !== entry.id) throw new Error(result.error || "未能保存标注。");
+    const current = data.events.find((e) => e.id === entry.id);
+    if (current) current.label = result.label;
+    if (dialogStatus?.isConnected && guide.open) guide.close();
+    if (current) document.getElementById("log-" + entry.id)?.replaceWith(logLine(current));
+    notify(result.label ? "已保存标注，游戏没有变化。" : "已撤销标注。");
+  } catch (e) {
+    if (dialogStatus?.isConnected && guide.open) dialogStatus.textContent = e.message;
+    else notify(e.message);
+  } finally {
+    reviewing.delete(entry.id);
+    setDisabled(false);
+  }
+}
+function correct(entry) {
+  if (reviewing.has(entry.id) || !entry.reviewable) return;
+  const box = showDialog("纠错");
+  const label = entry.label || entry.prediction;
+  const form = el("form", undefined, "correction");
+  const status = el("p", "仅保存标注，不会执行或撤回游戏动作。");
+  status.setAttribute("role", "status");
+  box.append(
+    el("p", "「" + entry.text + "」", "utterance"),
+    el("small", "识别为 " + describe(entry.prediction)),
+    form,
+  );
+  function field(title, tag) {
+    const name = el("label", title);
+    const control = el(tag);
+    control.setAttribute("aria-label", title);
+    name.append(control);
+    form.append(name);
+    return control;
+  }
+  const op = field("动作", "select");
+  for (const a of data.actions) op.add(new Option(a.op === "unknown" ? "不执行" : a.name, a.op));
+  if (!data.actions.some((a) => a.op === "unknown")) op.add(new Option("不执行", "unknown"));
+  op.value = label?.op || "unknown";
+  const dir = field("方向", "select");
+  dir.add(new Option("未指定", ""));
+  for (const [value, name] of Object.entries(headings)) dir.add(new Option(name, value));
+  dir.value = label?.direction || "";
+  const count = field("次数", "input");
+  Object.assign(count, { type: "number", min: 1, max: 20, value: label?.count || 1, required: true });
+  const target = field("目标", "input");
+  target.placeholder = "可选，保留原话中的物品名称";
+  target.maxLength = 160;
+  target.value = label?.target || "";
+  target.autocomplete = "off";
+  op.onchange = () => {
+    const a = data.actions.find((item) => item.op === op.value);
+    for (const [field, enabled] of [
+      [dir, a?.direction],
+      [count, a?.count],
+      [target, a?.target],
+    ]) {
+      field.disabled = field.parentNode.hidden = !enabled;
+    }
+    dir.required = op.value === "move";
+  };
+  op.onchange();
+  form.append(status, el("button", "保存标注", "primary"));
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const corrected = { op: op.value };
+    if (!dir.disabled && dir.value) corrected.direction = dir.value;
+    if (!count.disabled) corrected.count = count.valueAsNumber;
+    if (!target.disabled && target.value.trim()) corrected.target = target.value.trim();
+    void review(entry, corrected, status);
+  };
+  op.focus();
+}
+function logLine(entry) {
+  const line = el("div", undefined, "log");
+  if (entry.id) line.id = "log-" + entry.id;
+  line.append(
+    el("strong", entry.text || "继续"),
+    el(
+      "small",
+      " · T" +
+        (entry.turn ?? "—") +
+        " · " +
+        (entry.reviewable ? sourceName(entry.source, entry.model) : entry.source) +
+        (entry.review_only ? " · 仅标注" : entry.previewed ? " · 已预览" : ""),
+    ),
+  );
+  if (entry.reply) line.append(el("p", entry.reply));
+  if (entry.message) line.append(el("small", entry.message));
+  if (!entry.reviewable || !data.actions?.length) return line;
+  const details = el("details");
+  details.append(el("summary", "识别为 " + describe(entry.prediction)));
+  for (const [key, name] of stages) {
+    const value = entry.timing?.[key];
+    const txt = key === "model_ms" && !value ? "未调用" : ms(value) + " ms";
+    details.append(el("small", name + " " + txt, key));
+  }
+  line.append(details);
+  if (entry.label) line.append(el("p", "已标注 · " + describe(entry.label), "marked"));
+  const edit = el("div", undefined, "review");
+  if (!entry.label) button(edit, "识别正确", () => review(entry, entry.prediction));
+  button(edit, "纠错", () => correct(entry)).disabled = waiting;
+  if (entry.label) button(edit, "撤销标注", () => review(entry, null));
+  line.append(edit);
+  return line;
+}
+function renderLogs() {
+  if (!data) return;
+  $("logs").replaceChildren(...data.events.slice().reverse().map(logLine));
+  $("logs").append(el("div", "已记录在本机 " + data.log, "log"));
+}
 function render() {
   const { frame: f, items, events, map } = data;
   const ev = events.at(-1),
@@ -358,20 +603,9 @@ function render() {
     b.append(el("kbd", item.letter), span, el("em", item.slot));
   }
   if (!items.length) $("items").append(el("p", "没有显示的物品。", "log"));
-  $("logs").replaceChildren();
-  for (const event of events.slice().reverse()) {
-    const line = el("div", undefined, "log");
-    line.append(
-      el("strong", event.text || "继续"),
-      el("small", " · T" + (event.turn ?? "—") + " · " + event.source),
-    );
-    if (event.reply) line.append(el("p", event.reply));
-    if (event.message) line.append(el("small", event.message));
-    $("logs").append(line);
-  }
-  $("logs").append(el("div", "已记录在本机 " + data.log, "log"));
+  $("lab").hidden = !data.actions?.length;
   if (ev.op === "inventory" || ev.op === "gear") tab(false);
-  if (ev.op === "history") tab(true);
+  else if (ev.op === "history" || !$("logs").hidden) tab(true);
   $("badge").textContent = raw ? "键盘" : data.pending ? "请确认" : f.mode === "play" ? "回显" : "提示";
   $("response").textContent = raw
     ? "原版按键已开启，键盘将直接操作游戏。"
@@ -420,6 +654,24 @@ function render() {
   lockControls();
   draw();
 }
+function typedCommand() {
+  return typedInput && /[\u3400-\u9fff]/u.test(say.value) && data?.frame.mode === "play" && !data.pending;
+}
+function shouldPreview() {
+  return (
+    previewEnabled &&
+    !raw &&
+    data?.actions?.length &&
+    data.frame.mode === "play" &&
+    !data.pending &&
+    (typedCommand() || !say.value)
+  );
+}
+function updateSendButton() {
+  const action = shouldPreview() ? "预览" : "执行";
+  $("send").firstChild.nodeValue = waiting ? "处理中 " : action + " ";
+  $("send").setAttribute("aria-label", action + "指令");
+}
 function lockControls() {
   const dead = data?.frame.mode === "ended";
   for (const b of document.querySelectorAll("[data-say],#send,#pad button,#replies button"))
@@ -428,7 +680,9 @@ function lockControls() {
   $("rawButton").disabled = waiting || dead;
   say.disabled = raw || dead;
   say.readOnly = waiting;
-  $("send").firstChild.nodeValue = waiting ? "处理中 " : "执行 ";
+  for (const b of document.querySelectorAll("#lab,#helpButton,#stats,#items button,.review button"))
+    b.disabled = waiting;
+  updateSendButton();
 }
 async function load() {
   const r = await fetch("/state");
@@ -460,26 +714,103 @@ async function pollModel() {
   }
 }
 const keyQueue = [];
-async function send(text, kind = "say") {
-  if (!data || waiting) return;
-  if (kind === "say" && text) {
-    historyList.push(text);
-    index = historyList.length;
-    draft = "";
-    say.value = "";
-  }
+async function preview(text) {
+  if (!data || waiting || !shouldPreview()) return;
+  const start = performance.now();
   waiting = true;
   lockControls();
   try {
-    const r = await fetch("/act", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-Game-Token": token },
-      body: JSON.stringify({ revision: data.revision, text, kind }),
+    const r = await post("/preview", { text, revision: data.revision });
+    const p = await r.json();
+    if (r.status === 409) await load();
+    if (!r.ok || !p.preview_id || p.revision !== data.revision)
+      throw new Error(p.error || "预览已失效，请检查游戏画面。");
+    const box = showDialog("识别预览");
+    const unknown = p.prediction?.op === "unknown";
+    box.append(
+      el("p", "「" + text + "」", "utterance"),
+      el("h3", describe(p.prediction)),
+      el(
+        "small",
+        sourceName(p.source, data.model) +
+          " · 解析 " +
+          ms(p.timing.parse_ms) +
+          " ms" +
+          (p.timing.model_ms > 0 ? " · 模型 " + ms(p.timing.model_ms) + " ms" : ""),
+      ),
+      el(
+        "p",
+        unknown ? "没有可执行的动作。可直接纠错，或记入记录后再标注。" : "尚未执行。若识别有误，可直接纠错。",
+      ),
+    );
+    let elapsed;
+    button(box, "返回编辑", () => guide.close());
+    function submit(reviewOnly) {
+      guide.close();
+      void send(text, "say", {
+        typed: true,
+        preview_id: p.preview_id,
+        priorMs: elapsed,
+        review_only: reviewOnly,
+      });
+    }
+    const correction = button(box, "纠错，不执行", () => submit(true));
+    const action = button(box, unknown ? "记入记录" : "继续执行", () => submit(false), "primary");
+    correction.disabled = action.disabled = true;
+    requestAnimationFrame(() => {
+      elapsed = performance.now() - start;
+      correction.disabled = action.disabled = false;
     });
-    if (!r.ok && r.status !== 409) throw new Error("本地服务未正常响应。请刷新并核对游戏状态。");
-    data = await r.json();
+  } catch (e) {
+    notify(e.message);
+  } finally {
+    waiting = false;
+    lockControls();
+    if (!guide.open) say.focus({ preventScroll: true });
+  }
+}
+function measureDisplay(entry, start, priorMs) {
+  if (!entry?.id || !entry.reviewable || !entry.timing) return;
+  requestAnimationFrame(() => {
+    const client_ms = Math.round((priorMs + performance.now() - start) * 100) / 100;
+    const active = data.events.find((e) => e.id === entry.id);
+    if (active?.timing) active.timing.client_ms = client_ms;
+    const display = document.getElementById("log-" + entry.id)?.querySelector(".client_ms");
+    if (display) display.textContent = "提交到显示 " + ms(client_ms) + " ms";
+    void post("/timing", { id: entry.id, client_ms }).catch(() => {});
+  });
+}
+async function send(text, kind = "say", { typed = false, preview_id, priorMs = 0, review_only } = {}) {
+  if (!data || waiting) return;
+  const start = performance.now();
+  const revision = data.revision;
+  waiting = true;
+  lockControls();
+  try {
+    const r = await post("/act", { revision, text, kind, typed, preview_id, review_only });
+    const payload = await r.json();
+    if (!r.ok && !payload.frame) {
+      if (r.status === 409) await load();
+      throw new Error(payload.error || "本地服务未正常响应。请刷新并核对游戏状态。");
+    }
+    data = payload;
+    if (r.ok && kind === "say" && text) {
+      historyList.push({ text, typed });
+      index = historyList.length;
+      draft = { text: "", typed: false };
+      say.value = "";
+      typedInput = false;
+    }
     if (data.frame.mode === "ended") raw = false;
     render();
+    if (r.ok && typed && revision !== data.revision) {
+      const event = data.events.at(-1);
+      if (review_only) {
+        tab(true);
+        correct(event);
+      }
+      measureDisplay(event, start, priorMs);
+    }
     if (r.status === 409) {
       keyQueue.length = 0;
       notify("另一个页面已操作过，已更新画面。刚才的指令没有重复执行。");
@@ -492,7 +823,7 @@ async function send(text, kind = "say") {
     lockControls();
     if (!raw) keyQueue.length = 0;
     if (raw && keyQueue.length) void send(keyQueue.shift(), "key");
-    if (!raw && !say.disabled) say.focus({ preventScroll: true });
+    if (!raw && !say.disabled && !guide.open) say.focus({ preventScroll: true });
   }
 }
 function toggleRaw() {
@@ -505,21 +836,34 @@ function toggleRaw() {
 $("rawButton").onclick = toggleRaw;
 $("resume").onclick = () => send("继续游戏", "resume");
 for (const b of document.querySelectorAll("[data-say]")) b.onclick = () => send(b.dataset.say);
+say.oninput = () => {
+  typedInput = true;
+  if (previewEnabled) updateSendButton();
+};
 $("commands").onsubmit = (e) => {
   e.preventDefault();
-  if (!raw) send(say.value.trim());
+  if (raw || waiting) return;
+  const text = say.value.trim();
+  if (text && shouldPreview()) void preview(text);
+  else void send(text, "say", { typed: typedCommand() });
 };
 say.onkeydown = (e) => {
-  if (e.isComposing || e.keyCode === 229) return;
+  if (waiting || e.isComposing || e.keyCode === 229) return;
   if (e.key === "ArrowUp" || e.key === "ArrowDown") {
     e.preventDefault();
-    if (index === historyList.length) draft = say.value;
+    if (index === historyList.length) draft = { text: say.value, typed: typedInput };
     index = Math.max(0, Math.min(historyList.length, index + (e.key === "ArrowUp" ? -1 : 1)));
-    say.value = historyList[index] ?? draft;
+    const item = historyList[index] ?? draft;
+    say.value = item.text;
+    typedInput = item.typed;
+    lockControls();
   } else if (e.key === "Escape") {
     e.preventDefault();
-    if (say.value) say.value = "";
-    else send("取消");
+    if (say.value) {
+      say.value = "";
+      typedInput = false;
+      lockControls();
+    } else send("取消");
   }
 };
 document.addEventListener("keydown", (e) => {

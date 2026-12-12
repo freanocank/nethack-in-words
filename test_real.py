@@ -5,12 +5,13 @@ playground, save directory, and tmux server. No web client or existing session
 is used.
 """
 
-from contextlib import contextmanager
 import json
 import os
-from pathlib import Path
 import tempfile
+import time
 import unittest
+from contextlib import contextmanager
+from pathlib import Path
 from unittest.mock import patch
 
 from adventure import Adventure
@@ -27,8 +28,11 @@ def isolated_game():
             owner = Tty(home, player="Test")
             if owner.connected():
                 raise RuntimeError("Expected an unused private tmux socket.")
+            game = None
             try:
-                game = Adventure(home=home, ai=False, player="Test")
+                game = Adventure(
+                    home=home, ai=False, player="Test", fast_tty=os.getenv("NH_FAST_TTY") == "1"
+                )
                 if game.tty.tmux != owner.tmux or game.tty.game != home / "game":
                     raise RuntimeError("Unexpected test playground.")
                 for _ in range(3):
@@ -37,7 +41,33 @@ def isolated_game():
                     game.act("继续")
                 yield game
             finally:
+                if game:
+                    game.tty.close()
+                # tmux can return while NetHack is still handling SIGHUP and
+                # writing a save file. Wait for this isolated child before cleanup.
+                pid = owner.run(
+                    "display-message", "-pt", "play:0.0", "#{pane_pid}", check=False
+                ).stdout.strip()
                 owner.run("kill-session", "-t", "=play", check=False)
+                if pid.isdecimal():
+                    for _ in range(200):
+                        try:
+                            os.kill(int(pid), 0)
+                        except ProcessLookupError:
+                            break
+                        time.sleep(0.01)
+
+
+def finish_messages(game):
+    # More prompts can appear during any turn, including a successful item
+    # change. Never dismiss a real choice or re-send the turn-taking action.
+    for _ in range(5):
+        if game.frame.mode != "more":
+            break
+        game.act("继续")
+    if game.frame.mode != "play":
+        raise AssertionError(game.events[-3:])
+    return game.state()
 
 
 def log_rows(game):
@@ -86,15 +116,17 @@ class RealGame(unittest.TestCase):
                 self.assertEqual(game.frame.stats["turn"], start["turn"])
                 self.assertTrue(any(s["after"]["mode"] == "menu" for s in game.steps))
 
-            undressed = game.act("脱衣服")
-            self.assertFalse(shield(undressed)["equipped"])
-            self.assertGreater(game.frame.stats["ac"], start["ac"])
+            game.act("脱衣服")
             self.assertIn("T", [s["key"] for s in game.steps])
+            undressed = finish_messages(game)
+            self.assertFalse(shield(undressed)["equipped"], game.events[-3:])
+            self.assertGreater(game.frame.stats["ac"], start["ac"])
             turn = game.frame.stats["turn"]
             game.act("脱盔甲")
             self.assertEqual(game.frame.stats["turn"], turn)
             self.assertNotIn("T", [s["key"] for s in game.steps])
-            restored = game.act("穿上盾牌")
+            game.act("穿上盾牌")
+            restored = finish_messages(game)
             self.assertTrue(shield(restored)["equipped"])
             self.assertEqual(game.frame.stats["ac"], start["ac"])
             self.assertEqual(game.frame.mode, "play")
@@ -125,8 +157,9 @@ class RealGame(unittest.TestCase):
 
             # Persist a non-default state: the shield is off and the game
             # clock has advanced. Restarting a fresh random world cannot pass.
-            saved = game.act("脱盔甲")
-            self.assertFalse(shield(saved)["equipped"])
+            game.act("脱盔甲")
+            saved = finish_messages(game)
+            self.assertFalse(shield(saved)["equipped"], game.events[-3:])
             stats = saved["frame"]["stats"]
             self.assertGreater(stats["turn"], start["turn"])
             game.act("存档退出")
@@ -136,15 +169,15 @@ class RealGame(unittest.TestCase):
             self.assertTrue(ended["saved"], game.frame.view)
             self.assertTrue(game.tty.has_save())
             self.check_log(game)
-            state = game.act("", kind="resume")
-            if game.frame.mode == "more":
-                state = game.act("继续")
+            game.act("", kind="resume")
+            state = finish_messages(game)
             self.assertEqual(game.frame.mode, "play", game.frame.view)
             self.assertEqual(state["frame"]["cursor"], saved["frame"]["cursor"])
             for field in ("turn", "ac", "depth", "hero"):
                 self.assertEqual(game.frame.stats[field], stats[field])
             self.assertEqual(shield(state), shield(saved))
-            self.assertTrue(shield(game.act("穿上小盾牌"))["equipped"])
+            game.act("穿上小盾牌")
+            self.assertTrue(shield(finish_messages(game))["equipped"])
             self.check_log(game)
 
     def test_blocked_move(self):

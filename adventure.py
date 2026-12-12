@@ -3,15 +3,19 @@
 import json
 import re
 import secrets
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
-from concurrent.futures import ThreadPoolExecutor
+from time import monotonic
 
+import actions
 import intents
 import inventory
-import local_ai
+import predictors
 import surroundings
-from nhtty import Tty, OFFSET, DIRECTIONS, DIR_CN
+from actions import ITEMS, NAMES
+from nhtty import DIR_CN, DIRECTIONS, OFFSET, Tty
+from study import Clock, Study, compact_context
 
 KEYS = dict(
     look=":",
@@ -49,56 +53,6 @@ KEYS = dict(
 )
 for _op in "jump sit wipe ride offer rub tip turn dip loot untrap pray".split():
     KEYS[_op] = "#" + _op + "\r"
-NAMES = dict(
-    inventory="查看背包",
-    look="查看脚下",
-    move="移动",
-    search="搜索",
-    wait="等待",
-    open="开门",
-    close="关门",
-    kick="踢门",
-    pickup="拾取",
-    drop="放下",
-    takeoff="脱下",
-    wear="穿上",
-    puton="戴上",
-    remove="摘下",
-    wield="手持",
-    apply="使用",
-    eat="吃",
-    drink="喝",
-    read="阅读",
-    zap="使用魔杖",
-    throw="投掷",
-    ascend="上楼",
-    descend="下楼",
-    loot="打开容器",
-    untrap="检查陷阱",
-    engrave="刻字",
-    pray="祈祷",
-    pay="付款",
-    talk="交谈",
-    save="存档并退出",
-    help="帮助",
-    status="状态",
-    history="记录",
-    discoveries="发现",
-    name="命名",
-    cast="施法",
-    dip="浸泡",
-    swap="交换主副手",
-    jump="跳跃",
-    sit="坐下",
-    ride="骑乘",
-    offer="献祭",
-    rub="摩擦",
-    wipe="擦脸",
-    tip="倒空",
-    turn="驱逐亡灵",
-    travel="旅行",
-)
-ITEMS = set("drop takeoff wear puton remove wield apply eat drink read zap throw dip offer rub tip".split())
 CONFIRM = set("drop eat drink read throw zap pray offer tip dip".split())
 # Never answer an unrelated prompt (e.g. eating off the floor) with a bag letter.
 QUESTIONS = {
@@ -146,9 +100,10 @@ PROFILE = Path(__file__).resolve().parent / ".local" / "中文游玩"
 
 class Adviser:
     # Keep all MLX calls on one thread. The game and its item letters never enter the prompt.
-    def __init__(self):
+    def __init__(self, model):
+        self.model = predictors.NAMES[model]
         self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="nl")
-        self.loader = self.pool.submit(local_ai.build_parser)
+        self.loader = self.pool.submit(predictors.build, model)
 
     def status(self):
         if not self.loader.done():
@@ -167,7 +122,11 @@ def item_label(i):
 
 def question_matches(op, frame):
     return frame.mode == "item" and bool(
-        re.search(r"(?:want to|like to|wish to) (?:" + QUESTIONS[op] + r")\b", frame.prompt, re.I)
+        re.search(
+            r"(?:want to|like to|wish to) (?:" + QUESTIONS[op] + r")\b",
+            frame.prompt,
+            re.I,
+        )
     )
 
 
@@ -184,14 +143,15 @@ def short_status(frame):
 
 
 class Adventure:
-    def __init__(self, home=PROFILE, ai=True, player=None):
-        self.tty = Tty(home, player)
+    def __init__(self, home=PROFILE, ai=True, player=None, model="qwen", fast_tty=False):
+        self.tty = Tty(home, player, persistent=fast_tty)
         self.logs = self.tty.home / "记录"
         self.logs.mkdir(exist_ok=True, mode=0o700)
         self.path = self.logs / (
             datetime.now().strftime("%Y%m%d-%H%M%S-") + secrets.token_hex(2) + ".jsonl"
         )
-        self.adviser = Adviser() if ai else None
+        self.adviser = Adviser(model) if ai else None
+        self.study = Study(self.tty.home)
         self.revision = secrets.token_hex(8)
         self.pending = None
         self.events = []
@@ -202,6 +162,8 @@ class Adventure:
         self.start()
 
     def start(self):
+        self.clock = Clock()
+        self.preview_cache = None
         self.pending = None
         self.native_menu = False
         self.items = []
@@ -226,7 +188,7 @@ class Adventure:
 
     def press(self, key):
         before = self.frame
-        self.frame = self.tty.send(before, key)
+        self.frame = self.clock.measure("game_ms", self.tty.send, before, key)
         if self.frame.mode != "menu":
             self.native_menu = False
         self.steps.append({"key": key, "after": self.frame.snapshot()})
@@ -258,7 +220,18 @@ class Adventure:
             return "要保存当前进度并退出吗？"
         return PROMPTS.get(self.frame.mode, "")
 
-    def record(self, text, before, intent, source, reply):
+    def record(
+        self,
+        text,
+        before,
+        intent,
+        source,
+        reply,
+        *,
+        context=None,
+        previewed=False,
+        review_only=False,
+    ):
         now = datetime.now().astimezone().isoformat(timespec="milliseconds")
         self.revision = secrets.token_hex(8)
         frame = self.frame
@@ -266,6 +239,15 @@ class Adventure:
             self.map_frame = frame
         event = dict(
             time=now,
+            id=self.revision,
+            prediction=actions.normalize(intent),
+            reviewable=context is not None,
+            label=None,
+            timing=self.clock.snapshot(),
+            model=self.adviser.model if self.adviser and self.clock.ms["model_ms"] else None,
+            previewed=previewed,
+            review_only=review_only,
+            context=context,
             text=text,
             source=source,
             op=intent.get("op"),
@@ -276,7 +258,6 @@ class Adventure:
         self.events = (self.events + [event])[-100:]
         entry = {
             **event,
-            "id": self.revision,
             "intent": intent,
             "before": before.snapshot(),
             "steps": self.steps,
@@ -301,7 +282,8 @@ class Adventure:
             "choices": panel.get("choices", []),
             "pending": panel.get("type"),
             "saved": frame.dead and self.tty.has_save(),
-            "model": local_ai.MODEL_NAME if self.adviser else "离线规则",
+            "model": self.adviser.model if self.adviser else "离线规则",
+            "actions": actions.ACTIONS,
             "availability": self.adviser.status() if self.adviser else "仅规则",
             "log": self.path.name,
         }
@@ -309,8 +291,69 @@ class Adventure:
     def ask(self, kind, intent, choices=None):
         self.pending = dict(type=kind, intent=intent, choices=choices or [], at=self.frame.fingerprint)
 
-    def act(self, text, kind="say"):
+    def sample(self, event_id):
+        for event in reversed(self.events):
+            if event["id"] == event_id and event["reviewable"]:
+                return event
+        raise ValueError("找不到可标注的独立中文指令。")
+
+    def recognize(self, text, clock):
+        def parse():
+            return {"op": "around"} if surroundings.match(text) else intents.parse(text)
+
+        intent = clock.measure("parse_ms", parse)
+        if intent["op"] == "unknown" and self.adviser and text:
+            try:
+                return clock.measure("model_ms", self.adviser.suggest, text), "模型"
+            except Exception as error:
+                return {"op": "unknown", "error": type(error).__name__}, "模型"
+        return intent, "中文"
+
+    def preview(self, text):
+        text = text.strip()
+        if self.pending or self.frame.mode != "play" or not actions.is_utterance(text):
+            raise ValueError("请在地图上输入一条独立的中文指令。")
+        clock = Clock()
+        intent, source = self.recognize(text, clock)
+        preview_id = secrets.token_hex(16)
+        timing = clock.snapshot()
+        self.preview_cache = dict(
+            id=preview_id,
+            text=text,
+            revision=self.revision,
+            at=monotonic(),
+            intent=intent,
+            source=source,
+            timing=timing,
+        )
+        return dict(
+            revision=self.revision,
+            preview_id=preview_id,
+            prediction=actions.normalize(intent),
+            timing=timing,
+            source=source,
+        )
+
+    def act(self, text, kind="say", *, typed=False, preview_id=None, review_only=False):
         before = self.frame
+        cache = None
+        if review_only and not preview_id:
+            raise ValueError("仅标注需要先预览。")
+        if preview_id is not None:
+            cache = self.preview_cache
+            if (
+                not typed
+                or kind != "say"
+                or not cache
+                or preview_id != cache["id"]
+                or cache["revision"] != self.revision
+                or cache["text"] != text.strip()
+                or monotonic() - cache["at"] > 300
+            ):
+                raise ValueError("预览已变化或失效，请重新预览。")
+        self.preview_cache = None
+        self.clock = Clock(cache["timing"] if cache else None)
+        context = None
         if kind == "resume" and before.dead:
             self.start()
             return self.state()
@@ -320,8 +363,9 @@ class Adventure:
         self.native = ""
         self.source = "中文"
         self.intent = {}
-        if self.tty.read().fingerprint != before.fingerprint:
-            self.frame = self.tty.read()
+        current = self.clock.measure("game_ms", self.tty.read)
+        if current.fingerprint != before.fingerprint:
+            self.frame = current
             self.pending = None
             reply = "游戏画面已改变，请重新确认。"
         elif kind == "key":
@@ -359,14 +403,35 @@ class Adventure:
                 self.refresh()
             reply = self.hint() or "已返回中文输入。"
         elif kind == "say":
-            reply = self.interpret(text.strip())
+            if typed and not self.pending and before.mode == "play" and actions.is_utterance(text.strip()):
+                context = compact_context(before, self.items)
+            if cache and (review_only or actions.normalize(cache["intent"])["op"] == "unknown"):
+                self.intent, self.source = cache["intent"], cache["source"]
+                reply = "仅记录识别结果，没有执行。"
+            else:
+                reply = self.interpret(text.strip(), cache)
         else:
             reply = "无效输入。"
-        self.record(text, before, self.intent, self.source, reply)
+        self.record(
+            text,
+            before,
+            self.intent,
+            self.source,
+            reply,
+            context=context,
+            previewed=bool(cache),
+            review_only=review_only,
+        )
         return self.state()
 
-    def interpret(self, text):
-        intent = intents.parse(text)
+    def interpret(self, text, cache=None):
+        if cache:
+            intent, self.source = cache["intent"].copy(), cache["source"]
+        elif self.frame.mode == "play" and not self.pending:
+            intent, self.source = self.recognize(text, self.clock)
+        else:
+            # A direction, item letter or confirmation is a response to the game.
+            intent = intents.parse(text)
         self.intent = intent
         op = intent["op"]
         if not text and self.frame.mode in ("menu", "more"):
@@ -392,7 +457,7 @@ class Adventure:
                 if len(picked) == 1 and target:
                     chosen.update(target=picked[0]["letter"])
                     self.intent = chosen
-                    return self.execute(chosen, model="raw" in chosen)
+                    return self.execute(chosen, model=question.get("model", False))
                 if op == "yes" or len(text) == 1:
                     self.pending = question
                     return "请点选具体物品，或输入「取消」。"
@@ -404,7 +469,7 @@ class Adventure:
             self.native_menu = False
         if self.frame.mode != "play":
             return self.answer(text, op, intent)
-        if surroundings.match(text):
+        if op == "around" or (not cache and surroundings.match(text)):
             self.intent = {"op": "around"}
             return surroundings.describe(self.frame)
         if op == "history":
@@ -416,17 +481,11 @@ class Adventure:
         if op == "unsafe":
             return "没有执行。请每次只说一个明确动作。例如「往东走三步」。"
         if op == "unknown":
-            if not self.adviser or not text:
-                return self.help(text)
-            try:
-                ai = self.adviser.suggest(text)
-            except Exception as error:
-                self.intent = {"op": "unknown", "error": type(error).__name__}
+            if "error" in intent:
                 return "本地模型暂时不可用。常用中文指令仍可使用。"
-            self.source = "模型"
-            self.intent = intent = ai
-            if ai["op"] == "unknown":
+            if self.source == "模型":
                 return "没有识别出单一动作。试试「帮助」，或切换到原版按键。"
+            return self.help(text)
         return self.execute(intent, model=self.source == "模型")
 
     def help(self, text):
@@ -517,6 +576,7 @@ class Adventure:
                 return f"背包里没有可{NAMES[op]}的「{target or '物品'}」。没有执行。"
             if len(options) > 1 or (not target and op in CONFIRM):
                 self.ask("choose", intent, options)
+                self.pending["model"] = model
                 return f"要{NAMES[op]}哪一件？请点选物品或输入背包字母。"
             item = options[0]
             if approved and intent.get("expected") != item:
@@ -556,7 +616,10 @@ class Adventure:
                     reason = "前方有目标，已在接触前停下。"
                     break
                 self.press(DIRECTIONS[direction])
-                if self.frame.mode == "play" and (prev.x, prev.y) == (self.frame.x, self.frame.y):
+                if self.frame.mode == "play" and (prev.x, prev.y) == (
+                    self.frame.x,
+                    self.frame.y,
+                ):
                     if self.frame.stats["turn"] == prev.stats["turn"]:
                         reason = {
                             "-": "前方是墙或门框，没走动。",

@@ -1,0 +1,115 @@
+# Each row has a gold action followed by a tab and one utterance.
+inventory	打开一下随身的袋子
+inventory	我包里还剩什么呀
+inventory	看看背包里都有啥
+inventory	清点一下我带来的东西
+look	看看脚下这块地
+look	脚底下有东西没
+look	我踩着什么了
+look	察看站着的这一格
+around	附近有啥？
+around	周围的状况给我瞧瞧
+around	打量下四周的环境
+around	把身边的情况说给我听
+gear	查看当前装备
+gear	我身上穿的都是些什么
+gear	装备情况让我过过目
+gear	我现在戴了些什么呀
+status	看看角色状态
+status	我的血条还剩多少
+status	查一下现在的生命值
+status	现在人物的各项属性怎么样了
+ascend	沿楼梯回上一层
+ascend	爬到上层去吧
+ascend	请往上走楼梯
+ascend	上楼梯！
+descend	到下面那层去
+descend	从楼梯往下走
+descend	下一层吧
+descend	沿着台阶下楼
+pickup	捡起来吧
+pickup	把地上的东西收进包里
+pickup	脚底下的东西拿上
+pickup	顺手拾起地上的物件
+save	我想存个档先
+save	存盘退出游戏
+save	把进度记下来
+save	请保存现在这一局
+move n 1	上面走一格
+move ne 2	朝右上角连走两步
+move e 3	往右移动3格
+move se 1	我得往东南边挪一挪
+move s 2	向下方走二步
+move sw 3	斜着往左下走三格
+move w 4	请向西前进四步
+move nw 5	西北方向挪5格吧
+move n 4	北边走上四格
+move e 1	去我右手边那一格
+move s 5	朝南走五步就停
+move w 2	向左挪两格
+search 1	仔细搜一搜附近
+search 2	搜索2回合
+search 3	给我原地搜索三次吧
+search 4	找找暗门，连搜四遍
+search 5	花五轮找陷阱
+wait 1	让我在这儿歇口气
+wait 2	停两个回合就好
+wait 3	站着不动等三轮
+wait 4	等4回合
+wait 5	帮我休息五个回合
+open n	开上方的门
+open e	我想推开东面的这扇门
+open sw	左下那扇门帮忙开下
+open nw	打开西北角的房门
+close s	把南面的门给关上
+close w	合上左手边那道门
+close ne	关掉右上角的门
+close se	请关东南方的门
+wear 皮甲	穿上这件皮甲
+wear 铁靴	把铁靴穿好
+wear 小盾牌	帮我装备上小盾牌
+wear 红色斗篷	披上红色斗篷
+takeoff 披风	我想脱掉身上的披风
+takeoff 盾牌	先把盾牌卸了吧
+takeoff 手套	脱下手套！
+takeoff 铁头盔	摘了那顶铁头盔
+eat 口粮	我想吃点口粮
+eat 红苹果	把这颗红苹果吃了吧
+eat 胡萝卜	啃一根胡萝卜
+eat 梨	吃掉那个梨
+drink 蓝色药水	喝下蓝色药水吧
+drink 治疗药水	灌一瓶治疗药水
+drink 水	我想喝点水
+drink 棕色药水	把棕色药水给喝了
+read 鉴定卷轴	把鉴定卷轴念一遍
+read 魔法书	翻开魔法书读一下
+read 地图卷轴	读一下这张地图卷轴
+read 卷轴	帮忙念一下卷轴
+drop 皮靴	将皮靴放在地上
+drop 石头	把石头从包里丢出去
+drop 口粮	丢掉口粮！
+drop 红色宝石	我要扔掉那块红色宝石
+unknown	暂时不要把门打开
+unknown	别捡脚下的钱
+unknown	不喝蓝药水了
+unknown	别往左边挪
+unknown	我没打算往下走
+unknown	先不存档
+unknown	如果吃掉这块肉能回血吗
+unknown	从这儿上楼会怎么样呀
+unknown	我能不能把盾牌脱掉
+unknown	如何关门才安全
+unknown	搜索要用哪个按键
+unknown	如果要开房门的话
+unknown	往西走完再往南
+unknown	捡起来后就吃
+unknown	先看下背包顺便搜一搜
+unknown	先脱皮甲然后穿斗篷
+unknown	向北两格，改成向南
+unknown	我说错了，别开门
+unknown	拿那个
+unknown	帮我选最有用的
+unknown	剩下的全扔了
+unknown	沿路走到尽头
+unknown	讲个故事
+unknown	向东走三十格

@@ -1,10 +1,8 @@
 """Single-profile, local-only client. Closing a tab never sends a game input."""
 
 import argparse
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
-from pathlib import Path
 import secrets
 import shutil
 import subprocess
@@ -12,8 +10,11 @@ import sys
 import threading
 import traceback
 import urllib.request
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 
-from adventure import Adventure, PROFILE
+import predictors
+from adventure import PROFILE, Adventure
 
 WEB = Path(__file__).resolve().parent / "web"
 HOST = "127.0.0.1"
@@ -68,7 +69,7 @@ class Handler(BaseHTTPRequestHandler):
         s = self.server
         if (
             not self.local()
-            or self.path != "/act"
+            or self.path not in {"/act", "/preview", "/review", "/timing", "/export"}
             or self.headers.get("Origin") != "http://" + s.address
             or self.headers.get("X-Game-Token") != s.token
             or self.headers.get("Content-Type") != "application/json"
@@ -79,21 +80,53 @@ class Handler(BaseHTTPRequestHandler):
             if not 0 < length <= 4096:
                 raise ValueError()
             data = json.loads(self.rfile.read(length))
-            text = data["text"]
-            kind = data.get("kind", "say")
-            if not isinstance(text, str) or len(text) > 160 or kind not in ("say", "key", "resume", "sync"):
+            if not isinstance(data, dict):
                 raise ValueError()
-        except (ValueError, KeyError, TypeError):
-            return self.reply({}, 400)
+        except (ValueError, RecursionError):
+            return self.reply({"error": "请求格式不正确。"}, 400)
         with s.lock:
-            if data.get("revision") != s.game.revision:
-                return self.reply(s.game.state(), 409)
+            game = s.game
             try:
-                state = s.game.act(text, kind)
+                if self.path == "/export":
+                    return self.reply(game.study.export(), mime="application/x-ndjson")
+                if self.path == "/review":
+                    if "label" not in data:
+                        raise ValueError("需要提供标注。")
+                    return self.reply(game.study.review(game.sample(data.get("id")), data["label"]))
+                if self.path == "/timing":
+                    return self.reply(
+                        game.study.client_time(game.sample(data.get("id")), data.get("client_ms"))
+                    )
+                text = data.get("text")
+                kind = data.get("kind", "say")
+                typed = data.get("typed", False)
+                only = data.get("review_only", False)
+                if (
+                    not isinstance(text, str)
+                    or len(text) > 160
+                    or kind not in ("say", "key", "resume", "sync")
+                    or type(typed) is not bool
+                    or type(only) is not bool
+                ):
+                    raise ValueError("指令格式不正确。")
+                if data.get("revision") != game.revision:
+                    return self.reply(game.state(), 409)
+                if self.path == "/preview":
+                    return self.reply(game.preview(text))
+                state = game.act(
+                    text,
+                    kind,
+                    typed=typed,
+                    preview_id=data.get("preview_id"),
+                    review_only=only,
+                )
+            except ValueError as e:
+                return self.reply({"error": str(e)}, 400)
             except Exception:
                 traceback.print_exc()
-                s.game.revision = secrets.token_hex(8)
-                return self.reply({"error": "游戏没有正常返回。请刷新后核对当前画面。"}, 500)
+                if self.path == "/act":
+                    game.revision = secrets.token_hex(8)
+                return self.reply({"error": "本地服务没有正常返回，请刷新并核对画面。"}, 500)
             return self.reply(state)
 
 
@@ -114,6 +147,8 @@ def main():
     p.add_argument("--port", type=int, default=DEFAULT_PORT)
     p.add_argument("--profile", type=Path, default=PROFILE)
     p.add_argument("--no-ai", action="store_true")
+    p.add_argument("--model", choices=tuple(predictors.NAMES), default="qwen")
+    p.add_argument("--fast-tty", action="store_true")
     p.add_argument("--open", action="store_true")
     args = p.parse_args()
     os.umask(0o077)
@@ -133,9 +168,11 @@ def main():
     s.address = address
     s.lock = threading.Lock()
     s.token = secrets.token_hex(24)
-    s.game = Adventure(args.profile, ai=not args.no_ai)
+    s.game = Adventure(args.profile, ai=not args.no_ai, model=args.model, fast_tty=args.fast_tty)
     print(
-        "NetHack in Words · NetHack 5.0.0  " + url + "\n请在浏览器中操作。结束时先存档，再关闭这个终端窗口。",
+        "NetHack in Words · NetHack 5.0.0  "
+        + url
+        + "\n请在浏览器中操作。结束时先存档，再关闭这个终端窗口。",
         flush=True,
     )
     if args.open:
@@ -145,6 +182,7 @@ def main():
     except KeyboardInterrupt:
         pass
     finally:
+        s.game.tty.close()
         s.server_close()
 
 

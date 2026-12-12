@@ -57,6 +57,7 @@ button:disabled {
 }
 button:focus-visible,
 input:focus-visible,
+select:focus-visible,
 pre:focus-visible {
   outline: 2px solid var(--jade);
   outline-offset: 2px;
@@ -607,6 +608,109 @@ dialog::backdrop {
   margin: 7px 0;
   color: #c8d4d5;
 }
+#details .primary {
+  color: #102529;
+  background: var(--jade);
+  border-color: transparent;
+  font-weight: 600;
+}
+#details .primary:hover {
+  background: #a0dfd4;
+}
+dialog:has(.times) {
+  width: min(550px, 93vw);
+  max-height: 94dvh;
+}
+#details .lab-status:empty {
+  display: none;
+}
+#details small {
+  display: block;
+  margin: 7px 0;
+  font:
+    12px/1.65 -apple-system,
+    "PingFang SC",
+    sans-serif;
+}
+.preview-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.preview-option input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--jade);
+  margin: 0;
+}
+.times {
+  width: 100%;
+  font: 13px/2 var(--mono);
+  text-align: right;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.times th {
+  color: var(--dim);
+  font-weight: 400;
+}
+.times :is(th, td):first-child {
+  text-align: left;
+}
+.times td {
+  border-top: 1px solid var(--line);
+}
+.times tr:last-child {
+  color: var(--jade);
+}
+.log summary {
+  cursor: pointer;
+  color: var(--dim);
+  padding: 2px 0;
+}
+.log details small {
+  display: inline-block;
+  margin-right: 10px;
+}
+.log .marked,
+#details .lab-status {
+  color: var(--jade);
+}
+.review {
+  display: flex;
+  margin-top: 5px;
+  gap: 7px;
+}
+.review button {
+  border: 1px solid #385158;
+  font-size: 12px;
+  padding: 4px 9px;
+}
+.utterance,
+#details h3 {
+  overflow-wrap: anywhere;
+}
+.utterance {
+  border-left: 2px solid var(--gold);
+  padding-left: 9px;
+}
+.correction label {
+  display: grid;
+  grid-template-columns: 3em minmax(0, 1fr);
+  align-items: center;
+  margin: 10px 0;
+}
+.correction :is(input, select) {
+  min-width: 0;
+  color: var(--ink);
+  background: #0e181e;
+  border-radius: 6px;
+  border: 1px solid #3d565b;
+  padding: 8px;
+  font: inherit;
+  line-height: 1.5;
+}
 #alert {
   position: fixed;
   bottom: 20px;
@@ -796,6 +900,16 @@ dialog::backdrop {
   }
 }
 @media (min-width: 741px) and (max-height: 658px) {
+  dialog:has(.times) {
+    padding-block: 12px;
+  }
+  dialog:has(.times) :is(.dtitle, h3) {
+    padding: 0;
+    margin: 5px 0;
+  }
+  .times {
+    line-height: 1.75;
+  }
   .top {
     height: 54px;
   }

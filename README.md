@@ -25,6 +25,12 @@ cd nethack-in-words
 
 无需模型或 API 密钥即可试玩。若要明确关闭模型，完成编译后运行 `python3 server.py --no-ai --open`。
 
+## 低延迟实验与纠错
+
+安装好 [MiniLM 依赖并完成任务头训练](experiments/encoder/README.md) 后，双击 **低延迟实验.command** 打开 [实验局](http://127.0.0.1:18768/)。使用单独的 `.local/低延迟实验/` 存档和标注。常规启动器维持原来的模型选择和目录。
+
+在「实验」中可启用预览、查看各阶段耗时和导出人工标注。在「记录」中选择「识别正确」或「纠错」。也可以在预览中直接点「纠错，不执行」。详见[动作协议和标注说明](docs/actions.md)及[小模型实测与已知问题](experiments/README.md)。
+
 ## 从第一回合开始
 
 金色的 `@` 是自己。点地图符号可以查看中文解释，点「全图」查看整层已知地图。背包里的字母是本局原版物品编号。点物品可以查看原名和操作。中文输入框按回车发送，↑ 和 ↓ 翻阅本页输入历史。
@@ -78,7 +84,7 @@ python3 -m venv ~/venvs/mlx-vlm
 开发验证可执行以下命令。设置 NH_REAL 后使用随机临时目录里的独立原版对局，测试结束后释放该对局。
 
 ```sh
-NH_REAL=1 python3 -B -m unittest -v test_client test_real test_intents test_inventory test_surroundings eval.test_model_contract
+NH_REAL=1 python3 -B -m unittest -v test_client test_study test_real test_intents test_inventory test_surroundings eval.test_model_contract
 node --check web/game.js
 ```
 

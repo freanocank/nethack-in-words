@@ -3,7 +3,7 @@ from tempfile import TemporaryDirectory
 from nhtty import Frame, Tty
 from adventure import Adventure, question_matches
 from inventory import parse_inventory
-from test_real import isolated_game
+from test_real import isolated_game, finish_messages
 import os
 
 
@@ -56,15 +56,17 @@ class FrameTest(unittest.TestCase):
             g.act("返回中文", "sync")
             g.act("脱盔甲")
             self.assertIn("T", [s["key"] for s in g.steps])
+            finish_messages(g)
             g.act("穿上盾牌")
-            g.act("放下匕首")
+            finish_messages(g)
+            self.assertEqual(g.act("放下匕首")["pending"], "confirm", g.events[-3:])
             g.act("确定")
-            self.assertNotIn("b", [i["letter"] for i in g.items])
+            finish_messages(g)
+            self.assertNotIn("b", [i["letter"] for i in g.items], g.events[-3:])
             g.act("捡起苹果")
             self.assertNotIn(",", [s["key"] for s in g.steps])
             g.act("捡起匕首")
-            if g.frame.mode == "more":
-                g.act("继续")
+            finish_messages(g)
             self.assertTrue(any("dagger" in i["raw"] for i in g.items), g.events[-2:])
             self.assertIn("捡起", g.events[-1]["reply"])
             g.act("观察周围")

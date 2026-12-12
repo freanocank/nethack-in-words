@@ -1,13 +1,15 @@
 """Private tty for the stock NetHack binary. Only the text a player sees is parsed."""
 
-from dataclasses import dataclass
-from pathlib import Path
 import hashlib
 import os
 import re
 import shutil
 import subprocess
 import time
+from dataclasses import dataclass
+from pathlib import Path
+
+from tty_channel import Channel
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / ".local/NetHack-5.0.0"
@@ -133,7 +135,9 @@ class Frame:
 class Tty:
     """The socket, save files and log paths are local to one profile."""
 
-    def __init__(self, home, player=None):
+    def __init__(self, home, player=None, persistent=False):
+        self.persistent = persistent
+        self.channel = None
         self.home = Path(home).resolve()
         self.game = self.home / "game"
         if player is None:
@@ -143,7 +147,7 @@ class Tty:
             raise ValueError("角色名应为 1 至 12 个英文字母。请检查角色配置文件 player.txt。")
         self.player = player
         self.tmux = [
-            "tmux",
+            shutil.which("tmux") or "tmux",
             "-L",
             "nhcn-" + hashlib.sha256(str(self.home).encode()).hexdigest()[:16],
             "-f",
@@ -179,6 +183,7 @@ class Tty:
             active = self.read()
             if not active.dead:
                 return active
+            self.close()
             self.run("kill-session", "-t", "=play")
         self.game.mkdir(mode=0o700, exist_ok=True)
         (self.game / "save").mkdir(mode=0o700, exist_ok=True)
@@ -212,20 +217,33 @@ class Tty:
         )
         return self.settle(None, 5)
 
+    def close(self):
+        if self.channel:
+            self.channel.close()
+            self.channel = None
+
+    def control(self):
+        if self.channel is None or self.channel.proc.stdout.closed:
+            self.channel = Channel(self.tmux, self.env)
+        return self.channel
+
     def read(self):
-        cap = self.run(
-            "capture-pane",
-            "-e",
-            "-p",
-            "-t",
-            "play:0.0",
-            ";",
-            "display-message",
-            "-pt",
-            "play:0.0",
-            "#{cursor_x} #{cursor_y} #{pane_dead}",
-        )
-        data, _, xy = cap.stdout.rstrip("\n").rpartition("\n")
+        if self.persistent:
+            result = self.control().capture()
+        else:
+            result = self.run(
+                "capture-pane",
+                "-e",
+                "-p",
+                "-t",
+                "play:0.0",
+                ";",
+                "display-message",
+                "-pt",
+                "play:0.0",
+                "#{cursor_x} #{cursor_y} #{pane_dead}",
+            ).stdout
+        data, _, xy = result.rstrip("\n").rpartition("\n")
         x, y, dead = map(int, xy.split())
         plain, pets = parse_tty(data)
         return Frame(plain, x, y, bool(dead), pets)
@@ -233,18 +251,25 @@ class Tty:
     def settle(self, previous, timeout=0.34):
         end = time.monotonic() + timeout
         last = None
+        delay = 0.006
         while True:
-            time.sleep(0.023)
+            # Require two identical changed frames. Poll more slowly on blocked
+            # movement, where the terminal may never emit a changed frame.
+            time.sleep(delay if self.persistent else 0.023)
             now = self.read()
             if now.dead or time.monotonic() >= end:
                 return now
             changed = bool(now.view) if previous is None else now.fingerprint != previous.fingerprint
             if changed and last == now.fingerprint:
                 return now
+            delay = 0.008 if changed else min(delay * 2, 0.030)
             last = now.fingerprint
 
     def send(self, frame, key):
         if frame.dead or not key or len(key) > 32 or not key.isascii():
             raise ValueError("不能向当前游戏发送该输入。")
-        self.run("send-keys", "-t", "play:0.0", "-H", *[format(n, "02x") for n in key.encode("ascii")])
+        if self.persistent:
+            self.control().send(key)
+        else:
+            self.run("send-keys", "-t", "play:0.0", "-H", *[format(n, "02x") for n in key.encode("ascii")])
         return self.settle(frame, 1.2 if "Really save?" in frame.prompt else 0.34)

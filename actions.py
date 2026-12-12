@@ -1,0 +1,131 @@
+"""Public action vocabulary for Chinese utterances. No game keys or UI prompts."""
+
+import re
+
+from nhtty import DIRECTIONS
+
+SCHEMA = "nhiw.action.v1"
+NAMES = dict(
+    unknown="不执行",
+    around="观察周围",
+    gear="查看装备",
+    inventory="查看背包",
+    look="查看脚下",
+    move="移动",
+    search="搜索",
+    wait="等待",
+    open="开门",
+    close="关门",
+    kick="踢门",
+    pickup="拾取",
+    drop="放下",
+    takeoff="脱下",
+    wear="穿上",
+    puton="戴上",
+    remove="摘下",
+    wield="手持",
+    apply="使用",
+    eat="吃",
+    drink="喝",
+    read="阅读",
+    zap="使用魔杖",
+    throw="投掷",
+    ascend="上楼",
+    descend="下楼",
+    loot="打开容器",
+    untrap="检查陷阱",
+    engrave="刻字",
+    pray="祈祷",
+    pay="付款",
+    talk="交谈",
+    save="存档并退出",
+    help="帮助",
+    status="状态",
+    history="记录",
+    discoveries="发现",
+    name="命名",
+    cast="施法",
+    dip="浸泡",
+    swap="交换主副手",
+    jump="跳跃",
+    sit="坐下",
+    ride="骑乘",
+    offer="献祭",
+    rub="摩擦",
+    wipe="擦脸",
+    tip="倒空",
+    turn="驱逐亡灵",
+    travel="旅行",
+)
+ITEMS = set("drop takeoff wear puton remove wield apply eat drink read zap throw dip offer rub tip".split())
+DIRECTED = {
+    "move",
+    "open",
+    "close",
+    "kick",
+    "untrap",
+    "talk",
+    "ride",
+    "apply",
+    "throw",
+    "zap",
+    "cast",
+}
+TARGETED = ITEMS | {"pickup", "name", "cast"}
+REPEATED = {"move", "search", "wait"}
+
+ACTIONS = [
+    dict(
+        op=op,
+        name=name,
+        direction=op in DIRECTED,
+        count=op in REPEATED,
+        target=op in TARGETED,
+    )
+    for op, name in NAMES.items()
+]
+
+
+def validate(label):
+    """Validate a human annotation. This deliberately has no execution path."""
+    if not isinstance(label, dict) or not isinstance(label.get("op"), str) or label["op"] not in NAMES:
+        raise ValueError("请选择动作。")
+    op = label["op"]
+    out = {"op": op}
+    if op in DIRECTED and ("direction" in label or op == "move"):
+        direction = label.get("direction")
+        if not isinstance(direction, str) or direction not in DIRECTIONS:
+            raise ValueError("请选择有效方向。")
+        out["direction"] = direction
+    if op in REPEATED:
+        count = label.get("count")
+        if type(count) is not int or not 1 <= count <= 20:
+            raise ValueError("次数须为 1 至 20 的整数。")
+        out["count"] = count
+    if op in TARGETED and "target" in label:
+        target = label["target"]
+        if not isinstance(target, str) or not target.isprintable() or not 1 <= len(target.strip()) <= 160:
+            raise ValueError("请检查物品名称。")
+        out["target"] = target.strip()
+    if label.keys() != out.keys():
+        raise ValueError("动作与参数不匹配。")
+    return out
+
+
+def normalize(intent):
+    """Drop private execution metadata, resolved letters, and raw model output."""
+    op = intent.get("op")
+    if op not in NAMES:
+        return {"op": "unknown"}
+    item = {"op": op}
+    for field in ("count", "direction", "target"):
+        if field in intent and intent[field] != "":
+            item[field] = intent[field]
+    try:
+        return validate(item)
+    except ValueError:
+        return {"op": "unknown"}
+
+
+def is_utterance(text):
+    return bool(re.search(r"[\u3400-\u9fff]", text)) and text.isprintable() and len(text) <= 160

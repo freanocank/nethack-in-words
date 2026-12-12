@@ -56,6 +56,16 @@ class GlanceTextTests(unittest.TestCase):
         for detail in ("kitten", "a dog", "peaceful dog", "jackal", "a figurine of a tame kitten"):
             self.assertNotIn("宠物", report("d", detail))
 
+    def test_creatures_and_their_statues_are_distinct(self):
+        self.assertEqual(report("d", "a statue of a fox"), "狐狸雕像（a statue of a fox）")
+        self.assertEqual(report("k", "kobold"), "狗头人（kobold）")
+        self.assertEqual(report("d", "a fox"), "狐狸（a fox）")
+        self.assertEqual(report("%", "2 orc corpses"), "兽人的尸体 × 2（2 orc corpses）")
+        self.assertEqual(report("d", "a statue of a dog named Kit"), "雕像（a statue of a dog named Kit）")
+        self.assertIn("守序阵营", report("_", "lawful altar"))
+        self.assertIn("卷轴", report("?", "a scroll labeled VERR YED HORRE"))
+        self.assertNotIn("宠物", report("f", "a statue of a tame kitten"))
+
     def test_unrecognized_descriptions_are_not_guessed(self):
         for detail in ("a scroll called Magic", "an unfamiliar shape", "a potion named closed door"):
             self.assertEqual(report("+", detail), f"原版显示「{detail}」。")

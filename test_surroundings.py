@@ -46,7 +46,7 @@ class TestSurroundings(unittest.TestCase):
         before = frame.fingerprint
         result = describe(frame)
         self.assertIn("右下是宠物 d", result)
-        self.assertIn("右上是生物 d", result)
+        self.assertIn("右上是生物或雕像 d", result)
         self.assertIn("上、左是墙或开着的门", result)
         self.assertIn("右是关着的门或法术书", result)
         self.assertIn("下是地面", result)
@@ -77,6 +77,6 @@ class TestSurroundings(unittest.TestCase):
         self.assertIn("法术书", legend("+"))
         self.assertIn("墙", legend("|"))
         self.assertIn("开着的门", legend("-"))
-        self.assertEqual(legend("f"), "生物")
+        self.assertEqual(legend("f"), "生物或雕像")
         self.assertEqual(legend("!"), "药水")
         self.assertEqual(legend(""), "未知符号")

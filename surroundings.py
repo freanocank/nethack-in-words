@@ -66,7 +66,7 @@ def legend(glyph: str) -> str:
     if glyph in _LEGEND:
         return _LEGEND[glyph]
     if len(glyph) == 1 and glyph.isascii() and (glyph.isalpha() or glyph in "&:;,'"):
-        return "生物"
+        return "生物或雕像"
     return "未知符号"
 
 
@@ -82,7 +82,7 @@ def _label(glyph, pet):
     if glyph == "@":
         return "人形生物 @"
     name = legend(glyph)
-    return f"{name} {glyph}" if name in ("生物", "未知符号") else name
+    return f"{name} {glyph}" if name in ("生物或雕像", "未知符号") else name
 
 
 def _offset(dx, dy):

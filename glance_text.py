@@ -36,12 +36,27 @@ _DETAILS = {
     "boulder": "巨石",
     "engraving": "刻字",
     "unexplored area": "未探索区域",
+    "chaotic altar": "混沌阵营的祭坛",
+    "neutral altar": "中立阵营的祭坛",
+    "lawful altar": "守序阵营的祭坛",
+}
+_SPECIES = {
     "lichen": "地衣",
     "newt": "蝾螈",
     "grid bug": "网格虫",
-    "monk corpse": "武僧的尸体",
-}
-_ANIMALS = {
+    "fox": "狐狸",
+    "jackal": "豺狼",
+    "kobold": "狗头人",
+    "goblin": "哥布林",
+    "orc": "兽人",
+    "gnome": "侏儒",
+    "dwarf": "矮人",
+    "ranger": "游侠",
+    "monk": "武僧",
+    "sewer rat": "下水道老鼠",
+    "giant rat": "巨鼠",
+    "bat": "蝙蝠",
+    "gecko": "壁虎",
     "little dog": "小狗",
     "dog": "狗",
     "large dog": "大狗",
@@ -104,10 +119,22 @@ def _label(text):
         return "金币，数量未注明"
     if noun in _DETAILS:
         return _DETAILS[noun]
+    # A displayed species glyph may be a sculpture. Preserve that distinction
+    # even when the species name itself is unavailable in the local glossary.
+    statue = re.fullmatch(r"statue of (?:an? |the )?(.+)", noun)
+    if statue:
+        species = _SPECIES.get(statue[1])
+        return (species or "") + "雕像"
+    corpse = re.fullmatch(r"(.+) corpses?", noun)
+    if corpse and corpse[1] in _SPECIES:
+        suffix = f" × {quantity}" if quantity and quantity.isdecimal() else ""
+        return _SPECIES[corpse[1]] + "的尸体" + suffix
+    if noun.startswith("scroll labeled "):
+        return "写有文字的卷轴"
     for prefix, disposition in (("tame ", "宠物"), ("peaceful ", "和平的"), ("", "")):
         animal = noun.removeprefix(prefix)
-        if animal in _ANIMALS and noun.startswith(prefix):
-            return disposition + _ANIMALS[animal]
+        if animal in _SPECIES and noun.startswith(prefix):
+            return disposition + _SPECIES[animal]
     name = NAMES.get(noun) or NOUNS.get(noun)
     if not name and (item := re.fullmatch(r"(.+) (spellbook|potion|ring|wand|gem)s?", noun)):
         appearance = _APPEARANCE.get(item[1]) or QUALIFIERS.get(item[1])

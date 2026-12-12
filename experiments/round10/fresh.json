@@ -1,0 +1,1562 @@
+[
+  {
+    "text": "苹果改放一个进麻袋就行。",
+    "prior": {
+      "op": "stash_some",
+      "target": "苹果",
+      "count": 3
+    },
+    "label": {
+      "op": "stash_some",
+      "target": "苹果",
+      "count": 1
+    },
+    "group": "move"
+  },
+  {
+    "text": "改主意了，往袋子里塞三根。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "胡萝卜",
+      "count": 4
+    },
+    "label": {
+      "op": "stash_some",
+      "target": "胡萝卜",
+      "count": 3
+    },
+    "group": "move"
+  },
+  {
+    "text": "要装进去的是两份口粮。",
+    "prior": {
+      "op": "stash_some",
+      "target": "口粮",
+      "count": 1
+    },
+    "label": {
+      "op": "stash_some",
+      "target": "口粮",
+      "count": 2
+    },
+    "group": "move"
+  },
+  {
+    "text": "刚刚数错了，存五个吧。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "苹果",
+      "count": 2
+    },
+    "label": {
+      "op": "stash_some",
+      "target": "苹果",
+      "count": 5
+    },
+    "group": "move"
+  },
+  {
+    "text": "改成把四根胡萝卜收进麻袋。",
+    "prior": {
+      "op": "stash_some",
+      "target": "胡萝卜",
+      "count": 5
+    },
+    "label": {
+      "op": "stash_some",
+      "target": "胡萝卜",
+      "count": 4
+    },
+    "group": "move"
+  },
+  {
+    "text": "口粮往里头再多装一份。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "口粮",
+      "count": 4
+    },
+    "label": {
+      "op": "stash_some",
+      "target": "口粮",
+      "count": 3
+    },
+    "group": "move"
+  },
+  {
+    "text": "先少存两个苹果好了。",
+    "prior": {
+      "op": "stash_some",
+      "target": "苹果",
+      "count": 4
+    },
+    "label": {
+      "op": "stash_some",
+      "target": "苹果",
+      "count": 2
+    },
+    "group": "move"
+  },
+  {
+    "text": "麻袋里多放两根胡萝卜吧。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "胡萝卜",
+      "count": 5
+    },
+    "label": {
+      "op": "stash_some",
+      "target": "胡萝卜",
+      "count": 3
+    },
+    "group": "move"
+  },
+  {
+    "text": "跟原先比，少往袋里塞一份口粮。",
+    "prior": {
+      "op": "stash_some",
+      "target": "口粮",
+      "count": 3
+    },
+    "label": {
+      "op": "stash_some",
+      "target": "口粮",
+      "count": 2
+    },
+    "group": "move"
+  },
+  {
+    "text": "那就再多收两个进袋子。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "苹果",
+      "count": 3
+    },
+    "label": {
+      "op": "stash_some",
+      "target": "苹果",
+      "count": 5
+    },
+    "group": "move"
+  },
+  {
+    "text": "掏一根出来就好，刚才说错了。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "胡萝卜",
+      "count": 4
+    },
+    "label": {
+      "op": "retrieve_some",
+      "target": "胡萝卜",
+      "count": 1
+    },
+    "group": "move"
+  },
+  {
+    "text": "从麻袋拿回四份口粮，改这个。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "口粮",
+      "count": 5
+    },
+    "label": {
+      "op": "retrieve_some",
+      "target": "口粮",
+      "count": 4
+    },
+    "group": "move"
+  },
+  {
+    "text": "这次要取的苹果是三个。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "苹果",
+      "count": 2
+    },
+    "label": {
+      "op": "retrieve_some",
+      "target": "苹果",
+      "count": 3
+    },
+    "group": "move"
+  },
+  {
+    "text": "算了，袋里的胡萝卜只拿两根出来。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "胡萝卜",
+      "count": 3
+    },
+    "label": {
+      "op": "retrieve_some",
+      "target": "胡萝卜",
+      "count": 2
+    },
+    "group": "move"
+  },
+  {
+    "text": "哦，改为取出五份。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "口粮",
+      "count": 1
+    },
+    "label": {
+      "op": "retrieve_some",
+      "target": "口粮",
+      "count": 5
+    },
+    "group": "move"
+  },
+  {
+    "text": "苹果从袋里少拿一个出来。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "苹果",
+      "count": 3
+    },
+    "label": {
+      "op": "retrieve_some",
+      "target": "苹果",
+      "count": 2
+    },
+    "group": "move"
+  },
+  {
+    "text": "麻袋里的胡萝卜再多拿三根出来。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "胡萝卜",
+      "count": 1
+    },
+    "label": {
+      "op": "retrieve_some",
+      "target": "胡萝卜",
+      "count": 4
+    },
+    "group": "move"
+  },
+  {
+    "text": "我决定少取两份口粮。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "口粮",
+      "count": 2
+    },
+    "label": {
+      "op": "retrieve_some",
+      "target": "口粮",
+      "count": 2
+    },
+    "group": "move"
+  },
+  {
+    "text": "可以，数量再改下，多掏一个苹果出来。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "苹果",
+      "count": 3
+    },
+    "label": {
+      "op": "retrieve_some",
+      "target": "苹果",
+      "count": 4
+    },
+    "group": "move"
+  },
+  {
+    "text": "比刚才多取一根胡萝卜。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "胡萝卜",
+      "count": 5
+    },
+    "label": {
+      "op": "retrieve_some",
+      "target": "胡萝卜",
+      "count": 2
+    },
+    "group": "move"
+  },
+  {
+    "text": "三份口粮放在地上，我刚才说少了。",
+    "prior": {
+      "op": "drop_some",
+      "target": "口粮",
+      "count": 1
+    },
+    "label": {
+      "op": "drop_some",
+      "target": "口粮",
+      "count": 3
+    },
+    "group": "move"
+  },
+  {
+    "text": "那往脚下扔四个苹果吧。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "苹果",
+      "count": 4
+    },
+    "label": {
+      "op": "drop_some",
+      "target": "苹果",
+      "count": 4
+    },
+    "group": "move"
+  },
+  {
+    "text": "重说一下，我是要放下两根。",
+    "prior": {
+      "op": "drop_some",
+      "target": "胡萝卜",
+      "count": 5
+    },
+    "label": {
+      "op": "drop_some",
+      "target": "胡萝卜",
+      "count": 2
+    },
+    "group": "move"
+  },
+  {
+    "text": "扔掉一份口粮得了。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "口粮",
+      "count": 1
+    },
+    "label": {
+      "op": "drop_some",
+      "target": "口粮",
+      "count": 1
+    },
+    "group": "move"
+  },
+  {
+    "text": "留在脚边的苹果改为三个。",
+    "prior": {
+      "op": "drop_some",
+      "target": "苹果",
+      "count": 2
+    },
+    "label": {
+      "op": "drop_some",
+      "target": "苹果",
+      "count": 3
+    },
+    "group": "move"
+  },
+  {
+    "text": "改成多扔一根胡萝卜。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "胡萝卜",
+      "count": 4
+    },
+    "label": {
+      "op": "drop_some",
+      "target": "胡萝卜",
+      "count": 3
+    },
+    "group": "move"
+  },
+  {
+    "text": "先少往地上放三份吧。",
+    "prior": {
+      "op": "drop_some",
+      "target": "口粮",
+      "count": 4
+    },
+    "label": {
+      "op": "drop_some",
+      "target": "口粮",
+      "count": 1
+    },
+    "group": "move"
+  },
+  {
+    "text": "脚边少搁两个苹果就行。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "苹果",
+      "count": 2
+    },
+    "label": {
+      "op": "drop_some",
+      "target": "苹果",
+      "count": 2
+    },
+    "group": "move"
+  },
+  {
+    "text": "之前那个数量，再多丢两根。",
+    "prior": {
+      "op": "drop_some",
+      "target": "胡萝卜",
+      "count": 2
+    },
+    "label": {
+      "op": "drop_some",
+      "target": "胡萝卜",
+      "count": 4
+    },
+    "group": "move"
+  },
+  {
+    "text": "口粮嘛，多放下一份。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "口粮",
+      "count": 3
+    },
+    "label": {
+      "op": "drop_some",
+      "target": "口粮",
+      "count": 4
+    },
+    "group": "move"
+  },
+  {
+    "text": "身上得剩两份口粮才够，别的收进袋里。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "口粮",
+      "count": 3
+    },
+    "label": {
+      "op": "stash_keep",
+      "target": "口粮",
+      "count": 2
+    },
+    "group": "keep"
+  },
+  {
+    "text": "留三个苹果给我，剩下的进麻袋。",
+    "prior": {
+      "op": "stash_some",
+      "target": "苹果",
+      "count": 2
+    },
+    "label": {
+      "op": "stash_keep",
+      "target": "苹果",
+      "count": 3
+    },
+    "group": "keep"
+  },
+  {
+    "text": "我要在外头留五根，改一下。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "胡萝卜",
+      "count": 2
+    },
+    "label": {
+      "op": "stash_keep",
+      "target": "胡萝卜",
+      "count": 5
+    },
+    "group": "keep"
+  },
+  {
+    "text": "纠正一下，要留在背包里的是一份口粮。",
+    "prior": {
+      "op": "stash_some",
+      "target": "口粮",
+      "count": 4
+    },
+    "label": {
+      "op": "stash_keep",
+      "target": "口粮",
+      "count": 1
+    },
+    "group": "keep"
+  },
+  {
+    "text": "随身留四个苹果吧，其他的还是往麻袋里装。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "苹果",
+      "count": 5
+    },
+    "label": {
+      "op": "stash_keep",
+      "target": "苹果",
+      "count": 4
+    },
+    "group": "keep"
+  },
+  {
+    "text": "胡萝卜随身少留两根，余下装袋。",
+    "prior": {
+      "op": "stash_some",
+      "target": "胡萝卜",
+      "count": 2
+    },
+    "label": {
+      "op": "stash_keep",
+      "target": "胡萝卜",
+      "count": 2
+    },
+    "group": "keep"
+  },
+  {
+    "text": "我还得吃，身上多留两份口粮。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "口粮",
+      "count": 2
+    },
+    "label": {
+      "op": "stash_keep",
+      "target": "口粮",
+      "count": 4
+    },
+    "group": "keep"
+  },
+  {
+    "text": "在袋子外面给我多留三个苹果。",
+    "prior": {
+      "op": "stash_some",
+      "target": "苹果",
+      "count": 5
+    },
+    "label": {
+      "op": "stash_keep",
+      "target": "苹果",
+      "count": 4
+    },
+    "group": "keep"
+  },
+  {
+    "text": "自己少留一根胡萝卜吧。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "胡萝卜",
+      "count": 4
+    },
+    "label": {
+      "op": "stash_keep",
+      "target": "胡萝卜",
+      "count": 3
+    },
+    "group": "keep"
+  },
+  {
+    "text": "放进麻袋之前，手上少留两份。",
+    "prior": {
+      "op": "stash_some",
+      "target": "口粮",
+      "count": 3
+    },
+    "label": {
+      "op": "stash_keep",
+      "target": "口粮",
+      "count": 1
+    },
+    "group": "keep"
+  },
+  {
+    "text": "麻袋里留够四个苹果再拿其他的。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "苹果",
+      "count": 1
+    },
+    "label": {
+      "op": "retrieve_keep",
+      "target": "苹果",
+      "count": 4
+    },
+    "group": "keep"
+  },
+  {
+    "text": "里面改成留两根，剩下照拿。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "胡萝卜",
+      "count": 3
+    },
+    "label": {
+      "op": "retrieve_keep",
+      "target": "胡萝卜",
+      "count": 2
+    },
+    "group": "keep"
+  },
+  {
+    "text": "这回只给麻袋留一份口粮。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "口粮",
+      "count": 5
+    },
+    "label": {
+      "op": "retrieve_keep",
+      "target": "口粮",
+      "count": 1
+    },
+    "group": "keep"
+  },
+  {
+    "text": "我想袋子里还剩仨苹果。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "苹果",
+      "count": 1
+    },
+    "label": {
+      "op": "retrieve_keep",
+      "target": "苹果",
+      "count": 3
+    },
+    "group": "keep"
+  },
+  {
+    "text": "等一等，胡萝卜要在麻袋里留两根。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "胡萝卜",
+      "count": 1
+    },
+    "label": {
+      "op": "retrieve_keep",
+      "target": "胡萝卜",
+      "count": 2
+    },
+    "group": "keep"
+  },
+  {
+    "text": "麻袋里再多留一份口粮就好了。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "口粮",
+      "count": 4
+    },
+    "label": {
+      "op": "retrieve_keep",
+      "target": "口粮",
+      "count": 3
+    },
+    "group": "keep"
+  },
+  {
+    "text": "这批苹果给袋里少留两个。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "苹果",
+      "count": 4
+    },
+    "label": {
+      "op": "retrieve_keep",
+      "target": "苹果",
+      "count": 2
+    },
+    "group": "keep"
+  },
+  {
+    "text": "麻袋里头少留三根，其他的全拿出来。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "胡萝卜",
+      "count": 2
+    },
+    "label": {
+      "op": "retrieve_keep",
+      "target": "胡萝卜",
+      "count": 1
+    },
+    "group": "keep"
+  },
+  {
+    "text": "口粮还得在里面多留三份。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "口粮",
+      "count": 1
+    },
+    "label": {
+      "op": "retrieve_keep",
+      "target": "口粮",
+      "count": 4
+    },
+    "group": "keep"
+  },
+  {
+    "text": "给袋子里多留俩苹果吧。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "苹果",
+      "count": 5
+    },
+    "label": {
+      "op": "retrieve_keep",
+      "target": "苹果",
+      "count": 3
+    },
+    "group": "keep"
+  },
+  {
+    "text": "三根胡萝卜随身留着，多的全放下。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "胡萝卜",
+      "count": 5
+    },
+    "label": {
+      "op": "drop_keep",
+      "target": "胡萝卜",
+      "count": 3
+    },
+    "group": "keep"
+  },
+  {
+    "text": "我要留两份口粮带走，其他丢在地上。",
+    "prior": {
+      "op": "drop_some",
+      "target": "口粮",
+      "count": 3
+    },
+    "label": {
+      "op": "drop_keep",
+      "target": "口粮",
+      "count": 2
+    },
+    "group": "keep"
+  },
+  {
+    "text": "我说留一个苹果在身上，其余扔脚边。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "苹果",
+      "count": 2
+    },
+    "label": {
+      "op": "drop_keep",
+      "target": "苹果",
+      "count": 1
+    },
+    "group": "keep"
+  },
+  {
+    "text": "身上的胡萝卜给我留下四根就成。",
+    "prior": {
+      "op": "drop_some",
+      "target": "胡萝卜",
+      "count": 5
+    },
+    "label": {
+      "op": "drop_keep",
+      "target": "胡萝卜",
+      "count": 4
+    },
+    "group": "keep"
+  },
+  {
+    "text": "再想想，手里留五份口粮吧。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "口粮",
+      "count": 3
+    },
+    "label": {
+      "op": "drop_keep",
+      "target": "口粮",
+      "count": 5
+    },
+    "group": "keep"
+  },
+  {
+    "text": "身上少留一个苹果，那就这么改。",
+    "prior": {
+      "op": "drop_some",
+      "target": "苹果",
+      "count": 2
+    },
+    "label": {
+      "op": "drop_keep",
+      "target": "苹果",
+      "count": 3
+    },
+    "group": "keep"
+  },
+  {
+    "text": "丢下之前，我要多留两根胡萝卜。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "胡萝卜",
+      "count": 3
+    },
+    "label": {
+      "op": "drop_keep",
+      "target": "胡萝卜",
+      "count": 5
+    },
+    "group": "keep"
+  },
+  {
+    "text": "辛苦改下，身上多留两份口粮。",
+    "prior": {
+      "op": "drop_some",
+      "target": "口粮",
+      "count": 5
+    },
+    "label": {
+      "op": "drop_keep",
+      "target": "口粮",
+      "count": 3
+    },
+    "group": "keep"
+  },
+  {
+    "text": "随身带着的苹果少留三个。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "苹果",
+      "count": 5
+    },
+    "label": {
+      "op": "drop_keep",
+      "target": "苹果",
+      "count": 2
+    },
+    "group": "keep"
+  },
+  {
+    "text": "这样吧，多留一根在我手边，其他放地上。",
+    "prior": {
+      "op": "drop_some",
+      "target": "胡萝卜",
+      "count": 4
+    },
+    "label": {
+      "op": "drop_keep",
+      "target": "胡萝卜",
+      "count": 3
+    },
+    "group": "keep"
+  },
+  {
+    "text": "再放两个苹果进麻袋会超重吗？",
+    "prior": {
+      "op": "stash_keep",
+      "target": "苹果",
+      "count": 3
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "不知道该多存一根还是少存一根。",
+    "prior": {
+      "op": "stash_some",
+      "target": "胡萝卜",
+      "count": 1
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "别改成只留一份口粮。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "口粮",
+      "count": 4
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "还是算了吧，苹果一个都先别往里装。",
+    "prior": {
+      "op": "stash_some",
+      "target": "苹果",
+      "count": 2
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "数量我重新想想，先等会儿。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "胡萝卜",
+      "count": 3
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "麻袋空着的话就装五份口粮。",
+    "prior": {
+      "op": "stash_some",
+      "target": "口粮",
+      "count": 3
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "不是放进去，我改成从麻袋里取出两个苹果。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "苹果",
+      "count": 1
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "换成装四份口粮，刚才的不要了。",
+    "prior": {
+      "op": "stash_some",
+      "target": "胡萝卜",
+      "count": 4
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "口粮装三份，随身留四份。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "口粮",
+      "count": 5
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "这次我想把七个苹果都存进去。",
+    "prior": {
+      "op": "stash_some",
+      "target": "苹果",
+      "count": 2
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "留在身上的胡萝卜再多留俩。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "胡萝卜",
+      "count": 5
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "装进袋里的口粮少存两份。",
+    "prior": {
+      "op": "stash_some",
+      "target": "口粮",
+      "count": 1
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "比刚才多一个，其他照旧。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "苹果",
+      "count": 4
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "假装我说了“只收三根胡萝卜”。",
+    "prior": {
+      "op": "stash_some",
+      "target": "胡萝卜",
+      "count": 2
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "放进袋里四份，然后顺手看下背包。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "口粮",
+      "count": 2
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "要留点苹果给我，其他还是存。",
+    "prior": {
+      "op": "stash_some",
+      "target": "苹果",
+      "count": 3
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "我想知道那一根放进去之后还剩几个。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "胡萝卜",
+      "count": 1
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "存四份，不对，再等等，我还没想好。",
+    "prior": {
+      "op": "stash_some",
+      "target": "口粮",
+      "count": 5
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "要装进去的大概两三个苹果吧。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "苹果",
+      "count": 2
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "把“胡萝卜留两根”这句话记一下。",
+    "prior": {
+      "op": "stash_some",
+      "target": "胡萝卜",
+      "count": 3
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "麻袋里再少留一个会怎么样？",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "胡萝卜",
+      "count": 2
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "我说的两份，是拿出来还是放里面来着？",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "口粮",
+      "count": 3
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "千万别把数量调成取四个。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "苹果",
+      "count": 5
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "刚说取一根作废，我先不拿了。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "胡萝卜",
+      "count": 1
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "我想改一下取出的份数，等我算算。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "口粮",
+      "count": 3
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "假如饿了就再多拿两个苹果。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "苹果",
+      "count": 1
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "改成把两根胡萝卜从身上放回袋子。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "胡萝卜",
+      "count": 2
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "算了，取两个苹果给我。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "口粮",
+      "count": 3
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "改成取四个苹果，袋里剩三个。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "苹果",
+      "count": 4
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "就掏八根胡萝卜出来。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "胡萝卜",
+      "count": 3
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "袋里再少留两份口粮好了。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "口粮",
+      "count": 1
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "苹果多取两个就好。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "苹果",
+      "count": 5
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "现在的数减一根。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "胡萝卜",
+      "count": 4
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "隔壁的人让我再多拿一份口粮。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "口粮",
+      "count": 2
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "拿三个出来再把其中两个放下。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "苹果",
+      "count": 3
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "里面只留一小半，其他的拿走。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "胡萝卜",
+      "count": 1
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "先给我看看袋里是不是五份。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "口粮",
+      "count": 5
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "拿一个，等下不算，我还要改。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "苹果",
+      "count": 2
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "胡萝卜捞个三四根出来。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "胡萝卜",
+      "count": 3
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "你刚才听见我说少取两份吗？",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "口粮",
+      "count": 4
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "多留一份口粮和少丢一份有区别吗？",
+    "prior": {
+      "op": "drop_keep",
+      "target": "口粮",
+      "count": 3
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "要不留三个，要不就只丢一个苹果。",
+    "prior": {
+      "op": "drop_some",
+      "target": "苹果",
+      "count": 1
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "我没让你再多扔两根啊。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "胡萝卜",
+      "count": 2
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "扔两份这步撤掉，口粮都带着。",
+    "prior": {
+      "op": "drop_some",
+      "target": "口粮",
+      "count": 2
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "改一下刚才放地上的数，稍等。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "苹果",
+      "count": 1
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "等包塞满了就少带三根，把剩下的放下。",
+    "prior": {
+      "op": "drop_some",
+      "target": "胡萝卜",
+      "count": 5
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "改了，那三份口粮放进麻袋去。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "口粮",
+      "count": 2
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "现在要丢在脚边的是一根胡萝卜。",
+    "prior": {
+      "op": "drop_some",
+      "target": "苹果",
+      "count": 3
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "扔两根，自己还得留五根。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "胡萝卜",
+      "count": 3
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "地上改放十份口粮吧。",
+    "prior": {
+      "op": "drop_some",
+      "target": "口粮",
+      "count": 1
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "少留三个苹果在身上，其他照丢。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "苹果",
+      "count": 2
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "再多往地上扔三根胡萝卜。",
+    "prior": {
+      "op": "drop_some",
+      "target": "胡萝卜",
+      "count": 4
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "那就按原来少两份吧。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "口粮",
+      "count": 4
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "“多放下一个苹果”只是个例子。",
+    "prior": {
+      "op": "drop_some",
+      "target": "苹果",
+      "count": 2
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "丢两根胡萝卜，接着向右走。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "胡萝卜",
+      "count": 1
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "多留些在手上，其他的扔吧。",
+    "prior": {
+      "op": "drop_some",
+      "target": "口粮",
+      "count": 3
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "我刚才是不是说身上留五个苹果？",
+    "prior": {
+      "op": "drop_keep",
+      "target": "苹果",
+      "count": 5
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "先多留一根，算了，这条别执行。",
+    "prior": {
+      "op": "drop_some",
+      "target": "胡萝卜",
+      "count": 2
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "放下两份左右的口粮就可以。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "口粮",
+      "count": 3
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "怕扔多了，光帮我算算还剩几个。",
+    "prior": {
+      "op": "drop_some",
+      "target": "苹果",
+      "count": 5
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  }
+]

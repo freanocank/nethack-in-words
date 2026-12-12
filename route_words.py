@@ -20,12 +20,8 @@ _CUE = re.compile(
     r"|(?:怎么|怎样|咋|如何|往哪|朝哪|哪边|哪条|从哪).{0,14}(?:走|去|过|能到|去到|拐|绕|抵达|靠近|前往)"
     r"|(?:走|绕|通|去|到|离).{0,12}(?:几步|哪条路|哪走|往哪|朝哪|走哪|走几格)"
 )
-_LAST = re.compile(
-    r"那里|那儿|那一?格|那一?块|那个(?:地方|点|位置)|刚才的?(?:位置|格|点)|"
-    r"(?:刚|上次|前面|上一个|刚才|之前|方才).{0,6}(?:选|点|看|标|查|圈|亮|框)(?:过|了)?的?"
-)
 _BLOCK = re.compile(
-    r"别|不要|不用|不必|无需|不想|不对|改主意|说错|算啦|不许|不走|不去|不看|不画|不让|禁止|取消|算了|撤|打住|先不|没让|没叫|放弃|甭|莫|不是"
+    r"别|不要|不用|不必|无需|不想|不对|改主意|说错|算啦|不许|不走|不去|不看|不画|不让|禁止|取消|算了|撤|打住|先不|没问|问的是|说的是|已经到了|没让|没叫|放弃|甭|莫|不是"
     r"|只有|才给|才画|先确认|如果|假如|假设|一旦|倘|要是|除非|万一|的话|改天|以后|下次|稍后|待会|等我|等到|先等|一会儿|回头再|再说"
     r"|举例|比如|例如|听说|问过|说过|转述|复述|翻译|引用|台词|输入|[他她人][说问]|[“”「」『』\"'《》‘’]"
     r"|或者|还有|还是|以及|和|两个|两条|分别|各自|全部|所有|再到|然后|接着|随后|顺便|同时|再去|再走|再把|还要|再捡|并且|、"
@@ -33,6 +29,52 @@ _BLOCK = re.compile(
     r"|开门|关门|打开|关上|踢|拾|捡|拿起|吃掉|喝掉|搜索|放下|丢|背包|麻袋|袋里|物品栏|手里|身上|暗门|密门|未发现|隐藏|未知"
     r"|安全|危险|攻略|值得|按键|命令|快捷|教程|设置|意思|为什么|规则|技巧|一般|通常|有没有用|如何用|有什么用|功能"
 )
+
+
+_POINTED = re.compile(
+    r"(?:刚刚?|刚才|上次|前面|上一个|上一句|方才|之前)我?(?:刚才)?"
+    r"(?:远看|查看|查|瞧|选中?|点(?:查|选|着看)?|看|标|圈|框|问)(?:过|了)?的?"
+    r"(?:那一?个?|这[个一]?)?(?:格子?|位置|地方|块地板?|地面|点|儿|里)?"
+    r"|刚才那一?格"
+)
+_BARE = re.compile(
+    r"(?:^|[到去往向回达,])(?:那里|那儿|那一?格|那个位置)(?=$|[,。?]|的?路|的?路径|该|得|应|怎|如|咋|要|往|从|啊|呢)"
+)
+_AMBIGUOUS = re.compile(
+    r"另[一外]|那边那|第[一二三四五六七八九十百0-9]|[两三四五六七八九十2-9][扇瓶堆张处个份格块]|除.+外|最早|最初|上上|上回|点错|哪次|哪一个|前一个|这次点|左边那|右边那"
+    r"|[属性]值|店|柜台|商人|口袋|袋子|箱|墙上|刻着|空瓶|空药|壶|盾牌|卷轴|祭坛|房间的|怪物|敌人|队友|那只|那张|僵尸|老鼠|蛇|蝙蝠|猫|狗"
+)
+# A known symbol used as a modifier ("金币下面的...") is not a destination.
+_NOUN_TAIL = re.compile(
+    r"^(?:楼梯|梯子|楼的?台阶|台阶|梯|口|边上?|旁边?|附近|那一?格|那儿|那里|那边|位置|符号){0,4}"
+    r"(?:$|[,。?!~]|之间|一格|上[,。]|站|的?(?:近路|线|路|走法|通路|线路|位置|地方|方向|坐标|标记|符号|格|旁|那[一格里儿边条段个]|这[一格里儿边条段个]|走|台阶|楼梯|梯子|路径)"
+    r"|[啊呢呀吧么得要该咋怎如能在离我先最往还让有从帮给跟去到过需能几哪挺请求画按前向想就只才够来比较]|\d)"
+)
+
+
+def destination(line):
+    if _AMBIGUOUS.search(line):
+        return None
+    names = locate.mentions(line)
+    pointed = _POINTED.findall(line)
+    if not names:
+        if len(pointed) == 1 or (not pointed and _BARE.search(line)):
+            return "last"
+        return None
+    if len(names) != 1 or names[0] not in TARGETS or pointed:
+        return None
+    name = names[0]
+    spans = list(locate.spans(line, name))
+    if len(spans) > 1 and re.search(
+        r"到|跟|与|或|再|之间", line[spans[0][1] : spans[-1][0]]
+    ):
+        return None
+    start, end = spans[-1]
+    if re.search(r"装|卖|盛|挡|守|带|塞|吞|喝|放在|通向.+的$", line[:start]):
+        return None
+    if not _NOUN_TAIL.match(line[end:]):
+        return None
+    return name
 
 
 def rejected():
@@ -61,28 +103,18 @@ def parse(text, broad=True):
     line = re.sub(r"瓶药(?!水|剂)", "瓶药水", line)
     line = re.sub(r"本书|(?<=[去到])书(?=那|的|边|旁|该|怎么)", "法术书", line)
     line = re.sub(
-        r"(?:金币|药水|食物)的话(?=,?(?:怎么|方向|该|要走))", lambda m: m[0][:-2], line
+        r"(?:金币|药水|食物)的话(?=,?(?:怎么|方向|该|要走|这段路怎么))",
+        lambda m: m[0][:-2],
+        line,
     )
     line = re.sub(r"先往哪走然后怎么", "往哪走怎么", line)
     if len(line) > 80 or _BLOCK.search(line):
         return rejected()
     line = re.sub(r"(?<=到)!|!(?=怎么|的路|那)", "感叹号", line)
-    names = locate.mentions(line)
-    previous = re.search(
-        r"(?:刚|上次|之前|上一个|方才).{0,8}(?:选|点|看|查|圈|格|位置)", line
-    )
-    if names and previous and re.search(r"从|跟|去|到|与", line):
+    target = destination(line)
+    if not target:
         return rejected()
-    if not names and _LAST.search(line):
-        if re.search(
-            r"楼|梯|井|河|水|怪|宝箱|石|祭坛|王座|墙|商店|屋|房间|拐角|走廊|通道|入口|出口|尸|宝物|卷轴|宠|书|门|狗|猫|人类|人形|戒指|怪兽|蜥蜴|蝙蝠|蛇|宝石|武器|盾|钱|药|靴|甲|树|堆|上上|最早|之前的|离开|上回|隔壁",
-            line,
-        ):
-            return rejected()
-        names.append("last")
-    if len(names) != 1 or names[0] not in TARGETS:
-        return rejected()
-    result = {"op": "path", "target": names[0]}
+    result = {"op": "path", "target": target}
     if _SIMPLE.fullmatch(line):
         return result
     if not broad:
@@ -92,7 +124,7 @@ def parse(text, broad=True):
         line,
     ):
         return dict(result, broad=True)
-    return dict(rejected(), recover_path=names[0])
+    return dict(rejected(), recover_path=target)
 
 
 def stamp(frame):

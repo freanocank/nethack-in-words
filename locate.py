@@ -67,6 +67,10 @@ _SIMPLE = re.compile(
 )
 
 
+def spans(line, target):
+    return (m.span() for m in _PATTERNS[target].finditer(line))
+
+
 def mentions(line):
     return [name for name, pattern in _PATTERNS.items() if pattern.search(line)]
 

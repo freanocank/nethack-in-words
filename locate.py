@@ -67,6 +67,10 @@ _SIMPLE = re.compile(
 )
 
 
+def mentions(line):
+    return [name for name, pattern in _PATTERNS.items() if pattern.search(line)]
+
+
 def rejected():
     return {"op": "unsafe", "locate_error": True}
 
@@ -104,7 +108,7 @@ def parse(text, broad=True):
     ):
         if re.search(r"(?:地图|图里|图上|地上|符号|标记)(?:的)?!$", line):
             line = line[:-1] + "感叹号"
-    targets = [name for name, pattern in _PATTERNS.items() if pattern.search(line)]
+    targets = mentions(line)
     if not targets and (stair_query or re.search(r"水池|河流|湖泊|水域|熔岩", line)):
         return dict(rejected(), unsupported=True)
     if not targets:

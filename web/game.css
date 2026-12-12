@@ -246,6 +246,13 @@ aside {
   border: 1.5px solid;
   border-radius: 50%;
 }
+#locateHint.route::before {
+  width: 16px;
+  height: 0;
+  border: 0;
+  border-top: 2px dashed;
+  border-radius: 0;
+}
 #zoom.outside {
   color: #97f2e1;
   background: #264140;
@@ -310,6 +317,14 @@ aside {
 }
 .feedback {
   min-width: 0;
+}
+#previewRoute {
+  flex: none;
+  margin-left: auto;
+  align-self: center;
+  color: var(--jade);
+  border: 1px solid #41565b;
+  font-size: 13px;
 }
 #response {
   line-height: 1.55;

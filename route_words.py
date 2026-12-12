@@ -1,0 +1,132 @@
+"""A displayed path is never a movement command, even when a model is used."""
+
+import re
+import unicodedata
+
+import locate
+import route_preview
+
+TARGETS = (set(locate.TARGETS) - {"pet", "trap"}) | {"last"}
+HINT = "我只能预览到一个明确目标的路线。试试「到下楼梯怎么走」，或点选一格再问「到那里怎么走」。没有移动。"
+LOST = "请先点选地图上的目的地，再问「到那里怎么走」。没有移动。"
+_SIMPLE = re.compile(
+    r"(?:请问)?(?:到|去)(?:下楼梯|上楼梯|金币|药水|食物|喷泉|加号|门|那里|那儿|刚才那格)怎么走"
+)
+_CUE = re.compile(
+    r"路线|路径|线路|走法|通路|指路|带路|寻路|找路|路程|条路|的路|画路|标路|问路|路怎么|路该|路往"
+    r"|(?:怎么|怎样|咋|如何|往哪|朝哪|哪边|哪条).{0,14}(?:走|去|过|到|绕|抵达|靠近|前往)"
+    r"|(?:走|绕|通|去|到|离).{0,12}(?:几步|哪条路|哪走|往哪|朝哪|走哪|走几格)"
+)
+_LAST = re.compile(
+    r"那里|那儿|那一?格|那一?块|那个(?:地方|点|位置)|刚才的?(?:位置|格|点)|"
+    r"(?:刚|上次|前面|上一个|刚才|之前|方才).{0,6}(?:选|点|看|标|查|圈|亮|框)(?:过|了)?的?"
+)
+_BLOCK = re.compile(
+    r"别|不要|不用|不必|无需|不想|不许|不走|不去|不看|不画|不让|禁止|取消|算了|撤|打住|先不|没让|没叫|放弃|甭|莫|不是"
+    r"|如果|假如|假设|一旦|倘|要是|除非|万一|的话|改天|以后|下次|稍后|待会|等我|等到|先等|一会儿|回头再|再说"
+    r"|举例|比如|例如|听说|问过|说过|转述|复述|翻译|引用|台词|输入|[他她人][说问]|[“”「」『』\"'《》‘’]"
+    r"|或者|还有|还是|以及|和|两个|两条|分别|各自|全部|所有|再到|然后|接着|随后|顺便|同时|再去|再走|再把|还要|再捡|并且|、"
+    r"|自动|直接走|走起来|执行|带我去|带我走|替我|照着|沿着|按(?:这条|那条|照)?(?:路线|路径)|帮我走|移动|挪动|先走|走过去吧"
+    r"|开门|关门|打开|关上|踢|拾|捡|拿起|吃掉|喝掉|搜索|放下|丢|背包|麻袋|袋里|物品栏|手里|身上|暗门|密门|未发现|隐藏|未知"
+    r"|安全|危险|攻略|值得|按键|命令|快捷|教程|设置|意思|为什么|规则|技巧|一般|通常|有没有用|如何用|有什么用|功能"
+)
+
+
+def rejected():
+    return {"op": "unsafe", "path_error": True}
+
+
+def parse(text, broad=True):
+    line = unicodedata.normalize("NFKC", text).replace(" ", "").strip("。?~")
+    if not line or not line.isprintable() or not _CUE.search(line):
+        return None
+    # Negative constraints on movement are compatible with a read-only preview.
+    line = re.sub(
+        r"(?:别|不要|不用|不必|无需|不)(?:让角色|帮我|自动|真的|实际|带我)?(?:移动|动|走过去|走路|走)(?:角色|人物)?(?=$|[,。]|只|先)",
+        "",
+        line,
+    )
+    line = re.sub(r'[「“"‘]([+$<>!%{])[」”"’]', r"\1", line)
+    if len(line) > 80 or _BLOCK.search(line):
+        return rejected()
+    line = re.sub(r"(?<=到)!|!(?=怎么|的路|那)", "感叹号", line)
+    names = locate.mentions(line)
+    if not names and _LAST.search(line):
+        names.append("last")
+    if len(names) != 1 or names[0] not in TARGETS:
+        return rejected()
+    result = {"op": "path", "target": names[0]}
+    if _SIMPLE.fullmatch(line):
+        return result
+    if not broad:
+        return rejected()
+    if re.search(
+        r"路线|线路|路径|的路|条路|指路|问路|通路|走法|怎么走|咋走|如何走|怎样走|往哪走|该怎么去|画路|标路",
+        line,
+    ):
+        return dict(result, broad=True)
+    return dict(rejected(), recover_path=names[0])
+
+
+def stamp(frame):
+    return frame.fingerprint, tuple(sorted(map(tuple, frame.pets or ())))
+
+
+def focus(game):
+    """Derive a one-event reference only from a successful display."""
+    if game.frame.mode != "play" or game.pending or game.native_menu:
+        return None
+    if game.glance_info:
+        point = game.glance_info["x"], game.glance_info["y"]
+    elif (
+        (info := game.locate_info)
+        and info["target"] in TARGETS
+        and len(info["cells"]) == 1
+    ):
+        point = tuple(info["cells"][0])
+    else:
+        return None
+    if game.frame.cell(*point) in ".#!$<>%+{" and point not in stamp(game.frame)[1]:
+        return stamp(game.frame), point
+    return None
+
+
+def last(game):
+    if game.map_focus and game.map_focus[0] == stamp(game.frame):
+        return game.map_focus[1]
+    return None
+
+
+def describe(game, target):
+    game.path_info = None
+    frame = game.frame
+    if (
+        frame.mode != "play"
+        or game.pending
+        or game.native_menu
+        or target not in TARGETS
+    ):
+        return HINT
+    if target == "last":
+        point = last(game)
+        if not point:
+            return LOST
+    else:
+        found = locate.cells(frame, target)
+        glyph, description = locate.TARGETS[target]
+        if not found:
+            return f"当前地图上没有显示 {glyph}（{description}）。没有移动。"
+        if len(found) > 1:
+            game.locate_info = {"target": target, "cells": found}
+            return f"有 {len(found)} 处 {glyph}，请点其中一格再预览路线。没有移动。"
+        point = found[0]
+    route = route_preview.plan(frame, *point)
+    if route.reason:
+        return "从已显示的地面上找不到通往目标的路线。没有移动。"
+    game.path_info = dict(
+        points=list(map(list, route.points)), goal=list(point), adjacent=route.adjacent
+    )
+    if not route.points:
+        return "已经在目标旁，不需要移动。"
+    where = "目标旁" if route.adjacent else "目标"
+    return f"到{where}预计 {len(route.points)} 步。虚线只参考已显示的地形，实际可能受阻。没有移动。"

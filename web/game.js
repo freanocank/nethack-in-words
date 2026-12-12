@@ -108,6 +108,16 @@ function mapReady() {
 function canGlance() {
   return data?.glances === true && mapReady();
 }
+function routeContext() {
+  if (data?.routes !== true || !data.map || raw || data.pending || data.frame.mode !== "play") return null;
+  const event = data.events.at(-1);
+  if (event?.glance && [".", "#", "$", "%", "!", "+", "{", "<", ">"].includes(event.glance.glyph))
+    return event;
+  const found = event?.locate;
+  return found?.cells?.length === 1 && found.target !== "last" && Object.hasOwn(pathTargets, found.target)
+    ? event
+    : null;
+}
 function instruction() {
   const box = showDialog("用中文行动");
   box.append(el("p", "点击例句放入输入框。按回车发送，↑ ↓ 翻阅本次输入。地图上 @ 是你，薄荷色标记是宠物。"));
@@ -121,6 +131,13 @@ function instruction() {
       say.focus();
     });
     b.disabled = onMap && !mapReady();
+  }
+  if (data?.routes === true) {
+    box.append(
+      el("h3", "预览路线"),
+      el("p", "青色虚线是根据现有地图估计的路线，金框标出目标。加号和喷泉的路线只到旁边。预览不会移动角色。"),
+    );
+    for (const cmd of ["到下楼梯怎么走", "到刚才那格怎么走"]) example(cmd, true);
   }
   if (data?.locates === true) {
     box.append(
@@ -258,11 +275,51 @@ canvas.onpointerdown = () => {
 canvas.onpointercancel = () => {
   pressedMap = undefined;
 };
-function locationHint(text = "", outside = false) {
+function locationHint(text = "", outside = false, route = false) {
   const hint = $("locateHint");
   if (hint.textContent !== text) hint.textContent = text;
   hint.hidden = !text;
+  hint.classList.toggle("route", route);
   $("zoom").classList.toggle("outside", outside);
+}
+function markPath(g, path, origin, sx, sy, size, width, height) {
+  const { points, goal, adjacent } = path;
+  const r = Math.max(3, size * 0.46);
+  const center = ([col, row]) => [sx + col * size, sy + row * size];
+  const clipped = (x, y) => x - r < 0 || x + r > width || y - r < 0 || y + r > height;
+  const [gx, gy] = center(goal);
+  let [x, y] = center(origin);
+  let outside = clipped(gx, gy);
+  g.strokeStyle = "#97f2e1";
+  g.lineWidth = Math.max(1.25, Math.min(3, size * 0.11));
+  g.lineCap = "round";
+  g.shadowColor = "#60ead6";
+  g.shadowBlur = Math.max(2, size * 0.17);
+  g.beginPath();
+  for (const point of points) {
+    const [nx, ny] = center(point);
+    outside ||= clipped(nx, ny);
+    // Cross the cell boundary, leaving the glyphs at both centers legible.
+    const dx = (nx - x) * 0.36,
+      dy = (ny - y) * 0.36;
+    g.moveTo(x + dx, y + dy);
+    g.lineTo(nx - dx, ny - dy);
+    x = nx;
+    y = ny;
+  }
+  g.stroke();
+  if (adjacent && points.length) {
+    g.beginPath();
+    g.arc(x, y, r, 0, Math.PI * 2);
+    g.stroke();
+  }
+  g.shadowColor = "#e9bb6a";
+  g.strokeStyle = "#ffcf7c";
+  g.strokeRect(gx - r, gy - r, r * 2, r * 2);
+  const title = points.length
+    ? "预计 " + points.length + " 步到目标" + (adjacent ? "旁" : "")
+    : "已在目标旁，无需移动";
+  locationHint(!full && outside ? title + " · 点全图查看" : title, !full && outside, true);
 }
 function markLocations(g, rows, sx, sy, size, width, height) {
   const result =
@@ -331,7 +388,7 @@ function draw() {
   const sx =
     w * 0.5 - size * (full ? cx : Math.max(px - (w / size / 2 - 2), Math.min(px + (w / size / 2 - 2), cx)));
   const sy =
-    (h - (full && data.locates === true ? 31 : 22)) * 0.5 -
+    (h - (full && (data.locates === true || data.routes === true) ? 31 : 22)) * 0.5 -
     size *
       (full ? cy : Math.max(py - ((h - 32) / size / 2 - 2), Math.min(py + ((h - 32) / size / 2 - 2), cy)));
   const light = g.createRadialGradient(
@@ -438,7 +495,12 @@ function draw() {
       g.strokeRect(x - size * 0.45, y - size * 0.45, size * 0.9, size * 0.9);
     }
   }
-  markLocations(g, rows, sx, sy, size, w, mapHeight);
+  const path =
+    data.routes === true && !raw && !data.pending && data.frame.mode === "play"
+      ? data.events.at(-1)?.path
+      : null;
+  if (path?.goal && Array.isArray(path.points)) markPath(g, path, f.cursor, sx, sy, size, w, mapHeight);
+  else markLocations(g, rows, sx, sy, size, w, mapHeight);
   g.restore();
   $("position").textContent = "X " + px + "   Y " + py;
 }
@@ -579,6 +641,10 @@ const locateTargets = {
   fountain: "喷泉或水槽",
   trap: "陷阱或传送门",
 };
+const pathTargets = {
+  last: "刚才那格",
+  ...Object.fromEntries(Object.entries(locateTargets).filter(([key]) => key !== "pet" && key !== "trap")),
+};
 const stages = [
   ["parse_ms", "解析"],
   ["model_ms", "模型"],
@@ -595,6 +661,7 @@ function post(path, body) {
   });
 }
 function displayTarget(label) {
+  if (label?.op === "path" && Object.hasOwn(pathTargets, label.target)) return pathTargets[label.target];
   if (label?.op === "locate" && Object.hasOwn(locateTargets, label.target))
     return locateTargets[label.target];
   return label?.op === "glance" && Object.hasOwn(glanceTargets, label.target)
@@ -762,15 +829,18 @@ function correct(entry) {
   Object.assign(count, { type: "number", min: 1, max: 20, value: label?.count || 1, required: true });
   const target = field("目标", "input");
   target.maxLength = 160;
-  target.value = label?.op === "locate" ? "" : displayTarget(label) || "";
+  target.value = ["locate", "path"].includes(label?.op) ? "" : displayTarget(label) || "";
   target.autocomplete = "off";
-  const location = data.locates === true ? field("定位", "select") : null;
-  if (location) {
-    location.required = true;
-    location.add(new Option("选择地图目标", ""));
-    for (const [value, name] of Object.entries(locateTargets)) location.add(new Option(name, value));
-    if (label?.op === "locate") location.value = label.target;
+  function mapTarget(action, title, options) {
+    const select = field(title, "select");
+    select.required = true;
+    select.add(new Option("选择地图目标", ""));
+    for (const [value, name] of Object.entries(options)) select.add(new Option(name, value));
+    if (label?.op === action) select.value = label.target;
+    return select;
   }
+  const location = data.locates === true ? mapTarget("locate", "定位", locateTargets) : null;
+  const destination = data.routes === true ? mapTarget("path", "目的地", pathTargets) : null;
   const rewrite = field("改写", "input");
   rewrite.placeholder = "选填，换种说法表达同一个动作";
   rewrite.maxLength = 160;
@@ -782,11 +852,12 @@ function correct(entry) {
     for (const [field, enabled] of [
       [dir, a?.direction],
       [count, a?.count],
-      [target, a?.target && op.value !== "locate"],
+      [target, a?.target && !["locate", "path"].includes(op.value)],
     ]) {
       field.disabled = field.parentNode.hidden = !enabled;
     }
     if (location) location.disabled = location.parentNode.hidden = op.value !== "locate";
+    if (destination) destination.disabled = destination.parentNode.hidden = op.value !== "path";
     const caption = op.value.endsWith("_keep") ? "保留数量" : "数量或次数";
     count.parentNode.firstChild.textContent = caption;
     count.setAttribute("aria-label", caption);
@@ -802,6 +873,7 @@ function correct(entry) {
     if (!dir.disabled && dir.value) corrected.direction = dir.value;
     if (!count.disabled) corrected.count = count.valueAsNumber;
     if (location && !location.disabled) corrected.target = location.value;
+    if (destination && !destination.disabled) corrected.target = destination.value;
     if (!target.disabled && target.value.trim()) {
       const value = target.value.trim();
       corrected.target =
@@ -856,7 +928,8 @@ function showModel() {
   const model = data.model.replace("-MLX-4bit", "");
   const status = data.availability === "就绪" ? "本地" : data.availability;
   let trial;
-  if (data.locates === true) trial = "定位";
+  if (data.routes === true) trial = "路线";
+  else if (data.locates === true) trial = "定位";
   else if (data.glances) trial = "远看";
   else if (data.revisions) trial = data.edit_filter ? "改口实验" : "改口";
   else if (data.reserves) trial = "余量";
@@ -868,6 +941,7 @@ function feedbackBadge(ev) {
   if (data.pending === "keep_destination") return "选位置";
   if (data.pending) return "请确认";
   if (data.frame.mode !== "play") return "提示";
+  if (data.routes === true && ev.path) return "路线";
   if (data.locates === true && ev.locate) return "定位";
   return data.glances && ev.glance ? "远看" : "回显";
 }
@@ -958,7 +1032,9 @@ function render() {
             ? "试试「把一份口粮放进麻袋」"
             : "想做什么？试试「往右走两步」"
         : data.hint;
-  if (data.locates === true && !raw && !data.pending && f.mode === "play")
+  if (data.routes === true && !raw && !data.pending && f.mode === "play")
+    say.placeholder = routeContext() ? "试试「到刚才那格怎么走」" : "试试「到下楼梯怎么走」";
+  else if (data.locates === true && !raw && !data.pending && f.mode === "play")
     say.placeholder = "试试「下楼梯在哪」或「标出地上的金币」";
   if (!raw && data.pending === "keep_destination") say.placeholder = "其余的放进麻袋，还是放到地上？";
   if (!raw && data.revisions && data.pending === "confirm" && data.followup?.transfer) {
@@ -992,6 +1068,8 @@ function updateSendButton() {
   $("glancePet").hidden = !data?.glances;
   $("glancePet").disabled = !ready;
   $("glanceHint").hidden = !ready;
+  $("previewRoute").hidden = !routeContext();
+  $("previewRoute").disabled = !mapReady();
   if (!ready) {
     canvas.title = "";
     canvas.style.cursor = "";
@@ -1169,6 +1247,19 @@ for (const b of document.querySelectorAll("[data-say]")) b.onclick = () => send(
 $("glancePet").onclick = () => {
   if (!guide.open && canGlance()) void send("看看宠物");
 };
+let pressedRoute;
+$("previewRoute").onpointerdown = () => {
+  pressedRoute = mapReady() ? routeContext() : null;
+};
+$("previewRoute").onpointercancel = () => {
+  pressedRoute = undefined;
+};
+$("previewRoute").onclick = () => {
+  const event = routeContext();
+  const sameTarget = pressedRoute === undefined || pressedRoute === event;
+  pressedRoute = undefined;
+  if (event && sameTarget && !guide.open && mapReady()) void send("到刚才那格怎么走");
+};
 say.addEventListener("compositionstart", () => {
   composing = true;
   updateSendButton();
@@ -1179,7 +1270,7 @@ say.addEventListener("compositionend", () => {
 });
 say.oninput = () => {
   typedInput = true;
-  if (previewEnabled || data?.glances) updateSendButton();
+  if (previewEnabled || data?.glances || data?.routes) updateSendButton();
 };
 $("commands").onsubmit = (e) => {
   e.preventDefault();

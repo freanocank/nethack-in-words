@@ -21,6 +21,7 @@ import predictors
 import quantity_edit
 import queries
 import reserve
+import route_words
 import sacks
 import surroundings
 from actions import ITEMS, NAMES
@@ -126,8 +127,9 @@ class Adviser:
     # Keep all MLX calls on one thread. The game and its item letters never enter the prompt.
     def __init__(self, model, *, checkpoint=None):
         self.model = predictors.NAMES[model]
-        self.extended = model in ("mini5", "mini6", "mini7", "mini7fast", "mini9", "mini11", "mini13")
-        self.replies = model in ("mini7", "mini7fast", "mini9", "mini11", "mini13")
+        self.extended = model in ("mini5", "mini6", "mini7", "mini7fast", "mini9", "mini11", "mini13", "mini14")
+        self.replies = model in ("mini7", "mini7fast", "mini9", "mini11", "mini13", "mini14")
+        self.routes = model == "mini14"
         self.locates = model == "mini13"
         self.glances = model == "mini11"
         self.reserves = model == "mini9"
@@ -148,6 +150,13 @@ class Adviser:
 
     def reply(self, op, text):
         return self.pool.submit(lambda: self.loader.result().reply(op, text)).result(timeout=35)
+
+    def path(self, text):
+        def classify():
+            head = self.loader.result().path
+            return head(text) >= head.threshold
+
+        return self.pool.submit(classify).result(timeout=5)
 
     def locate(self, text):
         def classify():
@@ -209,6 +218,11 @@ class Adventure:
     reserves = False
     broad_reserves = True
     quick_cursor = False
+    routes = False
+    broad_routes = True
+    check_routes = False
+    path_info = None
+    map_focus = None
     locates = False
     broad_locates = True
     check_locates = False
@@ -237,7 +251,12 @@ class Adventure:
         glances=False,
         locates=False,
         check_locates=False,
+        routes=False,
+        check_routes=False,
     ):
+        self.routes = routes
+        self.check_routes = check_routes
+        locates = locates or routes
         self.locates = locates
         self.check_locates = check_locates
         glances = glances or locates
@@ -269,6 +288,8 @@ class Adventure:
         self.start()
 
     def start(self):
+        self.map_focus = None
+        self.path_info = None
         self.locate_info = None
         self.glance_info = None
         self.focus = None
@@ -302,6 +323,8 @@ class Adventure:
             welcome = "试试「看看宠物」「右上角是什么」，也可以直接点击地图上的符号。"
         if self.locates and not resumed:
             welcome = "输入「宠物在哪」或「标出地上的金币」。点地图上标出的符号，还能查看这一格。"
+        if self.routes and not resumed:
+            welcome = "点地图上一格，试试「到那里怎么走」。也可以问「宠物在哪」或「到金币怎么走」。"
         self.record(
             "进入地城",
             before,
@@ -311,6 +334,7 @@ class Adventure:
         )
 
     def press(self, key, *, cursor=False):
+        self.map_focus = None
         before = self.frame
         self.pickup_page = None
         self.last_look = None
@@ -391,6 +415,8 @@ class Adventure:
             reply=reply,
             message=self.native,
         )
+        if self.path_info:
+            event["path"] = self.path_info
         if self.locate_info:
             event["locate"] = self.locate_info
         if self.glance_info:
@@ -437,11 +463,13 @@ class Adventure:
             "reserves": self.reserves,
             "revisions": self.revisions,
             "glances": self.glances,
+            "routes": self.routes,
             "locates": self.locates,
             "edit_filter": self.edit_filter is not None,
             "actions": [
                 a for a in actions.ACTIONS
                 if (self.reserves or a["op"] not in actions.RESERVES)
+                and (self.routes or a["op"] != "path")
                 and (self.locates or a["op"] != "locate")
                 and (self.glances or a["op"] != "glance")
                 and (self.portions or a["op"] not in actions.PORTIONS)
@@ -486,6 +514,23 @@ class Adventure:
         finally:
             elapsed = 1000 * (monotonic() - started)
             clock.ms["parse_ms"] += max(0, elapsed - (clock.ms["model_ms"] - model_before))
+
+    def _path(self, text, clock, *, live=False):
+        plan = clock.measure("parse_ms", route_words.parse, text, self.broad_routes)
+        if not plan:
+            return None
+        recover = plan.get("recover_path")
+        target = recover or plan.get("target")
+        if target == "last" and (not live or not route_words.last(self)):
+            return dict(route_words.rejected(), no_focus=True), "中文"
+        if (recover or self.check_routes and plan.get("broad")) and getattr(self.adviser, "routes", False) is True:
+            try:
+                if clock.measure("model_ms", self.adviser.path, text):
+                    return {"op": "path", "target": target, "learned": True}, "模型"
+            except Exception as error:
+                return dict(route_words.rejected(), error=type(error).__name__), "模型"
+            return route_words.rejected(), "模型"
+        return plan, "中文"
 
     def _locate(self, text, clock):
         plan = clock.measure("parse_ms", locate.parse, text, self.broad_locates)
@@ -534,6 +579,8 @@ class Adventure:
         """Only the live game can bind a reference. Practice uses recognize directly."""
         if not self.dialogue_mode:
             return self.recognize(text, clock)
+        if self.routes and (plan := self._path(text, clock, live=True)):
+            return plan
         if self.locates and (plan := self._locate(text, clock)):
             return plan
         if self.glances and (plan := self._glance(text, clock)):
@@ -569,6 +616,8 @@ class Adventure:
         return self._recognize(text, clock)
 
     def recognize(self, text, clock):
+        if self.routes and (plan := self._path(text, clock)):
+            return plan
         if self.locates and (plan := self._locate(text, clock)):
             return plan
         if self.glances and (plan := self._glance(text, clock)):
@@ -704,6 +753,7 @@ class Adventure:
             ):
                 raise ValueError("预览已变化或失效，请重新预览。")
         self.preview_cache = None
+        self.path_info = None
         self.locate_info = None
         self.glance_info = None
         self.clock = Clock(cache["timing"] if cache else None)
@@ -719,7 +769,7 @@ class Adventure:
         self.intent = {}
         self._next_focus = None
         current = self.clock.measure("game_ms", self.tty.read)
-        if current.fingerprint != before.fingerprint:
+        if current.fingerprint != before.fingerprint or (self.routes and current.pets != before.pets):
             self.frame = current
             self.pending = None
             reply = "游戏画面已改变，请重新确认。"
@@ -770,7 +820,9 @@ class Adventure:
         else:
             reply = "无效输入。"
         self.focus = self._next_focus
-        if self.intent.get("followup"):
+        if self.routes:
+            self.map_focus = route_words.focus(self)
+        if self.intent.get("followup") or (self.intent.get("op") == "path" and self.intent.get("target") == "last"):
             context = None
         self.record(
             text,
@@ -921,6 +973,8 @@ class Adventure:
             self.native_menu = False
         if self.frame.mode != "play":
             return self.answer(text, op, intent)
+        if intent.get("path_error"):
+            return route_words.LOST if intent.get("no_focus") else route_words.HINT
         if intent.get("locate_error"):
             return locate.UNSUPPORTED if intent.get("unsupported") else locate.HINT
         if intent.get("glance_error"):
@@ -1016,6 +1070,8 @@ class Adventure:
         direction = intent.get("direction", "")
         target = intent.get("target", "")
         count = intent.get("count", 1)
+        if op == "path":
+            return route_words.describe(self, target) if self.routes else "未开启路线预览。"
         if op == "locate":
             return locate.describe(self, target) if self.locates else "未开启地图定位。"
         if op == "glance":

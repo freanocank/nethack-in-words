@@ -4,6 +4,7 @@ import re
 
 from farlook import map_cell
 from locate import TARGETS as LOCATIONS
+from route_words import TARGETS as DESTINATIONS
 from nhtty import DIRECTIONS
 
 SCHEMA = "nhiw.action.v1"
@@ -11,6 +12,7 @@ NAMES = dict(
     unknown="不执行",
     glance="查看地图格",
     locate="定位地图符号",
+    path="预览路线",
     around="观察周围",
     gear="查看装备",
     inventory="查看背包",
@@ -90,7 +92,7 @@ DIRECTED = {
 }
 PORTIONS = {"stash_some", "retrieve_some"}
 RESERVES = {"stash_keep", "retrieve_keep", "drop_keep"}
-TARGETED = ITEMS | RESERVES | PORTIONS | {"glance", "locate", "pickup", "name", "cast", "stash", "retrieve", "inspect"}
+TARGETED = ITEMS | RESERVES | PORTIONS | {"glance", "locate", "path", "pickup", "name", "cast", "stash", "retrieve", "inspect"}
 REPEATED = RESERVES | PORTIONS | {"move", "search", "wait", "drop_some"}
 
 ACTIONS = [
@@ -121,7 +123,12 @@ def validate(label):
         if type(count) is not int or not 1 <= count <= 20:
             raise ValueError("次数须为 1 至 20 的整数。")
         out["count"] = count
-    if op == "locate":
+    if op == "path":
+        target = label.get("target")
+        if not isinstance(target, str) or target not in DESTINATIONS:
+            raise ValueError("请选择一个可用目的地。")
+        out["target"] = target
+    elif op == "locate":
         target = label.get("target")
         if not isinstance(target, str) or target not in LOCATIONS:
             raise ValueError("请指定一种地图符号。")

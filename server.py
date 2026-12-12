@@ -183,6 +183,8 @@ def main():
     )
     p.add_argument("--dialogue", action="store_true", help="Allow reviewed edits and inventory references")
     p.add_argument("--reserves", action="store_true", help="Keep an explicit amount and move the rest")
+    p.add_argument("--routes", action="store_true", help="Preview a path on the current map without moving")
+    p.add_argument("--check-routes", action="store_true", help="Screen broader path requests with mini14")
     p.add_argument("--locates", action="store_true", help="Show matching map symbols without sending keys")
     p.add_argument("--check-locates", action="store_true", help="Screen broader location requests with mini13")
     p.add_argument("--glances", action="store_true", help="Inspect a visible map cell in vanilla NetHack")
@@ -231,6 +233,8 @@ def main():
         reserves=args.reserves,
         revisions=args.revisions,
         glances=args.glances,
+        routes=args.routes,
+        check_routes=args.check_routes,
         locates=args.locates,
         check_locates=args.check_locates,
         edit_filter=edit_filter,

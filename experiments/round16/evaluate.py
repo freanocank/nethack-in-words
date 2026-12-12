@@ -20,10 +20,16 @@ from experiments.round16 import head
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "transfer": "9123ea1d14c3c49e0866b7292be963172f06565970bf7cc1a03ecedb7dde0d2c",
     "field": "30619b073e2d2fd68d4f077853807cdcb686fb93bf830e0992d715d119888813",
     "counts": "a48fd5a7ea3244d379a9c67a47935e89bbd1613d02c3b62309d0677146fd5f9f",
 }
 SCENES = {
+    "transfer": {
+        "apple": "3 uncursed apples",
+        "stethoscope": "a stethoscope",
+        "leather jacket": "an uncursed +0 leather jacket",
+    },
     "field": {
         "food ration": "an uncursed food ration",
         "pick-axe": "a +0 pick-axe",

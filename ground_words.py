@@ -7,15 +7,15 @@ import intents
 import inventory
 
 HINT = "没有拾取。请只指定脚下的一种物品，例如「捡起一份口粮」。"
-WHERE = r"(?:脚底?下|脚边|地上|地面上?|这里|这儿|本格|这格|脚旁|脚跟前)"
+WHERE = r"(?:脚底?下|脚底|脚边|地上|地面上?|这里|这儿|本格|这一?格|(?:这|那)堆(?:东西)?里|脚旁|脚跟前)"
 SOURCE = rf"(?:(?:从|在)?(?:我|当前)?{WHERE}的?)"
 VERB = r"(?:捡(?:起来|起|走|取|回(?:来|去)?|上来)?|拾(?:起来|取|起|走|回)?|拣(?:起来|起|走)?)"
-TAKE = r"(?:拿(?:走|上|回|起来)|带(?:上|走|回)|收(?:起来|下|好|走|起)|捞(?:起|起来|走)|(?:装|放|收|拿|塞)(?:进|入|到)(?:我的?)?(?:背包|包|行囊)里?)"
+TAKE = r"(?:拿(?:走|上|回|起来|来|起|下)?|取走|带(?:上|走|回)|收(?:起来|进来|下|好|走|起|了)?|捞(?:起|起来|走)|(?:装|放|收|拿|塞|捡)(?:进|入|到)?(?:我的?)?(?:背包|包|行囊)里?)"
 PICK = re.compile(VERB)
 OTHER = re.compile(TAKE)
 TRIGGER = re.compile(r"捡|拾|拣")
-PREFIX = r"(?:请|麻烦|帮我|替我|劳驾|请你|给我|我想|我要|就|只|仅|光|先|现在|直接|把|将|一下|我|来|优先|只要|只想|仅仅|只用|就要|想要|给)"
-TAIL = r"(?:吧|啊|呀|啦|就行了?|即可|就好|了|一下|来|给我|就够了?)"
+PREFIX = r"(?:请|麻烦|帮我|替我|劳驾|请你|给我|我想|我要|就|只|仅|光|先|现在|直接|把|将|一下|我|来|优先|顺手|只要|只想|仅仅|只用|就要|想要|给)"
+TAIL = r"(?:吧|啊|呀|啦|就行了?|即可|就好|了|一下|来|给我|够了|就够了?)"
 UNIT = r"[个件把只瓶卷张块份枚条双根面顶颗本柄支套盏袋粒盒本包]"
 AMOUNT = re.compile(
     rf"(?P<value>[0-9零〇一二两三四五六七八九十百千万几半]+)(?P<unit>{UNIT})?"
@@ -42,7 +42,15 @@ NAMES.update(
         "干粮": "口粮",
         "粮食": "口粮",
         "食粮": "口粮",
+        "吃的": "食物",
+        "食物": "食物",
+        "食品": "食物",
+        "能吃的": "食物",
+        "配给口粮": "口粮",
         "矿镐": "镐",
+        "镐子": "镐",
+        "鹤嘴锄": "镐",
+        "袋子": "袋子",
         "十字镐": "镐",
         "铁镐": "镐",
         "镐头": "镐",
@@ -61,8 +69,22 @@ def reject():
 
 def parse(text):
     line = unicodedata.normalize("NFKC", text).casefold().replace(" ", "").strip("。!~")
-    if not TRIGGER.search(line) and not (re.search(WHERE, line) and OTHER.search(line)):
-        return None
+    if line.startswith("pickup"):
+        line = "捡起" + line[6:].removeprefix("the")
+    if not TRIGGER.search(line):
+        if not OTHER.search(line):
+            return None
+        if not re.search(WHERE, line):
+            if re.search(
+                r"麻袋里|从.{0,8}袋|(?:放|塞|装|存|收)(?:进|到|入|在|回).{0,5}袋|拿(?:出|下|起)|开锁|解锁|钥匙.{0,3}门|手持|穿戴|收起(?:来)?$|拿着|背包里(?:的|面)",
+                line,
+            ):
+                return None
+            if not re.search(
+                r"拿走|带(?:走|上)|收(?:了|下|走)|装包|进背包|给我收|拿上|取走|只拿|俩|仨|(?:拿|收|带)[0-9一二三四五六七八九十两]",
+                line,
+            ):
+                return None
     if not text.isprintable() or len(line) > 100:
         return reject()
     if GENERIC.fullmatch(line) or re.fullmatch(
@@ -75,6 +97,16 @@ def parse(text):
     m = nouns[0]
     noun = NAMES[m[0]]
     rest = line[: m.start()] + "@" + line[m.end() :]
+    rest = re.sub(
+        r",(?:剩下的|别的|其他(?:东西|的)|其余的)(?:不要|不碰|别碰|留在这|先不动|不动)$",
+        "",
+        rest,
+    )
+    rest = re.sub(r"(?<=[捡拿拾拣走收])个(?=@)", "一个", rest)
+    rest = rest.replace("俩", "2").replace("仨", "3")
+    rest = re.sub(r"(?<=@)[x×](?=[0-9])", "", rest)
+    rest = rest.replace("一下", "").replace("这一格", "这格")
+    rest = re.sub(r"数量(?:设为)?([0-9零一二两三四五六七八九十]+)$", r"\1个", rest)
     if (
         rest.count("@") != 1
         or not re.fullmatch(r"[\u3400-\u9fff0-9@,]+", rest)
@@ -94,7 +126,11 @@ def parse(text):
         if intent["op"] == "unsafe":
             return reject()
         rest = rest[: a.start()] + "#" + rest[a.end() :]
-    rest = re.sub(rf"[这那]{UNIT}(?=@)", "", rest)
+    rest = re.sub(rf"[这那]{UNIT}(?=@)|[这那](?=#@)", "", rest)
+    rest = re.sub(
+        r"(?<=[@#])(?:,|里(?=挑|抽))|,(?=[我只就先帮给捡拾拣带拿收装])", "", rest
+    )
+    rest = re.sub(r"(?:捡|拾)(?:进|到|入)(?:背包|包)里?", "捡起", rest)
     if re.fullmatch(
         rf"(?:{PREFIX}|{SOURCE}){{0,5}}{VERB}(?:{PREFIX}|{SOURCE}){{0,5}}(?:#?@|@#?){TAIL}*",
         rest,
@@ -103,9 +139,8 @@ def parse(text):
         rest,
     ):
         return intent
-    if not re.search(WHERE, rest) and not PICK.search(rest):
-        return reject()
     rest = re.sub(SOURCE, "", rest)
+    rest = re.sub(r"^就地|^让我", "", rest)
     if len(PICK.findall(rest)) + len(OTHER.findall(rest)) != 1:
         return reject()
     if re.fullmatch(

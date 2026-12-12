@@ -23,7 +23,8 @@ TAGS = re.compile(
     + r"|[+-]\d+) )+"
 )
 RISK = re.compile(
-    r"\b(?:unpaid|for sale|corpse|corpses|named|called|containing|price)\b", re.I
+    r"\b(?:unpaid|for sale|corpse|corpses|named|called|containing|price|zorkmids?|cost(?:ly)?|shopworn)\b",
+    re.I,
 )
 
 
@@ -33,6 +34,7 @@ class Stack:
     name: str
     count: int
     noun: str
+    category: str
 
 
 def stack(raw):
@@ -43,16 +45,27 @@ def stack(raw):
         return None
     item = inventory._item("", raw, None)
     name = item["name"]
-    return Stack(raw, name, item["count"], TAGS.sub("", name))
+    return Stack(
+        raw, name, item["count"], TAGS.sub("", name).split("「")[0], item["category"]
+    )
 
 
 def resolve(rows, target, count=None):
-    """Only exact visible nouns are eligible. Never silently prefer one variant."""
+    """Require a unique visible noun or one object of the requested category."""
     objects = [stack(row) for row in rows]
     if None in objects or not target:
         return None
     matches = [
-        o for o in objects if target == o.noun or target == o.name.replace(" ", "")
+        o
+        for o in objects
+        if target == o.noun
+        or target == o.name.replace(" ", "")
+        or (target == "灯" and o.noun in ("油灯", "魔灯"))
+        or (target == "袋子" and o.noun.endswith(("袋", "袋子")))
+        or (
+            target in inventory.CATEGORIES.get(o.category, ())
+            and target not in ("石头", "宝石")
+        )
     ]
     if len(matches) != 1:
         return None
@@ -116,7 +129,24 @@ def _read(game):
     return rows
 
 
+def valid(intent):
+    return (
+        isinstance(intent.get("target"), str)
+        and bool(intent["target"].strip())
+        and (
+            (intent["op"] == "pickup" and "count" not in intent)
+            or (
+                intent["op"] == "pickup_some"
+                and type(intent.get("count")) is int
+                and 1 <= intent["count"] <= 20
+            )
+        )
+    )
+
+
 def offer(game, intent):
+    if not valid(intent):
+        return LOST
     rows = _read(game)
     if not rows:
         return LOST + game.hint()
@@ -161,6 +191,8 @@ def confirm(game, question, text):
         game.intent = {"op": "cancel" if text in ("取消", "不") else "unsafe"}
         return "已取消，没有拾取。"
     intent = question["intent"]
+    if not valid(intent):
+        return LOST
     before = game.frame
     game.intent = dict(intent, confirmed=True)
     game.source = "确认"

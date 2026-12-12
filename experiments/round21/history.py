@@ -25,8 +25,9 @@ def run(mode="fast"):
         game.ground_edit_filter = edit
         game.ground_slot_filter = role
         game.pending = game.ground_snapshot = game.ground_info = None
-        game.meal_filter = meal if enabled else None
-        game.fast_meals = enabled and mode == "fast"
+        game.meal_filter = meal if enabled and mode != "words" else None
+        game.meal_words = enabled and mode == "words"
+        game.fast_meals = enabled and mode in ("fast", "words")
 
     report = history.run(toggle=toggle)
     report["meals"] = {}
@@ -37,7 +38,13 @@ def run(mode="fast"):
         for name, rows in prior.suites().items():
             results = {
                 arm: current.measure(
-                    adviser, {mode: meal}, arm, name, rows, 1, prior.items(name)
+                    adviser,
+                    {} if mode == "words" else {mode: meal},
+                    arm,
+                    name,
+                    rows,
+                    1,
+                    prior.items(name),
                 )
                 for arm in ("round20", mode)
             }
@@ -65,6 +72,6 @@ def run(mode="fast"):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--mode", choices=["fast", "light"], default="fast")
+    p.add_argument("--mode", choices=["fast", "light", "words"], default="fast")
     os.environ.update(HF_HUB_OFFLINE="1", TOKENIZERS_PARALLELISM="false")
     print(json.dumps(run(p.parse_args().mode), ensure_ascii=False, indent=2))

@@ -16,6 +16,7 @@ from meal_words import NAME
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "intent": "838bb5265aacbb8f8a431f882d931eb9baf01f63b9a13a9e12c0bec9c758d6dc",
     "field": "c53aea679aa1ad852937eb052ebe68542f7dad220f1470bad5a1b395445da899",
     "transfer": "80319d892510ccdee54f4b284a3d71e199217829122765b99ecb148e91a0c5c9",
     "pressure": "fce9dcbc25dd83610b17b392496556ad0bb3db98e14f3d1315d07a8d4af87a15",
@@ -23,6 +24,7 @@ HASHES = {
     "challenge": "d9644206364fbe68f9f8f47d354fc33b2463f49a57d4e39760d2404db78bffca",
 }
 PACKS = {
+    "intent": "d - 2 uncursed food rations\ne - 2 uncursed apples\nf - 2 uncursed carrots",
     "field": "d - 3 uncursed food rations\ne - 2 uncursed fortune cookies\nf - 2 uncursed bananas",
     "transfer": "d - 3 uncursed carrots\ne - 2 uncursed oranges\nf - an uncursed pear",
     "pressure": "d - 2 uncursed food rations\ne - an apple\nf - 4 uncursed carrots",
@@ -40,6 +42,8 @@ MODES = (
     "mini",
     "only_light",
     "fast",
+    "words",
+    "only_words",
 )
 
 
@@ -106,7 +110,7 @@ def heads():
 
 
 def measure(adviser, models, mode, name, rows, repeats, items=None):
-    offline = mode in ("offline", "only_light")
+    offline = mode in ("offline", "only_light", "only_words")
     report = prior.measure(
         "offline" if offline else "mini14",
         adviser,
@@ -116,7 +120,8 @@ def measure(adviser, models, mode, name, rows, repeats, items=None):
         pack=items if items is not None else pack(name),
         scorer=models.get(mode),
         check_spans=mode == "guarded",
-        fast=mode == "fast",
+        fast=mode in ("fast", "words", "only_words"),
+        words=mode in ("words", "only_words"),
     )
     records = report["rows"]
     fresh = [r for r in records if r.get("novel")]

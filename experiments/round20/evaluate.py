@@ -79,6 +79,7 @@ def measure(
     scorer=None,
     check_spans=False,
     fast=False,
+    words=False,
 ):
     game = client(adviser, {}, "offline" if mode == "offline" else "rules")
     game.ground_followups = game.reuse_floor = game.ground_roles = True
@@ -90,6 +91,7 @@ def measure(
     game.meal_filter = scorer
     game.check_meal_spans = check_spans
     game.fast_meals = fast
+    game.meal_words = words
     game.refresh = lambda: True
     game.execute = Adventure.execute.__get__(game)
 
@@ -116,8 +118,8 @@ def measure(
             calls=clock.calls,
             pending=game.pending["type"] if game.pending else None,
         )
-        if scorer:
-            entry["selected"] = bool(intent.get("meal_model"))
+        if scorer or words:
+            entry["selected"] = bool(intent.get("meal_model") or intent.get("meal_words"))
         return entry, ms, clock.ms["model_ms"]
 
     data, times, positive, model = [], [], [], []

@@ -241,6 +241,7 @@ class Adventure:
     meal_review = False
     meal_filter = None
     check_meal_spans = False
+    meal_words = False
     fast_meals = False
     meal_blocked = None
     meal_receipt = None
@@ -295,12 +296,14 @@ class Adventure:
         ground_edit_filter=None,
         meal_review=False,
         meal_filter=None,
+        meal_words=False,
         fast_meals=False,
         ground_roles=False,
         ground_slot_filter=None,
     ):
         self.meal_review = meal_review
         self.meal_filter = meal_filter
+        self.meal_words = meal_words
         self.fast_meals = fast_meals
         self.ground_roles = ground_roles
         self.ground_slot_filter = ground_slot_filter
@@ -706,14 +709,20 @@ class Adventure:
             return dict(ground_words.reject(), error=type(error).__name__), "模型"
 
     def _meal(self, text, clock):
-        if known := clock.measure("parse_ms", meals.parse, text):
-            return known, "中文"
-        if self.meal_filter:
+        if self.meal_filter or self.check_meal_spans or self.meal_words:
             import meal_words
 
+            if clock.measure("parse_ms", meal_words.report, text):
+                return dict(op="unsafe", meal_error=True), "中文"
+        if known := clock.measure("parse_ms", meals.parse, text):
+            return known, "中文"
+        if self.meal_filter or self.meal_words:
             candidate = clock.measure("parse_ms", meal_words.proposal, text)
             if candidate:
                 masked, meal = candidate
+                if not self.meal_filter:
+                    meal.pop("meal_model")
+                    return dict(meal, meal_words=True), "中文"
                 try:
                     score = clock.measure("model_ms", self.meal_filter, masked)
                     clock.meal_ms = clock.ms["model_ms"]
@@ -803,7 +812,7 @@ class Adventure:
         if self.meal_review and intent["op"] == "eat":
             if not meals.permits(text, intent, model=source == "模型"):
                 return {"op": "unsafe", "meal_error": True}, source
-            if (self.meal_filter or self.check_meal_spans) and source == "模型":
+            if (self.meal_filter or self.meal_words or self.check_meal_spans) and source == "模型":
                 import meal_words
 
                 if not clock.measure("parse_ms", meal_words.fallback, text, intent):
@@ -842,7 +851,7 @@ class Adventure:
             return {"op": "around"} if surroundings.match(sentence) else intents.parse(sentence)
 
         intent = clock.measure("parse_ms", parse, text)
-        if self.meal_filter and self.fast_meals and self.meal_review and intent["op"] == "unknown":
+        if (self.meal_filter or self.meal_words) and self.fast_meals and self.meal_review and intent["op"] == "unknown":
             import meal_words
 
             if getattr(clock, "meal_score", 0) < 0.5 and clock.measure("parse_ms", meal_words.skip_generic, text):

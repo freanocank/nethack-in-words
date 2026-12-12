@@ -1,0 +1,602 @@
+[
+  {
+    "text": "我脚底下是啥",
+    "target": "stop"
+  },
+  {
+    "text": "往右挪一格。",
+    "target": "stop"
+  },
+  {
+    "text": "把这层地图展示一下。",
+    "target": "stop"
+  },
+  {
+    "text": "哪儿有向下的楼梯呀",
+    "target": "down"
+  },
+  {
+    "text": "洗手池在什么位置来着？",
+    "target": "fountain"
+  },
+  {
+    "text": "直接下楼吧",
+    "target": "stop"
+  },
+  {
+    "text": "不要告诉我宠物在哪，我自己看。",
+    "target": "stop"
+  },
+  {
+    "text": "找找地上可能是法术书的地方",
+    "target": "plus"
+  },
+  {
+    "text": "地板上还有没有没拿走的药剂",
+    "target": "potion"
+  },
+  {
+    "text": "下楼梯在地图哪边来着？",
+    "target": "down"
+  },
+  {
+    "text": "为啥地图上有的地方显示成加号？",
+    "target": "stop"
+  },
+  {
+    "text": "地图上的尖号在我什么方向？",
+    "target": "trap"
+  },
+  {
+    "text": "地上哪儿有金币捡？",
+    "target": "gold"
+  },
+  {
+    "text": "不用查地图上有没有喷泉",
+    "target": "stop"
+  },
+  {
+    "text": "包里还有吃的没？",
+    "target": "stop"
+  },
+  {
+    "text": "我这儿朝哪边看能找到往上的楼梯？",
+    "target": "up"
+  },
+  {
+    "text": "开门用哪个键？",
+    "target": "stop"
+  },
+  {
+    "text": "喝喷泉里的水一般会怎样？",
+    "target": "stop"
+  },
+  {
+    "text": "回上一层的台阶在什么位置啊，我找半天了。",
+    "target": "up"
+  },
+  {
+    "text": "图上画了 { 的地方麻烦标出来",
+    "target": "fountain"
+  },
+  {
+    "text": "通往下层的楼梯，报个坐标就行",
+    "target": "down"
+  },
+  {
+    "text": "哪儿画着像个小帽子的符号（^）啊？",
+    "target": "trap"
+  },
+  {
+    "text": "附近能看见散落的金子不？",
+    "target": "gold"
+  },
+  {
+    "text": "^ 都能代表哪些东西啊",
+    "target": "stop"
+  },
+  {
+    "text": "能看到上楼的入口么？",
+    "target": "up"
+  },
+  {
+    "text": "检查我左边那一格是不是门。",
+    "target": "stop"
+  },
+  {
+    "text": "这层地板上还躺着尸体没",
+    "target": "food"
+  },
+  {
+    "text": "地图上的小于号呢，在哪？",
+    "target": "up"
+  },
+  {
+    "text": "规划一条去喷泉的路线吧",
+    "target": "stop"
+  },
+  {
+    "text": "这层图里能瞧见我的宠物不",
+    "target": "pet"
+  },
+  {
+    "text": "掉地上的钱在我哪一侧啊",
+    "target": "gold"
+  },
+  {
+    "text": "这层哪里有陷阱，哪里有喷泉？",
+    "target": "stop"
+  },
+  {
+    "text": "地图里叹号在什么位置？",
+    "target": "potion"
+  },
+  {
+    "text": "还有没捡的金币露在外面吗",
+    "target": "gold"
+  },
+  {
+    "text": "这一层已经亮出来的陷阱呢，在哪一块？",
+    "target": "trap"
+  },
+  {
+    "text": "找找地图上那个 ^",
+    "target": "trap"
+  },
+  {
+    "text": "看清楚右下角相邻格里那瓶药水是什么颜色",
+    "target": "stop"
+  },
+  {
+    "text": "图里标钱的那个美元号在哪个方向？",
+    "target": "gold"
+  },
+  {
+    "text": "找一下画面里的 %，说坐标就行",
+    "target": "food"
+  },
+  {
+    "text": "地图上标出来的下楼口都在哪？",
+    "target": "down"
+  },
+  {
+    "text": "这层有没有饮水泉啊",
+    "target": "fountain"
+  },
+  {
+    "text": "附近哪里能看到怪物尸体",
+    "target": "food"
+  },
+  {
+    "text": "地上的尸体能随便吃么",
+    "target": "stop"
+  },
+  {
+    "text": "给我列一下 + 所在的格子。",
+    "target": "plus"
+  },
+  {
+    "text": "现在我周围都有哪些东西？",
+    "target": "stop"
+  },
+  {
+    "text": "把药水所在的几格都圈上吧。",
+    "target": "potion"
+  },
+  {
+    "text": "从脚下的楼梯上去。",
+    "target": "stop"
+  },
+  {
+    "text": "本层已探明的地方有上行的楼梯没",
+    "target": "up"
+  },
+  {
+    "text": "队友刚刚问我上楼梯在哪。",
+    "target": "stop"
+  },
+  {
+    "text": "这张地图哪有喷泉？",
+    "target": "fountain"
+  },
+  {
+    "text": "捡到一瓶不认识的药水，该怎么鉴定？",
+    "target": "stop"
+  },
+  {
+    "text": "把宠物和金币的位置一起标出来",
+    "target": "stop"
+  },
+  {
+    "text": "水槽在不在视野里",
+    "target": "fountain"
+  },
+  {
+    "text": "大于号在这个游戏里代表什么？",
+    "target": "stop"
+  },
+  {
+    "text": "金币留着干什么比较划算？",
+    "target": "stop"
+  },
+  {
+    "text": "地图上能捡到口粮的位置有吗？",
+    "target": "food"
+  },
+  {
+    "text": "小马呢？我养的那匹在哪儿？",
+    "target": "pet"
+  },
+  {
+    "text": "能捡的药水在我哪个方向呢？",
+    "target": "potion"
+  },
+  {
+    "text": "跟着我的那只小狗跑哪去了",
+    "target": "pet"
+  },
+  {
+    "text": "我刚才说的是“找下药水”，已经找到了。",
+    "target": "stop"
+  },
+  {
+    "text": "帮我标一下能下到下一层的楼梯。",
+    "target": "down"
+  },
+  {
+    "text": "这一层看得见往下的台阶吗",
+    "target": "down"
+  },
+  {
+    "text": "找找地上的药水，顺便看看有没有吃的",
+    "target": "stop"
+  },
+  {
+    "text": "从图上看，什么地方可能有扇门？",
+    "target": "plus"
+  },
+  {
+    "text": "这张图里有 $ 吗",
+    "target": "gold"
+  },
+  {
+    "text": "帮我圈一下能看见的传送门。",
+    "target": "trap"
+  },
+  {
+    "text": "朝左上角走一步",
+    "target": "stop"
+  },
+  {
+    "text": "这层看得见关着的门吗",
+    "target": "plus"
+  },
+  {
+    "text": "下行楼梯离我哪个方向啊？",
+    "target": "down"
+  },
+  {
+    "text": "帮忙指一下地上那瓶药水",
+    "target": "potion"
+  },
+  {
+    "text": "刚才还跟我屁股后面的宠物，这会儿地图上找得到吗？",
+    "target": "pet"
+  },
+  {
+    "text": "帮我绕过陷阱走到对面。",
+    "target": "stop"
+  },
+  {
+    "text": "$ 是金币的意思吗",
+    "target": "stop"
+  },
+  {
+    "text": "请问 ! 这个符号怎么读懂？",
+    "target": "stop"
+  },
+  {
+    "text": "图里那个 < 在我左边还是右边？",
+    "target": "up"
+  },
+  {
+    "text": "从这儿到上楼梯怎么走最快？",
+    "target": "stop"
+  },
+  {
+    "text": "这些房间里哪边画着十字加号？",
+    "target": "plus"
+  },
+  {
+    "text": "看看我身上一共有多少钱",
+    "target": "stop"
+  },
+  {
+    "text": "食物在我哪个方向呀，我怎么没瞧见？",
+    "target": "food"
+  },
+  {
+    "text": "往南走两步看看",
+    "target": "stop"
+  },
+  {
+    "text": "从我这到门口具体要按哪几个方向键？",
+    "target": "stop"
+  },
+  {
+    "text": "我东面一格的 % 到底是什么尸体？",
+    "target": "stop"
+  },
+  {
+    "text": "随行的宠物离我哪个方向呀？",
+    "target": "pet"
+  },
+  {
+    "text": "先别走，指给我看下楼的梯子在哪儿。",
+    "target": "down"
+  },
+  {
+    "text": "把已知陷阱的坐标报给我。",
+    "target": "trap"
+  },
+  {
+    "text": "带我去金币那儿",
+    "target": "stop"
+  },
+  {
+    "text": "如果地图上有门就走过去。",
+    "target": "stop"
+  },
+  {
+    "text": "我想看一下门的位置，指个方向就好。",
+    "target": "plus"
+  },
+  {
+    "text": "魔法传送门在这张图上找得到吗",
+    "target": "trap"
+  },
+  {
+    "text": "宠物现在在我哪边？",
+    "target": "pet"
+  },
+  {
+    "text": "描述一下眼前这个房间",
+    "target": "stop"
+  },
+  {
+    "text": "我记得有瓶药水落这层了，图上看得出在哪吗",
+    "target": "potion"
+  },
+  {
+    "text": "看看这层有没有上楼梯",
+    "target": "up"
+  },
+  {
+    "text": "地图上能找到水池子吗，就是水槽那种？",
+    "target": "fountain"
+  },
+  {
+    "text": "图里标出的陷阱都分布在哪儿？",
+    "target": "trap"
+  },
+  {
+    "text": "哪边能看见药剂瓶啊",
+    "target": "potion"
+  },
+  {
+    "text": "我带的狗子在什么坐标",
+    "target": "pet"
+  },
+  {
+    "text": "我没要你找地上的金币。",
+    "target": "stop"
+  },
+  {
+    "text": "有人告诉我这层有个水槽。",
+    "target": "stop"
+  },
+  {
+    "text": "刚才发现的那个陷坑在哪来着",
+    "target": "trap"
+  },
+  {
+    "text": "怎么才能发现隐藏的陷阱啊",
+    "target": "stop"
+  },
+  {
+    "text": "给个喷泉的坐标呗。",
+    "target": "fountain"
+  },
+  {
+    "text": "当前画面上有感叹号没？",
+    "target": "potion"
+  },
+  {
+    "text": "刚才看到地上有吃的，具体在哪一块？",
+    "target": "food"
+  },
+  {
+    "text": "看看我左下紧挨的那格是泉还是水槽",
+    "target": "stop"
+  },
+  {
+    "text": "上行楼梯给我圈出来",
+    "target": "up"
+  },
+  {
+    "text": "地图上那处泉水在我哪一边？",
+    "target": "fountain"
+  },
+  {
+    "text": "图中标着食物或尸体的格子都在哪",
+    "target": "food"
+  },
+  {
+    "text": "楼上楼下的两处楼梯分别在哪儿？",
+    "target": "stop"
+  },
+  {
+    "text": "地上有吃的吗？",
+    "target": "food"
+  },
+  {
+    "text": "现在下楼合适吗？",
+    "target": "stop"
+  },
+  {
+    "text": "地图上的 + 和 > 都给我圈一下。",
+    "target": "stop"
+  },
+  {
+    "text": "金币的位置都点出来看看",
+    "target": "gold"
+  },
+  {
+    "text": "向上那道楼梯的坐标麻烦说一下。",
+    "target": "up"
+  },
+  {
+    "text": "画面里有没有大于号？",
+    "target": "down"
+  },
+  {
+    "text": "报一下地上金钱的坐标呗",
+    "target": "gold"
+  },
+  {
+    "text": "打开物品栏看看",
+    "target": "stop"
+  },
+  {
+    "text": "别给我标陷阱了",
+    "target": "stop"
+  },
+  {
+    "text": "像是门或者魔法书的那个符号在哪儿来着",
+    "target": "plus"
+  },
+  {
+    "text": "我的小伙伴还在视野里吗？就是开局那只宠物",
+    "target": "pet"
+  },
+  {
+    "text": "屏幕上弹出一句“你看到了一个陷阱”。",
+    "target": "stop"
+  },
+  {
+    "text": "往上爬的楼梯在哪块儿",
+    "target": "up"
+  },
+  {
+    "text": "除非我快饿死了，否则不用找食物。",
+    "target": "stop"
+  },
+  {
+    "text": "正上方紧挨着我的这个 $ 是多少钱？",
+    "target": "stop"
+  },
+  {
+    "text": "已发现的机关陷阱有在我附近的吗",
+    "target": "trap"
+  },
+  {
+    "text": "要是狗没跟上来，再帮我找找它在哪。",
+    "target": "stop"
+  },
+  {
+    "text": "这层有落在地上的药水吗",
+    "target": "potion"
+  },
+  {
+    "text": "给我讲讲百分号这个图例。",
+    "target": "stop"
+  },
+  {
+    "text": "先不用找下楼梯。",
+    "target": "stop"
+  },
+  {
+    "text": "把我家猫猫的位置标出来吧",
+    "target": "pet"
+  },
+  {
+    "text": "帮我找找这层地上那堆金币，别动角色。",
+    "target": "gold"
+  },
+  {
+    "text": "看看四周",
+    "target": "stop"
+  },
+  {
+    "text": "我眼花了，找找图上的 >",
+    "target": "down"
+  },
+  {
+    "text": "列一下背包里的药水。",
+    "target": "stop"
+  },
+  {
+    "text": "地图上美元符号出现在什么地方？",
+    "target": "gold"
+  },
+  {
+    "text": "找下图里的 !",
+    "target": "potion"
+  },
+  {
+    "text": "我正下方一格的家伙是我的宠物吗？",
+    "target": "stop"
+  },
+  {
+    "text": "把地图里所有的加号标一下。",
+    "target": "plus"
+  },
+  {
+    "text": "帮忙找一下地图上的家猫，我带来的那只。",
+    "target": "pet"
+  },
+  {
+    "text": "掉在地上的食物给我标出来，先放那儿。",
+    "target": "food"
+  },
+  {
+    "text": "有什么办法让宠物跟我一起过楼梯",
+    "target": "stop"
+  },
+  {
+    "text": "假如这里没有陷阱，那就往前走。",
+    "target": "stop"
+  },
+  {
+    "text": "哪儿有门？",
+    "target": "plus"
+  },
+  {
+    "text": "看看已经探过的地方，哪里有泉水或者水槽",
+    "target": "fountain"
+  },
+  {
+    "text": "等我捡完钱再标下楼的台阶",
+    "target": "stop"
+  },
+  {
+    "text": "图上有没有 + 这种标记呀",
+    "target": "plus"
+  },
+  {
+    "text": "走到门口停下",
+    "target": "stop"
+  },
+  {
+    "text": "我带的法术书放在背包哪个字母下面？",
+    "target": "stop"
+  },
+  {
+    "text": "帮我圈下地图里打了百分号的地方",
+    "target": "food"
+  },
+  {
+    "text": "我盯着地图看了半天，那个左花括号到底藏在哪一格啊？",
+    "target": "fountain"
+  }
+]

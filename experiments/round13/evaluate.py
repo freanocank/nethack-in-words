@@ -17,6 +17,7 @@ from experiments.round11.evaluate import forbidden, predict
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parents[1] / ".local/round13/model"
 HASHES = {
+    "blind": "322fccde5236598f514fffc14bcee36eabc115baf0c13191628e8f22789aa567",
     "field": "91532e2b93782273b8f1de474ae2e76cc88af2d92f94c95fdff86fe10c8c775a",
 }
 MODES = ("round12", "strict", "wide", "model", "recover", "offline")

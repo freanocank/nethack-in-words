@@ -185,6 +185,7 @@ def main():
     p.add_argument("--reserves", action="store_true", help="Keep an explicit amount and move the rest")
     p.add_argument("--ground-pickups", action="store_true", help="Review one named stack on the current tile")
     p.add_argument("--light-meals", action="store_true", help="Classify requests for one carried food locally")
+    p.add_argument("--light-doors", action="store_true", help="Score single door requests with the local character classifier")
     p.add_argument("--door-review", action="store_true", help="Verify a single adjacent door before asking for consent")
     p.add_argument("--meal-list", action="store_true", help="Choose a numbered food and recheck the list on approval")
     p.add_argument("--meal-review", action="store_true", help="Review carried food separately from floor food")
@@ -212,6 +213,13 @@ def main():
     if args.meal_list:
         args.meal_review = True
     meal_filter = None
+    door_filter = None
+    if args.light_doors:
+        if args.no_ai or not args.door_review:
+            p.error("--light-doors requires --door-review and cannot be used with --no-ai")
+        from experiments.round24.head import load_light
+
+        door_filter = load_light()
     if args.light_meals:
         if args.no_ai or not args.meal_review:
             p.error("--light-meals requires --meal-review and cannot be used with --no-ai")
@@ -296,6 +304,7 @@ def main():
         meal_review=args.meal_review,
         meal_list=args.meal_list,
         door_review=args.door_review,
+        door_filter=door_filter,
         meal_filter=meal_filter,
         fast_meals=meal_filter is not None,
         ground_roles=args.ground_roles,

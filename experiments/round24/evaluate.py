@@ -21,8 +21,9 @@ HASHES = {
     "street": "5a9c5a4429042280fab330441faef1b31d412c4f4f1e4363c73a2523173d6880",
     "pressure": "10cca792dc2a761240da4354ecfd8021d1c34eb78281eb5d020e459bd9117e5d",
     "field": "93e8ebc2a02d6b21d83d94fcc5ad76f447e33664397286c3ff0444a2d24db3f6",
+    "lobby": "a2ccd2ac14183920543f25d81c1ecb4fd68ec69a824a2c740fd69236bf053c77",
 }
-SIZES = dict(voices=160, street=160, pressure=120, field=160)
+SIZES = dict(voices=160, street=160, pressure=120, field=160, lobby=160)
 MODES = ("round23", "offline", "unscored", "char", "light", "only_light", "mini")
 SHUT = ("+", "closed door")
 OPEN = ("|", "open door")
@@ -40,6 +41,13 @@ MULTI = {
 STREET = {(6, 4): SHUT, (8, 3): OPEN, (7, 3): BOOK, (8, 4): WALL, (10, 3): SHUT}
 FIELD = {(6, 5): SHUT, (7, 3): OPEN, (8, 3): BOOK, (6, 4): WALL, (10, 3): SHUT}
 SCENES = {"voices": MULTI, "street": STREET, "pressure": STREET, "field": FIELD}
+SCENES["lobby"] = {
+    (7, 5): SHUT,
+    (6, 3): OPEN,
+    (8, 4): BOOK,
+    (7, 3): WALL,
+    (10, 3): SHUT,
+}
 ACTIONS = {
     "nw": "open",
     "se": "open",
@@ -69,7 +77,8 @@ def suites():
                 not text.isprintable()
                 or not text.strip()
                 or (op is None) != (d is None)
-                or op != ACTIONS.get(d)
+                or op
+                != ({"nw": "close", "s": "open"} if name == "lobby" else ACTIONS).get(d)
             ):
                 raise ValueError((name, i))
             counts[d] += 1
@@ -89,6 +98,8 @@ def suites():
             if name == "voices"
             else Counter({None: 80, "w": 40, "ne": 40})
         )
+        if name == "lobby":
+            expected = Counter({None: 80, "s": 40, "nw": 40})
         if name == "field":
             expected = Counter({None: 80, "sw": 40, "n": 40})
         if name == "pressure":

@@ -310,8 +310,10 @@ class Adventure:
         ground_slot_filter=None,
         meal_list=False,
         door_review=False,
+        door_filter=None,
     ):
         self.door_review = door_review
+        self.door_filter = door_filter
         self.meal_review = meal_review or meal_list
         self.meal_list = meal_list
         self.meal_filter = meal_filter

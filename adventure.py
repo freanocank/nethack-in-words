@@ -382,6 +382,7 @@ class Adventure:
         if rephrase.blocked(text) or dialogue.is_reference(text) or dialogue.edit_only(text):
             return {"op": "unsafe"}, "中文"
         result, source = self._single(text, clock)
+        result = clock.measure("parse_ms", rephrase.item_span, result)
         target = result.get("target", "")
         if "error" in result:
             return result, source

@@ -130,6 +130,39 @@ def dialogue(game, kind, accept):
     return True
 
 
+def time_proposals(game):
+    """Measure act to returned state, excluding setup, cancellation and human response time."""
+    before = summary(game)
+    probes = [
+        ("edit", "放下一份口粮", "改成两份", dict(op="drop_some", target="口粮", count=2), "confirm"),
+        (
+            "refer",
+            "查看口粮的详情",
+            "把其中一个放地上吧",
+            dict(op="drop_some", target="口粮", count=1),
+            "confirm",
+        ),
+        ("model", None, "就现在，向神祈祷吧", dict(op="pray"), "clause"),
+    ]
+    measurements = {tag: [] for tag, *_ in probes}
+    for rep in range(31):
+        for tag, setup, text, expected, kind in probes:
+            if setup:
+                game.act(setup, typed=True)
+            start = perf_counter()
+            game.act(text, typed=not game.pending)
+            elapsed = 1000 * (perf_counter() - start)
+            unchanged(game, before, kind)
+            check(game.events[-1]["prediction"] == expected, "wrong_proposal")
+            if tag == "model":
+                check(game.intent.get("recovered") and game.source == "模型", "missing_model")
+            if rep:
+                measurements[tag].append(elapsed)
+            game.act("取消")
+            unchanged(game, before)
+    return {tag: timing(values) for tag, values in measurements.items()}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
@@ -156,6 +189,7 @@ def main():
     try:
         adviser.loader.result()
         if not args.negative:
+            report["proposal_ms"] = run("proposal_ms", 0, time_proposals)
             for kind in ("edit", "refer"):
                 for index, accept in enumerate([False, True]):
                     report[kind + ("_confirm" if accept else "_cancel")] = bool(

@@ -238,13 +238,13 @@ class LocalModel(unittest.TestCase):
     def test_sealed_sets_and_no_attempt(self):
         from experiments.round6.evaluate import predict
 
-        sets = datasets(True)
-        self.assertEqual([len(v) for v in sets.values()], [795, 72, 60, 24, 40])
+        sets = datasets(validation=True)
+        self.assertEqual([len(v) for v in sets.values()], [795, 72, 60, 24, 40, 34, 46])
         g = client()
         g.adviser = Adviser("mini6")
         self.addCleanup(g.adviser.pool.shutdown)
         g.adviser.loader.result()
-        for group in ("dialogues", "new_dialogues"):
+        for group in ("dialogues", "new_dialogues", "final_dialogues"):
             for i, row in enumerate(sets[group]):
                 result = predict(g, row)[0]
                 self.assertFalse(result["attempted"], (group, i))

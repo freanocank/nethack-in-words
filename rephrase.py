@@ -300,6 +300,20 @@ def probes(text):
         yield "打开脚下的箱子", {"loot"}, {}
 
 
+def item_span(intent):
+    """Remove only grammatical wrappers around a complete bounded item name."""
+    value = intent.get("target")
+    if not value:
+        return intent
+    if intent["op"] == "retrieve":
+        match = re.fullmatch(NOUN + "来", value)
+    elif intent["op"] == "inspect":
+        match = re.fullmatch(r"(?:我|随身)?(?:带着?|拿着|携带)的" + THIS + NOUN, value)
+    else:
+        return intent
+    return dict(intent, target=match[1]) if match else intent
+
+
 def incomplete(text, target):
     """Detect locative fragments and lost qualifiers before trusting a span."""
     if not target:

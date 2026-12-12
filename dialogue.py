@@ -14,22 +14,22 @@ ITEM_OPS = {"eat", "drink", "read", "drop", "drop_some", "wear", "takeoff", "rem
 COUNT_OPS = {"drop", "drop_some", "search", "wait", "move"}
 DIRECTION_OPS = {"move", "open", "close", "talk"}
 REFERENCE = re.compile(
-    r"它们?|其中的?|(?:刚才|刚刚|刚|方才)(?:查|看|瞧|检查|查看)过?的(?=吧|啊|呀|$)|(?:刚才|刚刚|刚|方才|前面|上次)(?:查|瞧|看|翻|检查|查看|看到|看见|说|提到)?(?:过|出来|了)?的?"
+    r"它们?|其中的?|[这那]里头(?=拿|取|丢|扔)|(?:刚才|刚刚|刚|方才)(?:查|看|瞧|检查|查看)过?的(?=吧|啊|呀|$)|(?:刚才|刚刚|刚|方才|前面|上次)(?:查|瞧|看|翻|检查|查看|看到|看见|说|提到)?(?:过|出来|了)?的?"
     r"(?:这|那)(?:一?[个件样种份组堆摞叠]|些)|"
-    r"[这那](?:个|件|些|东西|一?[组摞堆叠]|玩意儿?)(?=[，,嘛啊吧我给先就全都拿放丢扔吃喝读装塞收里中整通搁]|$)"
+    r"[这那](?:个|件|些|东西|一?[组摞堆叠]|玩意儿?)(?=[，,嘛啊吧我给先就全都拿放丢扔吃喝读装塞收里中整通搁垫好填了]|$)"
 )
 # Consume only a self-correction or a comment about the previous parameter.
 # A second request, a condition or a quotation cannot be trimmed as filler.
 _REPAIR = re.compile(
     r"^(?:啊|呃|哎呀|哦)?(?:我|刚才|刚刚|我刚才)?(?:不对|错了|口误了?|搞反了?|说反了?|"
     r"说错了?|说岔了?|搞错了?|弄错了?|选错了?|看错了?|纠正一下|更正一下|等一下|等等|想了下|想了一下|"
-    r"(?:没必要|用不着|不用)那么久|换个方向|换个数量|找错人了?|刚才那样|"
+    r"(?:没必要|用不着|不用|等不了|不必)那么久|换个方向|换个数量|(?:找|问|认|选|看)错人了?|刚才那样|"
     r"(?:步数|方向|数量|物品|次数|东西)我?(?:说|弄|报|选|写)错了?|"
     r"(?:手滑)?(?:少说|多说|说少|说多)了(?:一[个次份步])?)[,，]?"
 )
 _REPLACE = re.compile(
-    r"^(?:请|帮我|给我)?(?:把)?(?:数量|次数|方向|步数|目标|物品|数目)?(?:就|只)?"
-    r"(?:改成|改为|改到|换成|换作|换到|换个|换|改|(?:往[上下])?调到|该是|应该是?|是说|就要|只要|"
+    r"^(?:请|帮我|给我)?(?:把)?(?:数量|次数|方向|步数|目标|物品|东西|数目)?(?:就|只)?"
+    r"(?:改成|改为|改到|换成|换作|换到|换个|换|改|(?:往[上下])?调到|加到|减到|增加到|减少到|该是|应该是?|是说|就要|只要|"
     r"我?要的是|我?指的是|我?说的是|我是说|我想要|我要|选|要|用|是|还是|那就)?"
 )
 UNSAFE = re.compile(
@@ -67,6 +67,30 @@ def bound(label, items):
     return dict(label, expected=item.copy(), bound=True)
 
 
+def _reply_phrasing(text, prior):
+    """Normalize a restated action and optional filler only when they match the pending verb."""
+    op = prior["op"]
+    text = re.sub(r"^(?:嗯+|哎|哦|呃|唉)[，,]?", "", text)
+    text = re.sub(r"^(?:不对){2,3}", "不对", text)
+    text = re.sub(r"(?:就够用了|就行了|就可以了|就好了)(?=[吧啊呀]?$)", "就行", text)
+    if op == "move":
+        text = re.sub(r"^(?:还是|继续)(?:向|往|朝)那边走[,，]", "方向不变，", text)
+    if op in ("move", "wait", "search", "drop_some"):
+        text = re.sub(r"^(?:再想想|想了想|想了一下)[，,]", "", text)
+    if op == "search":
+        text = re.sub(r"^(?:搜|搜查|搜索)的次数", "次数", text)
+    if op in ("drop_some", "wait", "move", "search"):
+        # A comment about the old count cannot introduce another count.
+        if m := re.match(
+            rf"^({COUNT})(?:个|次|步|份|回合|轮)(?:太|有点|有些)(?:多|少|久|远)了?[,，]", text
+        ):
+            if amount(m[1]) == prior.get("count"):
+                text = text[m.end() :]
+    if op == "eat":
+        text = re.sub(r"^(?:肚子饿了|嘴馋了|有点饿了)[，,](?=换|改)", "", text)
+    return text
+
+
 def correction(text, prior, items, choices=None):
     """Change exactly one argument without authorizing the original or edited action."""
     if not actions.is_utterance(text) and not text.isdecimal():
@@ -75,6 +99,7 @@ def correction(text, prior, items, choices=None):
     if re.search(r"要是|只要.+就|如果|假如|[?？]|或者|还是.+还是|只在|条件", original):
         return None
     op = prior["op"]
+    original = _reply_phrasing(original, prior)
     # The unchanged field may be stated before or after the correction.
     # Require that it exists and that the edit changes a different field.
     fixed = None
@@ -93,13 +118,15 @@ def correction(text, prior, items, choices=None):
         original = re.sub(r"^" + re.escape(prior["target"]) + r"算了[,，](?=换|改)", "", original)
     if op in ("eat", "drink", "read", "drop", "drop_some"):
         verb = {"eat": "吃", "drink": "喝", "read": "读"}.get(op, "放下")
-        original = re.sub(rf"^我?想{verb}的(?:其实)?是", "换成", original)
+        original = re.sub(rf"^我?(?:想|要){verb}的(?:其实)?是", "换成", original)
     repaired = _REPAIR.sub("", original)
-    parameter = re.match(r"^(?:请|帮我|给我)?把?(方向|数量|步数|次数|目标|物品|数目)", repaired)
+    parameter = re.match(r"^(?:请|帮我|给我)?把?(方向|数量|步数|次数|目标|物品|东西|数目)", repaired)
     requested = None
     if parameter:
         name = parameter[1]
-        requested = "direction" if name == "方向" else "target" if name in ("目标", "物品") else "count"
+        requested = (
+            "direction" if name == "方向" else "target" if name in ("目标", "物品", "东西") else "count"
+        )
     value = _REPLACE.sub("", repaired)
     edited = value != original
     value = re.sub(r"[,，](?:其他|别的|剩下的)(?:都)?(?:留着|保留)$|[,，]再远(?:可)?不行$", "", value)
@@ -110,7 +137,7 @@ def correction(text, prior, items, choices=None):
     label = actions.normalize(prior)
     if op in COUNT_OPS and fixed != "count" and requested in (None, "count"):
         unit = {"move": "步|格子?|个格子", "search": "次|遍|回合|下", "wait": "个?回合|轮|次"}.get(op, UNIT)
-        verb = {"move": "走|走上", "search": "搜|搜索", "wait": "等|等待"}.get(op, "放下?|丢下?")
+        verb = {"move": "走|走上", "search": "搜|搜索", "wait": "等|等待"}.get(op, "放下?|丢下?|扔下?")
         match = re.fullmatch(rf"(?:只|就)?(?:{verb})?({COUNT})(?:{unit})?", value)
         if match:
             count = amount(match[1])
@@ -124,7 +151,8 @@ def correction(text, prior, items, choices=None):
             return dict(label, count=count)
     if op in DIRECTION_OPS and fixed != "direction" and requested in (None, "direction"):
         suffix = {"talk": "那位|那个人|那只", "move": "走|那头|那边"}.get(op, "那扇门?|的门|那边的?")
-        match = re.fullmatch(intents._DIR + rf"(?:{suffix}|的)?", value)
+        verb = {"move": "走|往", "talk": "找|问|跟|和", "open": "开|打开", "close": "关|关上"}[op]
+        match = re.fullmatch(rf"(?:{verb})?" + intents._DIR + rf"(?:{suffix}|的)?", value)
         if match:
             d = intents._DIRECTIONS[match[1]]
             return dict(label, direction=d) if d != prior.get("direction") else None
@@ -176,10 +204,16 @@ def reference(text, focus, items, suggest=None):
     bag_topic = re.match(r"^(?:我的?|随身的?)?麻袋(?:里|中)(?:还)?(?:有空|有空间|有空位)[，,]", rest)
     if bag_topic:
         rest = rest[bag_topic.end() :]
+    rest = re.sub(r"^(?:嗯+|哦|呃|啊|哎)[，,]?", "", rest)
     rest = re.sub(r"^(?:现在|那就|那|请|先|给我|帮我|我想|我要|直接|就|把|将)+", "", rest)
-    rest = re.sub(r"(?:吧|啊|呀|啦|好了|就行|就成|就好|就够了)$", "", rest)
+    rest = re.sub(r"^它(?:当中|里面|里头)?(?:给我|帮我|替我)", "它", rest)
+    rest = re.sub(r"^它(?:当中|里头)", "它里面", rest)
+    rest = re.sub(r"^它(全都|都|通通|全部|全|统统)(?:给我|帮我|替我)", r"它\1", rest)
+    rest = re.sub(r"^(吃|啃|喝|读|念)([一1]" + UNIT + r")它", r"它\1\2", rest)
+    rest = re.sub(r"^(吃|啃|喝|读|念)它了$", r"\1它", rest)
+    rest = re.sub(r"(?:吧|啊|呀|啦|好了|就行|就成|就好|就够了){1,2}$", "", rest)
     rest = re.sub(r"^它(?:嘛|啊|呀)?[,，]", "它", rest)
-    rest = re.sub(r"[,，](?:填填肚子|垫垫肚子)$", "", rest)
+    rest = re.sub(r"[,，]?(?:填填肚子|垫垫肚子|垫垫)$", "", rest)
     if UNSAFE.search(rest) or re.search(r"[,，。!！]|和|其他|另外|那边|剩余|其余", rest):
         return None
     single = rf"(?:一|1){UNIT}"
@@ -208,7 +242,7 @@ def reference(text, focus, items, suggest=None):
     ) or re.fullmatch(r"(?:放下|丢下|扔下|扔掉|丢掉)它", rest):
         label = dict(op="drop", target=target)
     if re.fullmatch(
-        rf"它{whole}(?:装|放|收|塞|存)(?:进|入|到|回)?(?:我?的?|我?带着?的|随身的?)?麻袋(?:里|中|里去)?",
+        rf"它{whole}(?:装|放|收|塞|存)(?:进|入|到|回)?(?:我?的?|我?(?:带|背)着?的|随身的?)?(?:[那这][只个])?麻袋(?:里|中|里去)?",
         rest,
     ):
         label = dict(op="stash", target=target)

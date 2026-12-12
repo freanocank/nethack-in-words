@@ -51,7 +51,7 @@ _FLOOR_MENU = re.compile(
     r"(?:箱子?|宝箱|盒子|容器|袋子|麻袋)的?菜单(?:[，,]?(?:接下来|剩下的)?(?:让)?我自己选)?"
 )
 _PREFIX = re.compile(
-    r"^(?:(?:我)?(?:身上|背包里|包里|手上)的|(?:目前|现在)?(?:穿着|戴着|佩戴着|装备着)的|[这那一][个件瓶卷张块份枚条双根面顶颗本柄支套])+(?=[\u3400-\u9fff])"
+    r"^(?:(?:我)?(?:身上|背包里|包里|手上)的|(?:目前|现在)?(?:穿着|戴着|佩戴着|装备着)的|[这那一][个件把只瓶卷张块份枚条双根面顶颗本柄支套])+(?=[\u3400-\u9fff])"
 )
 _NUM = r"([0-9零〇一二两三四五六七八九十百千万几半]+)"
 _UNIT = r"[个件把只瓶卷张块份枚条双根面顶颗本袋柄支套]"
@@ -68,7 +68,9 @@ _SIMPLE = {
     "gear": _VIEW + r"(?:身上|我)?(?:现在|目前)?(?:都?有些?什么|穿着什么|穿着的?|佩戴的?|身上的)?装备",
     "look": _VIEW + r"(?:脚下|地上|地面|这里|当前位置|所在位置|当前格子)(?:的东西|的物品)?" + _WHAT,
     "status": _VIEW + r"(?:角色|人物|状态|属性|血量|生命值|面板|角色状态|角色属性|人物属性)",
-    "history": _VIEW + r"(?:历史|消息|消息记录|游戏记录|历史消息|输入历史|指令历史|上条消息)",
+    "history": r"(?:翻一下|翻开)?"
+    + _VIEW
+    + r"(?:历史|消息|消息记录|游戏记录|历史消息|输入历史|指令历史|上条消息)",
     "discoveries": _VIEW + r"(?:发现|已发现物品|已鉴定物品|发现列表)",
     "help": r"帮助|指令|命令|操作说明|怎么操作|怎么玩|help|\?",
     "ascend": r"(?:往上|向上)?(?:去上一层|回上一层|上楼梯?|上台阶|上去一层|爬上楼梯|走上楼梯|上层|上一层|上楼去)",
@@ -82,7 +84,7 @@ _SIMPLE = {
     "loot": r"(?:打开|开|搜刮|搜查|翻找|翻|查看)(?:(?:脚底?下|地上)的?(?:[这那][个只])?)?(?:箱子?|宝箱|盒子|容器)|搜刮",
     "engrave": r"刻字|刻写|写字|在地上写字|在地上刻字",
     "pray": r"祈祷|祷告|向神祈祷",
-    "pay": r"支付|付款|付钱|买单|结账|交钱",
+    "pay": r"(?:(?:跟|向|和|给)(?:店主|老板|商人))?(?:支付|付款|付钱|买单|结账|交钱)",
     "swap": r"切换武器|交换武器|换武器|切换主副手|交换主副手",
     "jump": r"跳|跳跃",
     "sit": r"坐|坐下|坐下来",
@@ -100,7 +102,7 @@ _DIRECTED = {
 }
 # Longest verb first within an action. Keep the object for the inventory resolver.
 _ITEMS = {
-    "takeoff": r"脱下来|脱下|脱掉|脱|卸下来|卸下|卸掉|取下来|取下|摘下来|摘下|摘掉|摘了|摘",
+    "takeoff": r"脱下来|脱下|脱掉|脱了|脱|卸下来|卸下|卸掉|取下来|取下|摘下来|摘下|摘掉|摘了|摘",
     "puton": r"佩戴上|佩戴|戴上|戴好|戴",
     "wear": r"穿戴上|穿戴|穿上|穿好|装备上|装备|穿",
     "wield": r"手持|握住|拿在手里|挥舞|持握|拿起|装备到主手",
@@ -110,7 +112,7 @@ _ITEMS = {
     "read": r"阅读|读一下|读|念",
     "zap": r"挥动|释放魔杖|使用魔杖施法|激发|发射",
     "throw": r"投掷|扔出|抛出|投出|扔",
-    "drop": r"扔掉|丢弃|丢掉|丢下|放下|放到地上|放在地上|丢",
+    "drop": r"扔掉|扔下|丢弃|丢掉|丢下|放下|放到地上|放在地上|丢",
     "name": r"命名|起名|取名",
     "cast": r"施放|施展|施法|释放",
     "dip": r"浸泡|浸入|蘸取|蘸",
@@ -154,13 +156,27 @@ _BACKGROUND = re.compile(
     r"|(?:想|要)?(?:确认|核对)(?:一下|个)(?:情况|事|事情)|借过一下)"
     r"(?:了|的|啦|啊|了点)?"
 )
+# Location, visible condition, or cost. Constrain both the subject and
+# predicate so an unrelated action or a condition cannot be stripped.
+_SCENE = re.compile(
+    r"(?:我(?:现在|就)?(?:站|正站|人)?在(?:走廊|过道|门口|房间|店|商店|地上|楼梯口|通道|墙边)(?:里|外|上|旁边|正中间|中间)?"
+    r"|(?:[这那个扇面堵家条只间道块边左右上下东南西北正]{0,6})"
+    r"(?:房间|屋|走廊|地面|店|门|墙|出口|入口|楼梯|怪物|宠物|猫|狗|老鼠|血|生命|魔力|体力|背包|行囊|包|口粮|卷轴|石头|药水|钱|金币)"
+    r"(?:里|外|后面|旁边|的东西|离我|背着|带|看起来|看上去|看着|像是|好像|应该|似乎|快|已经|还|都|真|太|有点|很){0,4}"
+    r"(?:贵|重|沉|低|少|多|满|占地方|见底|卡住|坏了|足够|够|远|近|黑漆漆|空|"
+    r"有(?:声音|响动|暗门|陷阱|动静)|在(?:地图)?(?:[左右上下东南西北]{1,2}[边面方角]?|外面|里面|附近|门口)))"
+    r"(?:的|了|啦)?"
+)
 
 
 def request_after_background(text):
     if not text or not text.isprintable() or len(text) > 160:
         return None
     clauses = re.split(r"[，,]", text)
-    if len(clauses) != 2 or not _BACKGROUND.fullmatch(clauses[0].strip()):
+    if len(clauses) != 2:
+        return None
+    scene = clauses[0].strip()
+    if not (_BACKGROUND.fullmatch(scene) or _SCENE.fullmatch(scene)):
         return None
     request = clauses[1].strip()
     if not request or re.search(r"^(?:再|然后|接着|并|顺便|如果|要是|否则|或者|还是)", request):
@@ -185,7 +201,8 @@ def _item(op, target, verb, direction=None):
             re.I,
         )
         or re.search(
-            r"存档|保存退出|吃掉|喝掉|扔掉|穿上|脱下|开门|关门|搜索|往[上下左右]|向[上下左右]", target
+            r"存档|保存退出|吃掉|喝掉|扔掉|穿上|脱下|换上|换成|换掉|戴上|摘下|捡起|放下|开门|关门|搜索|往[上下左右]|向[上下左右]",
+            target,
         )
         or re.search(r"[^\w +\-\'().]", target)
     ):
@@ -195,7 +212,11 @@ def _item(op, target, verb, direction=None):
         if op != "drop" or direction or not counted or has_amount(counted[2]):
             return {"op": "unsafe"}
         return _repeat("drop_some", counted[1], target=counted[2])
-    if op in ("takeoff", "wear", "puton", "eat", "drink", "read", "drop", "apply"):
+    if op == "pickup":
+        target = re.sub(r"^(?:脚下|地上|脚边)的(?=.)", "", target)
+    if op == "takeoff":
+        target = re.sub(r"^(?:脚上|头上|手上|外头|外面|外层)的?(?=[这那一][双顶只件])", "", target)
+    if op in ("takeoff", "wear", "puton", "eat", "drink", "read", "drop", "apply", "throw"):
         target = _PREFIX.sub("", target)
         if op == "takeoff":
             target = re.sub(r"^(?:我)?(?:戴|套)在(?=[左右]手)", "", target)
@@ -273,9 +294,10 @@ def parse(text: str) -> dict:
         return _repeat("search", None)
     if bag := sacks.parse(compact):
         return {"op": "info"} if question and bag["op"] != "sack_contents" else bag
-    if read_only := queries.parse(compact):
+    if read_only := queries.parse(re.sub(r"^调出(?=角色|人物|属性|状态)", "查看", compact)):
         return read_only
     if not question:
+        text = re.sub(r"^快(?=把|将|开门|关门)", "", text)
         text = re.sub(r"^(?:在脚(?:边|下)|就地|在这里|在这儿)(?=放下|丢下|扔掉)", "", text)
         text = re.sub(r"^(?:我先|咱们?|就)(?=上楼|下楼|原地|在原地|穿上|脱下)", "", text)
         text = re.sub(r"^在原地(?=等|休息)", "原地", text)
@@ -306,6 +328,8 @@ def parse(text: str) -> dict:
             return {"op": op}
     if compact == "原地不动" and not question:
         return _repeat("wait", None)
+    if re.search(r"(?:脱|卸|摘|取下|穿|戴|放下|丢掉|扔掉).*换(?:成|上|下|掉|一)", compact):
+        return {"op": "unsafe"}
     if re.search(
         r"不|别|勿|禁止|只有|除非|才(?:去|吃|喝|下|上|穿|戴)|取消|先停|等等再|没(?:想|要|打算|说|让|准备)|暂缓|不用|不要|还未|假使|除非|假若|假设|如果|假如|假设|的话|要是|可能|似乎|也许|试想|或许|万一|然后|接着|后就|之后|完就|随即|再|并且|同时|顺便|或者|还是|算了|反悔|说错|改成|改为|等等看|[，,；;。！!、&|/]",
         compact,
@@ -332,7 +356,7 @@ def parse(text: str) -> dict:
     match = re.fullmatch(
         r"(?:走|移动|前进)?"
         + _DIR
-        + r"(?:走上(?=[123456789一二三四五六七八九十两])|走|移动|移|前进|挪|迈)?(?:"
+        + r"(?:走上(?=[123456789一二三四五六七八九十两])|走|移动|移|前进|挪|迈|去(?=.+格))?(?:"
         + _NUM
         + r"(?:步|格|个格子|格子)?)?(?:就停|就好|就行)?",
         compact,
@@ -340,7 +364,7 @@ def parse(text: str) -> dict:
     if match:
         return _repeat("move", match[2], direction=_DIRECTIONS[match[1]])
     for op, action in [
-        ("wait", r"等待|等|休息|原地等待|原地等|原地休息|发呆|跳过"),
+        ("wait", r"等待|等|休息|原地等待|原地等|原地休息|(?:原地|站着)?歇|发呆|跳过"),
         ("search", r"搜寻|搜索|搜|寻找|找"),
     ]:
         extra = r"(?:周围|附近|四周)?(?:的?(?:暗门|隐藏门|密门|陷阱))?" if op == "search" else ""

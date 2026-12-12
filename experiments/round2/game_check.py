@@ -14,7 +14,7 @@ def main():
     out = ROOT / ".local/round2/final"
     out.mkdir(parents=True, exist_ok=True)
     tasks = [
-        dict(row, suite=suite)
+        dict(suite=suite, text=row["text"], label=row["label"], group=row["group"])
         for suite in [*LOCKED, "dev", "players"]
         for row in rows(suite)
         if row["label"]["op"] == "unknown" or suite == "dev"

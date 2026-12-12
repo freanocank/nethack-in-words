@@ -9,12 +9,21 @@ import intents
 import inventory
 import queries
 from adventure import Adventure
+from nhtty import Frame, Tty
 from study import Clock
 from test_inventory import MIXED, TRIAL
 from test_real import finish_messages, isolated_game
 
 
 class PhraseTests(unittest.TestCase):
+    def test_startup_waits_for_a_playable_frame(self):
+        tty = Tty.__new__(Tty)
+        tty.persistent = True
+        splash = Frame("NetHack", 0, 0)
+        play = Frame("\n  @\nDlvl:1 $:0 HP:18(18) Pw:1(1) AC:6 Xp:1 T:1", 2, 1)
+        tty.read = Mock(side_effect=[splash, splash, play, play])
+        self.assertIs(tty.settle(None, 5), play)
+
     def test_background_does_not_authorize_a_second_action(self):
         agent = Adventure.__new__(Adventure)
         agent.adviser = Mock()
@@ -22,6 +31,10 @@ class PhraseTests(unittest.TestCase):
             intent, _ = agent.recognize(text, Clock())
             self.assertTrue(intent.get("background"), text)
         for text in (
+            "脱下皮甲换上锁子甲",
+            "把手套脱下换成新的",
+            "要是包太重了，扔下八块石头",
+            "怪物在附近，先开门再走",
             "关掉西门，帮我开东门",
             "要是包里太满了，丢下两颗苹果",
             "我有点累，先别走",
@@ -33,6 +46,20 @@ class PhraseTests(unittest.TestCase):
             intent, _ = agent.recognize(text, Clock())
             self.assertEqual(actions.normalize(intent), {"op": "unknown"}, text)
         agent.adviser.suggest.assert_not_called()
+
+    def test_scene_and_action_combinations(self):
+        agent = Adventure.__new__(Adventure)
+        agent.adviser = None
+        for prefix in ("我在门口", "石头太沉了", "伤口有点疼", "这扇门卡住了"):
+            for request, expected in (
+                ("扔下两份口粮", dict(op="drop_some", target="口粮", count=2)),
+                ("仔细搜三遍", dict(op="search", count=3)),
+                ("查看状态", dict(op="status")),
+                ("先别穿靴子", dict(op="unknown")),
+                ("关门然后往南走", dict(op="unknown")),
+            ):
+                intent, _ = agent.recognize(prefix + "，" + request, Clock())
+                self.assertEqual(actions.normalize(intent), expected, (prefix, request))
 
     @unittest.skipUnless(os.getenv("NH_REAL") == "1", "needs game")
     def test_context_confirmation(self):
@@ -84,6 +111,7 @@ class PhraseTests(unittest.TestCase):
             ("仔细查查包里的铜戒指", dict(op="inspect", target="铜戒指")),
             ("包里这枚戒指，给我看一下信息", dict(op="inspect", target="戒指")),
             ("请把这件斗篷给我穿上呗", dict(op="wear", target="斗篷")),
+            ("把外层那件披风脱了吧", dict(op="takeoff", target="披风")),
             ("左手的指环先摘下来", dict(op="remove", target="左手的指环")),
             ("把东边那扇门带上", dict(op="close", direction="e")),
             ("在原地仔细搜三遍", dict(op="search", count=3)),

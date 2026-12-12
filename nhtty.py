@@ -264,7 +264,12 @@ class Tty:
             now = self.read()
             if now.dead or time.monotonic() >= end:
                 return now
-            changed = bool(now.view) if previous is None else now.fingerprint != previous.fingerprint
+            if previous is None:
+                # Under load, a splash or a half drawn map can sit unchanged
+                # for several polls. Wait for the hero or a real game prompt.
+                changed = now.mode in {"play", "more", "yesno", "menu", "direction", "item"}
+            else:
+                changed = now.fingerprint != previous.fingerprint
             if changed and last == now.fingerprint:
                 return now
             delay = (0.003 if fast else 0.008) if changed else min(delay * 2, 0.030)

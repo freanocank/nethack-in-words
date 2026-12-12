@@ -116,6 +116,23 @@ function stepPending() {
 function pickupPending() {
   return data?.ground_pickups === true && data.pending === "ground_pickup";
 }
+const pickupEdits = [
+  ["groundLess", "少拿一个", (count) => count > 1 && count <= 20],
+  ["groundMore", "多拿一个", (count, total) => count < Math.min(total, 20)],
+  ["groundAll", "全拿", (count, total) => count < total],
+];
+function canEditPickup(allowed) {
+  if (!pickupPending() || data.ground_followups !== true || !data.ground_summary) return false;
+  const { ground_count: count, ground_total: total } = data;
+  return (
+    Number.isSafeInteger(count) &&
+    Number.isSafeInteger(total) &&
+    total > 1 &&
+    count >= 1 &&
+    count <= total &&
+    (!allowed || allowed(count, total))
+  );
+}
 function reviewPending() {
   return pickupPending() || stepPending();
 }
@@ -171,7 +188,12 @@ function instruction() {
   if (data?.ground_pickups) {
     box.append(
       el("h3", "只捡指定物品"),
-      el("p", "先看脚下，再说名称和数量。点物品也会先显示数量，核对后再确定。没有写数量时会选整组。"),
+      el(
+        "p",
+        data.ground_followups
+          ? "点「看脚下」，接着说「捡第一项」或指定物品名。默认选整组。可以点按钮改数量，也可以说「地上留一份」。核对后再点「确定」。"
+          : "先看脚下，再说名称和数量。点物品也会先显示数量，核对后再确定。没有写数量时会选整组。",
+      ),
       el("small", "同名多组或原版菜单无法核对时会停下。「捡起来」仍使用原版拾取流程。"),
     );
     for (const cmd of ["看看脚下", "捡起一份口粮", "捡起麻袋"]) example(cmd, true);
@@ -1113,9 +1135,12 @@ function render() {
             ? "试试「把一份口粮放进麻袋」"
             : "想做什么？试试「往右走两步」"
         : data.hint;
-  if (pickupPending() && !raw) say.placeholder = "输入「确定」拾取，或「取消」";
+  if (canEditPickup() && !raw)
+    say.placeholder = data.ground_count === 1 ? "可说「多拿一个」，核对后确定" : "可说「只拿一个」，核对后确定";
+  else if (pickupPending() && !raw) say.placeholder = "输入「确定」拾取，或「取消」";
   else if (stepPending() && !raw) say.placeholder = "输入「确定」试走一步，或「取消」";
-  else if (data.ground_pickups && ev.ground && !raw) say.placeholder = "说出物品和数量，或点选上方物品";
+  else if (data.ground_pickups && ev.ground && !raw)
+    say.placeholder = data.ground_followups ? "试试「捡第一项」，或说出物品名" : "说出物品和数量，或点选上方物品";
   else if (stepDirection()) say.placeholder = "试试「沿路线走一步」";
   else if (data.routes === true && !raw && !data.pending && f.mode === "play")
     say.placeholder = routeContext() ? "试试「到刚才那格怎么走」" : "试试「到下楼梯怎么走」";
@@ -1160,6 +1185,8 @@ function updateSendButton() {
   $("routeStep").disabled = !step || !mapReady();
   if (step) $("routeStep").textContent = "走一步 · " + step;
   for (const b of $("groundPicks").querySelectorAll("button")) b.disabled = !mapReady();
+  $("groundAdjust").hidden = !canEditPickup() || raw || data.frame.mode !== "play";
+  for (const [id, , allowed] of pickupEdits) $(id).disabled = !mapIdle() || !canEditPickup(allowed);
   $("stepDecision").hidden = !reviewPending() || raw || data.frame.mode !== "play";
   if (reviewPending()) {
     $("stepSummary").textContent = hasDraftInHistory()
@@ -1381,21 +1408,27 @@ $("previewRoute").onclick = () => {
   pressedRoute = undefined;
   if (event && sameTarget && !guide.open && mapReady()) void send("到刚才那格怎么走");
 };
-function bindReviewButton(id, text, pending) {
+function bindReviewButton(id, text, pending, editAllowed) {
   const control = $(id);
   let pressed;
   control.onpointerdown = () => {
     pressed = mapIdle() && !control.disabled ? data.events.at(-1) : null;
+  };
+  control.onkeydown = (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    if (e.repeat || e.isComposing || !mapIdle()) return e.preventDefault();
+    pressed = data.events.at(-1);
   };
   control.onpointercancel = () => {
     pressed = null;
   };
   control.onclick = (e) => {
     const current = data?.events.at(-1);
-    const fresh = !e.detail || (e.detail === 1 && pressed === current);
+    const fresh = (!e.detail && pressed === undefined) || (e.detail <= 1 && pressed === current);
     pressed = undefined;
     if (!fresh || !current || control.disabled || control.hidden || guide.open || !mapIdle()) return;
     if (pending !== reviewPending() || (!pending && data.pending)) return;
+    if (editAllowed && !canEditPickup(editAllowed)) return;
     if (text !== "取消" && !(pending ? canApprove() : stepDirection())) return;
     void send(text, "say", { approvalEvent: text === "确定" ? current : undefined });
   };
@@ -1403,6 +1436,7 @@ function bindReviewButton(id, text, pending) {
 bindReviewButton("routeStep", "沿路线走一步", false);
 bindReviewButton("confirmStep", "确定", true);
 bindReviewButton("cancelStep", "取消", true);
+for (const [id, text, allowed] of pickupEdits) bindReviewButton(id, text, true, allowed);
 let approvalInput, approvalComposition;
 $("send").onpointerdown = () => {
   if (!composing) approvalComposition = undefined;

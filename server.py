@@ -184,6 +184,8 @@ def main():
     p.add_argument("--dialogue", action="store_true", help="Allow reviewed edits and inventory references")
     p.add_argument("--reserves", action="store_true", help="Keep an explicit amount and move the rest")
     p.add_argument("--ground-pickups", action="store_true", help="Review one named stack on the current tile")
+    p.add_argument("--ground-followups", action="store_true", help="Use the last floor list and revise one proposed quantity")
+    p.add_argument("--light-ground-edits", action="store_true", help="Classify uncertain pickup quantity edits locally")
     p.add_argument("--light-pickups", action="store_true", help="Score uncertain floor requests locally")
     p.add_argument("--route-steps", action="store_true", help="Offer one reviewed step on the last route")
     p.add_argument("--light-steps", action="store_true", help="Use a local character classifier for step requests")
@@ -200,6 +202,15 @@ def main():
     p.add_argument("--fast-tty", action="store_true")
     p.add_argument("--open", action="store_true")
     args = p.parse_args()
+    ground_edit_filter = None
+    if args.ground_followups:
+        args.ground_pickups = True
+    if args.light_ground_edits:
+        if args.no_ai or not args.ground_followups:
+            p.error("--light-ground-edits requires --ground-followups and cannot be used with --no-ai")
+        from experiments.round17.head import load_light
+
+        ground_edit_filter = load_light()
     pickup_filter = None
     if args.light_pickups:
         if args.no_ai or not args.ground_pickups:
@@ -255,6 +266,8 @@ def main():
         step_filter=step_filter,
         ground_pickups=args.ground_pickups,
         pickup_filter=pickup_filter,
+        ground_followups=args.ground_followups,
+        ground_edit_filter=ground_edit_filter,
         routes=args.routes,
         check_routes=args.check_routes,
         locates=args.locates,

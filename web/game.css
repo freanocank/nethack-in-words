@@ -336,6 +336,36 @@ aside {
   white-space: nowrap;
   padding-inline: 10px;
 }
+#groundAdjust {
+  display: flex;
+  flex: none;
+  align-self: center;
+  margin-left: auto;
+  gap: 6px;
+}
+#groundAdjust button {
+  white-space: nowrap;
+  padding-inline: 8px;
+}
+@media (max-width: 960px) {
+  .reading:has(#groundAdjust:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+    max-height: 120px;
+    padding-block: 9px;
+  }
+  .reading:has(#groundAdjust:not([hidden])) .feedback {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+}
+@media (max-width: 345px) {
+  #groundAdjust button,
+  .reading:has(#groundAdjust:not([hidden])) #stepDecision button {
+    padding-inline: 5px;
+  }
+}
 @media (max-width: 740px) {
   .reading:has(#groundPicks:not(:empty)) {
     flex-wrap: wrap;
@@ -354,6 +384,7 @@ aside {
   align-self: center;
 }
 #groundPicks button,
+#groundAdjust button,
 #editReply button,
 #previewRoute,
 #routeStep {

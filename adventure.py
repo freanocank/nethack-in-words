@@ -512,6 +512,8 @@ class Adventure:
             "revisions": self.revisions,
             "glances": self.glances,
             "ground_followups": self.ground_followups,
+            "ground_count": panel["count"] if panel.get("type") == "ground_pickup" else 0,
+            "ground_total": panel["item"].count if panel.get("type") == "ground_pickup" else 0,
             "ground_pickups": self.ground_pickups,
             "ground_summary": f"{panel['item'].name} × {panel['count']}" if panel.get("type") == "ground_pickup" else "",
             "route_steps": self.route_steps,
@@ -839,7 +841,7 @@ class Adventure:
         return dict(
             revision=self.revision,
             preview_id=preview_id,
-            followup=bool(intent.get("followup")),
+            followup=bool(intent.get("followup") or intent.get("floor_reference")),
             prediction=actions.normalize(intent),
             timing=timing,
             source=source,
@@ -880,7 +882,7 @@ class Adventure:
         self.intent = {}
         self._next_focus = None
         current = self.clock.measure("game_ms", self.tty.read)
-        if current.fingerprint != before.fingerprint or (self.routes and current.pets != before.pets):
+        if current.fingerprint != before.fingerprint or ((self.routes or self.ground_followups) and current.pets != before.pets):
             self.frame = current
             self.pending = None
             reply = "游戏画面已改变，请重新确认。"

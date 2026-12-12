@@ -22,6 +22,7 @@ from experiments.round17 import head
 HERE = Path(__file__).resolve().parent
 
 HASHES = {
+    "spot": "d1f82e0fefdcbab830b60f13bcabef41913944f66353b1f6aecd47bd39b98e1e",
     "apple": "76b1dca8955695945852e368114f17bd2b1d8f4cdb46d8c4ded56c9f84c01407",
     "caution": "319de86226268df83b202c82a0e7e6b8c8a3295e0d06ba4e5a81f5cd0b3964ea",
     "rows": "f7b8caa1675d8ac4b02a3739757c414707cf36b377c88c21e8616769325f1091",
@@ -30,6 +31,7 @@ HASHES = {
     "list": "d9a6316bf2bb76b9117d4a8a1e87c2cf2f0b33ba1da0261795db624a6507db87",
 }
 SCENES = {
+    "spot": ("8 uncursed apples", "a key"),
     "apple": ("8 uncursed apples", "a key"),
     "caution": ("5 uncursed food rations", "an empty uncursed sack"),
     "rows": ("an oil lamp", "4 uncursed carrots", "an empty uncursed sack"),
@@ -38,8 +40,9 @@ SCENES = {
     "list": ("4 uncursed food rations", "an empty uncursed sack", "a +0 pick-axe"),
 }
 # Pending proposals always refer to the first row. Others are a fresh list.
-PENDING = {"apple": 4, "caution": 3, "field": 3, "carrot": 2}
+PENDING = {"spot": 4, "apple": 4, "caution": 3, "field": 3, "carrot": 2}
 POSITIVES = {
+    "spot": 60,
     "apple": 60,
     "caution": 0,
     "field": 60,

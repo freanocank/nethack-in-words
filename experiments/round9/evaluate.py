@@ -20,6 +20,7 @@ from experiments.round9.corpus import OUT
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "independent": "a421a2e8f7785ba2aabd10eb6c7e828cb7758b7321d3ddf9743e6968099cef72",
     "blind": "3f934f4c87b2c51c46f9966d3496179bf1cca11263505acf97c616675b6263d0",
 }
 MODES = ("round8", "simple", "checked", "model", "offline")
@@ -94,9 +95,13 @@ def measure(g, rows, repeats):
                 raise ValueError(f"Changed prediction {i}")
     report = stats(records)
     report.update(
-        hits={k: sum(r["label"] == r["predicted"] for r in records if r["group"] == k)
-              for k in (*GROUPS, "edit", "stop")},
-        wrong_indices=[r["index"] for r in records if r["predicted"]["op"] != "unknown" and r["predicted"] != r["label"]],
+        hits={
+            k: sum(r["label"] == r["predicted"] for r in records if r["group"] == k)
+            for k in (*GROUPS, "edit", "stop")
+        },
+        wrong_indices=[
+            r["index"] for r in records if r["predicted"]["op"] != "unknown" and r["predicted"] != r["label"]
+        ],
         stale=sum(r["stale"] for r in records),
         attempts=sum(r["attempted"] for r in records),
         model_calls=sum(r["model"] for r in records),
@@ -122,7 +127,9 @@ def main():
             report = {name: measure(g, rows, args.repeats) for name, rows in groups.items()}
             for name, group in report.items():
                 print(mode, name, group["stats"], flush=True)
-            (args.output / (mode + ".json")).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+            (args.output / (mode + ".json")).write_text(
+                json.dumps(report, ensure_ascii=False, indent=2) + "\n"
+            )
         finally:
             if g.adviser:
                 g.adviser.pool.shutdown()

@@ -412,10 +412,12 @@ class Adventure:
             elapsed = 1000 * (monotonic() - started)
             clock.ms["parse_ms"] += max(0, elapsed - (clock.ms["model_ms"] - model_before))
 
-    def _reserve(self, text, clock):
+    def _reserve(self, text, clock, *, live=False):
         plan = clock.measure("parse_ms", reserve.parse, text, self.broad_reserves)
         if not plan:
             return None
+        if live and plan["op"] in actions.RESERVES and not reserve.carried(plan, self.items):
+            return dict(reserve.rejected(), inventory_error=True), "中文"
         if plan.get("broad") and getattr(self.adviser, "reserves", False) is True:
             try:
                 if clock.measure("model_ms", self.adviser.keep, text) != plan["op"]:
@@ -429,7 +431,7 @@ class Adventure:
         """Only the live game can bind a reference. Practice uses recognize directly."""
         if not self.dialogue_mode:
             return self.recognize(text, clock)
-        if self.reserves and (plan := self._reserve(text, clock)):
+        if self.reserves and (plan := self._reserve(text, clock, live=True)):
             return plan
         if self.portions and "袋" in text:
             focus = self.focus if self.focus and self.focus["at"] == self.frame.fingerprint else None
@@ -795,6 +797,8 @@ class Adventure:
             self.native_menu = False
         if self.frame.mode != "play":
             return self.answer(text, op, intent)
+        if intent.get("inventory_error"):
+            return "请核对随身物品。需要唯一匹配的一组，留在身上和移走的数量都须为 1 到 20。没有执行。"
         if intent.get("reserve_error"):
             return "没有移动物品。请说清留在哪里、留几份、其余放到哪里。例如「口粮留一份，其余的放到地上」。"
         if intent.get("portion_error"):

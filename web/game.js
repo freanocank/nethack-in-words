@@ -96,6 +96,15 @@ function showDialog(title) {
 function instruction() {
   const box = showDialog("用中文行动");
   box.append(el("p", "点击例句放入输入框。按回车发送，↑ ↓ 翻阅本次输入。地图上 @ 是你，薄荷色标记是宠物。"));
+  if (data?.reserves) {
+    box.append(
+      el("h3", "只说想留下多少"),
+      el("small", "身上留一份口粮，剩下的放进麻袋 → 改成留两份 → 确定"),
+      el("small", "麻袋里留一份口粮，其余的取出来 → 取消"),
+      el("small", "口粮留一份，其余的放到地上 → 取消"),
+      el("p", "先核对来源、保留量和要移动的数量。保留和移动都限 1 到 20 件。等待确认时，直接输入数字会修改当前显示的保留量。"),
+    );
+  }
   if (data?.portions) {
     box.append(
       el("h3", "只存取一部分"),
@@ -131,6 +140,9 @@ function instruction() {
       : ["把口粮放进麻袋", "看看麻袋里有什么？", "从麻袋里拿出口粮"]],
     ["其他", ["交谈", "坐下", "祈祷", "刻字", "存档退出"]],
   ];
+  if (data?.reserves) groups.unshift(["按余量操作", [
+    "身上留一份口粮，剩下的放进麻袋", "麻袋里留一份口粮，其余的取出来", "口粮留一份，其余的放到地上",
+  ]]);
   for (const [name, options] of groups) {
     box.append(el("h3", name));
     for (const cmd of options)
@@ -457,7 +469,7 @@ function describe(label) {
     data.actions.find((a) => a.op === label.op)?.name || label.op,
     headings[label.direction],
     label.target,
-    label.count && "× " + label.count,
+    label.count && (label.op.endsWith("_keep") ? "留 " : "× ") + label.count,
   ]
     .filter(Boolean)
     .join(" · ");
@@ -630,6 +642,9 @@ function correct(entry) {
     ]) {
       field.disabled = field.parentNode.hidden = !enabled;
     }
+    const caption = op.value.endsWith("_keep") ? "保留数量" : "数量或次数";
+    count.parentNode.firstChild.textContent = caption;
+    count.setAttribute("aria-label", caption);
     dir.required = op.value === "move";
   };
   op.onchange();
@@ -686,7 +701,7 @@ function renderLogs() {
 function showModel() {
   const model = data.model.replace("-MLX-4bit", "");
   const status = data.availability === "就绪" ? "本地" : data.availability;
-  $("model").textContent = [model, data.portions && "分装", status].filter(Boolean).join(" · ");
+  $("model").textContent = [model, data.reserves ? "余量" : data.portions && "分装", status].filter(Boolean).join(" · ");
 }
 function render() {
   const { frame: f, items, events, map } = data;
@@ -761,15 +776,19 @@ function render() {
   say.placeholder = raw
     ? "按键直达原版游戏"
     : data.pending
-      ? data.followup?.transfer
-        ? "直接输入新数量，或点「确定」「取消」"
-        : data.followup
-          ? "输入你的回复，或点上方选项"
-          : "选择上方选项，或输入「取消」"
+      ? data.followup?.keep
+        ? "输入要留下的数量，或点「确定」「取消」"
+        : data.followup?.transfer
+          ? "直接输入新数量，或点「确定」「取消」"
+          : data.followup
+            ? "输入你的回复，或点上方选项"
+            : "选择上方选项，或输入「取消」"
       : f.mode === "play"
-        ? data.portions
-          ? "试试「把一份口粮放进麻袋」"
-          : "想做什么？试试「往右走两步」"
+        ? data.reserves
+          ? "试试「身上留一份口粮，剩下的放进麻袋」"
+          : data.portions
+            ? "试试「把一份口粮放进麻袋」"
+            : "想做什么？试试「往右走两步」"
         : data.hint;
   renderChoices(f);
   renderFollowup();

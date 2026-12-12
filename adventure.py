@@ -395,7 +395,7 @@ class Adventure:
         """Only the live game can bind a reference. Practice uses recognize directly."""
         if not self.dialogue_mode:
             return self.recognize(text, clock)
-        if self.portions and "麻袋" in text:
+        if self.portions and "袋" in text:
             focus = self.focus if self.focus and self.focus["at"] == self.frame.fingerprint else None
             portion = clock.measure("parse_ms", transfers.parse, text, focus, self.items)
             if portion:
@@ -424,7 +424,7 @@ class Adventure:
         return self._recognize(text, clock)
 
     def recognize(self, text, clock):
-        if self.portions and "麻袋" in text:
+        if self.portions and "袋" in text:
             if portion := clock.measure("parse_ms", transfers.parse, text):
                 return portion, "中文"
         return self._recognize(text, clock)

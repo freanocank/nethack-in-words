@@ -96,6 +96,14 @@ function showDialog(title) {
 function instruction() {
   const box = showDialog("用中文行动");
   box.append(el("p", "点击例句放入输入框。按回车发送，↑ ↓ 翻阅本次输入。地图上 @ 是你，薄荷色标记是宠物。"));
+  if (data?.portions) {
+    box.append(
+      el("h3", "只存取一部分"),
+      el("small", "把一份口粮放进麻袋 → 改成两份 → 确定"),
+      el("small", "从麻袋里拿出一份口粮 → 取消"),
+      el("p", "每次只选一组物品，数量为 1 到 20。取出前会打开原版菜单核对库存，取消就会退出。"),
+    );
+  }
   if (data?.dialogue) {
     box.append(
       el("h3", "接着上一句说"),
@@ -118,7 +126,9 @@ function instruction() {
     ["走动", ["往右走两步", "左上", "等一回合", "开右边的门", "关门", "上楼", "下楼"]],
     ["物品", ["脱盔甲", "穿上盾牌", "捡起来", "放下匕首", "吃口粮", "阅读卷轴", "使用钥匙", "打开箱子"]],
     ["数量和账单", ["看看背包里的口粮", "放下一份口粮", "看看这瓶药，别喝", "我欠店主多少钱？"]],
-    ["随身麻袋", ["把口粮放进麻袋", "看看麻袋里有什么？", "从麻袋里拿出口粮"]],
+    ["随身麻袋", data?.portions
+      ? ["把一份口粮放进麻袋", "看看麻袋里有什么？", "从麻袋里取出一份口粮"]
+      : ["把口粮放进麻袋", "看看麻袋里有什么？", "从麻袋里拿出口粮"]],
     ["其他", ["交谈", "坐下", "祈祷", "刻字", "存档退出"]],
   ];
   for (const [name, options] of groups) {
@@ -354,7 +364,16 @@ function renderChoices(f) {
   const option = (s, cls) => button(box, s, () => send(s), cls);
   if (raw || f.mode === "ended") return;
   if (data.pending === "confirm" || data.pending === "clause" || f.mode === "yesno") {
-    option("确定", "primary");
+    if (data.followup?.transfer) {
+      button(box, "确定", () => {
+        if (composing || (say.value.trim() && !["确定", "确认"].includes(say.value.trim()))) {
+          notify("输入框里还有改动。按回车发送，或清空后确认当前数量。");
+          say.focus();
+          return;
+        }
+        void send("确定");
+      }, "primary");
+    } else option("确定", "primary");
     option("取消");
   } else if (data.pending === "choose") {
     for (const i of data.choices) button(box, i.letter + " · " + i.name, () => send(i.letter));
@@ -664,13 +683,17 @@ function renderLogs() {
   $("logs").replaceChildren(...data.events.slice().reverse().map(logLine));
   $("logs").append(el("div", "已记录在本机 " + data.log, "log"));
 }
+function showModel() {
+  const model = data.model.replace("-MLX-4bit", "");
+  const status = data.availability === "就绪" ? "本地" : data.availability;
+  $("model").textContent = [model, data.portions && "分装", status].filter(Boolean).join(" · ");
+}
 function render() {
   const { frame: f, items, events, map } = data;
   const ev = events.at(-1),
     s = f.stats?.hp !== undefined ? f.stats : map?.stats || {};
   const dead = f.mode === "ended";
-  $("model").textContent =
-    data.model.replace("-MLX-4bit", "") + " · " + (data.availability === "就绪" ? "本地" : data.availability);
+  showModel();
   $("model").classList.toggle("off", data.availability !== "就绪");
   $("hero").textContent = s.hero?.split(" the ")[0] || "Hero";
   $("xp").textContent = "Lv. " + (s.xl ?? "—");
@@ -742,7 +765,7 @@ function render() {
         ? "输入你的回复，或点上方选项"
         : "选择上方选项，或输入「取消」"
       : f.mode === "play"
-        ? "想做什么？试试「往右走两步」"
+        ? data.portions ? "试试「把一份口粮放进麻袋」" : "想做什么？试试「往右走两步」"
         : data.hint;
   renderChoices(f);
   renderFollowup();
@@ -800,10 +823,7 @@ async function pollModel() {
     }
     data.availability = current.availability;
     data.reply_model = current.reply_model;
-    $("model").textContent =
-      data.model.replace("-MLX-4bit", "") +
-      " · " +
-      (data.availability === "就绪" ? "本地" : data.availability);
+    showModel();
     $("model").classList.toggle("off", data.availability !== "就绪");
   } catch {
     notify("无法连接本地游戏。请重新打开启动器。");

@@ -83,6 +83,11 @@ def _ordinary(item):
     )
 
 
+def only_bag(items, bag):
+    """A generic 袋子 must not pick between several differently named bags."""
+    return [i for i in items if re.search(r"\b(?:bags?|sacks?)\b", i["raw"])] == [bag]
+
+
 def _menu(frame, prompt):
     return frame.mode == "menu" and frame.prompt.endswith("(end)") and frame.message == prompt
 
@@ -180,6 +185,7 @@ def _counted(game, intent, items, *, putting):
         and count <= item["count"]
         and bag
         and _ordinary(bag)
+        and (not intent.get("generic_bag") or only_bag(game.items, bag))
         and inventory.candidates(game.items, "apply", "麻袋") == [bag]
     ):
         partial = count if count < item["count"] else None
@@ -222,6 +228,8 @@ def execute(game, intent, approved, apply_key, question_matches):
     if len(bags) != 1 or not _ordinary(bags[0]):
         return "需要随身携带且能唯一确认的普通麻袋。没有执行。"
     bag = bags[0]
+    if intent.get("generic_bag") and not only_bag(game.items, bag):
+        return "有多个可能的袋子。请明确说「麻袋」。没有移动物品。"
     if op in ("stash", "stash_some"):
         options = inventory.candidates(game.items, "drop", target)
         if len(options) != 1 or options[0] == bag or options[0]["slot"] or "unpaid" in options[0]["raw"]:

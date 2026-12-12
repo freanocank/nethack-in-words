@@ -13,14 +13,14 @@ import sacks
 # Only recognize a transfer when the entire sentence fits a known frame.
 # Anything else with a quantity must not fall through to a whole-stack action.
 _NUMBER = r"[0-9一二两三四五六七八九十零〇百千半几俩仨]+"
-_MASS = re.compile(_NUMBER + r"|部分|一些|少量|剩下|余下|留着|其余")
+_MASS = re.compile(_NUMBER + r"|部分|一些|少量|剩下|余下|留着|其余|适量|若干|少许|一点|拿些|放些|取些|挑点")
 _AMOUNT = re.compile(rf"(?:({dialogue.COUNT}){dialogue.UNIT}|(俩|仨))")
 _BAG = re.compile(
-    r"(?:我的|我?(?:身上|带着?|背着?|随身带着?|随身携带|随身)的?)?(?:[这那][个只])?麻袋(?:里(?:面|头)?|中)?"
+    r"(?:我的|我?(?:身上|带着?|背着?|随身带着?|随身携带|随身)的?)?(?:[这那][个只]?)?(?:麻袋|袋子|袋(?=里|中|$))(?:里(?:面|头)?|中)?"
 )
 _REFERENCE = re.compile(
-    r"(?:刚才|刚刚|方才|刚)(?:我)?(?:查|看|查看|瞧)(?:了|过|见|到)?的(?:[那这](?:些|组|堆|个|摞|种|份))?"
-    r"|它们?|其中|[那这](?:些|组|堆|摞|个|种|几[颗份根个])"
+    r"(?:刚才|刚刚|方才|刚)(?:我)?(?:查|看|查看|瞧)(?:了|过|见|到|完详情)?的(?:东西|[那这](?:些|组|堆|个|摞|种|份))?"
+    r"|它们?|其中|[那这](?:些|组|堆|摞|个|种(?:东西)?|玩意儿?|几[颗份根个])"
 )
 # Match the complete noun, including any visible qualifier. No guessed new names
 # and no discarding an unknown suffix such as the 汁 in 苹果汁.
@@ -34,20 +34,22 @@ _NOUN = re.compile(
     + ")"
 )
 _PREFIX = re.compile(
-    r"^(?:(?:请你?|麻烦你?|帮我|帮忙|给我|替我|我想要?|我要|现在|那就|直接|先|就|只|这次|这回|总共)){0,5}"
+    r"^(?:(?:请你?|麻烦你?|帮我|帮忙|给我|替我|我想要?|我要|我得|现在|那就|直接|先|就|只|这次|这回|总共)){0,5}"
 )
-_END = re.compile(r"(?:就行了?|就够了?|就好|就成|好了|备用|吧|啦|啊|呀|呗){1,2}$")
+_END = re.compile(r"(?:就行了?|就够了?|就好|就成|好了|备用|应急|给我|吧|啦|啊|呀|呗){1,2}$")
 # B = sack, I = literal item or inspected stack, Q = explicit quantity.
 _PART = r"(?:当中|里面|里头|里|中)?"
 _ITEM = rf"(?:QI|I{_PART}(?:的|其中)?Q)"
-_STORE = r"(?:放|装|收|塞|存|搁|挪|移|藏)"
+_STORE = r"(?:放|装|收|塞|存|搁|挪|移|藏|匀|添|转)"
 _PUT = rf"{_STORE}(?:进|入|到|回|在|上)?"
-_TAKE = r"(?:拿|取|掏|摸)(?:出来?|回来?|回背包)?"
-_MOD = r"(?:只|就|先|帮我|给我|替我|直接|总共){0,3}"
+_TAKE = r"(?:(?:拿|取|掏|摸|抽|捞)(?:出来?|回背包|回来?)?|移回背包|挪回背包)"
+_MOD = r"(?:只|就|先|帮我|给我|替我|麻烦|直接|总共){0,3}"
 _STASH = re.compile(
     rf"(?:把|将|拿出?|挑出?|取出?|分出?|匀出?)?(?:"
-    rf"(?:{_ITEM}|I{_PART}的?{_MOD}(?:拿出?|挑出?|取出?|分出?|抽出?)Q),?都?{_MOD}{_PUT}B去?"
-    rf"|(?:往|向|在|给)?B{_MOD}{_PUT}{_ITEM}"
+    rf"(?:{_ITEM}|I{_PART}的?{_MOD}(?:拿出?|挑出?|取出?|分出?|抽出?)Q),?(?:都|也)?{_MOD}{_PUT}B去?"
+    rf"|(?:往|向|在|给)?B{_MOD}(?:再)?{_PUT}{_ITEM}"
+    rf"|(?:从背包|从身上){_STORE}{_ITEM}(?:进|入|到)B"
+    rf"|(?:背包→B|B收纳),?{_ITEM}"
     rf"|I,?{_MOD}(?:往|向|在)B{_MOD}{_PUT}Q"
     rf"|I{_PART},?{_MOD}{_STORE}Q(?:进|入|到|回|在)?B去?"
     rf"|{_STORE}{_ITEM}(?:进|入|到|回|在)B去?"
@@ -56,12 +58,15 @@ _STASH = re.compile(
 )
 _RETRIEVE = re.compile(
     rf"(?:把|将)?(?:"
-    rf"(?:从|在)?B的?{_MOD}(?:把|将)?(?:"
-    rf"{_TAKE}{_ITEM}(?:出来|回来)?|{_ITEM},?都?{_MOD}{_TAKE}|I,?{_MOD}{_TAKE}Q(?:出来|回来)?"
+    rf"(?:从|在)?B(?:的|收着的|装的)?{_MOD}(?:把|将)?(?:"
+    rf"{_TAKE}{_ITEM}(?:出来|回来)?|{_ITEM},?都?{_MOD}{_TAKE}|I,?{_MOD}(?:往回)?{_TAKE}Q(?:出来|回来)?"
     rf"|{_TAKE}I,{_MOD}{_TAKE}Q)"
     rf"|{_ITEM}{_MOD}从B{_MOD}{_TAKE}"
     rf"|I,?{_MOD}从B{_MOD}{_TAKE}Q(?:出来|回来)?"
     rf"|{_TAKE}B的{_ITEM}|{_TAKE}QB的I"
+    rf"|{_ITEM}(?:挪|移|拿|取)出B"
+    rf"|I要Q,从B{_TAKE}|{_TAKE}{_ITEM}出来,(?:就)?从B"
+    rf"|B→背包,?{_ITEM}"
     rf")"
 )
 # Only a direct destination can be supplied by the old whole-stack classifier.
@@ -74,6 +79,11 @@ _DESTINATION = re.compile(
 )
 _BACKGROUND = re.compile(r"^(?:我?(?:肚子)?(?:有点|有点儿)?饿了|背包太重了|背包太沉了|包太重了),")
 _NUM_GAP = re.compile(r"[0-9一二两三四五六七八九十]\s+[0-9一二两三四五六七八九十]")
+
+
+# A measure word immediately between a transfer verb and a known noun can
+# mean one. Never infer one from an indefinite expression like 几根 or 一些.
+_BARE = re.compile(rf"(?<=[放拿取存装掏塞收搁摸])({dialogue.UNIT})(?={_NOUN.pattern})")
 
 
 def direct_destination(text):
@@ -91,7 +101,7 @@ def quantity(match):
 
 def parse(text, focus=None, items=()):
     """None keeps older routes. A rejected count always blocks fallback."""
-    if "麻袋" not in text:
+    if not re.search(r"麻袋|袋子|装袋|袋里|袋中|[进到入]袋", text):
         return None
     s = compact(text)
     # A count in a recognized background does not quantify the request.
@@ -99,6 +109,8 @@ def parse(text, focus=None, items=()):
     request = intents.request_after_background(text)
     if request and "麻袋" in request:
         s = compact(request)
+    if not _MASS.search(s):
+        s = _BARE.sub(r"一\1", s)
     if not _MASS.search(re.sub(r"一下|一整?[组摞堆叠沓]|一股脑", "", s)):
         return None
     # Preserve established, reviewed background requests. No counted request
@@ -111,18 +123,22 @@ def parse(text, focus=None, items=()):
             ):
                 return None
     stopped = dict(op="unsafe", portion_error=True)
-    if not actions.is_utterance(text) or not re.fullmatch(r"[\u3400-\u9fff0-9,]+", s):
+    if not actions.is_utterance(text) or not re.fullmatch(r"[\u3400-\u9fff0-9,×→]+", s):
         return stopped
     if _NUM_GAP.search(unicodedata.normalize("NFKC", text)):
         return stopped
+    generic = "麻袋" not in s
     s = _BACKGROUND.sub("", s)
+    s = re.sub(r"×([0-9]{1,2})(?=,|$)", r"\1件", s)
+    s = re.sub(r"^伸手(?=从)", "", s)
+    s = re.sub(r",省点地方$", "", s)
     s = _BAG.sub("B", _END.sub("", _PREFIX.sub("", s)))
     amounts = list(_AMOUNT.finditer(s))
     if s.count("B") != 1 or len(amounts) != 1:
         return stopped
     n = quantity(amounts[0])
     s = _AMOUNT.sub("Q", s)
-    s = re.sub(r"^(把|将)?(?:我的|我?(?:身上|背包里|随身)的?)(?=Q)", r"\1", s)
+    s = re.sub(r"^(把|将|拿)?(?:我的|我?(?:身上|背包里|随身)的?)(?=Q|[\u3400-\u9fff])", r"\1", s)
     nouns = list(_NOUN.finditer(s))
     if nouns:
         s = re.sub(r"[这那](?=Q)", "", s)
@@ -131,24 +147,30 @@ def parse(text, focus=None, items=()):
     refs = list(_REFERENCE.finditer(s))
     if len(nouns) + len(refs) != 1:
         return stopped
+    extra = {"generic_bag": True} if generic else {}
     if refs:
         stopped["followup"] = True
         s = _REFERENCE.sub("I", s)
-        s = re.sub(r"^从I(?=里面?|当中|中)", "I", s)
+        s = re.sub(r"^从I(?=里面?|里头|当中|中)", "I", s)
+        s = re.sub(r"^I,(?=拿|取|挑|匀)", "I", s)
+        s = re.sub(r"QI的$", "QI", s)
         if not focus or not _STASH.fullmatch(s):
             return stopped
         proposal = dialogue.bound(dict(op="stash", target=focus["target"], count=n), items)
         if not proposal or proposal["expected"] != focus["item"]:
             return stopped
-        return dict(proposal, op="stash_some", followup=True)
+        if generic and not sacks.only_bag(items, proposal["bag"]):
+            return stopped
+        return dict(proposal, op="stash_some", followup=True, **extra)
     target = nouns[0][0]
     s = _NOUN.sub("I", s)
+    s = re.sub(r"^I[嘛啊呀],", "I,", s)
     if n == 1:
         s = re.sub(r"个I(出来)?,就Q$", r"QI\1", s)
     if _STASH.fullmatch(s):
-        return dict(op="stash_some", count=n, target=target)
+        return dict(op="stash_some", count=n, target=target, **extra)
     if _RETRIEVE.fullmatch(s):
-        return dict(op="retrieve_some", count=n, target=target)
+        return dict(op="retrieve_some", count=n, target=target, **extra)
     return stopped
 
 
@@ -162,11 +184,31 @@ def correct(text, intent):
     if _NUM_GAP.search(unicodedata.normalize("NFKC", text)):
         return None
     s = _END.sub("", compact(text))
-    s = re.sub(r"^(?:我?刚才)?(?:不对|说错了?|说[多少]了|我改主意了|等一下|还是|那就),?", "", s)
+    # A correction which mentions two numbers is only unambiguous when
+    # explicitly retracting the exact amount shown in the current question.
+    if previous := re.fullmatch(r"不是(.+),是(.+)", s):
+        old = _AMOUNT.fullmatch(previous[1])
+        if not old or quantity(old) != intent.get("count") or not _AMOUNT.fullmatch(previous[2]):
+            return None
+        s = previous[2]
+    s = re.sub(
+        r"^(?:我?刚才)?(?:不对|说错了?|说[多少]了|我改主意了|等一下|等下|还是|那就|再想想|手滑了),?", "", s
+    )
+    if taking:
+        s = re.sub(r"^少拿点儿?,(?=从)", "", s)
+        s = _END.sub("", re.sub(r",别的留在(?:麻袋|袋子)里$", "", s))
+        s = re.sub(r"才够$", "", s)
+    else:
+        s = re.sub(r"^别全(?:放|存|装),", "", s)
+        s = re.sub(r"进去$", "", s)
+    s = re.sub(rf"^刚才要{verb}的(?=改)", "", s)
+    s = re.sub(rf"^{verb}的数(?:量)?填错了,", "", s)
     s = _PREFIX.sub("", s)
-    s = re.sub(rf"^{verb}(?=份数|数量|数目)", "", s)
-    s = re.sub(r"^(?:把)?(?:份数|数量|数目)?(?:改成|改到|换成|调成|改为|换为|改|换|要|来|算)?", "", s)
-    place = r"从(?:麻袋|里面|里头|中)里?" if taking else r"(?:往|向)?麻袋里?"
+    s = re.sub(rf"^{verb}的?(?=份数|数量|数目)", "", s)
+    s = re.sub(
+        r"^(?:把)?(?:份数|数量|数目)?(?:改成|改到|换成|调成|改为|换为|应该是|改|换|要|来|算)?", "", s
+    )
+    place = r"从(?:麻袋|袋子|袋|里面|里头|中)里?" if taking else r"(?:往|向)?麻袋里?"
     s = re.sub(rf"^{_MOD}(?:{place}(?={verb}))?(?:{verb})?", "", s)
     m = _AMOUNT.fullmatch(s)
     count = quantity(m) if m else dialogue.amount(s)
@@ -181,10 +223,10 @@ def panel(intent):
     total = item["count"]
     count = intent.get("count", total)
     where = "袋内" if intent["op"] in ("retrieve", "retrieve_some") else "身上"
-    summary = f"待确认 · {dialogue.describe(intent)}（{where}共 {total}）"
+    summary = f"待确认 · {dialogue.describe(intent)} · {where}这组 {total} → {total - count}"
     examples = [
         "改成" + amount + "份"
         for n, amount in ((1, "一"), (2, "两"), (3, "三"))
         if n <= total and n != count
     ]
-    return dict(kind="edit", summary=summary, examples=examples[:2])
+    return dict(kind="edit", transfer=True, summary=summary, examples=examples[:2])

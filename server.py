@@ -184,6 +184,7 @@ def main():
     p.add_argument("--dialogue", action="store_true", help="Allow reviewed edits and inventory references")
     p.add_argument("--reserves", action="store_true", help="Keep an explicit amount and move the rest")
     p.add_argument("--ground-pickups", action="store_true", help="Review one named stack on the current tile")
+    p.add_argument("--reuse-floor", action="store_true", help="Reuse a displayed floor list once, before confirmation only")
     p.add_argument("--ground-followups", action="store_true", help="Use the last floor list and revise one proposed quantity")
     p.add_argument("--light-ground-edits", action="store_true", help="Classify uncertain pickup quantity edits locally")
     p.add_argument("--light-pickups", action="store_true", help="Score uncertain floor requests locally")
@@ -203,6 +204,8 @@ def main():
     p.add_argument("--open", action="store_true")
     args = p.parse_args()
     ground_edit_filter = None
+    if args.reuse_floor:
+        args.ground_followups = True
     if args.ground_followups:
         args.ground_pickups = True
     if args.light_ground_edits:
@@ -267,6 +270,7 @@ def main():
         ground_pickups=args.ground_pickups,
         pickup_filter=pickup_filter,
         ground_followups=args.ground_followups,
+        reuse_floor=args.reuse_floor,
         ground_edit_filter=ground_edit_filter,
         routes=args.routes,
         check_routes=args.check_routes,

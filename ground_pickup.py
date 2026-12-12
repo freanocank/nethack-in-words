@@ -148,17 +148,23 @@ def valid(intent):
 def offer(game, intent):
     if not valid(intent):
         return LOST
-    listing = game.ground_snapshot
-    if "list_index" in intent:
-        import ground_dialogue
+    import ground_dialogue
 
-        if (
-            not game.ground_followups
-            or not listing
-            or listing[0] != ground_dialogue.stamp(game.frame)
-        ):
-            return ground_dialogue.NO_LIST
-    rows = _read(game)
+    # Adventure.act has just checked the live frame. Reuse the most recent
+    # displayed list for proposing only. confirm always reads it again.
+    listing = game.ground_snapshot
+    game.ground_snapshot = None
+    fresh = (
+        game.ground_followups
+        and listing is not None
+        and listing[0] == ground_dialogue.stamp(game.frame)
+        and game.frame.mode == "play"
+        and game.frame.stats.get("effects") == ""
+        and bool(game.frame.stats.get("turn"))
+    )
+    if "list_index" in intent and not fresh:
+        return ground_dialogue.NO_LIST
+    rows = listing[1] if fresh and game.reuse_floor else _read(game)
     if not rows:
         return LOST + game.hint()
     target = intent["target"]

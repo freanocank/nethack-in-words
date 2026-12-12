@@ -233,6 +233,7 @@ class Adventure:
     walk_plan = None
     ground_receipt = None
     ground_info = None
+    reuse_floor = False
     ground_followups = False
     ground_snapshot = None
     ground_edit_filter = None
@@ -281,11 +282,13 @@ class Adventure:
         ground_pickups=False,
         pickup_filter=None,
         ground_followups=False,
+        reuse_floor=False,
         ground_edit_filter=None,
     ):
-        self.ground_followups = ground_followups
+        self.reuse_floor = reuse_floor
+        self.ground_followups = ground_followups or reuse_floor
         self.ground_edit_filter = ground_edit_filter
-        self.ground_pickups = ground_pickups or ground_followups
+        self.ground_pickups = ground_pickups or self.ground_followups
         self.pickup_filter = pickup_filter
         self.route_steps = route_steps
         self.step_filter = step_filter
@@ -511,6 +514,7 @@ class Adventure:
             "reserves": self.reserves,
             "revisions": self.revisions,
             "glances": self.glances,
+            "reuse_floor": self.reuse_floor,
             "ground_followups": self.ground_followups,
             "ground_count": panel["count"] if panel.get("type") == "ground_pickup" else 0,
             "ground_total": panel["item"].count if panel.get("type") == "ground_pickup" else 0,

@@ -117,6 +117,48 @@ class CommandTests(unittest.TestCase):
         ):
             self.assertEqual(glance.parse(text), glance.rejected(), text)
 
+    def test_only_discard_separate_no_motion_clauses(self):
+        for text in ("别动，看看右边", "看看右边，别走过去", "先不捡，看看右边"):
+            self.assertEqual(glance.parse(text)["target"], "e", text)
+        for text in (
+            "从右边进去看看",
+            "不要看右边",
+            "我没让你看看右边",
+            "先看看右边，再进门",
+        ):
+            self.assertEqual(glance.parse(text), glance.rejected(), text)
+
+    def test_modified_requests_do_not_trigger_an_inspection(self):
+        import json
+        from pathlib import Path
+
+        variants = (
+            "先别{}",
+            "不要{}",
+            "“{}”这句是例子",
+            "{}然后往北走",
+            "如果没怪就{}",
+            "{}，算了",
+            "他说{}",
+            "假如我想{}，该怎么做",
+            "过会儿{}",
+            "{}，先别动手",
+            "{}，顺便捡钱",
+            "{}，我说错了",
+            "先别急着{}",
+            "快看！{}，接着开门",
+        )
+        for name in ("blind", "second", "third", "challenge"):
+            cases = json.loads(Path(__file__).with_name(name + ".json").read_bytes())
+            for row in cases:
+                if not row["target"]:
+                    continue
+                for template in variants:
+                    text = template.format(row["text"].strip("。！？，?"))
+                    self.assertNotEqual(
+                        (glance.parse(text) or {}).get("op"), "glance", text
+                    )
+
     def test_never_pick_an_arbitrary_match(self):
         g = SimpleNamespace(
             frame=scene({(1, 1): "+", (2, 2): "+"}, pets=[[6, 3], [8, 4]]),

@@ -129,6 +129,61 @@ class WebReviewTest(unittest.TestCase):
             """
         )
 
+    def test_unexpected_door_direction_only_offers_cancel(self):
+        self.run_client(
+            """
+        data = { revision:"a", events:[{id:"a"}], frame:{mode:"direction"}, map:{},
+                 door_review:true, door_blocked:true };
+        document.querySelectorAll = selector => selector.includes("#pad") ? $("pad").children : [];
+        function drawPrompt() {
+          waiting = false;
+          renderChoices(data.frame);
+          lockControls();
+        }
+        drawPrompt();
+        assert.deepEqual(choices.children.map(b => b.textContent), ["取消"]);
+        assert.equal($("directions").hidden, true);
+        assert.ok($("pad").children.every(b => b.disabled));
+        assert.equal($("rawButton").disabled, false);
+        choices.children[0].onclick();
+        raw = true;
+        drawPrompt();
+        assert.equal(choices.children.length, 0);
+        document.keydown({ key:"ArrowRight", preventDefault() {} });
+        assert.deepEqual(calls.map(c => [c.kind,c.text]), [["say","取消"],["key","l"]]);
+        raw = false;
+        data.door_blocked = false;
+        drawPrompt();
+        assert.equal($("directions").hidden, false);
+        assert.ok($("pad").children.every(b => !b.disabled));
+        assert.ok(choices.children.some(b => b.textContent === "右"));
+            """
+        )
+
+    def test_door_preview_does_not_offer_an_inventory_check(self):
+        self.run_client(
+            """
+        const requestAnimationFrame = fn => fn();
+        guide.showModal = () => { guide.open = true; };
+        data = { revision:"a", events:[{id:"a"}], frame:{mode:"play"}, map:{},
+                 actions:[{op:"open",name:"开门"}], door_review:true };
+        previewEnabled = true;
+        async function check(door, followup) {
+          const p = {revision:"a", preview_id:"p", door, followup, timing:{}, prediction:{op:"open"}};
+          post = async path => ({ok:path === "/preview",json:async () => p});
+          input("打开这扇门");
+          await preview(say.value);
+          const labels = $("details").children.map(e => e.textContent);
+          if (door) {
+            assert.ok(labels.includes("尚未执行。下一步还要核对相邻门的位置和状态。"));
+            assert.equal(labels.at(-1), "核对相邻门");
+            assert.ok(!labels.join("").includes("物品"));
+          } else assert.equal(labels.at(-1), "核对物品");
+        }
+        check(true, true).then(() => check(true, false)).then(() => check(false, true));
+            """
+        )
+
     def test_meal_approval_stays_with_the_displayed_proposal(self):
         self.run_client(
             """

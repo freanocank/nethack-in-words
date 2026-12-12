@@ -661,7 +661,7 @@ $("zoom").onclick = () => {
 function renderFollowup() {
   const box = $("followup"), current = data.followup;
   box.replaceChildren();
-  box.hidden = raw || data.frame.mode === "ended" || reviewPending() || !current?.summary;
+  box.hidden = raw || data.door_blocked || data.frame.mode === "ended" || reviewPending() || !current?.summary;
   if (box.hidden) return;
   const summary = el("span", current.summary);
   summary.title = current.summary;
@@ -743,6 +743,10 @@ function renderChoices(f) {
   box.replaceChildren();
   const option = (s, cls) => button(box, s, () => send(s), cls);
   if (raw || f.mode === "ended") return;
+  if (data.door_blocked) {
+    option("取消");
+    return;
+  }
   if (reviewPending()) return;
   if (data.meal_question) {
     option("取消");
@@ -1268,7 +1272,8 @@ function render() {
             ? "试试「把一份口粮放进麻袋」"
             : "想做什么？试试「往右走两步」"
         : data.hint;
-  if (canEditPickup() && !raw)
+  if (data.door_blocked && !raw) say.placeholder = "方向提示已变化，请取消或用原版按键";
+  else if (canEditPickup() && !raw)
     say.placeholder = data.ground_count === 1 ? "可说「多拿一个」，核对后确定" : "可说「只拿一个」，核对后确定";
   else if (pickupPending() && !raw) say.placeholder = "输入「确定」拾取，或「取消」";
   else if (doorPending() && !raw)
@@ -1348,7 +1353,13 @@ function updateSendButton() {
 }
 function lockControls() {
   const dead = data?.frame.mode === "ended";
-  for (const b of document.querySelectorAll("[data-say],#send,#pad button,#replies button,#editReply button,#followup button"))
+  // The native direction prompt no longer matches the door we reviewed.
+  // Keep the raw keyboard available, but don't offer a second direction.
+  const blocked = !raw && data?.door_blocked === true;
+  $("directions").hidden = blocked;
+  for (const b of document.querySelectorAll("[data-say],#pad button"))
+    b.disabled = waiting || raw || dead || blocked;
+  for (const b of document.querySelectorAll("#send,#replies button,#editReply button,#followup button"))
     b.disabled = waiting || raw || dead;
   $("resume").disabled = waiting;
   $("rawButton").disabled = waiting || dead;
@@ -1386,6 +1397,14 @@ async function pollModel() {
   }
 }
 const keyQueue = [];
+function previewHint(p, unknown) {
+  if (p.door === true) return "尚未执行。下一步还要核对相邻门的位置和状态。";
+  if (p.followup)
+    return unknown
+      ? "请先查看物品详情，确保只匹配到一项，再用「它」接着说。也可以直接说完整指令。"
+      : "尚未执行。下一步还需要核对并确认具体物品。";
+  return unknown ? "没有可执行的动作。可直接纠错，或记入记录后再标注。" : "尚未执行。若识别有误，可直接纠错。";
+}
 async function preview(text) {
   if (!data || waiting || !shouldPreview()) return;
   const start = performance.now();
@@ -1399,13 +1418,6 @@ async function preview(text) {
       throw new Error(p.error || "预览已失效，请检查游戏画面。");
     const box = showDialog("识别预览");
     const unknown = !p.prediction?.op || p.prediction.op === "unknown";
-    const hint = p.followup
-      ? unknown
-        ? "请先查看物品详情，确保只匹配到一项，再用「它」接着说。也可以直接说完整指令。"
-        : "尚未执行。下一步还需要核对并确认具体物品。"
-      : unknown
-        ? "没有可执行的动作。可直接纠错，或记入记录后再标注。"
-        : "尚未执行。若识别有误，可直接纠错。";
     box.append(
       el("p", "「" + text + "」", "utterance"),
       el("h3", describe(p.prediction)),
@@ -1417,7 +1429,7 @@ async function preview(text) {
           " ms" +
           (p.timing.model_ms > 0 ? " · 模型 " + ms(p.timing.model_ms) + " ms" : ""),
       ),
-      el("p", hint),
+      el("p", previewHint(p, unknown)),
     );
     button(box, "返回编辑", () => guide.close());
     if (p.followup && unknown) return;
@@ -1433,7 +1445,7 @@ async function preview(text) {
     }
     const controls = [];
     if (!p.followup) controls.push(button(box, "纠错，不执行", () => submit(true)));
-    const action = p.followup ? "核对物品" : unknown ? "记入记录" : "继续执行";
+    const action = p.door === true ? "核对相邻门" : p.followup ? "核对物品" : unknown ? "记入记录" : "继续执行";
     controls.push(button(box, action, () => submit(false), "primary"));
     for (const b of controls) b.disabled = true;
     requestAnimationFrame(() => {

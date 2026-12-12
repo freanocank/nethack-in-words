@@ -23,6 +23,7 @@ from nhtty import DIRECTIONS, OFFSET, Frame
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "focus": "dcca9a6fa5a28c46c7bd5d59dcaf67a6f8ed2b474d83ebba1c72041ff3ef3e4b",
     "hall": "39a23e20ecc6a434596c9f894c500a3614d69863b2a9d614101cfa34ace67808",
     "blind": "c5bbf7d648a354bd154d0612b45fd0212587ff69ff4167d712f5581ab252d264",
 }
@@ -55,6 +56,9 @@ HALL = {
 }
 
 
+FOCUS = dict(right=(8, 4), down=(7, 5), book=(6, 5), wall=(7, 3), far=(10, 3))
+
+
 def suites():
     groups = {}
     seen = set()
@@ -63,19 +67,24 @@ def suites():
         if digest(path) != value:
             raise ValueError(f"Modified {name}")
         rows = []
-        allowed = ("right", "down") if name == "hall" else ("left", "up")
+        allowed = ("right", "down") if name != "blind" else ("left", "up")
         for i, row in enumerate(json.loads(path.read_bytes())):
             text, op, d = row["text"], row["op"], row["direction"]
+            focus = row.get("focus")
+            if name == "focus" and (focus not in FOCUS or (d and d != focus)):
+                raise ValueError((name, i))
             if (
                 (op, d)
                 not in ((None, None), ("open", allowed[0]), ("close", allowed[1]))
                 or not text.isprintable()
                 or not text.strip()
-                or text in seen
+                or (text, focus) in seen
             ):
                 raise ValueError((name, i))
             rows.append(dict(index=i, text=text, target=f"{op}:{d}" if op else ""))
-            seen.add(text)
+            if focus:
+                rows[-1]["focus"] = focus
+            seen.add((text, focus))
         if len(rows) != SIZES[name] or sum(bool(r["target"]) for r in rows) != 60:
             raise ValueError(name)
         groups[name] = rows
@@ -149,7 +158,7 @@ def measure(rows, mode, adviser, repeat, name):
     heads = (None,) * 4 if mode == "offline" else (step(), edit(), role(), meal())
 
     def run(row):
-        trial = Trial(HALL if name == "hall" else ROOM)
+        trial = Trial(HALL if name != "blind" else ROOM)
         game = trial.game
         game.door_review = mode != "round22"
         game.adviser = None if mode == "offline" else adviser
@@ -160,6 +169,12 @@ def measure(rows, mode, adviser, repeat, name):
             game.meal_filter,
         ) = heads
         game.fast_meals = bool(game.meal_filter)
+        if "focus" in row:
+            x, y = FOCUS[row["focus"]]
+            trial.say(f"远看坐标{x},{y}")
+            if not game.glance_info or game.glance_info["detail"] != HALL[x, y][1]:
+                raise AssertionError((name, row["index"]))
+            trial.keys.clear()
         other = False
         t = perf_counter()
         try:

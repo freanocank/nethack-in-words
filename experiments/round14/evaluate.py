@@ -18,6 +18,7 @@ from test_surroundings import scene
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parents[1] / ".local/round14/model"
 HASHES = {
+    "final": "6460f433f8d7508b024770f59d0fbff2381f01b80031c16fb30455e980a62176",
     "open": "7db89e8617276e096f9795ad21bdfa0c43dddaf95189f3de8e6a9282e76e40a3",
     "transfer": "14e3209b06b0c2b895884e358f81df9d75f3139fed535a4fd4d270b5f564c2c7",
     "unsupported": "2de8a6b15de5654f58ba764f487a4f8bb4502ed0e3d00ac06036eda5fa31f247",

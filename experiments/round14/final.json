@@ -1,0 +1,602 @@
+[
+  {
+    "text": "我现在离金币近还是离药水近",
+    "target": "stop"
+  },
+  {
+    "text": "别显示去药水那儿的路线了",
+    "target": "stop"
+  },
+  {
+    "text": "走到食物那得花几回合",
+    "target": "stop"
+  },
+  {
+    "text": "去捡钱的路咋走",
+    "target": "gold"
+  },
+  {
+    "text": "绕了半天又回原地了，去下楼那架梯子到底该走哪条道啊？",
+    "target": "down"
+  },
+  {
+    "text": "那个水泉从这怎么过去啊",
+    "target": "fountain"
+  },
+  {
+    "text": "加号那儿能走到吗",
+    "target": "stop"
+  },
+  {
+    "text": "想去喷泉看看，指个路吧",
+    "target": "fountain"
+  },
+  {
+    "text": "地上那堆金币，怎么走过去？",
+    "target": "gold"
+  },
+  {
+    "text": "到 + 那格的路线给我瞅瞅",
+    "target": "plus"
+  },
+  {
+    "text": "我鼠标刚点那儿，帮忙画个路线呗",
+    "target": "last"
+  },
+  {
+    "text": "去商店的路线给一下",
+    "target": "stop"
+  },
+  {
+    "text": "帮忙指条路去上楼口",
+    "target": "up"
+  },
+  {
+    "text": "本来想看怎么去上楼梯的，现在不用了",
+    "target": "stop"
+  },
+  {
+    "text": "找吃的，帮我看看去百分号的走法",
+    "target": "food"
+  },
+  {
+    "text": "想去拿地上的药水，给指个路呗",
+    "target": "potion"
+  },
+  {
+    "text": "执行自动寻路去喷泉",
+    "target": "stop"
+  },
+  {
+    "text": "我想去祭坛，怎么走？",
+    "target": "stop"
+  },
+  {
+    "text": "想下楼了，帮我画条到楼梯口的线",
+    "target": "down"
+  },
+  {
+    "text": "我没看到吃的，百分号在哪",
+    "target": "stop"
+  },
+  {
+    "text": "帮忙指条路回出生点",
+    "target": "stop"
+  },
+  {
+    "text": "去喷泉的路线……等等，先别画",
+    "target": "stop"
+  },
+  {
+    "text": "刚才点的地方怎么走",
+    "target": "last"
+  },
+  {
+    "text": "我想去图上的+，指下路",
+    "target": "plus"
+  },
+  {
+    "text": "药水那怎么走",
+    "target": "potion"
+  },
+  {
+    "text": "帮我画条去喷泉的路",
+    "target": "fountain"
+  },
+  {
+    "text": "画条到刚点那儿的路，别经过走廊里的陷阱",
+    "target": "stop"
+  },
+  {
+    "text": "我选中那格，咋过去啊",
+    "target": "last"
+  },
+  {
+    "text": "求个去大于号那儿的路线",
+    "target": "down"
+  },
+  {
+    "text": "去加号的路径",
+    "target": "plus"
+  },
+  {
+    "text": "求去感叹号的路线",
+    "target": "potion"
+  },
+  {
+    "text": "左花括号那格，咋走过去",
+    "target": "fountain"
+  },
+  {
+    "text": "把路画到我点的格子，然后自动走过去",
+    "target": "stop"
+  },
+  {
+    "text": "假设那扇门已经开了，去金币的路会变吗",
+    "target": "stop"
+  },
+  {
+    "text": "地图上那个$，走哪条路能到",
+    "target": "gold"
+  },
+  {
+    "text": "要是能穿墙，到药水是不是就两步",
+    "target": "stop"
+  },
+  {
+    "text": "去卷轴那边要怎么绕",
+    "target": "stop"
+  },
+  {
+    "text": "求通往矿坑入口的路线",
+    "target": "stop"
+  },
+  {
+    "text": "给个走到金币那格的路线吧",
+    "target": "gold"
+  },
+  {
+    "text": "下楼怎么走来着，算了我自己找吧",
+    "target": "stop"
+  },
+  {
+    "text": "刚才点错了，那格不用给我指路",
+    "target": "stop"
+  },
+  {
+    "text": "下楼梯在哪儿？",
+    "target": "stop"
+  },
+  {
+    "text": "帮我走到%那一格吧",
+    "target": "stop"
+  },
+  {
+    "text": "上楼梯怎么走才能顺路踩一下祭坛",
+    "target": "stop"
+  },
+  {
+    "text": "怎么把刚才那条路线关掉",
+    "target": "stop"
+  },
+  {
+    "text": "到小于号的路径",
+    "target": "up"
+  },
+  {
+    "text": "直接带我走到金币那儿，到了停下",
+    "target": "stop"
+  },
+  {
+    "text": "地图上那个!怎么过去？",
+    "target": "potion"
+  },
+  {
+    "text": "从我这儿走到刚选的位置该走哪几步",
+    "target": "last"
+  },
+  {
+    "text": "把下楼梯设成目标先别算路",
+    "target": "stop"
+  },
+  {
+    "text": "找一下喷泉在哪个房间",
+    "target": "stop"
+  },
+  {
+    "text": "假如我在上楼口，走到下楼口得几步",
+    "target": "stop"
+  },
+  {
+    "text": "那个加号是书还是关着的门啊",
+    "target": "stop"
+  },
+  {
+    "text": "帮我在图上圈一下金币的位置",
+    "target": "stop"
+  },
+  {
+    "text": "想拿那堆钱，帮忙指个路",
+    "target": "gold"
+  },
+  {
+    "text": "怎么走到水池那儿啊",
+    "target": "stop"
+  },
+  {
+    "text": "去金币怎么走，哦算了先不去了",
+    "target": "stop"
+  },
+  {
+    "text": "药水的路先不看了，帮我看下血量",
+    "target": "stop"
+  },
+  {
+    "text": "往下走的那个楼梯，咋过去啊",
+    "target": "down"
+  },
+  {
+    "text": "从这去下层入口该往哪走呀",
+    "target": "down"
+  },
+  {
+    "text": "去那瓶药剂的路径",
+    "target": "potion"
+  },
+  {
+    "text": "想捡点吃的，往哪走能到？",
+    "target": "food"
+  },
+  {
+    "text": "按哪个键可以自动走到金币那里？",
+    "target": "stop"
+  },
+  {
+    "text": "那个加号在我左边还是右边",
+    "target": "stop"
+  },
+  {
+    "text": "那个加号从这边咋过去啊？",
+    "target": "plus"
+  },
+  {
+    "text": "地图上的 > 和 < 分别是啥意思啊",
+    "target": "stop"
+  },
+  {
+    "text": "去「+」该往哪拐",
+    "target": "plus"
+  },
+  {
+    "text": "移动到我刚点的位置",
+    "target": "stop"
+  },
+  {
+    "text": "给我看看去药水那边的走法",
+    "target": "potion"
+  },
+  {
+    "text": "喷泉那边的路线看一下",
+    "target": "fountain"
+  },
+  {
+    "text": "我想往回爬一层，到上楼梯那儿怎么走啊",
+    "target": "up"
+  },
+  {
+    "text": "去喷泉怎么走能避开那只狗？",
+    "target": "stop"
+  },
+  {
+    "text": "从这走到我家猫那儿得走哪几格",
+    "target": "stop"
+  },
+  {
+    "text": "去喷泉的走法",
+    "target": "fountain"
+  },
+  {
+    "text": "画条线到那个 + 呗",
+    "target": "plus"
+  },
+  {
+    "text": "到 ! 该走哪边啊",
+    "target": "potion"
+  },
+  {
+    "text": "去喷泉的路线画一下，再告诉我怎么喝水",
+    "target": "stop"
+  },
+  {
+    "text": "给个到加号位置的走法吧",
+    "target": "plus"
+  },
+  {
+    "text": "这层的药水在第几行第几列啊",
+    "target": "stop"
+  },
+  {
+    "text": "从这儿到药水要怎么绕",
+    "target": "potion"
+  },
+  {
+    "text": "从我站这儿到 > 得走哪几步",
+    "target": "down"
+  },
+  {
+    "text": "要是刚才点的是上楼梯，你会怎么带路",
+    "target": "stop"
+  },
+  {
+    "text": "几级去下层比较合适啊",
+    "target": "stop"
+  },
+  {
+    "text": "指下去下层的路呗",
+    "target": "down"
+  },
+  {
+    "text": "上楼的路给我看一眼",
+    "target": "up"
+  },
+  {
+    "text": "指下去上楼梯的路，顺便看看背包里有啥",
+    "target": "stop"
+  },
+  {
+    "text": "要回楼上了，去楼梯那段路怎么走",
+    "target": "up"
+  },
+  {
+    "text": "加号怎么走",
+    "target": "plus"
+  },
+  {
+    "text": "如果我先去拿食物再去喷泉，会绕很远吗",
+    "target": "stop"
+  },
+  {
+    "text": "有没有啥办法鉴定这瓶药水",
+    "target": "stop"
+  },
+  {
+    "text": "地图上的{，给个到那儿的路线",
+    "target": "fountain"
+  },
+  {
+    "text": "到食物那儿怎么走啊",
+    "target": "food"
+  },
+  {
+    "text": "金币十步以内能拿到的话再给我路线",
+    "target": "stop"
+  },
+  {
+    "text": "去下楼梯的路上有怪么",
+    "target": "stop"
+  },
+  {
+    "text": "到喷泉得走哪几步呀",
+    "target": "fountain"
+  },
+  {
+    "text": "要是这层有俩加号，你给我指哪一个？",
+    "target": "stop"
+  },
+  {
+    "text": "往上走一层怪会跟过来吗",
+    "target": "stop"
+  },
+  {
+    "text": "美元符号那格怎么去呀",
+    "target": "gold"
+  },
+  {
+    "text": "我说去加号，哎不对，我要查它啥意思",
+    "target": "stop"
+  },
+  {
+    "text": "给条不穿过商店的路去下楼梯",
+    "target": "stop"
+  },
+  {
+    "text": "百分号那格的路线画出来看看",
+    "target": "food"
+  },
+  {
+    "text": "从这儿走到上行楼梯要走哪几格？",
+    "target": "up"
+  },
+  {
+    "text": "喷泉怎么去",
+    "target": "fountain"
+  },
+  {
+    "text": "往上的楼梯该怎么过去",
+    "target": "up"
+  },
+  {
+    "text": "从我这儿走到 { 该怎么走？",
+    "target": "fountain"
+  },
+  {
+    "text": "帮我看看走到加号那儿要走哪几步",
+    "target": "plus"
+  },
+  {
+    "text": "有点饿了，指条路去吃的那边",
+    "target": "food"
+  },
+  {
+    "text": "帮我规划一下从这儿经金币到喷泉怎么走",
+    "target": "stop"
+  },
+  {
+    "text": "刚才我是怎么走到这个房间的",
+    "target": "stop"
+  },
+  {
+    "text": "刚才点的地方跟我在一个房间吗",
+    "target": "stop"
+  },
+  {
+    "text": "到这格要怎么绕？",
+    "target": "last"
+  },
+  {
+    "text": "如果我站在喷泉那儿，去楼梯怎么走？",
+    "target": "stop"
+  },
+  {
+    "text": "就刚刚点的那块地，给条路吧",
+    "target": "last"
+  },
+  {
+    "text": "到那瓶药水有不用斜走的路线吗",
+    "target": "stop"
+  },
+  {
+    "text": "给我指条路去刚点的那个点",
+    "target": "last"
+  },
+  {
+    "text": "去这里的走法",
+    "target": "last"
+  },
+  {
+    "text": "替我走过去拿药水吧",
+    "target": "stop"
+  },
+  {
+    "text": "尸体那边咋过去呀",
+    "target": "food"
+  },
+  {
+    "text": "去上一个选的点怎么走啊",
+    "target": "last"
+  },
+  {
+    "text": "往金子那边的路画一下",
+    "target": "gold"
+  },
+  {
+    "text": "从脚底下这格到加号得怎么走",
+    "target": "plus"
+  },
+  {
+    "text": "给我看下通往下一层的楼梯的路线",
+    "target": "down"
+  },
+  {
+    "text": "金币太重了咋办",
+    "target": "stop"
+  },
+  {
+    "text": "麻烦看下去捡金子的走法",
+    "target": "gold"
+  },
+  {
+    "text": "帮我往上走一格",
+    "target": "stop"
+  },
+  {
+    "text": "走到药水那儿把它捡起来",
+    "target": "stop"
+  },
+  {
+    "text": "不推石头能走到加号那边吗？",
+    "target": "stop"
+  },
+  {
+    "text": "怎么判断尸体还能不能吃？",
+    "target": "stop"
+  },
+  {
+    "text": "帮我标一下走到叹号那格的路",
+    "target": "potion"
+  },
+  {
+    "text": "去上楼梯的路线标一下呗",
+    "target": "up"
+  },
+  {
+    "text": "从这到地上那具尸体得怎么走",
+    "target": "food"
+  },
+  {
+    "text": "给我标下去食物的路线",
+    "target": "food"
+  },
+  {
+    "text": "先给我看去食物的路，再把去金币的路也标一下",
+    "target": "stop"
+  },
+  {
+    "text": "去 < 怎么走",
+    "target": "up"
+  },
+  {
+    "text": "路过喷泉要不要喝两口",
+    "target": "stop"
+  },
+  {
+    "text": "去下楼口怎么绕过去",
+    "target": "down"
+  },
+  {
+    "text": "回上一层的楼梯口，路线发我一下",
+    "target": "up"
+  },
+  {
+    "text": "到下行楼梯的走法",
+    "target": "down"
+  },
+  {
+    "text": "从这里到喷泉有多远",
+    "target": "stop"
+  },
+  {
+    "text": "到 $ 的路线",
+    "target": "gold"
+  },
+  {
+    "text": "到上楼梯还剩多少步？",
+    "target": "stop"
+  },
+  {
+    "text": "要走哪几步才能到那瓶药水的位置",
+    "target": "potion"
+  },
+  {
+    "text": "光标移到喷泉上看看",
+    "target": "stop"
+  },
+  {
+    "text": "自动走到下楼梯",
+    "target": "stop"
+  },
+  {
+    "text": "去 % 的路",
+    "target": "food"
+  },
+  {
+    "text": "告诉我上楼口的坐标就行",
+    "target": "stop"
+  },
+  {
+    "text": "走到那个%要走哪几格",
+    "target": "food"
+  },
+  {
+    "text": "到那儿的路线给我看下",
+    "target": "last"
+  },
+  {
+    "text": "先开门然后帮我找条路去下楼口",
+    "target": "stop"
+  },
+  {
+    "text": "我这儿到钱那儿该走哪几步",
+    "target": "gold"
+  }
+]

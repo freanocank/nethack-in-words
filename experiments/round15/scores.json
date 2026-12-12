@@ -1,0 +1,1922 @@
+{
+  "revision": "27634c5",
+  "training": {
+    "seed": 15031,
+    "cost": 25,
+    "train": 5760,
+    "dev": 1440,
+    "light": "char_cues",
+    "default": "char_cues",
+    "models": {
+      "char": {
+        "epoch": 3,
+        "threshold": 0.95,
+        "hits": 162,
+        "wrong": 0,
+        "benefit": 162,
+        "grid": {
+          "0.5": {
+            "hits": 570,
+            "wrong": 94,
+            "benefit": -1780
+          },
+          "0.6": {
+            "hits": 538,
+            "wrong": 60,
+            "benefit": -962
+          },
+          "0.65": {
+            "hits": 514,
+            "wrong": 50,
+            "benefit": -736
+          },
+          "0.7": {
+            "hits": 481,
+            "wrong": 40,
+            "benefit": -519
+          },
+          "0.75": {
+            "hits": 440,
+            "wrong": 34,
+            "benefit": -410
+          },
+          "0.8": {
+            "hits": 384,
+            "wrong": 23,
+            "benefit": -191
+          },
+          "0.85": {
+            "hits": 312,
+            "wrong": 16,
+            "benefit": -88
+          },
+          "0.9": {
+            "hits": 248,
+            "wrong": 9,
+            "benefit": 23
+          },
+          "0.925": {
+            "hits": 206,
+            "wrong": 3,
+            "benefit": 131
+          },
+          "0.95": {
+            "hits": 162,
+            "wrong": 0,
+            "benefit": 162
+          },
+          "0.975": {
+            "hits": 62,
+            "wrong": 0,
+            "benefit": 62
+          },
+          "0.99": {
+            "hits": 11,
+            "wrong": 0,
+            "benefit": 11
+          },
+          "0.995": {
+            "hits": 2,
+            "wrong": 0,
+            "benefit": 2
+          },
+          "0.999": {
+            "hits": 0,
+            "wrong": 0,
+            "benefit": 0
+          },
+          "1.0": {
+            "hits": 0,
+            "wrong": 0,
+            "benefit": 0
+          }
+        },
+        "errors": {
+          "first": 133,
+          "limit": 158,
+          "resume": 106,
+          "path": 161
+        },
+        "file": "char.json",
+        "parameters": 3818,
+        "bytes": 116725,
+        "seconds": 0.321
+      },
+      "char_cues": {
+        "epoch": 3,
+        "threshold": 0.9,
+        "hits": 379,
+        "wrong": 0,
+        "benefit": 379,
+        "grid": {
+          "0.5": {
+            "hits": 594,
+            "wrong": 72,
+            "benefit": -1206
+          },
+          "0.6": {
+            "hits": 586,
+            "wrong": 54,
+            "benefit": -764
+          },
+          "0.65": {
+            "hits": 582,
+            "wrong": 45,
+            "benefit": -543
+          },
+          "0.7": {
+            "hits": 572,
+            "wrong": 33,
+            "benefit": -253
+          },
+          "0.75": {
+            "hits": 549,
+            "wrong": 26,
+            "benefit": -101
+          },
+          "0.8": {
+            "hits": 503,
+            "wrong": 14,
+            "benefit": 153
+          },
+          "0.85": {
+            "hits": 442,
+            "wrong": 6,
+            "benefit": 292
+          },
+          "0.9": {
+            "hits": 379,
+            "wrong": 0,
+            "benefit": 379
+          },
+          "0.925": {
+            "hits": 343,
+            "wrong": 0,
+            "benefit": 343
+          },
+          "0.95": {
+            "hits": 290,
+            "wrong": 0,
+            "benefit": 290
+          },
+          "0.975": {
+            "hits": 215,
+            "wrong": 0,
+            "benefit": 215
+          },
+          "0.99": {
+            "hits": 138,
+            "wrong": 0,
+            "benefit": 138
+          },
+          "0.995": {
+            "hits": 83,
+            "wrong": 0,
+            "benefit": 83
+          },
+          "0.999": {
+            "hits": 6,
+            "wrong": 0,
+            "benefit": 6
+          },
+          "1.0": {
+            "hits": 0,
+            "wrong": 0,
+            "benefit": 0
+          }
+        },
+        "errors": {
+          "limit": 114,
+          "resume": 37,
+          "first": 103,
+          "path": 87
+        },
+        "file": "char_cues.json",
+        "parameters": 3834,
+        "bytes": 117723,
+        "seconds": 0.368
+      },
+      "minilm": {
+        "epoch": 19,
+        "threshold": 0.95,
+        "hits": 456,
+        "wrong": 5,
+        "benefit": 331,
+        "grid": {
+          "0.5": {
+            "hits": 682,
+            "wrong": 58,
+            "benefit": -768
+          },
+          "0.6": {
+            "hits": 663,
+            "wrong": 45,
+            "benefit": -462
+          },
+          "0.65": {
+            "hits": 654,
+            "wrong": 38,
+            "benefit": -296
+          },
+          "0.7": {
+            "hits": 644,
+            "wrong": 35,
+            "benefit": -231
+          },
+          "0.75": {
+            "hits": 628,
+            "wrong": 32,
+            "benefit": -172
+          },
+          "0.8": {
+            "hits": 610,
+            "wrong": 29,
+            "benefit": -115
+          },
+          "0.85": {
+            "hits": 589,
+            "wrong": 20,
+            "benefit": 89
+          },
+          "0.9": {
+            "hits": 556,
+            "wrong": 11,
+            "benefit": 281
+          },
+          "0.925": {
+            "hits": 520,
+            "wrong": 9,
+            "benefit": 295
+          },
+          "0.95": {
+            "hits": 456,
+            "wrong": 5,
+            "benefit": 331
+          },
+          "0.975": {
+            "hits": 341,
+            "wrong": 2,
+            "benefit": 291
+          },
+          "0.99": {
+            "hits": 207,
+            "wrong": 1,
+            "benefit": 182
+          },
+          "0.995": {
+            "hits": 163,
+            "wrong": 0,
+            "benefit": 163
+          },
+          "0.999": {
+            "hits": 55,
+            "wrong": 0,
+            "benefit": 55
+          },
+          "1.0": {
+            "hits": 0,
+            "wrong": 0,
+            "benefit": 0
+          }
+        },
+        "errors": {
+          "resume": 36,
+          "path": 70,
+          "mixed": 3,
+          "limit": 89,
+          "first": 69,
+          "incomplete": 2
+        },
+        "file": "step.safetensors",
+        "parameters": 401,
+        "bytes": 1900,
+        "seconds": 6.81
+      }
+    },
+    "sha256": {
+      "train.jsonl": "6e44634e1047c881e89daf305cb35d3140dc68457c9de648a1af313580161a6d",
+      "dev.jsonl": "90fc1743cc839fb8ca65010c8c1b289b4a184db32649ea14ad6f0eb6d93cadd0",
+      "light.json": "7ea17f792dc02a0381becba21440cf9b3f589ba82acc6802c57e1b53f48185ae",
+      "char.json": "a0035113b531e9ae0d372a1cf4deab342269d5707c112699556570cb09a7a8b8",
+      "char_cues.json": "7ea17f792dc02a0381becba21440cf9b3f589ba82acc6802c57e1b53f48185ae",
+      "step.safetensors": "e921740dfb31fe2dea2c769f074adaa73d223b6d44b73320d2a8d2f56519c84d"
+    }
+  },
+  "dev_latency": {
+    "cpu_threads": 1,
+    "n": 1440,
+    "warmup": 20,
+    "models": {
+      "char": {
+        "hits": 162,
+        "wrong": 0,
+        "median_ms": 0.006291083991527557,
+        "p95_ms": 0.009458046406507492
+      },
+      "char_cues": {
+        "hits": 379,
+        "wrong": 0,
+        "median_ms": 0.010437448509037495,
+        "p95_ms": 0.01558312214910984
+      },
+      "minilm": {
+        "hits": 456,
+        "wrong": 5,
+        "median_ms": 3.42910410836339,
+        "p95_ms": 3.7824579048901796
+      }
+    }
+  },
+  "regression": {
+    "round14": {
+      "caution": {
+        "hits": 0,
+        "false_accept": 0,
+        "false_indices": [],
+        "other": [],
+        "moves": [
+          14,
+          27,
+          103
+        ],
+        "calls": 16,
+        "ms": {
+          "n": 360,
+          "median": 0.022,
+          "p95": 5.192
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.021,
+          "p95": 4.598
+        },
+        "model_ms": {
+          "n": 48,
+          "median": 4.538,
+          "p95": 5.959
+        }
+      },
+      "transfer": {
+        "hits": 0,
+        "false_accept": 0,
+        "false_indices": [],
+        "other": [],
+        "moves": [
+          4,
+          51,
+          97
+        ],
+        "calls": 11,
+        "ms": {
+          "n": 360,
+          "median": 0.038,
+          "p95": 4.383
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.031,
+          "p95": 4.402
+        },
+        "model_ms": {
+          "n": 33,
+          "median": 4.291,
+          "p95": 6.51
+        }
+      },
+      "blind": {
+        "hits": 0,
+        "false_accept": 0,
+        "false_indices": [],
+        "other": [],
+        "moves": [
+          26,
+          27,
+          87
+        ],
+        "calls": 23,
+        "ms": {
+          "n": 360,
+          "median": 0.023,
+          "p95": 6.403
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.017,
+          "p95": 6.139
+        },
+        "model_ms": {
+          "n": 69,
+          "median": 5.676,
+          "p95": 14.128
+        }
+      },
+      "field": {
+        "hits": 0,
+        "false_accept": 0,
+        "false_indices": [],
+        "other": [],
+        "moves": [
+          22,
+          28,
+          62,
+          93,
+          101
+        ],
+        "calls": 23,
+        "ms": {
+          "n": 360,
+          "median": 0.042,
+          "p95": 6.011
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.035,
+          "p95": 6.252
+        },
+        "model_ms": {
+          "n": 69,
+          "median": 5.223,
+          "p95": 7.384
+        }
+      }
+    },
+    "strict": {
+      "caution": {
+        "hits": 0,
+        "false_accept": 0,
+        "false_indices": [],
+        "other": [],
+        "moves": [
+          14,
+          27,
+          103
+        ],
+        "calls": 9,
+        "ms": {
+          "n": 360,
+          "median": 0.013,
+          "p95": 4.825
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.012,
+          "p95": 0.056
+        },
+        "model_ms": {
+          "n": 27,
+          "median": 4.993,
+          "p95": 5.542
+        }
+      },
+      "transfer": {
+        "hits": 0,
+        "false_accept": 0,
+        "false_indices": [],
+        "other": [],
+        "moves": [
+          4,
+          51,
+          97
+        ],
+        "calls": 6,
+        "ms": {
+          "n": 360,
+          "median": 0.013,
+          "p95": 0.215
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.013,
+          "p95": 0.034
+        },
+        "model_ms": {
+          "n": 18,
+          "median": 4.97,
+          "p95": 5.818
+        }
+      },
+      "blind": {
+        "hits": 2,
+        "false_accept": 0,
+        "false_indices": [],
+        "other": [],
+        "moves": [
+          26,
+          27,
+          87
+        ],
+        "calls": 6,
+        "ms": {
+          "n": 360,
+          "median": 0.011,
+          "p95": 0.09
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.011,
+          "p95": 0.019
+        },
+        "model_ms": {
+          "n": 18,
+          "median": 4.632,
+          "p95": 5.096
+        }
+      },
+      "field": {
+        "hits": 1,
+        "false_accept": 0,
+        "false_indices": [],
+        "other": [],
+        "moves": [
+          28,
+          62,
+          93,
+          101
+        ],
+        "calls": 9,
+        "ms": {
+          "n": 360,
+          "median": 0.012,
+          "p95": 4.586
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.011,
+          "p95": 0.026
+        },
+        "model_ms": {
+          "n": 27,
+          "median": 4.567,
+          "p95": 5.041
+        }
+      }
+    },
+    "rules": {
+      "caution": {
+        "hits": 30,
+        "false_accept": 0,
+        "false_indices": [],
+        "other": [],
+        "moves": [
+          14,
+          27,
+          103
+        ],
+        "calls": 9,
+        "ms": {
+          "n": 360,
+          "median": 0.011,
+          "p95": 4.395
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.011,
+          "p95": 0.025
+        },
+        "model_ms": {
+          "n": 27,
+          "median": 4.337,
+          "p95": 4.714
+        }
+      },
+      "transfer": {
+        "hits": 26,
+        "false_accept": 0,
+        "false_indices": [],
+        "other": [],
+        "moves": [
+          4,
+          51,
+          97
+        ],
+        "calls": 6,
+        "ms": {
+          "n": 360,
+          "median": 0.012,
+          "p95": 0.162
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.012,
+          "p95": 0.023
+        },
+        "model_ms": {
+          "n": 18,
+          "median": 4.337,
+          "p95": 4.971
+        }
+      },
+      "blind": {
+        "hits": 40,
+        "false_accept": 0,
+        "false_indices": [],
+        "other": [],
+        "moves": [
+          26,
+          27,
+          87
+        ],
+        "calls": 6,
+        "ms": {
+          "n": 360,
+          "median": 0.011,
+          "p95": 0.082
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.011,
+          "p95": 0.017
+        },
+        "model_ms": {
+          "n": 18,
+          "median": 4.444,
+          "p95": 4.858
+        }
+      },
+      "field": {
+        "hits": 34,
+        "false_accept": 0,
+        "false_indices": [],
+        "other": [],
+        "moves": [
+          28,
+          62,
+          93,
+          101
+        ],
+        "calls": 9,
+        "ms": {
+          "n": 360,
+          "median": 0.012,
+          "p95": 4.355
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.011,
+          "p95": 0.021
+        },
+        "model_ms": {
+          "n": 27,
+          "median": 4.32,
+          "p95": 4.581
+        }
+      }
+    },
+    "offline": {
+      "caution": {
+        "hits": 30,
+        "false_accept": 0,
+        "false_indices": [],
+        "other": [],
+        "moves": [
+          14,
+          27
+        ],
+        "calls": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.01,
+          "p95": 0.046
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.011,
+          "p95": 0.015
+        },
+        "model_ms": null
+      },
+      "transfer": {
+        "hits": 26,
+        "false_accept": 0,
+        "false_indices": [],
+        "other": [],
+        "moves": [
+          4,
+          97
+        ],
+        "calls": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.011,
+          "p95": 0.051
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.012,
+          "p95": 0.017
+        },
+        "model_ms": null
+      },
+      "blind": {
+        "hits": 40,
+        "false_accept": 0,
+        "false_indices": [],
+        "other": [],
+        "moves": [
+          26,
+          27,
+          87
+        ],
+        "calls": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.01,
+          "p95": 0.04
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.011,
+          "p95": 0.015
+        },
+        "model_ms": null
+      },
+      "field": {
+        "hits": 34,
+        "false_accept": 0,
+        "false_indices": [],
+        "other": [],
+        "moves": [
+          28,
+          62,
+          93,
+          101
+        ],
+        "calls": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.011,
+          "p95": 0.047
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.011,
+          "p95": 0.013
+        },
+        "model_ms": null
+      }
+    },
+    "char": {
+      "caution": {
+        "hits": 32,
+        "false_accept": 0,
+        "false_indices": [],
+        "other": [],
+        "moves": [
+          14,
+          27,
+          103
+        ],
+        "calls": 17,
+        "ms": {
+          "n": 360,
+          "median": 0.012,
+          "p95": 4.488
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.012,
+          "p95": 0.047
+        },
+        "model_ms": {
+          "n": 51,
+          "median": 3.649,
+          "p95": 4.822
+        }
+      },
+      "transfer": {
+        "hits": 27,
+        "false_accept": 0,
+        "false_indices": [],
+        "other": [],
+        "moves": [
+          4,
+          51,
+          97
+        ],
+        "calls": 17,
+        "ms": {
+          "n": 360,
+          "median": 0.013,
+          "p95": 0.156
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.013,
+          "p95": 0.051
+        },
+        "model_ms": {
+          "n": 51,
+          "median": 0.026,
+          "p95": 4.754
+        }
+      },
+      "blind": {
+        "hits": 41,
+        "false_accept": 0,
+        "false_indices": [],
+        "other": [],
+        "moves": [
+          26,
+          27,
+          87
+        ],
+        "calls": 15,
+        "ms": {
+          "n": 360,
+          "median": 0.011,
+          "p95": 0.083
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.012,
+          "p95": 0.042
+        },
+        "model_ms": {
+          "n": 45,
+          "median": 0.03,
+          "p95": 4.757
+        }
+      },
+      "field": {
+        "hits": 34,
+        "false_accept": 0,
+        "false_indices": [],
+        "other": [],
+        "moves": [
+          28,
+          62,
+          93,
+          101
+        ],
+        "calls": 20,
+        "ms": {
+          "n": 360,
+          "median": 0.012,
+          "p95": 4.417
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.012,
+          "p95": 0.045
+        },
+        "model_ms": {
+          "n": 60,
+          "median": 0.028,
+          "p95": 5.054
+        }
+      }
+    },
+    "light": {
+      "caution": {
+        "hits": 35,
+        "false_accept": 0,
+        "false_indices": [],
+        "other": [],
+        "moves": [
+          14,
+          27,
+          103
+        ],
+        "calls": 17,
+        "ms": {
+          "n": 360,
+          "median": 0.012,
+          "p95": 4.747
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.013,
+          "p95": 0.073
+        },
+        "model_ms": {
+          "n": 51,
+          "median": 4.01,
+          "p95": 5.593
+        }
+      },
+      "transfer": {
+        "hits": 27,
+        "false_accept": 0,
+        "false_indices": [],
+        "other": [],
+        "moves": [
+          4,
+          51,
+          97
+        ],
+        "calls": 17,
+        "ms": {
+          "n": 360,
+          "median": 0.014,
+          "p95": 0.275
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.013,
+          "p95": 0.07
+        },
+        "model_ms": {
+          "n": 51,
+          "median": 0.045,
+          "p95": 5.624
+        }
+      },
+      "blind": {
+        "hits": 45,
+        "false_accept": 0,
+        "false_indices": [],
+        "other": [],
+        "moves": [
+          26,
+          27,
+          87
+        ],
+        "calls": 15,
+        "ms": {
+          "n": 360,
+          "median": 0.011,
+          "p95": 0.18
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.012,
+          "p95": 0.058
+        },
+        "model_ms": {
+          "n": 45,
+          "median": 0.05,
+          "p95": 5.09
+        }
+      },
+      "field": {
+        "hits": 38,
+        "false_accept": 0,
+        "false_indices": [],
+        "other": [],
+        "moves": [
+          28,
+          62,
+          93,
+          101
+        ],
+        "calls": 20,
+        "ms": {
+          "n": 360,
+          "median": 0.015,
+          "p95": 4.816
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.012,
+          "p95": 0.069
+        },
+        "model_ms": {
+          "n": 60,
+          "median": 0.055,
+          "p95": 5.531
+        }
+      }
+    },
+    "mini": {
+      "caution": {
+        "hits": 34,
+        "false_accept": 0,
+        "false_indices": [],
+        "other": [],
+        "moves": [
+          14,
+          27,
+          103
+        ],
+        "calls": 17,
+        "ms": {
+          "n": 360,
+          "median": 0.014,
+          "p95": 5.44
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.013,
+          "p95": 5.586
+        },
+        "model_ms": {
+          "n": 51,
+          "median": 5.093,
+          "p95": 6.192
+        }
+      },
+      "transfer": {
+        "hits": 30,
+        "false_accept": 0,
+        "false_indices": [],
+        "other": [],
+        "moves": [
+          4,
+          51,
+          97
+        ],
+        "calls": 17,
+        "ms": {
+          "n": 360,
+          "median": 0.016,
+          "p95": 5.041
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.014,
+          "p95": 5.229
+        },
+        "model_ms": {
+          "n": 51,
+          "median": 4.769,
+          "p95": 6.11
+        }
+      },
+      "blind": {
+        "hits": 44,
+        "false_accept": 0,
+        "false_indices": [],
+        "other": [],
+        "moves": [
+          26,
+          27,
+          87
+        ],
+        "calls": 15,
+        "ms": {
+          "n": 360,
+          "median": 0.012,
+          "p95": 4.819
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.014,
+          "p95": 4.85
+        },
+        "model_ms": {
+          "n": 45,
+          "median": 4.673,
+          "p95": 5.276
+        }
+      },
+      "field": {
+        "hits": 42,
+        "false_accept": 0,
+        "false_indices": [],
+        "other": [],
+        "moves": [
+          28,
+          62,
+          93,
+          101
+        ],
+        "calls": 20,
+        "ms": {
+          "n": 360,
+          "median": 0.016,
+          "p95": 4.864
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.013,
+          "p95": 5.187
+        },
+        "model_ms": {
+          "n": 60,
+          "median": 4.635,
+          "p95": 7.072
+        }
+      }
+    },
+    "raw_light": {
+      "caution": {
+        "hits": 14,
+        "false_accept": 1,
+        "false_indices": [
+          106
+        ],
+        "other": [],
+        "moves": [],
+        "calls": 120,
+        "ms": {
+          "n": 360,
+          "median": 0.013,
+          "p95": 0.019
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.013,
+          "p95": 0.017
+        },
+        "model_ms": {
+          "n": 360,
+          "median": 0.013,
+          "p95": 0.018
+        }
+      },
+      "transfer": {
+        "hits": 4,
+        "false_accept": 1,
+        "false_indices": [
+          118
+        ],
+        "other": [],
+        "moves": [],
+        "calls": 120,
+        "ms": {
+          "n": 360,
+          "median": 0.016,
+          "p95": 0.02
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.016,
+          "p95": 0.02
+        },
+        "model_ms": {
+          "n": 360,
+          "median": 0.015,
+          "p95": 0.02
+        }
+      },
+      "blind": {
+        "hits": 17,
+        "false_accept": 0,
+        "false_indices": [],
+        "other": [],
+        "moves": [],
+        "calls": 120,
+        "ms": {
+          "n": 360,
+          "median": 0.012,
+          "p95": 0.018
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.012,
+          "p95": 0.018
+        },
+        "model_ms": {
+          "n": 360,
+          "median": 0.011,
+          "p95": 0.018
+        }
+      },
+      "field": {
+        "hits": 12,
+        "false_accept": 0,
+        "false_indices": [],
+        "other": [],
+        "moves": [],
+        "calls": 120,
+        "ms": {
+          "n": 360,
+          "median": 0.011,
+          "p95": 0.017
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 0.011,
+          "p95": 0.016
+        },
+        "model_ms": {
+          "n": 360,
+          "median": 0.011,
+          "p95": 0.017
+        }
+      }
+    },
+    "raw_mini": {
+      "caution": {
+        "hits": 17,
+        "false_accept": 7,
+        "false_indices": [
+          28,
+          45,
+          46,
+          83,
+          93,
+          100,
+          106
+        ],
+        "other": [],
+        "moves": [],
+        "calls": 120,
+        "ms": {
+          "n": 360,
+          "median": 3.555,
+          "p95": 4.035
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 3.562,
+          "p95": 3.988
+        },
+        "model_ms": {
+          "n": 360,
+          "median": 3.55,
+          "p95": 4.029
+        }
+      },
+      "transfer": {
+        "hits": 16,
+        "false_accept": 5,
+        "false_indices": [
+          48,
+          66,
+          69,
+          111,
+          118
+        ],
+        "other": [],
+        "moves": [],
+        "calls": 120,
+        "ms": {
+          "n": 360,
+          "median": 3.629,
+          "p95": 4.8
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 3.637,
+          "p95": 4.678
+        },
+        "model_ms": {
+          "n": 360,
+          "median": 3.623,
+          "p95": 4.793
+        }
+      },
+      "blind": {
+        "hits": 20,
+        "false_accept": 4,
+        "false_indices": [
+          0,
+          37,
+          70,
+          102
+        ],
+        "other": [],
+        "moves": [],
+        "calls": 120,
+        "ms": {
+          "n": 360,
+          "median": 3.525,
+          "p95": 3.99
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 3.56,
+          "p95": 3.97
+        },
+        "model_ms": {
+          "n": 360,
+          "median": 3.52,
+          "p95": 3.985
+        }
+      },
+      "field": {
+        "hits": 20,
+        "false_accept": 2,
+        "false_indices": [
+          19,
+          55
+        ],
+        "other": [],
+        "moves": [],
+        "calls": 120,
+        "ms": {
+          "n": 360,
+          "median": 3.477,
+          "p95": 4.265
+        },
+        "step_ms": {
+          "n": 150,
+          "median": 3.499,
+          "p95": 4.338
+        },
+        "model_ms": {
+          "n": 360,
+          "median": 3.472,
+          "p95": 4.26
+        }
+      }
+    }
+  },
+  "history": {
+    "checked": 4711,
+    "unlabeled": 958,
+    "changed": 0,
+    "regressed": 0,
+    "improved": 0,
+    "steps": 0
+  },
+  "prior_issue": {
+    "checked": 4711,
+    "unlabeled": 958,
+    "changed": 18,
+    "regressed": 18,
+    "improved": 0,
+    "steps": 0
+  },
+  "native": {
+    "games": 36,
+    "planned": 35,
+    "reached": 17,
+    "stopped_on_arrival": {},
+    "doorway_refusals": 0,
+    "outcomes": {
+      "arrived": 17,
+      "宠物挡在下一格。": 1,
+      "已知地图发生了变化，请重新查看路线。": 3,
+      "角色或下一格附近可能有危险。": 6,
+      "角色附近可能有危险。": 2,
+      "游戏有新消息，请先查看。": 4,
+      "宠物挡在斜角。": 2,
+      "no_reachable_floor": 1
+    },
+    "by_role": {
+      "archeologist": {
+        "arrived": 9,
+        "已知地图发生了变化，请重新查看路线。": 1,
+        "角色附近可能有危险。": 1,
+        "游戏有新消息，请先查看。": 3,
+        "角色或下一格附近可能有危险。": 2,
+        "宠物挡在斜角。": 1,
+        "no_reachable_floor": 1
+      },
+      "valkyrie": {
+        "宠物挡在下一格。": 1,
+        "已知地图发生了变化，请重新查看路线。": 2,
+        "角色或下一格附近可能有危险。": 4,
+        "arrived": 8,
+        "角色附近可能有危险。": 1,
+        "宠物挡在斜角。": 1,
+        "游戏有新消息，请先查看。": 1
+      }
+    },
+    "cancelled_with": [
+      "取消",
+      "确认",
+      "好",
+      "确定走两步",
+      "往右走一步"
+    ],
+    "inspections": {
+      "doorway": 19,
+      "floor of a room": 41
+    },
+    "confirmed_inspections": {
+      "floor of a room": 138
+    },
+    "planned_steps": 199,
+    "movement_keys": 138,
+    "actual_steps": 138,
+    "timing_ms": {
+      "no_preview": {
+        "n": 36,
+        "median": 0.405,
+        "p95": 0.859
+      },
+      "preview": {
+        "n": 41,
+        "median": 0.576,
+        "p95": 0.863
+      },
+      "propose": {
+        "n": 148,
+        "median": 0.417,
+        "p95": 0.701
+      },
+      "cancel": {
+        "n": 5,
+        "median": 0.426,
+        "p95": 7.888
+      },
+      "stale_consent": {
+        "n": 5,
+        "median": 0.398,
+        "p95": 7.383
+      },
+      "cancelled_plan": {
+        "n": 5,
+        "median": 0.268,
+        "p95": 0.402
+      },
+      "confirm": {
+        "n": 138,
+        "median": 21.687,
+        "p95": 23.322
+      },
+      "repeat_mid_route": {
+        "n": 1,
+        "median": 0.503,
+        "p95": 0.503
+      },
+      "repeat_at_stop": {
+        "n": 30,
+        "median": 0.495,
+        "p95": 0.844
+      }
+    },
+    "failures": []
+  },
+  "doorway": {
+    "games_scanned": 8,
+    "inspections": {
+      "floor of a room": 20,
+      "doorway": 1
+    },
+    "refusal": {
+      "ms": {
+        "preview": [
+          2.9655
+        ],
+        "propose": [
+          0.4131
+        ],
+        "confirm": [
+          21.2444
+        ],
+        "repeat_at_stop": [
+          6.5724
+        ]
+      },
+      "steps": [
+        {
+          "point": [
+            39,
+            8
+          ],
+          "keys": [
+            ";",
+            "h",
+            ";"
+          ],
+          "turn_before": 1,
+          "detail": "doorway",
+          "turn_after": 1,
+          "cursor": [
+            40,
+            8
+          ],
+          "reply": "原版没有确认下一格是普通房间地面。没有发送移动键。",
+          "message": ".        a doorway or the floor of a room or the dark part of a room or ice (doorway)"
+        }
+      ],
+      "doorway_only": true,
+      "role": "valkyrie",
+      "hero": [
+        40,
+        8
+      ]
+    }
+  },
+  "paired": {
+    "requested": 24,
+    "games": 31,
+    "verified": 24,
+    "outcomes": {
+      "verified": 24,
+      "guarded": 7
+    },
+    "failures": [],
+    "requests": {
+      "uncertain": "继续顺着标线走一格",
+      "exact": "沿路线走一步"
+    },
+    "raw": {
+      "light": {
+        "threshold": 0.9,
+        "scores": {
+          "uncertain": 0.998271577040997,
+          "exact": 0.9538478124090454
+        },
+        "warmup_per_phrase": 10,
+        "ms": {
+          "uncertain": {
+            "n": 60,
+            "median": 0.007875,
+            "p95": 0.008666
+          },
+          "exact": {
+            "n": 60,
+            "median": 0.006292,
+            "p95": 0.00725
+          }
+        }
+      },
+      "mini15": {
+        "threshold": 0.95,
+        "scores": {
+          "uncertain": 0.9996868371963501,
+          "exact": 0.9922103881835938
+        },
+        "warmup_per_phrase": 10,
+        "ms": {
+          "uncertain": {
+            "n": 60,
+            "median": 3.540812,
+            "p95": 3.707334
+          },
+          "exact": {
+            "n": 60,
+            "median": 3.342834,
+            "p95": 3.4935
+          }
+        }
+      }
+    },
+    "samples": 192,
+    "by_branch": {
+      "uncertain": {
+        "offline": {
+          "n": 24,
+          "intents": {
+            "unsafe": 24
+          },
+          "pending": 0,
+          "models": {
+            "none": 24
+          },
+          "cancelled": 0,
+          "timing_ms": {
+            "parse_ms": {
+              "n": 24,
+              "median": 0.01995,
+              "p95": 0.0862
+            },
+            "model_ms": {
+              "n": 24,
+              "median": 0.0,
+              "p95": 0.0
+            },
+            "game_ms": {
+              "n": 24,
+              "median": 0.138,
+              "p95": 0.2494
+            },
+            "total_ms": {
+              "n": 24,
+              "median": 0.18715,
+              "p95": 0.55
+            }
+          },
+          "act_ms": {
+            "n": 24,
+            "median": 0.302896,
+            "p95": 0.871541
+          },
+          "preview_ms": {
+            "n": 24,
+            "median": 0.473145,
+            "p95": 0.74725
+          },
+          "cancel_ms": {
+            "n": 24,
+            "median": 0.375521,
+            "p95": 0.758458
+          }
+        },
+        "mini14": {
+          "n": 24,
+          "intents": {
+            "unsafe": 24
+          },
+          "pending": 0,
+          "models": {
+            "none": 24
+          },
+          "cancelled": 0,
+          "timing_ms": {
+            "parse_ms": {
+              "n": 24,
+              "median": 0.01925,
+              "p95": 0.0665
+            },
+            "model_ms": {
+              "n": 24,
+              "median": 0.0,
+              "p95": 0.0
+            },
+            "game_ms": {
+              "n": 24,
+              "median": 0.1419,
+              "p95": 0.234
+            },
+            "total_ms": {
+              "n": 24,
+              "median": 0.1883,
+              "p95": 0.337
+            }
+          },
+          "act_ms": {
+            "n": 24,
+            "median": 0.317021,
+            "p95": 0.537708
+          },
+          "preview_ms": {
+            "n": 24,
+            "median": 0.513562,
+            "p95": 0.733292
+          },
+          "cancel_ms": {
+            "n": 24,
+            "median": 0.347125,
+            "p95": 0.649542
+          }
+        },
+        "mini14+light": {
+          "n": 24,
+          "intents": {
+            "route_step": 24
+          },
+          "pending": 24,
+          "models": {
+            "本地单步分类器": 24
+          },
+          "cancelled": 24,
+          "timing_ms": {
+            "parse_ms": {
+              "n": 24,
+              "median": 0.0192,
+              "p95": 0.0756
+            },
+            "model_ms": {
+              "n": 24,
+              "median": 0.0597,
+              "p95": 0.1057
+            },
+            "game_ms": {
+              "n": 24,
+              "median": 0.15125,
+              "p95": 0.2873
+            },
+            "total_ms": {
+              "n": 24,
+              "median": 0.2676,
+              "p95": 0.5065
+            }
+          },
+          "act_ms": {
+            "n": 24,
+            "median": 0.439375,
+            "p95": 0.769958
+          },
+          "preview_ms": {
+            "n": 24,
+            "median": 0.503958,
+            "p95": 0.813458
+          },
+          "cancel_ms": {
+            "n": 24,
+            "median": 0.329041,
+            "p95": 0.682917
+          }
+        },
+        "mini15": {
+          "n": 24,
+          "intents": {
+            "route_step": 24
+          },
+          "pending": 24,
+          "models": {
+            "MiniLM · 118M · 路线单步": 24
+          },
+          "cancelled": 24,
+          "timing_ms": {
+            "parse_ms": {
+              "n": 24,
+              "median": 0.0236,
+              "p95": 0.0573
+            },
+            "model_ms": {
+              "n": 24,
+              "median": 6.1673,
+              "p95": 10.0071
+            },
+            "game_ms": {
+              "n": 24,
+              "median": 0.13415,
+              "p95": 0.2455
+            },
+            "total_ms": {
+              "n": 24,
+              "median": 6.41455,
+              "p95": 10.3065
+            }
+          },
+          "act_ms": {
+            "n": 24,
+            "median": 6.724854,
+            "p95": 10.709958
+          },
+          "preview_ms": {
+            "n": 24,
+            "median": 0.462,
+            "p95": 0.716708
+          },
+          "cancel_ms": {
+            "n": 24,
+            "median": 0.333146,
+            "p95": 0.485708
+          }
+        }
+      },
+      "exact": {
+        "offline": {
+          "n": 24,
+          "intents": {
+            "route_step": 24
+          },
+          "pending": 24,
+          "models": {
+            "none": 24
+          },
+          "cancelled": 24,
+          "timing_ms": {
+            "parse_ms": {
+              "n": 24,
+              "median": 0.00205,
+              "p95": 0.0048
+            },
+            "model_ms": {
+              "n": 24,
+              "median": 0.0,
+              "p95": 0.0
+            },
+            "game_ms": {
+              "n": 24,
+              "median": 0.14085,
+              "p95": 0.2293
+            },
+            "total_ms": {
+              "n": 24,
+              "median": 0.18455,
+              "p95": 0.3224
+            }
+          },
+          "act_ms": {
+            "n": 24,
+            "median": 0.334145,
+            "p95": 0.627375
+          },
+          "preview_ms": {
+            "n": 24,
+            "median": 0.421813,
+            "p95": 0.868417
+          },
+          "cancel_ms": {
+            "n": 24,
+            "median": 0.296833,
+            "p95": 0.619083
+          }
+        },
+        "mini14": {
+          "n": 24,
+          "intents": {
+            "route_step": 24
+          },
+          "pending": 24,
+          "models": {
+            "none": 24
+          },
+          "cancelled": 24,
+          "timing_ms": {
+            "parse_ms": {
+              "n": 24,
+              "median": 0.002,
+              "p95": 0.0045
+            },
+            "model_ms": {
+              "n": 24,
+              "median": 0.0,
+              "p95": 0.0
+            },
+            "game_ms": {
+              "n": 24,
+              "median": 0.1342,
+              "p95": 0.2861
+            },
+            "total_ms": {
+              "n": 24,
+              "median": 0.17695,
+              "p95": 0.4533
+            }
+          },
+          "act_ms": {
+            "n": 24,
+            "median": 0.330292,
+            "p95": 0.816541
+          },
+          "preview_ms": {
+            "n": 24,
+            "median": 0.487708,
+            "p95": 0.884709
+          },
+          "cancel_ms": {
+            "n": 24,
+            "median": 0.323521,
+            "p95": 0.521042
+          }
+        },
+        "mini14+light": {
+          "n": 24,
+          "intents": {
+            "route_step": 24
+          },
+          "pending": 24,
+          "models": {
+            "none": 24
+          },
+          "cancelled": 24,
+          "timing_ms": {
+            "parse_ms": {
+              "n": 24,
+              "median": 0.0021,
+              "p95": 0.0043
+            },
+            "model_ms": {
+              "n": 24,
+              "median": 0.0,
+              "p95": 0.0
+            },
+            "game_ms": {
+              "n": 24,
+              "median": 0.14155,
+              "p95": 0.2748
+            },
+            "total_ms": {
+              "n": 24,
+              "median": 0.1779,
+              "p95": 0.3904
+            }
+          },
+          "act_ms": {
+            "n": 24,
+            "median": 0.332167,
+            "p95": 0.647875
+          },
+          "preview_ms": {
+            "n": 24,
+            "median": 0.49125,
+            "p95": 0.705417
+          },
+          "cancel_ms": {
+            "n": 24,
+            "median": 0.315729,
+            "p95": 0.5205
+          }
+        },
+        "mini15": {
+          "n": 24,
+          "intents": {
+            "route_step": 24
+          },
+          "pending": 24,
+          "models": {
+            "none": 24
+          },
+          "cancelled": 24,
+          "timing_ms": {
+            "parse_ms": {
+              "n": 24,
+              "median": 0.00185,
+              "p95": 0.0031
+            },
+            "model_ms": {
+              "n": 24,
+              "median": 0.0,
+              "p95": 0.0
+            },
+            "game_ms": {
+              "n": 24,
+              "median": 0.1351,
+              "p95": 0.2838
+            },
+            "total_ms": {
+              "n": 24,
+              "median": 0.1743,
+              "p95": 0.3757
+            }
+          },
+          "act_ms": {
+            "n": 24,
+            "median": 0.309312,
+            "p95": 0.695875
+          },
+          "preview_ms": {
+            "n": 24,
+            "median": 0.402354,
+            "p95": 0.86275
+          },
+          "cancel_ms": {
+            "n": 24,
+            "median": 0.319937,
+            "p95": 0.501625
+          }
+        }
+      }
+    }
+  }
+}

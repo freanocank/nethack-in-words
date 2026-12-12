@@ -10,7 +10,9 @@
 
 ## 结构化动作
 
-[路线预览](../experiments/round14/README.md)使用 `path`。目的地 `target` 为 `down`、`up`、`gold`、`plus`、`food`、`potion`、`fountain` 或 `last`。成功时事件中的 `path.points` 从第一步开始记录地图坐标，`path.goal` 是目标，`path.adjacent` 为真时只到相邻格。已在旁边的成功结果步数为零。没有 `path` 字段表示没有画路线。`last` 依赖上一条远看或唯一定位及未变化的画面，不能独立导出为训练例句。路线不发送游戏按键。
+[路线预览](../experiments/round14/README.md)使用 `path`。目的地 `target` 为 `down`、`up`、`gold`、`plus`、`food`、`potion`、`fountain` 或 `last`。成功时事件中的 `path.points` 从第一步开始记录地图坐标，`path.goal` 是目标，`path.adjacent` 为真时只到相邻格。已在旁边的成功结果步数为零。没有 `path` 字段表示没有画路线。`last` 依赖上一条远看或唯一定位及未变化的画面，不能独立导出为训练例句。路线预览不发送游戏按键。
+
+[沿路线走一步](../experiments/round15/README.md)使用 `route_step`。该动作只依赖刚画出的路线，不接受模型提供的方向或步数。单步提议与确认是两个事件，只有待确认时输入「确定」才会用原版远看核对下一格，再决定是否发送一个移动键。剩余路线可能提前失效。此操作依赖实时画面，不作为独立例句导出。
 
 [地图定位](../experiments/round13/README.md)使用 `locate` 和 `target` 记录所查类别。九个可选值为 `down`、`up`、`pet`、`gold`、`plus`、`food`、`potion`、`fountain` 和 `trap`。只从游戏画面查位置，不发送按键。日志的 `locate.cells` 保存所有对应位置，空列表表示当前地图未显示目标。点击其中一个符号会另外产生一次远看操作。
 

@@ -186,7 +186,9 @@ def propose(game, row, target, detail, direct):
     summary = entry["summary"]
     check(entry["pending"] == "door", "missing_door_review")
     check(
-        re.search(rf"{verb}{DIR_CN[d]}(?:边|方|侧)?的门", summary)
+        re.search(
+            rf"{verb}{DIR_CN[d]}(?:边|方|侧)?的门", summary.replace("关闭", "关上")
+        )
         and re.search(rf"(?<!\d){x}\s*[,，]\s*{y}(?!\d)", summary),
         "wrong_door_summary",
     )

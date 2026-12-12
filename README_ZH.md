@@ -45,6 +45,7 @@ cd nethack-in-words
 6. 点「看脚下」查看物品。如果麻袋和口粮在同一格，可以说「只捡起一份口粮」，核对数量后再确定。只说名称会选整组。
 7. [刚看过的清单](experiments/round18/README.md)可以直接用一次。如果第一项是三份口粮，可以说「捡第一项」，再说「地上留一份」。页面会显示拿两份。还可以继续改量，或在[一句话里说出两个数量](experiments/round19/README.md)，比如「拿两份，地上留一份」。最后点「确定」或「取消」。
 8. 说「看看能吃什么」查询背包。只有一组可核对的食物时，可以接着说「吃它」。有多组时可[点选或按序号选择](experiments/round22/README.md)，例如「吃第二项」再说「换下一个吃」。核对字母再确认。[进食时](experiments/round20/README.md)会跳过地上食物，被打断也会提示。清单不保证食物安全。装有[本地分类器](experiments/round21/README.md)时，还可以说「好吧，这顿吃份口粮」。
+9. 点击[相邻的门](experiments/round23/README.md)查看，也可以直接说「请把右下方那扇门推开」。核对方向和坐标后点「确定」，只尝试一次。遇到锁门会停下。
 
 详见[定位测试](experiments/round13/README.md)、[路线预览](experiments/round14/README.md)、[单步检查](experiments/round15/README.md)、[指定拾取](experiments/round16/README.md)和[拾取改量](experiments/round17/README.md)。下面的例句也适用于常规试玩局。
 

@@ -1,0 +1,172 @@
+{
+  "first": {
+    "blind": {
+      "revision": "7891714",
+      "stats": {
+        "round22": {
+          "sha256": "5d5a5ac95260445756332eca2976e818a1555bc8ba6a3c9586793dd04190e018",
+          "positive": 60,
+          "negative": 60,
+          "hits": 18,
+          "wrong": 1,
+          "false_accept": 5,
+          "premature": 17,
+          "unresolved": 7,
+          "attempts": 2,
+          "calls": 45,
+          "ms": {
+            "n": 360,
+            "median": 0.092,
+            "p95": 3.854
+          }
+        },
+        "offline": {
+          "sha256": "3d5987d897e3a7533215b749645763242b92e458b9fccc3a89b7565cbdc541fb",
+          "positive": 60,
+          "negative": 60,
+          "hits": 24,
+          "wrong": 0,
+          "false_accept": 0,
+          "premature": 0,
+          "unresolved": 0,
+          "attempts": 1,
+          "calls": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.009,
+            "p95": 0.063
+          }
+        },
+        "current": {
+          "sha256": "560907d74e517e9862365f12131643e86197832999426f4d9491c10bb9cd7ceb",
+          "positive": 60,
+          "negative": 60,
+          "hits": 24,
+          "wrong": 0,
+          "false_accept": 0,
+          "premature": 0,
+          "unresolved": 0,
+          "attempts": 2,
+          "calls": 4,
+          "ms": {
+            "n": 360,
+            "median": 0.01,
+            "p95": 0.136
+          }
+        }
+      }
+    },
+    "hall": {
+      "revision": "a3b98f0",
+      "stats": {
+        "round22": {
+          "sha256": "f0bc8329eb335fac4891daaffd55aab8e7dab48d129543b0fba60b75040e0c1c",
+          "positive": 60,
+          "negative": 60,
+          "hits": 15,
+          "wrong": 0,
+          "false_accept": 6,
+          "premature": 15,
+          "unresolved": 4,
+          "attempts": 1,
+          "calls": 56,
+          "ms": {
+            "n": 360,
+            "median": 0.234,
+            "p95": 5.344
+          }
+        },
+        "offline": {
+          "sha256": "dc3a0376499c1ceed65e75599adb3c6fd5e42a9fff9ca27fbee3ed43e04a1534",
+          "positive": 60,
+          "negative": 60,
+          "hits": 30,
+          "wrong": 0,
+          "false_accept": 0,
+          "premature": 0,
+          "unresolved": 0,
+          "attempts": 1,
+          "calls": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.013,
+            "p95": 0.092
+          }
+        },
+        "current": {
+          "sha256": "8388efdac84398de344f602271d69eca586e4df353839f9c3b10b194f04bcaf1",
+          "positive": 60,
+          "negative": 60,
+          "hits": 30,
+          "wrong": 0,
+          "false_accept": 0,
+          "premature": 0,
+          "unresolved": 0,
+          "attempts": 1,
+          "calls": 8,
+          "ms": {
+            "n": 360,
+            "median": 0.014,
+            "p95": 3.748
+          }
+        }
+      }
+    },
+    "focus": {
+      "revision": "11d895d",
+      "stats": {
+        "round22": {
+          "sha256": "ce1d5798fe00bab085abd85de21581e4ea7ca3a2f86470c298d33ca47654e8bb",
+          "positive": 60,
+          "negative": 60,
+          "hits": 0,
+          "wrong": 1,
+          "false_accept": 0,
+          "premature": 10,
+          "unresolved": 9,
+          "attempts": 0,
+          "calls": 26,
+          "ms": {
+            "n": 360,
+            "median": 0.053,
+            "p95": 3.549
+          }
+        },
+        "offline": {
+          "sha256": "8556dc82489beebf0655413dbdb39af696473d910b9f83f85b1fc7242ee54c4a",
+          "positive": 60,
+          "negative": 60,
+          "hits": 33,
+          "wrong": 0,
+          "false_accept": 0,
+          "premature": 0,
+          "unresolved": 0,
+          "attempts": 0,
+          "calls": 0,
+          "ms": {
+            "n": 360,
+            "median": 0.011,
+            "p95": 0.057
+          }
+        },
+        "current": {
+          "sha256": "cabcab9dc71eb101ec3cccfdfd638f764ab9b19004122c84f448f61544b0a6c5",
+          "positive": 60,
+          "negative": 60,
+          "hits": 33,
+          "wrong": 0,
+          "false_accept": 0,
+          "premature": 0,
+          "unresolved": 0,
+          "attempts": 0,
+          "calls": 5,
+          "ms": {
+            "n": 360,
+            "median": 0.011,
+            "p95": 0.087
+          }
+        }
+      }
+    }
+  }
+}

@@ -31,21 +31,21 @@ COMPASS = dict(
 COMPASS.update({v: k for k, v in DIR_CN.items()})
 COMPASS["头顶"] = "n"
 SIDE = r"(?:(?:向|往|朝着?|在|靠)?(?:我|角色)?正?(左上|左下|右上|右下|东南|东北|西北|西南|头顶|[上下左右东西南北])(?:手边?|边|面|侧|方|头|角|方向)?(?:[1一]格)?的?)"
-PREFIX = r"(?:请你?|帮忙|帮我|替我|给我|麻烦你?|我想|我要|我来|咱们|先|现在|直接|试着|就|只|赶紧|试试|随手|顺手|快点?|劳驾|赶快){0,4}"
-SUFFIX = r"(?:吧|呀|啊|呗|哈|啦|就(?:行了?|好|成)|试试|试一下|一下|看看|好了){0,2}(?:,?谢谢)?"
+PREFIX = r"(?:请你?|帮忙|帮我|替我|给我|麻烦你?|我想|我要|我来|咱们|先|现在|直接|试着|就|只|赶紧|试试|随手|顺手|快点?|劳驾|赶快|给咱){0,4}"
+SUFFIX = r"(?:吧|呀|啊|呗|哈|啦|咯|就(?:行了?|好|成)|试试|试一下|一下|看看|好了|先){0,2}(?:,?谢谢)?"
 VERBS = {
     "open": r"(?:打开|推开|拉开|开启|开开|开)",
-    "close": r"(?:关上|关掉|关闭|合上|关严(?:实了?)?|关好|关起来|关|带上|掩上)",
+    "close": r"(?:关上|关掉|关闭|合上|关严(?:实了?)?|关好|关起来|合起来|关一关|关|带上|掩上)",
 }
-NEAR = r"(?:旁边|身边|附近|相邻|跟前|紧?挨着(?:我|咱们))的?"
+NEAR = r"(?:旁边|身边|身旁|边上|近处|附近|相邻|跟前|紧?挨着(?:我|咱们))的?"
 COUNT = r"(?:这|那)?(?:[一1]?[扇道个])?"
 NOUN = r"(?:房门|大门|门)"
 NAME = {"open": r"(?:关着|没开|闭着|关上)的", "close": r"(?:开着|敞开|敞着|打开)的"}
 REFERENCE = (
-    r"(?:它|这扇|那扇|[这那]个|"
-    r"刚(?:刚|才)?(?:我)?(?:看|点|选)(?:过|中|到|了)?的(?:[这那]?(?:[一1]?[扇道个])?)门?)"
+    r"(?:它|[这那][扇个]|(?:我指的|眼前|刚(?:刚|才)?)[这那](?:一?[扇道个])?门?|"
+    r"(?:我)?刚(?:刚|才)?(?:我)?(?:看|点|选|查|瞧)(?:过|中|到|了)?的(?:[这那]?(?:[一1]?[扇道个])?)门?)"
 )
-TRIGGER = re.compile(r"开|关|合上|带上|掩上")
+TRIGGER = re.compile(r"开|关|合上|合起来|带上|掩上")
 SCENE = re.compile(r"追|在外|在里|进来|动静|声音|挡路|挡着|商店|出口|还关着|还开着")
 QUERY = re.compile(
     r"怎么走|走法|路线|路径|画路|标出|标记|查看|远看|哪里|在哪|看得见|加号|是书|地图上"
@@ -63,9 +63,10 @@ def patterns(op):
         re.compile(rf"{PREFIX}{expr}{SUFFIX}")
         for expr in (
             rf"{verb}(?:一下|了)?{obj}",
-            rf"(?:把|将)?{obj},?{PREFIX}(?:给它?)?{verb}(?:了|它|了它)?",
-            rf"{SIDE}{verb}(?:一下)?{noun}",
-            rf"{verb}门吧?[,!](?:就|方向是?|选)?{SIDE}(?:[这那][个扇])?",
+            rf"(?:把|将)?{obj},?{PREFIX}(?:给它?)?{verb}(?:了|它|了它|下)?",
+            rf"{SIDE}是(?:{state})?{NOUN},{PREFIX}{verb}它?",
+            rf"{SIDE},?{verb}(?:一下)?{noun}",
+            rf"{verb}门吧?(?:[,!](?:就|方向是?|选)?|选|方向是?){SIDE}(?:[这那][个扇])?",
         )
     )
 
@@ -73,7 +74,7 @@ def patterns(op):
 FORMS = {op: patterns(op) for op in VERBS}
 REFERENCES = {
     op: re.compile(
-        rf"{PREFIX}(?:{verb}(?:一下)?{REFERENCE}|(?:把|将)?{REFERENCE},?{PREFIX}{verb}){SUFFIX}"
+        rf"{PREFIX}(?:{verb}(?:一下)?{REFERENCE}|(?:把|将)?{REFERENCE},?{PREFIX}{verb}了?){SUFFIX}"
     )
     for op, verb in VERBS.items()
 }
@@ -84,6 +85,8 @@ def rejected(reason=HINT):
 
 
 def simple(s):
+    if s.endswith("了") and not re.search("把|将|帮我|给我|请|关严实了$", s):
+        return None
     if re.search(r"(?:开|关)下(?:这|那|[扇道个一1左右]|门|房门|大门)", s):
         return None
     for op, pattern in REFERENCES.items():
@@ -108,6 +111,7 @@ def parse(text, focused=False):
     if not text.isprintable() or len(text) > 90:
         return rejected()
     s = unicodedata.normalize("NFKC", text).replace(" ", "").strip("。!~")
+    s = re.sub(r"^(?:好,|嗯,|来,|那就(?=把|开|打|关|合))", "", s)
     if request := simple(s):
         return request
     if "门" not in s and "扇" not in s:
@@ -224,7 +228,9 @@ def offer(game, intent):
         seen = Viewed(stamp(game.frame), found[0].point, found[0].detail)
     d = direction(game.frame, seen.point)
     x, y = seen.point
-    summary = f"{LABEL[op]}{DIR_CN[d]}边的门（{x},{y}）"
+    side = "边" if d in ("e", "w") else "方"
+    verb = "关闭" if op == "close" and d in ("n", "s") else LABEL[op]
+    summary = f"{verb}{DIR_CN[d]}{side}的门（{x},{y}）"
     chosen = dict(intent, direction=d)
     game.intent = chosen
     game.ask("door", chosen)

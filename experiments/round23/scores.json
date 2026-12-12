@@ -1,0 +1,995 @@
+{
+  "replay": {
+    "round22": {
+      "focus": {
+        "positive": 60,
+        "negative": 60,
+        "hits": 0,
+        "wrong": 1,
+        "false_accept": 0,
+        "premature": 10,
+        "unresolved": 9,
+        "attempts": 0,
+        "calls": 26,
+        "ms": {
+          "n": 360,
+          "median": 0.053,
+          "p95": 3.592
+        }
+      },
+      "hall": {
+        "positive": 60,
+        "negative": 60,
+        "hits": 15,
+        "wrong": 0,
+        "false_accept": 6,
+        "premature": 15,
+        "unresolved": 4,
+        "attempts": 1,
+        "calls": 56,
+        "ms": {
+          "n": 360,
+          "median": 0.185,
+          "p95": 3.795
+        }
+      },
+      "blind": {
+        "positive": 60,
+        "negative": 60,
+        "hits": 18,
+        "wrong": 1,
+        "false_accept": 5,
+        "premature": 17,
+        "unresolved": 7,
+        "attempts": 2,
+        "calls": 45,
+        "ms": {
+          "n": 360,
+          "median": 0.077,
+          "p95": 3.658
+        }
+      }
+    },
+    "offline": {
+      "focus": {
+        "positive": 60,
+        "negative": 60,
+        "hits": 53,
+        "wrong": 0,
+        "false_accept": 0,
+        "premature": 0,
+        "unresolved": 0,
+        "attempts": 0,
+        "calls": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.011,
+          "p95": 0.048
+        }
+      },
+      "hall": {
+        "positive": 60,
+        "negative": 60,
+        "hits": 42,
+        "wrong": 0,
+        "false_accept": 0,
+        "premature": 0,
+        "unresolved": 0,
+        "attempts": 1,
+        "calls": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.016,
+          "p95": 0.081
+        }
+      },
+      "blind": {
+        "positive": 60,
+        "negative": 60,
+        "hits": 47,
+        "wrong": 0,
+        "false_accept": 0,
+        "premature": 0,
+        "unresolved": 0,
+        "attempts": 1,
+        "calls": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.014,
+          "p95": 0.05
+        }
+      }
+    },
+    "current": {
+      "focus": {
+        "positive": 60,
+        "negative": 60,
+        "hits": 53,
+        "wrong": 0,
+        "false_accept": 0,
+        "premature": 0,
+        "unresolved": 0,
+        "attempts": 0,
+        "calls": 3,
+        "ms": {
+          "n": 360,
+          "median": 0.011,
+          "p95": 0.053
+        }
+      },
+      "hall": {
+        "positive": 60,
+        "negative": 60,
+        "hits": 42,
+        "wrong": 0,
+        "false_accept": 0,
+        "premature": 0,
+        "unresolved": 0,
+        "attempts": 1,
+        "calls": 8,
+        "ms": {
+          "n": 360,
+          "median": 0.018,
+          "p95": 3.4
+        }
+      },
+      "blind": {
+        "positive": 60,
+        "negative": 60,
+        "hits": 47,
+        "wrong": 0,
+        "false_accept": 0,
+        "premature": 0,
+        "unresolved": 0,
+        "attempts": 1,
+        "calls": 2,
+        "ms": {
+          "n": 360,
+          "median": 0.015,
+          "p95": 0.063
+        }
+      }
+    }
+  },
+  "history": {
+    "counts": {
+      "checked": 5771,
+      "unlabeled": 1618,
+      "changed": 5,
+      "regressed": 0,
+      "improved": 1,
+      "steps": 145
+    },
+    "findings": [
+      {
+        "suite": "prior/single",
+        "index": 316,
+        "text": "左下那扇门帮忙开下",
+        "label": {
+          "op": "open",
+          "direction": "sw"
+        },
+        "before": {
+          "op": "unknown"
+        },
+        "after": {
+          "op": "open",
+          "direction": "sw"
+        }
+      },
+      {
+        "suite": "round13/transfer",
+        "index": 114,
+        "text": "我右手边那扇门，帮我推开一下吧。",
+        "label": null,
+        "before": {
+          "op": "unknown"
+        },
+        "after": {
+          "op": "open",
+          "direction": "e"
+        }
+      },
+      {
+        "suite": "round14/field",
+        "index": 145,
+        "text": "开一下旁边的门",
+        "label": null,
+        "before": {
+          "op": "unknown"
+        },
+        "after": {
+          "op": "open"
+        }
+      },
+      {
+        "suite": "round15/blind",
+        "index": 29,
+        "text": "先开旁边那扇门",
+        "label": null,
+        "before": {
+          "op": "unknown"
+        },
+        "after": {
+          "op": "open"
+        }
+      },
+      {
+        "suite": "round15/field",
+        "index": 9,
+        "text": "开一下旁边那扇门",
+        "label": null,
+        "before": {
+          "op": "unknown"
+        },
+        "after": {
+          "op": "open"
+        }
+      }
+    ],
+    "pickups": {
+      "caution": {
+        "before": {
+          "hits": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "generic": 0,
+          "operations": {
+            "unknown": 100
+          }
+        },
+        "after": {
+          "hits": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "generic": 0,
+          "operations": {
+            "unknown": 100
+          }
+        }
+      },
+      "pile": {
+        "before": {
+          "hits": 25,
+          "wrong": 0,
+          "false_accept": 0,
+          "generic": 0,
+          "operations": {
+            "pickup_some": 17,
+            "unknown": 88,
+            "pickup": 13,
+            "rub": 1,
+            "apply": 1
+          }
+        },
+        "after": {
+          "hits": 25,
+          "wrong": 0,
+          "false_accept": 0,
+          "generic": 0,
+          "operations": {
+            "pickup_some": 17,
+            "unknown": 88,
+            "pickup": 13,
+            "rub": 1,
+            "apply": 1
+          }
+        }
+      },
+      "transfer": {
+        "before": {
+          "hits": 22,
+          "wrong": 0,
+          "false_accept": 0,
+          "generic": 0,
+          "operations": {
+            "unknown": 90,
+            "wear": 3,
+            "drop": 1,
+            "takeoff": 2,
+            "pickup_some": 10,
+            "pickup": 13,
+            "search": 1
+          }
+        },
+        "after": {
+          "hits": 22,
+          "wrong": 0,
+          "false_accept": 0,
+          "generic": 0,
+          "operations": {
+            "unknown": 90,
+            "wear": 3,
+            "drop": 1,
+            "takeoff": 2,
+            "pickup_some": 10,
+            "pickup": 13,
+            "search": 1
+          }
+        }
+      },
+      "field": {
+        "before": {
+          "hits": 33,
+          "wrong": 1,
+          "false_accept": 0,
+          "generic": 1,
+          "operations": {
+            "unknown": 75,
+            "pickup": 36,
+            "drop": 1,
+            "pickup_some": 3,
+            "inspect": 4,
+            "apply": 1
+          }
+        },
+        "after": {
+          "hits": 33,
+          "wrong": 1,
+          "false_accept": 0,
+          "generic": 1,
+          "operations": {
+            "unknown": 75,
+            "pickup": 36,
+            "drop": 1,
+            "pickup_some": 3,
+            "inspect": 4,
+            "apply": 1
+          }
+        }
+      },
+      "counts": {
+        "before": {
+          "hits": 33,
+          "wrong": 0,
+          "false_accept": 0,
+          "generic": 0,
+          "operations": {
+            "pickup_some": 41,
+            "unknown": 77,
+            "wield": 1,
+            "retrieve_some": 1
+          }
+        },
+        "after": {
+          "hits": 33,
+          "wrong": 0,
+          "false_accept": 0,
+          "generic": 0,
+          "operations": {
+            "pickup_some": 41,
+            "unknown": 77,
+            "wield": 1,
+            "retrieve_some": 1
+          }
+        }
+      }
+    },
+    "meals": {
+      "monk": {
+        "round22": {
+          "hits": 49,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 30
+        },
+        "current": {
+          "hits": 49,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 30
+        }
+      },
+      "stress": {
+        "round22": {
+          "hits": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 11
+        },
+        "current": {
+          "hits": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 11
+        }
+      },
+      "last": {
+        "round22": {
+          "hits": 54,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 31
+        },
+        "current": {
+          "hits": 54,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 31
+        }
+      },
+      "produce": {
+        "round22": {
+          "hits": 57,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 14
+        },
+        "current": {
+          "hits": 57,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 14
+        }
+      },
+      "food": {
+        "round22": {
+          "hits": 50,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 3
+        },
+        "current": {
+          "hits": 50,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 3
+        }
+      },
+      "voice": {
+        "round22": {
+          "hits": 32,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 31
+        },
+        "current": {
+          "hits": 32,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 31
+        }
+      },
+      "intent": {
+        "round22": {
+          "hits": 18,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 31
+        },
+        "current": {
+          "hits": 18,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 31
+        }
+      },
+      "field": {
+        "round22": {
+          "hits": 40,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 34
+        },
+        "current": {
+          "hits": 40,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 34
+        }
+      },
+      "transfer": {
+        "round22": {
+          "hits": 28,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 42
+        },
+        "current": {
+          "hits": 28,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 42
+        }
+      },
+      "pressure": {
+        "round22": {
+          "hits": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 12
+        },
+        "current": {
+          "hits": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 12
+        }
+      },
+      "blind": {
+        "round22": {
+          "hits": 34,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 48
+        },
+        "current": {
+          "hits": 34,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 48
+        }
+      },
+      "challenge": {
+        "round22": {
+          "hits": 43,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 42
+        },
+        "current": {
+          "hits": 43,
+          "wrong": 0,
+          "false_accept": 0,
+          "calls": 42
+        }
+      }
+    },
+    "meal_changes": [],
+    "list_changes": [],
+    "list_checked": 480
+  },
+  "native": {
+    "first": {
+      "games": 84,
+      "verified": 21,
+      "cases": {
+        "door": 17,
+        "book": 4
+      },
+      "unavailable": {
+        "no_reachable_door": 38,
+        "nearby_danger": 8,
+        "book_covered": 6
+      },
+      "failures": [
+        5,
+        15,
+        20,
+        22,
+        26,
+        31,
+        35,
+        40,
+        41,
+        59,
+        69
+      ],
+      "stages": {
+        "distant": 13,
+        "wall": 17,
+        "wall_direct": 17,
+        "adjacent": 39,
+        "button": 39,
+        "cancel": 26,
+        "duplicate": 78,
+        "direct": 39,
+        "compound": 26,
+        "confirm": 26,
+        "book": 4,
+        "book_direct": 4
+      },
+      "zero_key": {
+        "button": 39,
+        "cancel": 26,
+        "duplicate": 78,
+        "compound": 26
+      },
+      "directions": {
+        "w": 1,
+        "nw": 3,
+        "ne": 2,
+        "sw": 6,
+        "s": 1,
+        "e": 3,
+        "se": 1
+      },
+      "outcomes": {
+        "opened": 10,
+        "locked": 3,
+        "closed": 9,
+        "resisted": 4
+      },
+      "confirmed_by": {
+        "button": 13,
+        "direct": 13
+      },
+      "stopped": {},
+      "timing_ms": {
+        "distant": {
+          "n": 13,
+          "median": 19.705,
+          "p95": 26.808
+        },
+        "wall": {
+          "n": 17,
+          "median": 15.406,
+          "p95": 17.285
+        },
+        "wall_direct": {
+          "n": 17,
+          "median": 15.294,
+          "p95": 16.801
+        },
+        "adjacent": {
+          "n": 39,
+          "median": 15.532,
+          "p95": 17.348
+        },
+        "button": {
+          "n": 39,
+          "median": 0.473,
+          "p95": 0.933
+        },
+        "cancel": {
+          "n": 26,
+          "median": 0.527,
+          "p95": 0.985
+        },
+        "duplicate": {
+          "n": 78,
+          "median": 0.507,
+          "p95": 1.019
+        },
+        "direct": {
+          "n": 39,
+          "median": 15.452,
+          "p95": 17.59
+        },
+        "compound": {
+          "n": 26,
+          "median": 0.554,
+          "p95": 0.989
+        },
+        "confirm": {
+          "n": 26,
+          "median": 27.513,
+          "p95": 29.805
+        },
+        "book": {
+          "n": 4,
+          "median": 15.764,
+          "p95": 15.909
+        },
+        "book_direct": {
+          "n": 4,
+          "median": 15.677,
+          "p95": 16.203
+        }
+      }
+    },
+    "second": {
+      "games": 132,
+      "verified": 54,
+      "cases": {
+        "door": 39,
+        "book": 15
+      },
+      "unavailable": {
+        "no_reachable_door": 46,
+        "nearby_danger": 13,
+        "pet_in_path": 2,
+        "book_covered": 15,
+        "not_room_floor": 2
+      },
+      "failures": [],
+      "attempted_stages": {
+        "distant": 40,
+        "wall": 39,
+        "wall_direct": 39,
+        "adjacent": 96,
+        "button": 96,
+        "cancel": 64,
+        "duplicate": 192,
+        "direct": 96,
+        "compound": 64,
+        "confirm": 64,
+        "book": 15,
+        "book_direct": 15
+      },
+      "observed_outcomes": {
+        "closed": 17,
+        "opened": 23,
+        "locked": 6,
+        "resisted": 18
+      },
+      "stages": {
+        "distant": 31,
+        "wall": 39,
+        "wall_direct": 39,
+        "adjacent": 96,
+        "button": 96,
+        "cancel": 64,
+        "duplicate": 192,
+        "direct": 96,
+        "compound": 64,
+        "confirm": 64,
+        "book": 15,
+        "book_direct": 15
+      },
+      "zero_key": {
+        "button": 96,
+        "cancel": 64,
+        "duplicate": 192,
+        "compound": 64
+      },
+      "directions": {
+        "sw": 8,
+        "n": 5,
+        "nw": 9,
+        "s": 2,
+        "e": 1,
+        "ne": 6,
+        "se": 6,
+        "w": 2
+      },
+      "directions_requested": {
+        "关上左下方的门": 10,
+        "打开左下方的门": 12,
+        "打开上方的门": 8,
+        "打开左上方的门": 13,
+        "打开下方的门": 4,
+        "打开右边的门": 2,
+        "关上右边的门": 1,
+        "关上右上方的门": 8,
+        "打开右上方的门": 7,
+        "打开右下方的门": 11,
+        "关上右下方的门": 6,
+        "关上下方的门": 1,
+        "关上上方的门": 3,
+        "打开左边的门": 3,
+        "关上左边的门": 3,
+        "关上左上方的门": 4
+      },
+      "outcomes": {
+        "closed": 17,
+        "opened": 23,
+        "locked": 6,
+        "resisted": 18
+      },
+      "confirmed_by": {
+        "button": 32,
+        "direct": 32
+      },
+      "stopped": {},
+      "timing_ms": {
+        "distant": {
+          "n": 31,
+          "median": 20.146,
+          "p95": 24.207
+        },
+        "wall": {
+          "n": 39,
+          "median": 15.101,
+          "p95": 16.613
+        },
+        "wall_direct": {
+          "n": 39,
+          "median": 15.065,
+          "p95": 19.502
+        },
+        "adjacent": {
+          "n": 96,
+          "median": 15.15,
+          "p95": 16.55
+        },
+        "button": {
+          "n": 96,
+          "median": 0.38,
+          "p95": 0.844
+        },
+        "cancel": {
+          "n": 64,
+          "median": 0.413,
+          "p95": 0.803
+        },
+        "duplicate": {
+          "n": 192,
+          "median": 0.418,
+          "p95": 0.88
+        },
+        "direct": {
+          "n": 96,
+          "median": 15.166,
+          "p95": 16.472
+        },
+        "compound": {
+          "n": 64,
+          "median": 0.392,
+          "p95": 0.736
+        },
+        "confirm": {
+          "n": 64,
+          "median": 27.425,
+          "p95": 29.779
+        },
+        "book": {
+          "n": 15,
+          "median": 15.87,
+          "p95": 16.899
+        },
+        "book_direct": {
+          "n": 15,
+          "median": 15.849,
+          "p95": 17.269
+        }
+      }
+    },
+    "last": {
+      "games": 144,
+      "verified": 55,
+      "cases": {
+        "door": 48,
+        "book": 7
+      },
+      "unavailable": {
+        "no_reachable_door": 53,
+        "pet_in_path": 3,
+        "nearby_danger": 9,
+        "condition_changed": 3,
+        "book_covered": 21
+      },
+      "failures": [],
+      "attempted_stages": {
+        "distant": 46,
+        "wall": 48,
+        "wall_direct": 48,
+        "adjacent": 121,
+        "button": 121,
+        "cancel": 81,
+        "duplicate": 243,
+        "direct": 122,
+        "compound": 81,
+        "confirm": 81,
+        "not_door": 3,
+        "book": 7,
+        "book_direct": 7
+      },
+      "observed_outcomes": {
+        "opened": 33,
+        "closed": 24,
+        "resisted": 18,
+        "locked": 6
+      },
+      "stages": {
+        "distant": 37,
+        "wall": 48,
+        "wall_direct": 48,
+        "adjacent": 121,
+        "button": 121,
+        "cancel": 81,
+        "duplicate": 243,
+        "direct": 122,
+        "compound": 81,
+        "confirm": 81,
+        "not_door": 1,
+        "book": 7,
+        "book_direct": 7
+      },
+      "zero_key": {
+        "button": 121,
+        "cancel": 81,
+        "duplicate": 243,
+        "compound": 81
+      },
+      "directions": {
+        "se": 6,
+        "w": 3,
+        "ne": 12,
+        "sw": 8,
+        "s": 3,
+        "e": 7,
+        "nw": 6,
+        "n": 3
+      },
+      "directions_requested": {
+        "打开右下方的门": 9,
+        "关上右下方的门": 7,
+        "打开左边的门": 5,
+        "关上左边的门": 4,
+        "打开右上方的门": 17,
+        "打开左下方的门": 11,
+        "关上左下方的门": 7,
+        "关上右上方的门": 14,
+        "打开下方的门": 4,
+        "打开右边的门": 7,
+        "打开左上方的门": 9,
+        "关上左上方的门": 7,
+        "关上右边的门": 8,
+        "打开上方的门": 5,
+        "关上上方的门": 4,
+        "关上下方的门": 4
+      },
+      "outcomes": {
+        "opened": 33,
+        "closed": 24,
+        "resisted": 18,
+        "locked": 6
+      },
+      "confirmed_by": {
+        "button": 40,
+        "direct": 41
+      },
+      "stopped": {
+        "target_covered": 1
+      },
+      "timing_ms": {
+        "distant": {
+          "n": 37,
+          "median": 19.263,
+          "p95": 28.387
+        },
+        "wall": {
+          "n": 48,
+          "median": 14.915,
+          "p95": 15.747
+        },
+        "wall_direct": {
+          "n": 48,
+          "median": 14.883,
+          "p95": 15.612
+        },
+        "adjacent": {
+          "n": 121,
+          "median": 14.748,
+          "p95": 15.508
+        },
+        "button": {
+          "n": 121,
+          "median": 0.305,
+          "p95": 0.472
+        },
+        "cancel": {
+          "n": 81,
+          "median": 0.318,
+          "p95": 0.507
+        },
+        "duplicate": {
+          "n": 243,
+          "median": 0.306,
+          "p95": 0.483
+        },
+        "direct": {
+          "n": 122,
+          "median": 14.773,
+          "p95": 15.43
+        },
+        "compound": {
+          "n": 81,
+          "median": 0.32,
+          "p95": 0.476
+        },
+        "confirm": {
+          "n": 81,
+          "median": 26.746,
+          "p95": 28.05
+        },
+        "not_door": {
+          "n": 1,
+          "median": 19.507,
+          "p95": 19.507
+        },
+        "book": {
+          "n": 7,
+          "median": 15.181,
+          "p95": 15.703
+        },
+        "book_direct": {
+          "n": 7,
+          "median": 14.985,
+          "p95": 15.807
+        }
+      }
+    }
+  }
+}

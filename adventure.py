@@ -315,10 +315,20 @@ class Adventure:
         raise ValueError("找不到可标注的独立中文指令。")
 
     def recognize(self, text, clock):
-        def parse():
-            return {"op": "around"} if surroundings.match(text) else intents.parse(text)
+        def parse(sentence):
+            return {"op": "around"} if surroundings.match(sentence) else intents.parse(sentence)
 
-        intent = clock.measure("parse_ms", parse)
+        intent = clock.measure("parse_ms", parse, text)
+        if intent["op"] in ("unsafe", "info", "unknown"):
+            request = clock.measure("parse_ms", intents.request_after_background, text)
+            if request:
+                candidate = clock.measure("parse_ms", parse, request)
+                # Only a complete, rule-parsed request may follow a background
+                # statement. Do not offer a guessed action for a trailing clause.
+                if actions.normalize(candidate)["op"] != "unknown":
+                    candidate["background"] = True
+                    return candidate, "中文"
+                return {"op": "unsafe"}, "中文"
         topic = queries.topic(text) if intent["op"] in ("info", "unknown") and text else None
         if (intent["op"] == "unknown" or topic) and self.adviser and text:
             try:
@@ -635,7 +645,11 @@ class Adventure:
         elif count > 1:
             desc += f" × {count}"
         if not approved and (
-            model or op in CONFIRM or op == "ascend" and self.frame.stats["depth"] == "Dlvl:1"
+            model
+            or intent.get("background")
+            or op in CONFIRM
+            or op == "ascend"
+            and self.frame.stats["depth"] == "Dlvl:1"
         ):
             self.ask("confirm", intent)
             why = "离开第一层可能结束本局。" if op == "ascend" else ""

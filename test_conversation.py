@@ -15,6 +15,41 @@ from test_real import finish_messages, isolated_game
 
 
 class PhraseTests(unittest.TestCase):
+    def test_background_does_not_authorize_a_second_action(self):
+        agent = Adventure.__new__(Adventure)
+        agent.adviser = Mock()
+        for text in ("这间房好暗，帮我开东门", "包里太满了，丢下两颗苹果", "我有点累，等两轮"):
+            intent, _ = agent.recognize(text, Clock())
+            self.assertTrue(intent.get("background"), text)
+        for text in (
+            "关掉西门，帮我开东门",
+            "要是包里太满了，丢下两颗苹果",
+            "我有点累，先别走",
+            "我有点累，怎么上楼？",
+            "这里太黑了，往北走还是向南走",
+            "这个房间很暗，往东走，开门",
+            "别管我有点累，继续等两轮",
+        ):
+            intent, _ = agent.recognize(text, Clock())
+            self.assertEqual(actions.normalize(intent), {"op": "unknown"}, text)
+        agent.adviser.suggest.assert_not_called()
+
+    @unittest.skipUnless(os.getenv("NH_REAL") == "1", "needs game")
+    def test_context_confirmation(self):
+        with isolated_game() as g:
+            before = g.frame.snapshot()
+            text = "这里有点危险，往西挪一格"
+            plan = g.preview(text)
+            self.assertEqual(plan["prediction"], dict(op="move", count=1, direction="w"))
+            g.act(text, typed=True, preview_id=plan["preview_id"])
+            self.assertEqual(g.pending["type"], "confirm")
+            self.assertFalse(g.steps)
+            g.act("取消")
+            self.assertEqual(before, g.frame.snapshot())
+            g.act("刚进了房间，观察周围")
+            self.assertEqual(g.events[-1]["prediction"], dict(op="around"))
+            self.assertFalse(g.steps)
+
     def test_incomplete_reference_is_not_all_matching_items(self):
         items = inventory.parse_inventory(TRIAL)
         for phrase in ["我身上的", "穿着的", "这面", "那件", "背包里的这面"]:

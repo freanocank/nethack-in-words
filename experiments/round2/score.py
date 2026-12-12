@@ -12,6 +12,7 @@ from time import perf_counter
 
 ROOT = Path(__file__).resolve().parents[2]
 LOCKED = {
+    "mixed": "95174cd2a22af715efa30a0cffcc566805270fa8e1a93c39bfd03ccdae11e3c6",
     "accept": "b211076400455898a4d45fa7cade0712b72a99a84d9287c7f76decfd36f63516",
     "blind": "50ba24c5d37b13e7ebb41cab83c22c4eaf84ea09ab98241750d8d118dfe25acf",
     "verify": "6c51beaf55ff31e372f29ae413730acfd6d737caf62f326cde86a7f1ea158a26",

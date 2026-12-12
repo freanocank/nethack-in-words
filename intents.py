@@ -23,7 +23,11 @@ _DIRECTIONS = {
     "西": "w",
     "东": "e",
 }
-_DIR = r"(?:朝着|朝|往|向|去)?(?:我)?(" + "|".join(_DIRECTIONS) + r")(?:方向|手边|方|边|面|角|侧)?"
+_DIR = (
+    r"(?:朝着|朝|往|向|去)?(?:我)?(?:正(?=[东西南北]))?("
+    + "|".join(_DIRECTIONS)
+    + r")(?:方向|手边|方|边|面|角|侧)?"
+)
 _KEY = r"(?:用|使用|拿)(?:(?:背包|包)里的?)?((?:万能)?钥匙)"
 _DOOR = _DIR + r"的?(?:[这那]扇)?(?:房门|大门|门)"
 _UNLOCK = (
@@ -88,7 +92,7 @@ _SIMPLE = {
 }
 _DIRECTED = {
     "open": (r"打开|推开|开", r"门|房门|大门"),
-    "close": (r"关上|关闭|合上|关掉|关", r"门|房门|大门"),
+    "close": (r"关上|关闭|合上|关掉|关严实了?|关严|关", r"门|房门|大门"),
     "kick": (r"踢开|踹开|踢一脚|踹一脚|踢|踹", r"门|房门|大门"),
     "untrap": (r"解除|拆除|排除|检查|拆", r"陷阱"),
     "talk": (r"交谈|对话|聊天|讲话|说话", r"人|商人|店主|怪物|宠物"),
@@ -96,7 +100,7 @@ _DIRECTED = {
 }
 # Longest verb first within an action. Keep the object for the inventory resolver.
 _ITEMS = {
-    "takeoff": r"脱下来|脱下|脱掉|脱|卸下|卸掉|取下来|取下|摘下来|摘下|摘掉|摘了|摘",
+    "takeoff": r"脱下来|脱下|脱掉|脱|卸下来|卸下|卸掉|取下来|取下|摘下来|摘下|摘掉|摘了|摘",
     "puton": r"佩戴上|佩戴|戴上|戴好|戴",
     "wear": r"穿戴上|穿戴|穿上|穿好|装备上|装备|穿",
     "wield": r"手持|握住|拿在手里|挥舞|持握|拿起|装备到主手",
@@ -134,6 +138,34 @@ def _repeat(op, value, **kwargs):
     if not 1 <= count <= 20:
         return {"op": "unsafe"}
     return {"op": op, "count": count, **kwargs}
+
+
+# Accept a single statement about the current situation before a command.
+# Never discard an arbitrary clause merely because the next one parses.
+_BACKGROUND = re.compile(
+    r"(?:我(?:的)?|这|这里|这儿|现在|这地方|这面|这个|这扇|这条|这间)?"
+    r"(?:(?:背包|包里|包|行囊|东西|负重|背着|身上|肚子|体力|血量|路|风|房间?|墙壁?|门|走廊|地面|伤口)?"
+    r"(?:看起来|看着|感觉|好像|已经|实在|又|有点儿?|有些|太|好|很|挺|真|比较|特别|快){0,3}"
+    r"(?:沉|重|满|乱|挤|空|饿|渴|累|冷|热|疼|痛|低|少|暗|黑|危险|可疑|奇怪|安静|安全|大|小)"
+    r"|刚(?:进|进了|到了?|来到)(?:这[个间层]?|新)?(?:屋子?|房间|房|楼层|地方|商店|店里|地城)"
+    r"|(?:这层|这一层|这里|这间房)?(?:已经|都)?(?:逛|探|搜|探索)完"
+    r"|(?:受伤|迷路|超重|负重过高|赶路要紧|赶时间|想轻装上阵|站稳|准备好|到门口|到楼梯口)"
+    r"|(?:刚才|刚刚)?(?:那|这)一下(?:真|好|挺|很|有点)?(?:疼|痛|重)"
+    r"|(?:想|要)?(?:确认|核对)(?:一下|个)(?:情况|事|事情)|借过一下)"
+    r"(?:了|的|啦|啊|了点)?"
+)
+
+
+def request_after_background(text):
+    if not text or not text.isprintable() or len(text) > 160:
+        return None
+    clauses = re.split(r"[，,]", text)
+    if len(clauses) != 2 or not _BACKGROUND.fullmatch(clauses[0].strip()):
+        return None
+    request = clauses[1].strip()
+    if not request or re.search(r"^(?:再|然后|接着|并|顺便|如果|要是|否则|或者|还是)", request):
+        return None
+    return request
 
 
 def has_amount(text):
@@ -226,7 +258,7 @@ def parse(text: str) -> dict:
             text = compact = consume[2] + consume[1]
     if not question and (
         search := re.fullmatch(
-            r"(?:就?在(?:这儿|这里|原地))?再?(?:仔细)?(?:搜|搜索|搜寻)" + _NUM + r"(?:下|次|遍)", compact
+            r"(?:就?在(?:这儿|这里|原地))?再?(?:仔细)?(?:搜|搜索|搜寻)上?" + _NUM + r"(?:下|次|遍)", compact
         )
     ):
         return _repeat("search", search[1])
@@ -243,6 +275,11 @@ def parse(text: str) -> dict:
         return {"op": "info"} if question and bag["op"] != "sack_contents" else bag
     if read_only := queries.parse(compact):
         return read_only
+    if not question:
+        text = re.sub(r"^(?:在脚(?:边|下)|就地|在这里|在这儿)(?=放下|丢下|扔掉)", "", text)
+        text = re.sub(r"^(?:我先|咱们?|就)(?=上楼|下楼|原地|在原地|穿上|脱下)", "", text)
+        text = re.sub(r"^在原地(?=等|休息)", "原地", text)
+        compact = re.sub(r"\s+", "", text)
     if not question and (at_stairs := _STAIR_LOCATION.fullmatch(compact)):
         return {"op": "ascend" if at_stairs["way"] == "上" else "descend"}
     if _FLOOR_MENU.fullmatch(compact) or re.fullmatch(
@@ -297,7 +334,7 @@ def parse(text: str) -> dict:
         + _DIR
         + r"(?:走上(?=[123456789一二三四五六七八九十两])|走|移动|移|前进|挪|迈)?(?:"
         + _NUM
-        + r"(?:步|格|个格子|格子)?)?(?:就停|就好)?",
+        + r"(?:步|格|个格子|格子)?)?(?:就停|就好|就行)?",
         compact,
     )
     if match:

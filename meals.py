@@ -25,6 +25,7 @@ NAMES = {
 }
 NAMES.update(干粮="口粮", 配给口粮="口粮", 粮食="口粮")
 NOUN = "(?:" + "|".join(NAMES) + ")"
+QUALIFIED_NOUN = re.compile(rf"(?:(?:红|黄|青|绿)色?的?|未诅咒的?|祝福的?)?{NOUN}")
 UNIT = r"(?:[这那]?[1一]?(?P<unit>[点个颗根份枚只块片]))?"
 TAKE = r"(?:拿出|取出|掏出|挑出|找出|选出|拿|取|选|找|挑|掏)"
 REQUEST = re.compile(
@@ -175,14 +176,14 @@ def permits(text, intent, *, model=False):
         if (
             not target
             or not re.search("吃|啃|尝|食用|进食", value)
-            or re.findall(NOUN, value) != [target]
+            or QUALIFIED_NOUN.findall(value) != [target]
         ):
             return False
     return not re.search(
-        r"后来|记得|记住|提醒|到时|下楼|上楼|以后|之后|下次|等到|待会|稍后|改天|明天|下回|说|建议|据|问|想起|让他|给它|给他|让它|"
+        r"上局|上一局|最后|记得|随后|后来|记住|提醒|到时|下楼|上楼|以后|之后|下次|等到|待会|稍后|改天|明天|下回|说|建议|据|问|想起|让他|给它|给他|让它|"
         r"踩着|这格|那格|放着|地上|地面|地板|脚下|脚边|脚底|地里|掉在|袋里|箱中|箱里|捡|买|吃光|吃净|给猫|给狗|喂|"
         r"几|多少|能吃|可以吃|吃过|吃完|已经|刚刚|差点|差一点|刚才|上次|之前|曾经|听说|说要|想过|"
-        r"俩|两|半|[二三四五六七八九十]|[02-9]|[1一]{2}|[都全每]|再吃|别吃|不|没|吗|么|[?]",
+        r"给别人|给同伴|宠物|给小狗|给小猫|俩|两|半|[二三四五六七八九十]|[02-9]|[1一]{2}|[都全每]|再吃|别吃|不|没|吗|么|[?]",
         value,
     )
 
@@ -233,12 +234,12 @@ def floor(f):
 
 def meal_question(game):
     f = game.frame
+    if f.mode in ("item", "yesno", "prompt") and game.meal_blocked == f.fingerprint:
+        return True
     return f.mode == "yesno" and (
-        game.meal_blocked == f.fingerprint
-        or floor(f)
-        or "eat it?" in f.prompt
-        or "eat one?" in f.prompt
-        or "Continue eating?" in f.prompt
+        floor(f)
+        or re.search(r"\b(?:eat (?:it|one)|continue eating)\?", f.prompt, re.I)
+        is not None
     )
 
 
@@ -308,7 +309,7 @@ def feedback(game, turn, item, finished=False, interrupted=False):
     interrupted = interrupted or "You stop eating" in result.message
     if result.mode == "more":
         game.meal_receipt = (result.fingerprint, turn, item, finished, interrupted)
-        return "已选择背包里的食物。请翻页查看原版结果。"
+        return "已选择背包里的食物。点「继续」翻页，查看原版结果。"
     if result.mode != "play":
         return stop(game)
     if not game.refresh():

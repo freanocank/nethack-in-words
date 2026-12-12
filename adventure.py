@@ -1344,9 +1344,14 @@ class Adventure:
         if op in ITEMS:
             if op == "drop_some" and (not target or "count" not in intent):
                 return "请指明物品和数量。"
+            previous = self.frame
             if not self.refresh():
                 return self.hint()
+            if self.meal_review and op == "eat" and not meals.same_turn(previous, self.frame):
+                return "核对背包时画面发生变化。没有进食。"
             options = inventory.candidates(self.items, op, target)
+            if self.meal_review and op == "eat" and target in meals.NAMES:
+                options = [i for i in options if meals.visible_name(i) == meals.NAMES[target]]
             if intent.get("bound") and options != [intent.get("expected")]:
                 return "物品信息已变化，请重新选择。"
             if not options:
@@ -1365,8 +1370,6 @@ class Adventure:
         if op == "eat" and self.meal_review:
             if intent.get("meal_stock", item["count"]) != item["count"]:
                 return "背包里的数量和描述不符。没有进食。"
-            if target in meals.NAMES and meals.NAMES[target] != meals.visible_name(item):
-                return "背包里没有同名的完整食物。没有进食。"
             if not meals.ready(self.frame) or not meals.supported(item):
                 return "无法核对背包食物或角色状态。请用原版按键自行选择。"
             if approved:

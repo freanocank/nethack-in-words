@@ -20,13 +20,15 @@ from experiments.round19.slots import load_light as role_head
 HERE = Path(__file__).resolve().parent
 MODES = ("round19", "offline", "mini14")
 HASHES = {
+    "monk": "6e24f056683120be8fa420d09c5cbfe5f583c8e07de09e6961985a7a2cfa240d",
     "stress": "57b0083a9debda71ded67132d335de3de854bef67aab6610fed8957aa5bf23c2",
     "last": "e661fc2dc4935ded99485d5a2ea52426288130b19d915da789954e636babfd65",
     "produce": "9be337eaffda057619499842e43d4329ccd7ae049502e4eb6c8132bcd3c81b93",
     "food": "3ebd4856f9b4c4921faccfe33a115ec44a0711998a5169bcced55f9986aaadee",
 }
-SIZES = {"stress": 120, "last": 120, "food": 100, "produce": 120}
+SIZES = {"monk": 120, "stress": 120, "last": 120, "food": 100, "produce": 120}
 PACKS = {
+    "monk": "e - 4 uncursed food rations\nf - 5 uncursed apples\ng - 5 uncursed oranges\nh - 2 uncursed fortune cookies",
     "stress": "d - 2 uncursed food rations",
     "last": "d - an apple\ne - 3 uncursed oranges\nf - 2 uncursed fortune cookies\ng - 3 uncursed food rations",
     "produce": "d - 3 uncursed carrots\ne - 2 uncursed oranges\nf - an apple",

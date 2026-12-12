@@ -2,9 +2,11 @@
 
 import re
 import unicodedata
+from itertools import groupby
 
 import locate
 import route_preview
+from nhtty import DIR_CN, OFFSET
 
 TARGETS = (set(locate.TARGETS) - {"pet", "trap"}) | {"last"}
 HINT = "我只能预览到一个明确目标的路线。试试「到下楼梯怎么走」，或点选一格再问「到那里怎么走」。没有移动。"
@@ -13,8 +15,9 @@ _SIMPLE = re.compile(
     r"(?:请问)?(?:到|去)(?:下楼梯|上楼梯|金币|药水|食物|喷泉|加号|门|那里|那儿|刚才那格)怎么走"
 )
 _CUE = re.compile(
-    r"路线|路径|线路|走法|通路|指路|带路|寻路|找路|路程|条路|的路|画路|标路|问路|路怎么|路该|路往"
-    r"|(?:怎么|怎样|咋|如何|往哪|朝哪|哪边|哪条).{0,14}(?:走|去|过|到|绕|抵达|靠近|前往)"
+    r"路线|路径|线路|走法|通路|指路|带路|寻路|找路|路程|条路(?!通了)|的路(?!挺|很|太|有点)|画路|标路|问路|路怎么|路该|路往"
+    r"|(?:走|行进)(?:哪|几格才)|(?:画|标|划|拉).{0,4}(?:线|格子)|(?:走到|去|到|每一步).{0,20}(?:怎么按|按哪|方向键|报.{0,3}方向|的方向|走的格|踩的格)"
+    r"|(?:怎么|怎样|咋|如何|往哪|朝哪|哪边|哪条).{0,14}(?:走|去|过|能到|去到|拐|绕|抵达|靠近|前往)"
     r"|(?:走|绕|通|去|到|离).{0,12}(?:几步|哪条路|哪走|往哪|朝哪|走哪|走几格)"
 )
 _LAST = re.compile(
@@ -42,16 +45,27 @@ def parse(text, broad=True):
         return None
     # Negative constraints on movement are compatible with a read-only preview.
     line = re.sub(
-        r"(?:别|不要|不用|不必|无需|不)(?:让角色|帮我|自动|真的|实际|带我)?(?:移动|动|走过去|走路|走)(?:角色|人物)?(?=$|[,。]|只|先)",
+        r"(?:别|不要|不用|不必|无需|不)(?:让角色|帮我|自动|真的|实际|带我|替我|直接)?(?:移动|动|走过去|走路|走)(?:角色|人物)?(?=$|[,。]|只|先)",
         "",
         line,
     )
     line = re.sub(r'[「“"‘]([+$<>!%{])[」”"’]', r"\1", line)
+    # An explicit goal can be introduced as motivation. Keep the actual
+    # request intact and reject mixed imperative actions.
+    line = re.sub(r"^(?:我自己按键|我自己去捡|别帮我捡),|,开门我自己来$", "", line)
+    line = re.sub(r"(?:想|去)捡(?=那?堆?钱|金币|吃的|药水)", "去", line)
+    line = re.sub(r"(?<=去)拿(?=金币|药水|食物)", "", line)
+    line = re.sub(r"(?:那堆|地上的?|堆|去)钱", "金币", line)
     if len(line) > 80 or _BLOCK.search(line):
         return rejected()
     line = re.sub(r"(?<=到)!|!(?=怎么|的路|那)", "感叹号", line)
     names = locate.mentions(line)
     if not names and _LAST.search(line):
+        if re.search(
+            r"楼|梯|井|河|水|怪|宝箱|石|祭坛|王座|墙|商店|屋|房间|拐角|走廊|通道|入口|出口|尸|宝物|卷轴|宠",
+            line,
+        ):
+            return rejected()
         names.append("last")
     if len(names) != 1 or names[0] not in TARGETS:
         return rejected()
@@ -61,7 +75,7 @@ def parse(text, broad=True):
     if not broad:
         return rejected()
     if re.search(
-        r"路线|线路|路径|的路|条路|指路|问路|通路|走法|怎么走|咋走|如何走|怎样走|往哪走|该怎么去|画路|标路",
+        r"路线|线路|路径|的路|条路|指路|问路|通路|走法|怎么走|咋走|如何走|怎样走|往哪走|怎么绕|画路|标路|走哪边|方向键|按哪|怎么按|(?:报|步).{0,6}方向|(?:标|画|划).{0,4}线|走的格|踩的格",
         line,
     ):
         return dict(result, broad=True)
@@ -97,6 +111,16 @@ def last(game):
     return None
 
 
+def directions(origin, points):
+    """Readable step counts, never a string of game commands."""
+    names = {v: DIR_CN[k] for k, v in OFFSET.items()}
+    offsets = ((u - x, v - y) for (x, y), (u, v) in zip([origin, *points], points))
+    runs = [
+        f"{names[step]} {sum(1 for _ in group)} 步" for step, group in groupby(offsets)
+    ]
+    return " → ".join(runs[:6]) + (" → …" if len(runs) > 6 else "")
+
+
 def describe(game, target):
     game.path_info = None
     frame = game.frame
@@ -129,4 +153,5 @@ def describe(game, target):
     if not route.points:
         return "已经在目标旁，不需要移动。"
     where = "目标旁" if route.adjacent else "目标"
-    return f"到{where}预计 {len(route.points)} 步。虚线只参考已显示的地形，实际可能受阻。没有移动。"
+    guide = directions((frame.x, frame.y), route.points)
+    return f"到{where}预计 {len(route.points)} 步。{guide}。按已显示的地形估算，可能受阻。没有移动。"

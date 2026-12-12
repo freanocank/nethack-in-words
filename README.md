@@ -33,6 +33,14 @@ On first launch, the script downloads [NetHack 5.0.0](https://www.nethack.org/do
 
 ## Playing in Chinese
 
+To try the newest features together, double-click [最新试玩.command](最新试玩.command) and keep its terminal open. The [local trial](http://127.0.0.1:18781/) uses a separate Archeologist save in `.local/最新试玩/`. Map queries and counted transfers work offline without weights.
+
+1. Ask `宠物在哪` (where’s my pet?). A teal circle marks its position. Click the circle to read the original description.
+2. Try `标出地上的金币` (mark gold on the ground). If several symbols match, the map highlights all of them. Select **全图** for targets outside the current view.
+3. Try `把一份口粮放进麻袋` (store one ration), then `多存一份` (store one more). Check the quantities, then confirm or cancel.
+
+See the [location tests and limits](experiments/round13/README.md). The examples below also work in the standard client.
+
 The gold `@` marks your character. Click a symbol for its Chinese description or select **全图** for the explored map. Click an inventory item for its original name and available actions. Press Enter to submit a command and ↑ or ↓ to recall earlier inputs.
 
 | Try typing | What it means | What to expect |
@@ -50,6 +58,9 @@ Movement, waiting and searching accept counts from 1 to 20. The map can contain 
 
 If a sentence goes unrecognized, choose **修改原句** to edit it. For some longer inputs, **只填入** copies the second part into the command field. Review the text and press Enter to submit it.
 
+<details>
+<summary>Earlier map and inventory trials</summary>
+
 ### Inspect a map symbol
 
 Open [远看试玩.command](experiments/round11/远看试玩.command) to start the [map inspection trial](http://127.0.0.1:18780/). Ask `右上角是什么` (what’s one square northeast?) or `看看宠物` (look at my pet). You can also click a visible symbol. A `+` might be a door or a spellbook. The client checks that square in NetHack and displays the original description alongside a Chinese gloss when available. If several squares match, click one. The trial has a separate save in `.local/远看试玩/`. See the [tests and limitations](experiments/round11/README.md). See the [paired cursor latency measurements](experiments/round12/README.md) for nearby and distant squares.
@@ -63,6 +74,8 @@ Open [分装试玩.command](experiments/round8/分装试玩.command) for the [sp
 To keep a specific amount, open [余量试玩.command](experiments/round9/余量试玩.command) and try `身上留一份口粮` in the [separate game](http://127.0.0.1:18778/). Choose `放进麻袋` or `放到地上`, then check both the amount you keep and the amount you move. Say `改成留两份` to change the remainder, or `取消` to cancel. You can also ask `麻袋里留一份口粮，其余的取出来` if the sack contains more than one ration. This trial uses its own save in `.local/余量试玩/`. See [tests and model comparison](experiments/round9/README.md).
 
 For [consecutive edits](http://127.0.0.1:18779/), launch [改口试玩.command](experiments/round10/改口试玩.command). Say `把一份口粮放进麻袋`, then `多存一份` to store one more, or `多留一份` to keep one more. Each edit updates the two counts in the current proposal. Confirm once with `确定`, or cancel with `取消`. This trial has a separate save in `.local/改口试玩/`. See the [model comparison and limitations](experiments/round10/README.md).
+
+</details>
 
 ## Prompts and limits
 
@@ -95,6 +108,9 @@ On 74 Chinese development examples, Qwen3.5-4B matched 51 before validation and 
 
 ## Low-latency experiment and feedback
 
+<details>
+<summary>Model setup and previous experiments</summary>
+
 After [preparing MiniLM and training the task heads](experiments/encoder/README.md), double-click **低延迟实验.command** to open a [separate session](http://127.0.0.1:18768/). Its saves and labels live in `.local/低延迟实验/`. The standard launcher keeps its own model and profile.
 
 For inventory and sack transfers, double-click [优化试玩.command](experiments/round2/优化试玩.command) to open the [Archeologist session](http://127.0.0.1:18770/). It uses a separate save and prefers the second MiniLM checkpoint, falling back to the first checkpoint or local rules. Try `包太重了，放下一份口粮`. See the [training instructions, first attempts and regression results](experiments/round2/README.md).
@@ -108,6 +124,8 @@ After [training the 36-action head](experiments/round5/README.md), double-click 
 Open [对话试玩.command](experiments/round6/对话试玩.command) for the [dialogue trial](http://127.0.0.1:18775/). Enter `查看口粮的详情`, then `把它放进麻袋`. Check the named stack and cancel with `取消`. You can also say `放下一份口粮` and change it to `改成两份` before confirming. A follow-up always needs a fresh confirmation. This trial reuses the 36-action model, keeps a separate profile in `.local/对话试玩/` and excludes follow-ups from standalone training examples. See [dialogue tests and limitations](experiments/round6/README.md).
 
 For less scripted phrasing, open [口语试玩.command](experiments/round7/口语试玩.command) and check that the [spoken Chinese trial](http://127.0.0.1:18776/) shows `口语`. Try `放下一份口粮` followed by `总共放两份吧`. The proposal should change from one ration to two. Use `取消` to keep the whole stack. This trial adds a small classifier to the local MiniLM model and uses its own profile in `.local/口语试玩/`. On 60 new synthetic requests it matched 32, up from 14 in the dialogue trial. See [setup, comparisons and limitations](experiments/round7/README.md).
+
+</details>
 
 Use **实验** to preview predictions, see timings and export reviewed JSONL examples. In **记录**, mark a prediction as correct or correct the label. Preview mode also lets you label without executing. See the [action schema](docs/actions.md) and [model evaluation](experiments/README.md).
 

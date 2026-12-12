@@ -10,6 +10,8 @@
 
 ## 结构化动作
 
+[地图定位](../experiments/round13/README.md)使用 `locate` 和 `target` 记录所查类别。九个可选值为 `down`、`up`、`pet`、`gold`、`plus`、`food`、`potion`、`fountain` 和 `trap`。只从游戏画面查位置，不发送按键。日志的 `locate.cells` 保存所有对应位置，空列表表示当前地图未显示目标。点击其中一个符号会另外产生一次远看操作。
+
 [远看试玩](../experiments/round11/README.md)增加 `glance`。标注只记录目标 `target`，可以是八个相邻方向的英文缩写、`pet`、`+`、`$` 或屏幕坐标 `x,y`。横坐标为 0 至 78，纵坐标为 1 至 21。只有实际查看成功时，日志才另存坐标、符号和原版描述。点击地图不会生成手输训练样本。
 
 [连续改口试玩](../experiments/round10/README.md)沿用下面的数量动作。提议更新时记录新的绝对数量。例如原来有 6 份，已提议存入 2 份，说「多留一份」会得到 `stash_keep` 和 `count=5`。再说「多存一份」则为 `stash_some` 和 `count=2`。只有最后一次确认会执行。
@@ -19,6 +21,7 @@
 | 表达 | 标注 |
 |---|---|
 | 往右下走两格 | `{"op":"move","direction":"se","count":2}` |
+| 宠物在哪 | `{"op":"locate","target":"pet"}` |
 | 右上角是什么 | `{"op":"glance","target":"ne"}` |
 | 看看宠物 | `{"op":"glance","target":"pet"}` |
 | 看看脚下 | `{"op":"look"}` |

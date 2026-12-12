@@ -1,0 +1,670 @@
+[
+  {
+    "group": "stop",
+    "prior": {
+      "op": "wait",
+      "count": 6
+    },
+    "text": "三回合够它走远吗",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "wait",
+      "count": 2
+    },
+    "text": "攻略里那句“再等五轮”说的是这儿吧",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "wait",
+      "count": 1
+    },
+    "text": "行，等两下……算了，血太少",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "wait",
+      "count": 12
+    },
+    "text": "改成二十一回合",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "move",
+      "direction": "ne",
+      "count": 1
+    },
+    "text": "右上角那两个点是怪吗",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "move",
+      "direction": "w",
+      "count": 3
+    },
+    "text": "说反了，是左边有三只，右边才有两只",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "move",
+      "direction": "s",
+      "count": 4
+    },
+    "text": "往南两步还是往西一步好呢",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "move",
+      "direction": "e",
+      "count": 2
+    },
+    "text": "先往北走一步，再往东走两步",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "search",
+      "count": 3
+    },
+    "text": "我上次翻了八遍都没找着",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "search",
+      "count": 6
+    },
+    "text": "要是搜两次还没动静就走吗",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "search",
+      "count": 1
+    },
+    "text": "两遍吧，哎不对，我再想想",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "drop_some",
+      "count": 1,
+      "target": "梨"
+    },
+    "text": "我说的两个是地上那俩",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "drop_some",
+      "count": 3,
+      "target": "苹果"
+    },
+    "text": "改扔五个吧",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "drop_some",
+      "count": 4,
+      "target": "口粮"
+    },
+    "text": "要是放下两份就不超重了，那就放两份",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "drop_some",
+      "count": 2,
+      "target": "苹果"
+    },
+    "text": "一个留给猫，两个留给我，剩下的还没想好",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "open",
+      "direction": "w"
+    },
+    "text": "东边那扇我记得锁了",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "open",
+      "direction": "n"
+    },
+    "text": "你说的“开左边的门”是哪一道",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "open",
+      "direction": "ne"
+    },
+    "text": "东北那扇，确定没机关再开",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "close",
+      "direction": "s"
+    },
+    "text": "等它从南边进来再关",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "close",
+      "direction": "e"
+    },
+    "text": "对，就右边，先别关啊",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "close",
+      "direction": "nw"
+    },
+    "text": "西北那扇一关会不会把猫隔在外面",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "talk",
+      "direction": "sw"
+    },
+    "text": "左下还是正下，我分不清他站哪格",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "talk",
+      "direction": "n"
+    },
+    "text": "北边那个刚刚跟我说了两句话",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "talk",
+      "direction": "w"
+    },
+    "text": "跟右边的聊完再去问左边的",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "eat",
+      "target": "梨"
+    },
+    "text": "梨是给猫吃的，我还不饿",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "eat",
+      "target": "苹果"
+    },
+    "text": "换成口粮会不会太浪费了",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "eat",
+      "target": "口粮"
+    },
+    "text": "可以吃，不过等我说开始",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "drop",
+      "target": "苹果"
+    },
+    "text": "我只是说苹果掉价了",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "drop",
+      "target": "梨"
+    },
+    "text": "要丢梨也得先问问店主吧",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "drop",
+      "target": "口粮"
+    },
+    "text": "对，口粮，千万别放地上",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "苹果"
+    },
+    "text": "这几个有一个是捡的",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "苹果"
+    },
+    "text": "吃它能回多少饱食度",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "苹果"
+    },
+    "text": "要是没坏就吃一个",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "苹果"
+    },
+    "text": "“把它扔地上”是你刚才给的建议吗",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "苹果"
+    },
+    "text": "丢两个……不行，还得拿去卖",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "苹果"
+    },
+    "text": "吃一个还是两个呢",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "苹果"
+    },
+    "text": "这四个我打算留到下一层",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "苹果"
+    },
+    "text": "把它放下再往西退两格",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "苹果"
+    },
+    "text": "改一下，我刚说的三是楼层数",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "苹果"
+    },
+    "text": "那就放下其中五个",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "梨"
+    },
+    "text": "右边那人好像想要它",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "梨"
+    },
+    "text": "我听人说这种最好一口气吃俩",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "梨"
+    },
+    "text": "先吃一个？我怕有毒",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "梨"
+    },
+    "text": "这东西跟苹果，哪个更适合扔掉",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "梨"
+    },
+    "text": "没别的吃的时候再吃它",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "梨"
+    },
+    "text": "丢一个吧，等等，我点错了",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "梨"
+    },
+    "text": "它俩怎么都叫梨",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "梨"
+    },
+    "text": "吃一个，另外三个放地上",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "梨"
+    },
+    "text": "不是往北，我说的是北边那堆也有两个",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "梨"
+    },
+    "text": "我输入“放下两个”会让我选哪种吗",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "口粮"
+    },
+    "text": "刚才差点把它当成苹果吃了",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "口粮"
+    },
+    "text": "你建议我扔几份，三份会不会多",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "口粮"
+    },
+    "text": "它要是属于商店就放回去",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "口粮"
+    },
+    "text": "吃掉它算了……还是算了",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "口粮"
+    },
+    "text": "一份能顶二十回合吗",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "口粮"
+    },
+    "text": "那吃这个，还是吃梨",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "口粮"
+    },
+    "text": "两份的意思是我还缺两份",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "口粮"
+    },
+    "text": "先把这个放下，然后去开东边的门",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "口粮"
+    },
+    "text": "好，别动它，我看看攻略再说",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "prior": {
+      "op": "inspect",
+      "target": "口粮"
+    },
+    "text": "给我放下六份",
+    "label": {
+      "op": "unknown"
+    }
+  }
+]

@@ -53,15 +53,25 @@ def check_revision(rev):
         return subprocess.check_output(["git", *args]).decode("utf-8")
 
     files = set(git("ls-tree", "-rz", "--name-only", rev).split("\0"))
+    missing = {"README.md", "README_ZH.md"} - files
+    if missing:
+        raise ValueError("Missing " + ", ".join(sorted(missing)))
     ReadmeTests().check_guides(lambda name: git("show", f"{rev}:{name}"), files.__contains__)
 
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--pre-push"]:
+        failed = False
         for line in sys.stdin:
             local, rev, remote, previous = line.split()
             if rev.strip("0") and remote.startswith("refs/heads/"):
-                check_revision(rev)
-                print(f"README checks passed for {rev[:8]}", file=sys.stderr)
+                try:
+                    check_revision(rev)
+                except (AssertionError, ValueError, subprocess.CalledProcessError) as error:
+                    failed = True
+                    print(f"README check failed for {rev[:8]} ({error})", file=sys.stderr)
+                else:
+                    print(f"README checks passed for {rev[:8]}", file=sys.stderr)
+        sys.exit(int(failed))
     else:
         unittest.main()

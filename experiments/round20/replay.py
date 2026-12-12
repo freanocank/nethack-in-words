@@ -108,7 +108,7 @@ def setup(game, row):
     check(game.frame.stats["effects"] == "", "unexpected_start_condition")
 
 
-def action(game, row, stage, text):
+def action(game, row, stage, text, *, expected_model=None):
     """Check keys before they reach the TTY. A new question cannot inherit consent."""
     target = row["target"]
     prefix = READ + ["e"] + ["n"] * len(row["ground_before"]) + [target["letter"]]
@@ -116,6 +116,7 @@ def action(game, row, stage, text):
         "query": [READ],
         "reference": [READ],
         "ambiguous": [[]],
+        "reject": [[]],
         "offer": [READ],
         "cancel": [[]],
         "duplicate": [[]],
@@ -190,7 +191,7 @@ def action(game, row, stage, text):
     check(
         keys == [s["key"] for s in game.steps] and keys in allowed, "incomplete_trace"
     )
-    check(not ev["model"], "used_model")
+    check(ev["model"] == expected_model, "unexpected_model")
     offered = stage in ("offer", "reference")
     check(state["pending"] == ("confirm" if offered else None), "unexpected_pending")
     check(state["meal_pending"] == offered, "wrong_review_panel")
@@ -227,6 +228,10 @@ def trial(game, row):
             action(game, row, "cancel", "取消")
         action(game, row, "duplicate", "确定")
         action(game, row, "offer", row["request"])
+    finish(game, row)
+
+
+def finish(game, row):
     action(game, row, "confirm", "确定")
     row["pages"] = 0
     while game.frame.mode == "more" and row["pages"] < 12:

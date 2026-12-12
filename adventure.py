@@ -241,6 +241,7 @@ class Adventure:
     meal_review = False
     meal_filter = None
     check_meal_spans = False
+    fast_meals = False
     meal_blocked = None
     meal_receipt = None
     ground_roles = False
@@ -294,11 +295,13 @@ class Adventure:
         ground_edit_filter=None,
         meal_review=False,
         meal_filter=None,
+        fast_meals=False,
         ground_roles=False,
         ground_slot_filter=None,
     ):
         self.meal_review = meal_review
         self.meal_filter = meal_filter
+        self.fast_meals = fast_meals
         self.ground_roles = ground_roles
         self.ground_slot_filter = ground_slot_filter
         self.reuse_floor = reuse_floor
@@ -714,6 +717,7 @@ class Adventure:
                 try:
                     score = clock.measure("model_ms", self.meal_filter, masked)
                     clock.meal_ms = clock.ms["model_ms"]
+                    clock.meal_score = score
                     if score >= self.meal_filter.threshold:
                         return meal, "模型"
                 except Exception as error:
@@ -814,6 +818,8 @@ class Adventure:
         if rephrase.blocked(text) or dialogue.is_reference(text) or dialogue.edit_only(text):
             return {"op": "unsafe"}, "中文"
         result, source = self._single(text, clock)
+        if result.get("meal_error"):
+            return result, source
         result = clock.measure("parse_ms", rephrase.item_span, result)
         target = result.get("target", "")
         if "error" in result:
@@ -836,6 +842,11 @@ class Adventure:
             return {"op": "around"} if surroundings.match(sentence) else intents.parse(sentence)
 
         intent = clock.measure("parse_ms", parse, text)
+        if self.meal_filter and self.fast_meals and self.meal_review and intent["op"] == "unknown":
+            import meal_words
+
+            if getattr(clock, "meal_score", 0) < 0.5 and clock.measure("parse_ms", meal_words.skip_generic, text):
+                return {"op": "unsafe", "meal_error": True}, "中文"
         if intent["op"] in ("unsafe", "info", "unknown"):
             request = clock.measure("parse_ms", intents.request_after_background, text)
             if request:

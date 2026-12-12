@@ -13,6 +13,7 @@ from tty_channel import Channel
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / ".local/NetHack-5.0.0"
+ROLES = {"valkyrie": "-val-dwa-fem-law", "archeologist": "-arc-hum-fem-law"}
 OPT = (
     "windowtype:tty,!tutorial,!legacy,!news,!autopickup,!autoopen,"
     "!autounlock,time,number_pad:0,color,hilite_pet,!showexp"
@@ -135,7 +136,8 @@ class Frame:
 class Tty:
     """The socket, save files and log paths are local to one profile."""
 
-    def __init__(self, home, player=None, persistent=False):
+    def __init__(self, home, player=None, persistent=False, role="valkyrie"):
+        self.role = ROLES[role]
         self.persistent = persistent
         self.channel = None
         self.home = Path(home).resolve()
@@ -205,7 +207,7 @@ class Tty:
             str(self.game),
             "./nethack",
             "-u",
-            self.player + "-val-dwa-fem-law",
+            self.player + self.role,
             "-@",
             ";",
             "set-option",

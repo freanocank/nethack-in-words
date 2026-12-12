@@ -48,6 +48,10 @@ cd nethack-in-words
 
 每句描述一个动作。移动、等待和搜索可指定 1 至 20 次，途中遇到提示或阻挡等情况会提前停。输入「观察周围」只读画面，输入「搜索」会花游戏回合。自动停下不能保证角色安全。
 
+### 试试随身麻袋
+
+双击[麻袋试玩.command](experiments/scenarios/麻袋试玩.command) 打开[考古学家试玩局](http://127.0.0.1:18769/)，独立存档在 `.local/麻袋试玩/`。依次输入「把口粮放进麻袋」「看看麻袋里有什么？」「从麻袋里拿出口粮」。每次转移都要确认数量。无需模型，当前限一只已辨认的普通麻袋、单页菜单和整组物品。详见[试玩结果与限制](experiments/scenarios/README.md)。
+
 ## 提示与限制
 
 - 有多个合适物品时，点击物品或者输入对应字母。区分大小写。输入「取消」放弃尚未执行的选择。
@@ -91,7 +95,7 @@ python3 -m venv ~/venvs/mlx-vlm
 开发验证可执行以下命令。设置 NH_REAL 后使用随机临时目录里的独立原版对局，测试结束后释放该对局。
 
 ```sh
-NH_REAL=1 python3 -B -m unittest -v test_client test_study test_real test_intents test_inventory test_surroundings eval.test_model_contract
+NH_REAL=1 python3 -B -m unittest -v test_readme test_sacks test_client test_study test_real test_intents test_inventory test_surroundings eval.test_model_contract
 node --check web/game.js
 ```
 

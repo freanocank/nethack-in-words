@@ -46,6 +46,10 @@ The gold `@` marks your character. Click a symbol for its Chinese description or
 
 Movement, waiting and searching accept counts from 1 to 20. The map can contain remembered terrain. Interruptions do not guarantee safety.
 
+### Try a carried sack
+
+Double-click [麻袋试玩.command](experiments/scenarios/麻袋试玩.command) to [start an Archeologist](http://127.0.0.1:18769/) with a separate save in `.local/麻袋试玩/`. Type `把口粮放进麻袋` to stash the rations, `看看麻袋里有什么？` to inspect the contents and `从麻袋里拿出口粮` to retrieve them. You confirm each transfer. This works without a model and supports a single identified ordinary sack, a single menu page and whole stacks. See the [play test and limits](experiments/scenarios/README.md).
+
 ## Prompts and limits
 
 Check the proposed action and target before pressing **确定**. Choose **取消** to cancel a pending choice. Item letters are case-sensitive. Press Enter or **继续** for the next page. Switch to **原版按键** for complex menus, cursor positioning or naming, then **返回中文** to resume. Original messages remain in English. Completed actions cannot be undone.
@@ -86,7 +90,7 @@ Use **实验** to preview predictions, see timings and export reviewed JSONL exa
 With `NH_REAL=1`, integration tests start temporary NetHack games and clean them up afterwards.
 
 ```sh
-NH_REAL=1 python3 -B -m unittest -v test_client test_study test_real test_intents test_inventory test_surroundings eval.test_model_contract
+NH_REAL=1 python3 -B -m unittest -v test_readme test_sacks test_client test_study test_real test_intents test_inventory test_surroundings eval.test_model_contract
 node --check web/game.js
 ```
 

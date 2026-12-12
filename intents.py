@@ -2,6 +2,8 @@
 
 import re
 
+import sacks
+
 _DIRECTIONS = {
     "左上": "nw",
     "右上": "ne",
@@ -21,6 +23,17 @@ _DIRECTIONS = {
     "东": "e",
 }
 _DIR = r"(?:朝着|朝|往|向|去)?(" + "|".join(_DIRECTIONS) + r")(?:方向|方|边|面|角|侧)?"
+_KEY = r"(?:用|使用|拿)(?:(?:背包|包)里的?)?((?:万能)?钥匙)"
+_DOOR = _DIR + r"的?(?:[这那]扇)?(?:房门|大门|门)"
+_UNLOCK = (
+    _KEY + r"(?:给|把|将|对)?" + _DOOR + r"(?:解锁|开锁)",
+    _KEY + r"解锁" + _DOOR,
+    _KEY + r"(?:解开|打开|开)" + _DOOR + r"的?锁",
+)
+_ONLY_LOOK = re.compile(
+    r"(?:只想|只)?(?:看一看|看看|查看|看清|看|瞧瞧)(?:一下)?(?:我)?脚下(?:的物品|有(?:什么|啥)|(?:放着|是)什么)?"
+    r"[，,]?(?:别|不要)(?:捡起?|拾取|下楼梯?)"
+)
 _NUM = r"([0-9零〇一二两三四五六七八九十百千万几半]+)"
 _NUMBERS = ("零 一 二 三 四 五 六 七 八 九 十 十一 十二 十三 十四 十五 十六 十七 十八 十九 二十").split()
 _VIEW = r"(?:打开|检查|查看|看看|看|瞧瞧|瞅瞅|显示|列出|翻翻|查查|查)?(?:一下)?(?:我的|身上的|当前的?)?"
@@ -44,7 +57,8 @@ _SIMPLE = {
     "yes": r"是的?|好(?:的)?|确认|确定|同意|可以|yes",
     "no": r"否|不是|不要|不|不用了?|拒绝|no",
     "pickup": r"拾取|捡起|捡|拾|捡东西|捡起来|拿起来|(?:捡起?|拾取|拿起)(?:脚下|地上)(?:的)?(?:物品|东西|道具)?",
-    "loot": r"(?:打开|开|搜刮|搜查|翻找|翻|查看)(?:脚下的?|地上的?)?(?:箱子?|宝箱|盒子|容器)|搜刮",
+    "loot": r"(?:打开|开|搜刮|搜查|翻找|翻|查看)(?:脚下的?|地上的?)?(?:箱子?|宝箱|盒子|容器)|搜刮"
+    r"|打开(?:脚底?下|地上)(?:的|[这那]个)?(?:箱子?|宝箱|盒子|容器|袋子)的?菜单",
     "engrave": r"刻字|刻写|写字|在地上写字|在地上刻字",
     "pray": r"祈祷|祷告|向神祈祷",
     "pay": r"支付|付款|付钱|买单|结账|交钱",
@@ -157,6 +171,10 @@ def parse(text: str) -> dict:
     text = re.sub(r"^(?:麻烦你?|请你?|帮我|给我|我想要?|我要|我来|让我|先|再)+", "", text).strip()
     text = re.sub(r"(?:一下)?(?:吧|啊|呀|啦)$|一下$", "", text).strip()
     compact = re.sub(r"\s+", "", text)
+    if bag := sacks.parse(compact):
+        return {"op": "info"} if question and bag["op"] != "sack_contents" else bag
+    if not question and _ONLY_LOOK.fullmatch(compact):
+        return {"op": "look"}
     for op, pattern in _SIMPLE.items():
         if re.fullmatch(pattern, compact, re.I):
             if question and op not in {"help", "inventory", "look", "status", "history", "discoveries"}:
@@ -174,6 +192,13 @@ def parse(text: str) -> dict:
         compact,
     ):
         return {"op": "info"}
+    # A key starts NetHack's own lock/unlock prompt. Never infer a normal
+    # door action from an incomplete request or answer that prompt here.
+    if re.search(r"锁(?!子甲|器)", compact) or ("门" in compact and re.search(r"钥匙|开锁器", compact)):
+        for pattern in _UNLOCK:
+            if match := re.fullmatch(pattern, compact):
+                return {"op": "apply", "target": match[1], "direction": _DIRECTIONS[match[2]]}
+        return {"op": "unsafe"}
     match = re.fullmatch(
         r"(?:走|移动|前进)?" + _DIR + r"(?:走|移动|移|前进|挪)?(?:" + _NUM + r"(?:步|格|个格子|格子)?)?",
         compact,

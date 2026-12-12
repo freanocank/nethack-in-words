@@ -12,6 +12,7 @@ import actions
 import intents
 import inventory
 import predictors
+import sacks
 import surroundings
 from actions import ITEMS, NAMES
 from nhtty import DIR_CN, DIRECTIONS, OFFSET, Tty
@@ -32,6 +33,9 @@ KEYS = dict(
     remove="R",
     wield="w",
     apply="a",
+    stash="a",
+    retrieve="a",
+    sack_contents="a",
     eat="e",
     drink="q",
     read="r",
@@ -143,8 +147,8 @@ def short_status(frame):
 
 
 class Adventure:
-    def __init__(self, home=PROFILE, ai=True, player=None, model="qwen", fast_tty=False):
-        self.tty = Tty(home, player, persistent=fast_tty)
+    def __init__(self, home=PROFILE, ai=True, player=None, model="qwen", fast_tty=False, role="valkyrie"):
+        self.tty = Tty(home, player, persistent=fast_tty, role=role)
         self.logs = self.tty.home / "记录"
         self.logs.mkdir(exist_ok=True, mode=0o700)
         self.path = self.logs / (
@@ -178,6 +182,8 @@ class Adventure:
         welcome = (
             "冒险继续。背包和地图已更新。" if resumed else "已进入地城。试试「包里有啥」或「看看脚下」。"
         )
+        if not resumed and any("麻袋" in i["name"] for i in self.items):
+            welcome = "试试「把口粮放进麻袋」，确认后输入「看看麻袋里有什么」或「从麻袋里拿出口粮」。"
         self.record(
             "进入地城",
             before,
@@ -441,6 +447,13 @@ class Adventure:
             self.pending = None
             if self.frame.fingerprint != question["at"]:
                 return "画面有变化，请重新选择。"
+            if question["intent"]["op"] in sacks.OPS and op != "yes":
+                if op not in ("no", "cancel"):
+                    self.pending = question
+                    return "请确认整组存取，或输入「取消」。"
+                if question["intent"]["op"] == "retrieve":
+                    self.press("\x1b")
+                    return "已取消，没有取出任何东西。"
             if op in ("no", "cancel"):
                 return "已取消，没有执行。"
             chosen = question["intent"].copy()
@@ -549,6 +562,8 @@ class Adventure:
             )
         if op == "status":
             return short_status(self.frame)
+        if op in sacks.OPS or op == "sack_contents":
+            return sacks.execute(self, intent, approved, KEYS[op], question_matches)
         if op not in KEYS and op != "move":
             return "暂不支持这个动作。"
         if op == "move" and direction not in DIRECTIONS:

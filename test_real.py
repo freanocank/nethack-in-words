@@ -19,7 +19,7 @@ from nhtty import DIR_CN, DIRECTIONS, OFFSET, Tty
 
 
 @contextmanager
-def isolated_game():
+def isolated_game(role="valkyrie"):
     # Keep the private UNIX socket path short even on macOS. The random profile
     # also determines Tty's -L label. Establish cleanup before starting the game.
     with tempfile.TemporaryDirectory(prefix="nh-real-", dir="/tmp") as temp:
@@ -31,7 +31,7 @@ def isolated_game():
             game = None
             try:
                 game = Adventure(
-                    home=home, ai=False, player="Test", fast_tty=os.getenv("NH_FAST_TTY") == "1"
+                    home=home, ai=False, player="Test", fast_tty=os.getenv("NH_FAST_TTY") == "1", role=role
                 )
                 if game.tty.tmux != owner.tmux or game.tty.game != home / "game":
                     raise RuntimeError("Unexpected test playground.")

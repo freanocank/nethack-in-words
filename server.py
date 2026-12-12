@@ -15,6 +15,7 @@ from pathlib import Path
 
 import predictors
 from adventure import PROFILE, Adventure
+from nhtty import ROLES
 
 WEB = Path(__file__).resolve().parent / "web"
 HOST = "127.0.0.1"
@@ -146,6 +147,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--port", type=int, default=DEFAULT_PORT)
     p.add_argument("--profile", type=Path, default=PROFILE)
+    p.add_argument("--role", choices=tuple(ROLES), default="valkyrie", help="Starting role for a new game")
     p.add_argument("--no-ai", action="store_true")
     p.add_argument("--model", choices=tuple(predictors.NAMES), default="qwen")
     p.add_argument("--fast-tty", action="store_true")
@@ -168,7 +170,7 @@ def main():
     s.address = address
     s.lock = threading.Lock()
     s.token = secrets.token_hex(24)
-    s.game = Adventure(args.profile, ai=not args.no_ai, model=args.model, fast_tty=args.fast_tty)
+    s.game = Adventure(args.profile, ai=not args.no_ai, model=args.model, fast_tty=args.fast_tty, role=args.role)
     print(
         "NetHack in Words · NetHack 5.0.0  "
         + url

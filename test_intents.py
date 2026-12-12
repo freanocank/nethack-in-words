@@ -1,4 +1,6 @@
 import unittest
+
+import inventory
 from intents import parse
 
 
@@ -26,6 +28,49 @@ class TestIntents(unittest.TestCase):
             ):
                 self.assertEqual(parse(text), {"op": op, "direction": d}, text)
         self.assertEqual(parse("向左扔出 A"), {"op": "throw", "target": "A", "direction": "w"})
+
+    def test_unlock_door(self):
+        items = inventory.parse_inventory("Tools\na - a key\nb - a skeleton key\nc - a lock pick\n(end)")
+        for text, direction, target, letters in (
+            ("拿钥匙给右边那扇门解锁", "e", "钥匙", "ab"),
+            ("用钥匙解锁左边的门", "w", "钥匙", "ab"),
+            ("请用背包里的万能钥匙把东北方的房门解锁", "ne", "万能钥匙", "b"),
+            ("用钥匙解开下方大门的锁", "s", "钥匙", "ab"),
+            ("使用钥匙给右下角的门开锁", "se", "钥匙", "ab"),
+        ):
+            with self.subTest(text=text):
+                intent = parse(text)
+                self.assertEqual(intent, {"op": "apply", "target": target, "direction": direction})
+                options = inventory.candidates(items, intent["op"], intent["target"])
+                self.assertEqual("".join(item["letter"] for item in options), letters)
+
+    def test_lock_requests_never_fall_through_to_model(self):
+        for text in (
+            "拿钥匙给那扇门解锁",
+            "解锁右边那扇门",
+            "用钥匙给右边解锁",
+            "用钥匙开右边的门",
+            "把右门锁上",
+            "用钥匙给右门上锁",
+            "拿钥匙给右边那扇门解锁？",
+            "怎么用钥匙解锁右门",
+            "别拿钥匙给右边那扇门解锁",
+            "如果门锁着就开锁",
+            "拿钥匙给右边那扇门解锁再打开",
+            "用钥匙给左门解锁并上锁",
+            "用钥匙解锁右边的门往东走",
+            "用钥匙把左边右边的门解锁",
+        ):
+            self.assertIn(parse(text)["op"], ("unsafe", "info"), text)
+        self.assertEqual(parse("使用钥匙"), {"op": "apply", "target": "钥匙"})
+        self.assertEqual(parse("使用开锁器"), {"op": "apply", "target": "开锁器"})
+        self.assertEqual(parse("穿上锁子甲"), {"op": "wear", "target": "锁子甲"})
+
+    def test_look_only(self):
+        for text in ("看脚下，别捡", "只看看脚下，别下楼", "看一下脚下有什么,不要拾取"):
+            self.assertEqual(parse(text), {"op": "look"}, text)
+        for text in ("别看脚下", "看脚下，别捡然后开门", "如果没事就看脚下，别下楼", "看脚下，捡起来"):
+            self.assertEqual(parse(text), {"op": "unsafe"}, text)
 
     def test_repeat(self):
         for text, op, n in [

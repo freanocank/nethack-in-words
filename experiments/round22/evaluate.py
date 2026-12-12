@@ -14,6 +14,7 @@ from experiments.pilot import key
 from experiments.round3.compare import timing
 from experiments.round5.data import digest
 from experiments.round15.head import load_light as step
+from experiments.round16.test_pile import page
 from experiments.round17.head import load_light as edit
 from experiments.round18.test_reuse import Session
 from experiments.round19.slots import load_light as role
@@ -23,7 +24,10 @@ from experiments.round21.head import load_light as meal
 from study import Clock
 
 HERE = Path(__file__).resolve().parent
-HASHES = {"blind": "82ababb785272780ae3aed4ce8a61de8379f245353ca5a65493ca9b5be6731ac"}
+HASHES = {
+    "order": "1c14634b7820ecd08139502bf02084dd167f3e71ed8c53ee0fa65b227e662bbd",
+    "blind": "82ababb785272780ae3aed4ce8a61de8379f245353ca5a65493ca9b5be6731ac",
+}
 SIZES = dict.fromkeys(HASHES, 120)
 MODES = ("round21", "offline", "current")
 
@@ -70,9 +74,19 @@ class Attempt(Exception):
     """Stop before sending anything except a read-only inventory request."""
 
 
-def measure(rows, mode, adviser, repeat):
+def measure(rows, mode, adviser, repeat, name):
     screen = frame()
     bag = menu("e", 4)
+    start = 1
+    if name == "order":
+        start = 2
+        bag = page(
+            "Comestibles",
+            "u - 2 uncursed fortune cookies",
+            "x - 5 uncursed oranges",
+            "v - 4 uncursed food rations",
+            "r - 5 uncursed apples",
+        )
     items = inventory.parse_inventory(bag.view)
     heads = (None,) * 4 if mode == "offline" else (step(), edit(), role(), meal())
 
@@ -110,10 +124,10 @@ def measure(rows, mode, adviser, repeat):
             if keys != ["i", ESC] or game.pending:
                 raise AssertionError("No listing")
             if row["state"] == "pending":
-                script.say("吃苹果")
+                script.say("吃" + items[start]["name"].removeprefix("未诅咒 "))
                 if (
                     not game.pending
-                    or game.pending["intent"].get("expected") != items[1]
+                    or game.pending["intent"].get("expected") != items[start]
                 ):
                     raise AssertionError("Missing starting proposal")
         keys.clear()
@@ -204,7 +218,7 @@ def main():
         with patch("adventure.Clock", Meter):
             for mode in MODES:
                 report = {
-                    n: measure(rows, mode, adviser, args.repeats)
+                    n: measure(rows, mode, adviser, args.repeats, n)
                     for n, rows in groups.items()
                 }
                 for n, r in report.items():

@@ -502,6 +502,51 @@ input::placeholder {
   color: var(--jade);
   font-size: 13px;
 }
+#mealPicks {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px;
+  margin: 0 -4px 6px;
+  max-height: 82px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+#mealPicks button {
+  flex: none;
+  max-width: 100%;
+  height: 34px;
+  border: 1px solid #41565b;
+  padding: 4px 9px 4px 6px;
+  font-size: 13px;
+}
+#mealPicks span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#mealPicks b {
+  min-width: 20px;
+  border-radius: 4px;
+  font: 600 12px/20px var(--mono);
+  color: var(--jade);
+  background: #20343a;
+}
+#mealPicks b,
+#mealPicks small {
+  flex: none;
+}
+#mealPicks [aria-pressed="true"] {
+  border-color: var(--jade);
+  background: #20343a;
+  opacity: 1;
+}
+#mealPicks [aria-pressed="true"] b {
+  color: var(--void);
+  background: var(--jade);
+}
 #followup,
 #followup div {
   display: flex;
@@ -532,7 +577,7 @@ input::placeholder {
   font-size: 13px;
 }
 @media (max-width: 740px), (max-height: 790px) {
-  .surface:has(#followup:not([hidden]), #stepDecision:not([hidden])) .stage {
+  .surface:has(#followup:not([hidden]), #stepDecision:not([hidden]), #mealPicks:not([hidden])) .stage {
     min-height: 120px;
   }
 }

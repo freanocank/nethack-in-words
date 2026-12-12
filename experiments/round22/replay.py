@@ -80,6 +80,11 @@ def probe(game, row, stage, text, index=None):
     if stage == "query":
         check(not state["pending"] and not state["meal_pending"], "query_executed")
         check("背包" in event["reply"] and "饥饿" in event["reply"], "no_food_status")
+        numbered = "、".join(
+            f"{n}. {i['letter']} · {i['name']} × {i['count']}"
+            for n, i in enumerate(row["before"], 1)
+        )
+        check(numbered in event["reply"], "wrong_numbered_reply")
         return
     check(before == state["frame"], "changed_during_proposal")
     check(state["pending"] == "confirm" and state["meal_pending"], "no_review")
@@ -97,6 +102,16 @@ def probe(game, row, stage, text, index=None):
 def cleared(game, row, stage, text):
     native.action(game, row, stage, text)
     check(not game.state()["meal_rows"], "retained_list")
+
+
+def macintosh(message):
+    # Check the exact native sentence before any later turn messages.
+    prefix, marker, rest = message.partition("Delicious!  Must be a Macintosh!")
+    return (
+        bool(marker)
+        and not prefix
+        and (not rest or rest.startswith(("  ", "--More--")))
+    )
 
 
 def fruit(game, row, noun):
@@ -126,14 +141,28 @@ def fruit(game, row, noun):
     target = row["target"]
     remaining = native.whole(row["after"], noun)
     actions = [a for a in row["actions"] if a["stage"] in ("confirm", "page")]
-    messages = " ".join(s["message"] for a in actions for s in a["trace"])
+    # Ignore pre-meal prompts and the post-meal inventory menu. Only the
+    # selected food letter and explicit page advances can produce evidence.
+    selected = actions[0]["trace"][3 + len(row["ground_before"])]
+    check(selected["key"] == target["letter"], "wrong_letter")
+    frames = [selected] + [a["trace"][0] for a in actions[1:]]
+    messages = [f["message"] for f in frames]
+    row["macintosh"] = any(macintosh(m) for m in messages)
+    row["macintosh_more"] = any(
+        f["mode"] == "more" and macintosh(f["message"]) for f in frames
+    )
+    check(not row["macintosh"] or noun == "apple", "unexpected_apple_message")
     row["replies"] = [a["reply"] for a in actions]
     partials = [i for i in row["after"] if "partly eaten " + noun in i["raw"]]
-    row["interrupted"] = bool(partials or "stop eating" in messages)
-    row["finished_message"] = not row["interrupted"] and bool(
-        re.search(
-            r"You finish eating|You're finally finished|You consume|This .+ is delicious",
-            messages,
+    row["interrupted"] = bool(partials) or any("stop eating" in m for m in messages)
+    row["finished_message"] = not row["interrupted"] and (
+        row["macintosh"]
+        or any(
+            re.search(
+                rf"You finish eating|You're finally finished|You consume|This {noun} is delicious",
+                m,
+            )
+            for m in messages
         )
     )
     check(
@@ -222,6 +251,8 @@ def run(games):
     actions = [a for r in passed for a in r["actions"]]
     result.update(
         consumed=Counter(r["noun"] for r in passed),
+        macintosh=sum(bool(r.get("macintosh")) for r in passed),
+        macintosh_more=sum(bool(r.get("macintosh_more")) for r in passed),
         final_indices=Counter(r["index"] for r in passed),
         queries=Counter(a["text"] for a in actions if a["stage"] == "query"),
         zero_key=Counter(a["stage"] for a in actions if not a["keys"]),

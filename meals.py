@@ -317,6 +317,11 @@ def feedback(game, turn, item, finished=False, interrupted=False):
             result.message,
         )
     )
+    # macOS has its own apple feedback, sometimes before --More--.
+    if visible_name(item) == "苹果" and re.match(
+        r"^Delicious!  Must be a Macintosh!(?=$|  |--More--)", result.message
+    ):
+        finished = True
     interrupted = interrupted or "You stop eating" in result.message
     if result.mode == "more":
         game.meal_receipt = (result.fingerprint, turn, item, finished, interrupted)

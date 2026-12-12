@@ -560,6 +560,7 @@ class Adventure:
             "revisions": self.revisions,
             "glances": self.glances,
             "meal_review": self.meal_review,
+            "meal_list": self.meal_list,
             "light_meals": self.meal_filter is not None,
             "meal_question": self.meal_review and meals.meal_question(self),
             "meal_pending": meal_pending,

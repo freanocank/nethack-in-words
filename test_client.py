@@ -25,19 +25,21 @@ class ProfileTest(unittest.TestCase):
                 Tty(home)
 
 
+@unittest.skipUnless(shutil.which("node"), "needs Node.js")
 class WebReviewTest(unittest.TestCase):
-    @unittest.skipUnless(shutil.which("node"), "needs Node.js")
-    def test_meal_approval_stays_with_the_displayed_proposal(self):
-        """Exercise the actual UI handlers offline. No browser, game or HTTP."""
+    """Exercise the actual UI handlers offline. No browser, game or HTTP."""
+
+    def run_client(self, checks):
         script = Path(__file__).with_name("web") / "game.js"
         harness = """
         "use strict";
         const assert = require("node:assert/strict"), calls = [], nodes = {};
         function element() {
           return {
-            value: "", style: {}, firstChild: {}, children: [], setAttribute() {},
+            value: "", style: {}, firstChild: {}, children: [],
+            setAttribute(name, value) { this[name] = value; },
             addEventListener(name, fn) { this[name] = fn; },
-            append(child) { this.children.push(child); },
+            append(...children) { this.children.push(...children); },
             replaceChildren() { this.children = []; },
             querySelectorAll() { return this.children; },
           };
@@ -49,12 +51,24 @@ class WebReviewTest(unittest.TestCase):
           return new Promise(() => {});
         };
         """
-        checks = """
+        helpers = """
         const confirm = $("confirmStep"), cancel = $("cancelStep"), choices = $("replies");
         const submit = () => $("commands").onsubmit({ preventDefault() {} });
         const click = (button, detail = 1) => { button.onpointerdown(); button.onclick({ detail }); };
         const input = text => { say.value = text; say.oninput(); };
         const key = key => say.onkeydown({ key, preventDefault() {} });
+        """
+        subprocess.run(
+            ["node", "-"],
+            input=harness + script.read_text(encoding="utf-8") + helpers + checks,
+            check=True,
+            text=True,
+            timeout=15,
+        )
+
+    def test_meal_approval_stays_with_the_displayed_proposal(self):
+        self.run_client(
+            """
         function display(id, pending = "confirm", meal_summary = "只吃背包 d 口粮 × 1") {
           waiting = false;
           data = { revision: id, events: [{ id }], frame: { mode: "play" }, map: {},
@@ -109,13 +123,58 @@ class WebReviewTest(unittest.TestCase):
         input("确定"); key("Enter"); submit();
         assert.deepEqual(calls.map(c => [c.revision, c.text]),
                          [["a", "d"], ["e", "取消"], ["f", "确定"], ["g", "确认"], ["h", "确定"], ["i", "确定"]]);
-        """
-        subprocess.run(
-            ["node", "-"],
-            input=harness + script.read_text(encoding="utf-8") + checks,
-            check=True,
-            text=True,
-            timeout=15,
+            """
+        )
+
+    def test_numbered_food_buttons_only_propose_current_rows(self):
+        self.run_client(
+            """
+        const box = $("mealPicks"), rows = [
+          {index:1, letter:"d", name:"罐头", count:1, request:""},
+          {index:2, letter:"e", name:"苹果", count:5, request:"吃第2项"},
+          {index:3, letter:"f", name:"口粮", count:2, request:"吃第3项"},
+        ];
+        function display(id, n = 0, list = rows) {
+          waiting = false;
+          data = { revision:id, events:[{id}], map:{}, frame:{mode:"play"}, meal_rows:list,
+                   meal_index:n, pending:n ? "confirm" : null, meal_pending:!!n, meal_summary:n ? "一份" : "" };
+          renderChoices(data.frame);
+          lockControls();
+        }
+        display("a");
+        const [tin, apple, ration] = box.children;
+        assert.equal(box.hidden, false);
+        assert.deepEqual(tin.children.map(e => e.textContent), [1, "d · 罐头", "×1"]);
+        assert.equal(tin.disabled, true);
+        assert.equal(confirm.disabled, true);
+        input("草稿");
+        assert.equal(apple.disabled, true);
+        click(apple);
+        input("");
+        say.compositionstart(); click(apple); say.compositionend();
+        click(apple); click(apple);
+        display("b", 2);
+        assert.equal(confirm.disabled, false);
+        assert.equal(box.children[1]["aria-pressed"], "true");
+        assert.equal(box.children[1].disabled, true);
+        assert.equal(box.children[0].disabled, true);
+        ration.disabled = false; click(ration);
+        click(box.children[2], 2);
+        click(box.children[2]);
+        display("c", 3);
+        assert.equal(box.children[2]["aria-pressed"], "true");
+        assert.equal(box.children[1].disabled, false);
+        click(cancel);
+        display("d", 0, []);
+        assert.equal(box.children.length, 0);
+        assert.equal(box.hidden, true);
+        display("e", 1);
+        assert.equal(confirm.disabled, true);
+        display("f", 2, rows.slice(1));
+        assert.equal(confirm.disabled, true);
+        assert.ok(box.children.every(b => b.disabled));
+        assert.deepEqual(calls.map(c => [c.revision, c.text]), [["a", "吃第2项"], ["b", "吃第3项"], ["c", "取消"]]);
+            """
         )
 
 

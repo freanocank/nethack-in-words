@@ -119,6 +119,9 @@ function pickupPending() {
 function mealPending() {
   return data?.meal_pending === true && data.pending === "confirm";
 }
+function selectableMeal(row, index) {
+  return Number.isSafeInteger(index) && index > 0 && row?.index === index && row.request === "吃第" + index + "项";
+}
 const pickupEdits = [
   ["groundLess", "少拿一个", (count) => count > 1 && count <= 20],
   ["groundMore", "多拿一个", (count, total) => count < Math.min(total, 20)],
@@ -152,7 +155,11 @@ function isApproval(text) {
   return text === "确定" || text === "确认";
 }
 function canApprove() {
-  if (data?.meal_pending)
+  if (data?.meal_pending) {
+    if (data.meal_index || data.meal_rows?.length) {
+      const index = data.meal_index;
+      if (!selectableMeal(data.meal_rows?.[index - 1], index)) return false;
+    }
     return (
       mealPending() &&
       data.frame.mode === "play" &&
@@ -161,6 +168,7 @@ function canApprove() {
       !!data.meal_summary.trim() &&
       !!reviewEvent()
     );
+  }
   return pickupPending() ? !!data.ground_summary : !!stepDirection();
 }
 function reviewSummary(step) {
@@ -219,7 +227,12 @@ function instruction() {
   if (data?.meal_review) {
     box.append(
       el("h3", "从背包里吃一份"),
-      el("p", "说「我饿了」可查状态和背包食物。只有一组时可接着说「吃它」。确认前先核对背包字母。"),
+      el(
+        "p",
+        data.meal_list
+          ? "说「我饿了」查看食物。点选一项或说「吃第一项」，确认前可改选。数量是背包库存，每次只吃一份。"
+          : "说「我饿了」可查状态和背包食物。只有一组时可接着说「吃它」。确认前先核对背包字母。",
+      ),
       el("small", "确认只针对背包，地上的食物会跳过。清单不保证食物安全。遇到原版追问请自行决定。"),
     );
     for (const cmd of ["看看能吃什么", "吃一份口粮"]) example(cmd, true);
@@ -661,7 +674,43 @@ function renderFollowup() {
     b.title = "填入「" + text + "」，按回车发送";
   }
 }
+function renderMealPicks(f) {
+  const box = $("mealPicks"), rows = data.meal_rows, proposal = reviewEvent();
+  box.replaceChildren();
+  box.hidden = raw || f.mode !== "play" || !rows?.length || !proposal || (!!data.pending && !mealPending());
+  if (box.hidden) return;
+  let selected;
+  for (const [offset, row] of rows.entries()) {
+    const control = button(box);
+    control.append(el("b", row.index), el("span", row.letter + " · " + row.name), el("small", "×" + row.count));
+    const label = "第" + row.index + "项 " + row.letter + " " + row.name + "，背包有 " + row.count;
+    control.setAttribute("aria-label", label);
+    control.disabled = true;
+    if (!selectableMeal(row, offset + 1)) {
+      control.title = label + "，无法核对";
+      continue;
+    }
+    const active = mealPending() && data.meal_index === row.index;
+    control.setAttribute("aria-pressed", String(active));
+    control.title = label + (active ? "，当前选择" : "，确认后吃一份");
+    if (active) {
+      selected = control;
+      continue;
+    }
+    const request = row.request;
+    control.value = request;
+    onReviewClick(control, (current) => {
+      if (current === proposal && data.meal_rows === rows) void send(request);
+    });
+  }
+  // Keep the chosen row in view without scrolling the map or the page.
+  if (!selected) box.scrollTop = 0;
+  else if (selected.offsetTop < box.scrollTop) box.scrollTop = selected.offsetTop - 4;
+  else if (selected.offsetTop + selected.offsetHeight > box.scrollTop + box.clientHeight)
+    box.scrollTop = selected.offsetTop + selected.offsetHeight - box.clientHeight + 4;
+}
 function renderChoices(f) {
+  renderMealPicks(f);
   const picks = $("groundPicks");
   picks.replaceChildren();
   const editReply = $("editReply");
@@ -1199,8 +1248,15 @@ function render() {
     say.placeholder = data.ground_count === 1 ? "可说「多拿一个」，核对后确定" : "可说「只拿一个」，核对后确定";
   else if (pickupPending() && !raw) say.placeholder = "输入「确定」拾取，或「取消」";
   else if (mealPending() && !raw)
-    say.placeholder = canApprove() ? "输入「确定」吃一份，或「取消」" : "无法核对食物，请取消后重选";
-  else if (stepPending() && !raw) say.placeholder = "输入「确定」试走一步，或「取消」";
+    say.placeholder = !canApprove()
+      ? "无法核对食物，请取消后重选"
+      : data.meal_rows?.length > 1
+        ? "可以改选，确定后只吃一份"
+        : "输入「确定」吃一份，或「取消」";
+  else if (data.meal_rows?.length && !raw && !data.pending) {
+    const first = data.meal_rows.find((row, i) => selectableMeal(row, i + 1));
+    say.placeholder = first ? "点选食物，或说「" + first.request + "」" : "这些食物无法核对";
+  } else if (stepPending() && !raw) say.placeholder = "输入「确定」试走一步，或「取消」";
   else if (data.ground_pickups && ev.ground?.some((item) => item.request) && !raw)
     say.placeholder = data.ground_followups ? "试试「捡第一项」，或说出物品名" : "说出物品和数量，或点选上方物品";
   else if (stepDirection()) say.placeholder = "试试「沿路线走一步」";
@@ -1247,6 +1303,7 @@ function updateSendButton() {
   $("routeStep").disabled = !step || !mapReady();
   if (step) $("routeStep").textContent = "走一步 · " + step;
   for (const b of $("groundPicks").querySelectorAll("button")) b.disabled = !mapReady();
+  for (const b of $("mealPicks").querySelectorAll("button")) b.disabled = !b.value || !mapIdle();
   if (data?.meal_pending)
     for (const b of $("replies").querySelectorAll("button")) b.disabled = !mapIdle();
   $("groundAdjust").hidden = !canEditPickup() || raw || data.frame.mode !== "play";
@@ -1514,7 +1571,10 @@ say.addEventListener("compositionend", () => {
 say.oninput = () => {
   typedInput = true;
   approvalInput = guardedReply() ? reviewEvent() : undefined;
-  if (previewEnabled || data?.glances || data?.routes || data?.route_steps || data?.ground_pickups || data?.meal_pending)
+  if (
+    previewEnabled || data?.glances || data?.routes || data?.route_steps || data?.ground_pickups ||
+    data?.meal_pending || data?.meal_rows?.length
+  )
     updateSendButton();
 };
 $("commands").onsubmit = (e) => {

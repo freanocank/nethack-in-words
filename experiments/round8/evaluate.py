@@ -18,13 +18,24 @@ from experiments.round5.data import digest
 from experiments.round6.evaluate import PACK, prepare
 from experiments.round7.corpus import OUT as SEVEN
 from experiments.round7.corpus import frozen
+from experiments.round7.evaluate import TRANSFER
 from nhtty import Frame
 
 HERE = Path(__file__).resolve().parent
-HASHES = {"blind": "9962bdd8a1ef4d8f50a8370c32fc24dd23279dd7fe7670b920f859360fb090d6"}
+HASHES = {
+    "field": "3d33fd126f0776fdc52a79b8765213ad99b6beeb60d983cd4f92c079530145f2",
+    "blind": "9962bdd8a1ef4d8f50a8370c32fc24dd23279dd7fe7670b920f859360fb090d6",
+}
 MODES = ("mini7", "portions", "rules")
 BAG = PACK.replace("an empty uncursed sack", "an uncursed sack containing 3 items")
 MENU = "Take out what?\nComestibles\n a - 4 apples\n b - 4 food rations\n c - 4 pears\n(end)"
+
+
+def fixture(name):
+    if name == "blind":
+        return BAG, MENU
+    pack = TRANSFER.replace("an empty uncursed sack", "an uncursed sack containing 3 items")
+    return pack, "Take out what?\n" + pack.partition("Tools")[0] + "(end)"
 
 
 def suites():
@@ -122,10 +133,11 @@ def measure(mode, groups, repeats):
             predict(game, dict(text=text))
         result = {}
         for name, rows in groups.items():
+            pack, menu = fixture(name)
             times, records = [], []
             for repeat in range(repeats):
                 for index, row in enumerate(rows):
-                    prediction, ms = predict(game, row)
+                    prediction, ms = predict(game, row, pack, menu)
                     times.append(ms)
                     record = dict(**row, **prediction, index=index)
                     if not repeat:

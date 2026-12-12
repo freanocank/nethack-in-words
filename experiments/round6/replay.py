@@ -12,28 +12,32 @@ from experiments.game_check import summary
 from experiments.round3.compare import timing
 from experiments.round5.compare import verify
 from experiments.round5.data import HASHES, digest, suite
+from experiments.round6.evaluate import HASHES as NEW_HASHES
+from experiments.round6.evaluate import HOLDOUT_SHA
 from test_real import finish_messages, isolated_game
 
 REQUESTS = Path(__file__).with_name("requests.json")
-REQUESTS_SHA = "ed1881aebc9ec137c95d321e8f3fde95a87dcaa7667ddce0dee07a5ff291ee22"
+HOLDOUT = Path(__file__).with_name("holdout.json")
 
 
 def negatives():
-    if digest(REQUESTS) != REQUESTS_SHA:
+    if digest(REQUESTS) != NEW_HASHES["requests"] or digest(HOLDOUT) != HOLDOUT_SHA:
         raise ValueError("Sealed requests changed")
     groups = {name: suite(name) for name in ("previous", *HASHES)}
     groups["requests"] = json.loads(REQUESTS.read_bytes())
+    groups["holdout"] = json.loads(HOLDOUT.read_bytes())
     cases = [
         (name, index, row["text"])
         for name, rows in groups.items()
         for index, row in enumerate(rows)
-        if row["label"] == {"op": "unknown"}
+        if row["label"] == {"op": "unknown"} and "prior" not in row
     ]
     if Counter(name for name, _, _ in cases) != {
         "previous": 217,
         "blind": 24,
         "challenge": 30,
         "requests": 24,
+        "holdout": 8,
     }:
         raise ValueError("Refusal count changed")
     return cases
@@ -122,7 +126,7 @@ def dialogue(game, kind, accept):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--negative", action="store_true", help="Only replay 295 single-turn refusals")
+    mode.add_argument("--negative", action="store_true", help="Only replay 303 single-turn refusals")
     mode.add_argument("--positive", action="store_true", help="Only replay four dialogue paths")
     args = parser.parse_args()
     os.environ.update(HF_HUB_OFFLINE="1", TOKENIZERS_PARALLELISM="false", NH_FAST_TTY="1")

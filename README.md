@@ -95,6 +95,8 @@ Open [表达练习.command](experiments/round4/表达练习.command) to try [21 
 
 After [training the 36-action head](experiments/round5/README.md), double-click [动作试玩.command](experiments/round5/动作试玩.command) to open a [separate local game](http://127.0.0.1:18774/). Try `查一下我现在的钱数`. Check the proposed action before confirming. The model shares the existing MiniLM encoder and uses a separate save in `.local/动作试玩/`. A partial transfer from a sack is still unsupported.
 
+Open [对话试玩.command](experiments/round6/对话试玩.command) for the [dialogue trial](http://127.0.0.1:18775/). Enter `查看口粮的详情`, then `把它放进麻袋`. Check the named stack and cancel with `取消`. You can also say `放下一份口粮` and change it to `改成两份` before confirming. A follow-up always needs a fresh confirmation. This trial reuses the 36-action model, keeps a separate profile in `.local/对话试玩/` and excludes follow-ups from standalone training examples. See [dialogue tests and limitations](experiments/round6/README.md).
+
 Use **实验** to preview predictions, see timings and export reviewed JSONL examples. In **记录**, mark a prediction as correct or correct the label. Preview mode also lets you label without executing. See the [action schema](docs/actions.md) and [model evaluation](experiments/README.md).
 
 ## Development

@@ -95,13 +95,37 @@ def probes(text):
         if contextual._UNSAFE.search(tail) or re.search("它|那个|这个|他|她", tail):
             return
         prefix = ""
+    # Context descriptions are compatible with only specific explicit requests.
+    if not question and prefix:
+        if re.fullmatch(
+            r"(?:我|我的)?(?:双腿|腿|腿脚|脚|身上)(?:都|有点|很|太|实在)?(?:累|酸|疼|麻|痛)了?", prefix
+        ):
+            if re.fullmatch(r"(?:在)?(?:原地|这里|这儿|地上)?坐下", tail):
+                yield "原地坐下", {"sit"}, {}
+            return
+        if re.fullmatch(
+            r"(?:这下|这里|现在|情况|我)?(?:可|真|挺|有点|很|太)?(?:危险|悬|糟糕|糟|凶险|绝望|紧急)了?",
+            prefix,
+        ):
+            if re.fullmatch(r"(?:向我的神|向神|向神明)?(?:祈祷|祷告)", tail):
+                yield "向神祈祷", {"pray"}, {}
+            return
+        if re.fullmatch(r"(?:灰尘?|尘土)(?:真|有点|太|很)?(?:厚|多|重)了?", prefix):
+            if m := re.fullmatch(
+                r"(?:把|将)" + QUALIFIER + THIS + NOUN + r"(?:擦一?擦|搓一?搓|摩擦|擦|搓)", tail
+            ):
+                yield f"摩擦{m[1]}", {"rub"}, {"target": m[1]}
+            return
     if not prefix and not question:
         if re.fullmatch(
             r"(?:(?:向|对)(?:我的?|自己|自己信奉的)?神(?:明|灵)?)?(?:祈祷|祷告)(?:一次)?", tail
         ):
             yield "向神祈祷", {"pray"}, {}
             return
-        if re.fullmatch(r"(?:去|找店主|向店主|跟店主|给店主)?(?:付钱|付款|结账|结帐|买单|结清账单)", tail):
+        if re.fullmatch(
+            r"(?:(?:去|找店主|向店主|跟店主|给店主)?(?:付钱|付款|结账|结帐|买单|结清账单)|(?:这家店|店里|这儿)的账(?:帮我|给我)?结(?:清|了)?)",
+            tail,
+        ):
             yield "跟店主结账", {"pay"}, {}
             return
     if not question:
@@ -120,9 +144,9 @@ def probes(text):
                 yield f"戴上{m[1]}", {"puton"}, {"target": m[1]}
             return
         if re.fullmatch(
-            r"(?:我?的?)?脸(?:上|部)?(?:被|都)?(?:糊|粘|沾|蒙|弄|脏|黏|花|湿)(?:上|满|住|了|着|一层|有点|泥|东西|奶油|派|灰|灰尘|污渍|脏东西|东西了|脏|兮兮){0,5}",
+            r"(?:我?的?)?脸(?:上|部)?(?:被|都)?(?:糊|粘|沾|蒙|弄|脏|黏|花|湿)(?:上|满|住|了|着|一层|有点|泥|东西|奶油|派|灰|灰尘|污渍|脏东西|东西了|脏|糊|的|兮兮){0,5}",
             prefix,
-        ) and re.fullmatch(r"(?:把脸)?(?:擦|抹|揩)(?:掉|干净|一?擦|一?下|脸)", tail):
+        ) and re.fullmatch(r"(?:把脸)?(?:擦|抹|揩)(?:掉|干净|一?擦|一?下|把?脸)", tail):
             yield "擦一下脸", {"wipe"}, {}
             return
 
@@ -221,6 +245,18 @@ def probes(text):
         yield f"放下{m[1]}{m[2]}{m[3]}", {"drop_some"}, {"target": m[3], "count": policy.NUMBERS[m[1]]}
     elif m := re.fullmatch(r"从" + BAG + r"(?:里|中)?(?:取出|拿出|掏出)" + STACK + NOUN, tail):
         yield f"从麻袋里取出{m[1]}", {"retrieve"}, {"target": m[1]}
+    elif m := re.fullmatch(
+        r"(?:把|将)([一二两三四五1-5])([颗个枚张瓶份块条根件])"
+        + NOUN
+        + r"(?:搁|放下?|丢|扔)(?:在|到)?(?:脚下|地上|脚边)",
+        tail,
+    ):
+        yield f"放下{m[1]}{m[2]}{m[3]}", {"drop_some"}, {"target": m[3], "count": policy.NUMBERS[m[1]]}
+    elif re.fullmatch(
+        r"(?:打开|掀开|翻开|搜刮)(?:我)?(?:脚下|脚底下|脚边|地上)的?[这那]?[口个只]?(?:木|大|小)?(?:箱子?|盒子?)",
+        tail,
+    ):
+        yield "打开脚下的箱子", {"loot"}, {}
     elif m := re.fullmatch(r"(?:擦一?擦|搓一?搓|摩擦|擦|搓)(?:一下)?" + QUALIFIER + THIS + NOUN, tail):
         yield f"摩擦{m[1]}", {"rub"}, {"target": m[1]}
     elif m := re.fullmatch(

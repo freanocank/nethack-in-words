@@ -14,7 +14,7 @@ ITEM_OPS = {"eat", "drink", "read", "drop", "drop_some", "wear", "takeoff", "rem
 COUNT_OPS = {"drop", "drop_some", "search", "wait", "move"}
 DIRECTION_OPS = {"move", "open", "close", "talk"}
 REFERENCE = re.compile(
-    r"它们?|(?:刚才|刚刚|刚|方才|前面|上次)(?:查|瞧|看|翻|检查|查看|看到|看见|说|提到)?(?:过|出来|了)?的?"
+    r"它们?|其中的?|(?:刚才|刚刚|刚|方才)(?:查|看|瞧|检查|查看)过?的(?=吧|啊|呀|$)|(?:刚才|刚刚|刚|方才|前面|上次)(?:查|瞧|看|翻|检查|查看|看到|看见|说|提到)?(?:过|出来|了)?的?"
     r"(?:这|那)(?:一?[个件样种份组堆摞叠]|些)|"
     r"[这那](?:个|件|些|东西|一?[组摞堆叠]|玩意儿?)(?=[，,嘛啊吧我给先就全都拿放丢扔吃喝读装塞收里中整通搁]|$)"
 )
@@ -23,7 +23,7 @@ REFERENCE = re.compile(
 _REPAIR = re.compile(
     r"^(?:啊|呃|哎呀|哦)?(?:我|刚才|刚刚|我刚才)?(?:不对|错了|口误了?|搞反了?|说反了?|"
     r"说错了?|说岔了?|搞错了?|弄错了?|选错了?|看错了?|纠正一下|更正一下|等一下|等等|想了下|想了一下|"
-    r"没必要那么久|换个方向|换个数量|找错人了?|刚才那样|"
+    r"(?:没必要|用不着|不用)那么久|换个方向|换个数量|找错人了?|刚才那样|"
     r"(?:步数|方向|数量|物品|次数|东西)我?(?:说|弄|报|选|写)错了?|"
     r"(?:手滑)?(?:少说|多说|说少|说多)了(?:一[个次份步])?)[,，]?"
 )
@@ -74,15 +74,41 @@ def correction(text, prior, items, choices=None):
     original = clean(text)
     if re.search(r"要是|只要.+就|如果|假如|[?？]|或者|还是.+还是|只在|条件", original):
         return None
-    value = _REPLACE.sub("", _REPAIR.sub("", original))
+    op = prior["op"]
+    # The unchanged field may be stated before or after the correction.
+    # Require that it exists and that the edit changes a different field.
+    fixed = None
+    for slot, name in (
+        ("count", "数量|步数|次数|数目"),
+        ("direction", "方向"),
+        ("target", "东西|物品|目标"),
+    ):
+        phrase = rf"(?:{name})(?:照旧|没错|一样|不变|不用改|保持不变)"
+        shorter = re.sub(rf"^(?:{phrase})[,，]|[,，](?:{phrase})$", "", original)
+        if shorter != original:
+            if slot not in prior or fixed:
+                return None
+            original, fixed = shorter, slot
+    if prior.get("target"):
+        original = re.sub(r"^" + re.escape(prior["target"]) + r"算了[,，](?=换|改)", "", original)
+    if op in ("eat", "drink", "read", "drop", "drop_some"):
+        verb = {"eat": "吃", "drink": "喝", "read": "读"}.get(op, "放下")
+        original = re.sub(rf"^我?想{verb}的(?:其实)?是", "换成", original)
+    repaired = _REPAIR.sub("", original)
+    parameter = re.match(r"^(?:请|帮我|给我)?把?(方向|数量|步数|次数|目标|物品|数目)", repaired)
+    requested = None
+    if parameter:
+        name = parameter[1]
+        requested = "direction" if name == "方向" else "target" if name in ("目标", "物品") else "count"
+    value = _REPLACE.sub("", repaired)
     edited = value != original
     value = re.sub(r"[,，](?:其他|别的|剩下的)(?:都)?(?:留着|保留)$|[,，]再远(?:可)?不行$", "", value)
-    value = re.sub(r"(?:就好|就行|就够了|够了|好了|得了|才对|吧|啊|呀|啦|喔|哦){1,2}$", "", value)
-    op = prior["op"]
+    value = re.sub(r"(?:就好|就行|就成|就够了|够了|好了|得了|才对|吧|啊|呀|啦|喔|哦){1,2}$", "", value)
+    value = {"俩": "两", "仨": "三"}.get(value, value)
     if not value or UNSAFE.search(value) or re.search("[，,。！!]", value):
         return None
     label = actions.normalize(prior)
-    if op in COUNT_OPS:
+    if op in COUNT_OPS and fixed != "count" and requested in (None, "count"):
         unit = {"move": "步|格子?|个格子", "search": "次|遍|回合|下", "wait": "个?回合|轮|次"}.get(op, UNIT)
         verb = {"move": "走|走上", "search": "搜|搜索", "wait": "等|等待"}.get(op, "放下?|丢下?")
         match = re.fullmatch(rf"(?:只|就)?(?:{verb})?({COUNT})(?:{unit})?", value)
@@ -91,15 +117,18 @@ def correction(text, prior, items, choices=None):
             if count == label.get("count") or (op in {"drop", "drop_some"} and not label.get("target")):
                 return None
             if op in {"drop", "drop_some"}:
-                return bound(dict(label, op="drop_some", count=count), items)
+                updated = bound(dict(label, op="drop_some", count=count), items)
+                if prior.get("expected") and updated and prior["expected"] != updated["expected"]:
+                    return None
+                return updated
             return dict(label, count=count)
-    if op in DIRECTION_OPS:
+    if op in DIRECTION_OPS and fixed != "direction" and requested in (None, "direction"):
         suffix = {"talk": "那位|那个人|那只", "move": "走|那头|那边"}.get(op, "那扇门?|的门|那边的?")
         match = re.fullmatch(intents._DIR + rf"(?:{suffix}|的)?", value)
         if match:
             d = intents._DIRECTIONS[match[1]]
             return dict(label, direction=d) if d != prior.get("direction") else None
-    if op not in ITEM_OPS:
+    if op not in ITEM_OPS or fixed == "target" or requested not in (None, "target"):
         return None
     pool = choices or items
     if re.fullmatch(r"另(?:外)?(?:一|那)?(?:个|件|份|枚|瓶|只|样|种|条|块)", value):
@@ -148,7 +177,7 @@ def reference(text, focus, items, suggest=None):
     if bag_topic:
         rest = rest[bag_topic.end() :]
     rest = re.sub(r"^(?:现在|那就|那|请|先|给我|帮我|我想|我要|直接|就|把|将)+", "", rest)
-    rest = re.sub(r"(?:吧|啊|呀|啦|好了|就行|就好)$", "", rest)
+    rest = re.sub(r"(?:吧|啊|呀|啦|好了|就行|就成|就好|就够了)$", "", rest)
     rest = re.sub(r"^它(?:嘛|啊|呀)?[,，]", "它", rest)
     rest = re.sub(r"[,，](?:填填肚子|垫垫肚子)$", "", rest)
     if UNSAFE.search(rest) or re.search(r"[,，。!！]|和|其他|另外|那边|剩余|其余", rest):
@@ -169,7 +198,11 @@ def reference(text, focus, items, suggest=None):
             break
 
     whole = r"(?:整组|整个|整堆|整摞|全都|都|全部|全|统统|通通)?"
-    place = r"(?:在|到)?(?:脚下|地上|脚边|地面上)"
+    place = r"(?:在|到)?(?:这儿的?|这里的?)?(?:脚下|地上|脚边|地面上)"
+    if m := re.fullmatch(rf"它(?:里面?的?)?({COUNT}){UNIT}(?:放下?|丢下?|扔下?|搁){place}", rest):
+        label = dict(op="drop_some", target=target, count=amount(m[1]))
+    elif m := re.fullmatch(rf"(?:放下|丢下?|扔下?|扔掉|丢掉)({COUNT}){UNIT}它(?:{place})?", rest):
+        label = dict(op="drop_some", target=target, count=amount(m[1]))
     if re.fullmatch(
         rf"它{whole}(?:放下|丢下|丢掉|扔掉|扔下|(?:放|丢|扔|搁|留){place})", rest
     ) or re.fullmatch(r"(?:放下|丢下|扔下|扔掉|丢掉)它", rest):
@@ -222,7 +255,7 @@ def reference(text, focus, items, suggest=None):
         and not re.search(single, rest)
     ):
         return None
-    if label["op"] in ("stash", "drop") and re.search(r"[这那]一?[份颗张瓶件]$", refs[0][0]):
+    if label["op"] in ("stash", "drop") and re.search(r"其中|[这那]一?[份颗张瓶件]$", refs[0][0]):
         return None
     result = bound(label, items)
     if result and result["expected"] == focus["item"]:

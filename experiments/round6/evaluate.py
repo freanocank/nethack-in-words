@@ -20,6 +20,7 @@ HASHES = {
     "requests": "ed1881aebc9ec137c95d321e8f3fde95a87dcaa7667ddce0dee07a5ff291ee22",
     "dialogues": "fd09b5dd3cc8417d24f42f8a54f0f61ca8631adbc0a914fe09bd33f6e0ef5345",
 }
+HOLDOUT_SHA = "d94a31d09e13cef16259a7df4faffc17a86084166c62eeae8390ae8fca77c9b4"
 PACK = "Comestibles\n a - 4 apples\n b - 4 food rations\n c - 4 pears\nTools\n d - an empty uncursed sack\n (end)"
 
 
@@ -39,7 +40,7 @@ def datasets(holdout=False):
     result = {"previous": previous}
     hashes = HASHES.copy()
     if holdout:
-        hashes["holdout"] = "d94a31d09e13cef16259a7df4faffc17a86084166c62eeae8390ae8fca77c9b4"
+        hashes["holdout"] = HOLDOUT_SHA
     for name, expected in hashes.items():
         path = Path(__file__).with_name(name + ".json")
         if digest(path) != expected:

@@ -346,19 +346,27 @@ class Adventure:
                 return event
         raise ValueError("找不到可标注的独立中文指令。")
 
+    def _propose(self, clock, resolver, *args):
+        """Time local parsing separately from optional inference inside a resolver."""
+
+        def suggest(sentence):
+            return clock.measure("model_ms", self.adviser.suggest, sentence)
+
+        model_before = clock.ms["model_ms"]
+        started = monotonic()
+        try:
+            return resolver(*args, suggest if self.adviser else None)
+        finally:
+            elapsed = 1000 * (monotonic() - started)
+            clock.ms["parse_ms"] += max(0, elapsed - (clock.ms["model_ms"] - model_before))
+
     def understand(self, text, clock):
         """Only the live game can bind a reference. Practice uses recognize directly."""
-        if self.dialogue_mode and dialogue.is_reference(text):
+        if self.dialogue_mode and clock.measure("parse_ms", dialogue.is_reference, text):
             focus = self.focus
             if focus and focus["at"] == self.frame.fingerprint:
-
-                def suggest(sentence):
-                    return clock.measure("model_ms", self.adviser.suggest, sentence)
-
                 try:
-                    proposal = dialogue.reference(
-                        text, focus, self.items, suggest if self.adviser else None
-                    )
+                    proposal = self._propose(clock, dialogue.reference, text, focus, self.items)
                 except Exception as error:
                     return dict(op="unsafe", followup=True, error=type(error).__name__), "模型"
                 if proposal:
@@ -381,9 +389,7 @@ class Adventure:
         if result["op"] in ("unsafe", "unknown", "info") or malformed:
             if getattr(self.adviser, "extended", False) is True:
                 try:
-                    proposal = rephrase.recover(
-                        text, lambda t: clock.measure("model_ms", self.adviser.suggest, t)
-                    )
+                    proposal = self._propose(clock, rephrase.recover, text)
                 except Exception as error:
                     return {"op": "unknown", "error": type(error).__name__}, "模型"
                 if proposal:
@@ -540,6 +546,8 @@ class Adventure:
         elif kind == "sync":
             self.intent = {"op": "sync"}
             if self.frame.mode == "play":
+                if self.dialogue_mode:
+                    self.pending = None
                 self.refresh()
             reply = self.hint() or "已返回中文输入。"
         elif kind == "say":
@@ -591,7 +599,14 @@ class Adventure:
                 and text not in ("确定", "确认")
                 and op not in ("no", "cancel")
             ):
-                updated = dialogue.correction(text, question["intent"], self.items, question["choices"])
+                updated = self.clock.measure(
+                    "parse_ms",
+                    dialogue.correction,
+                    text,
+                    question["intent"],
+                    self.items,
+                    question["choices"],
+                )
                 if updated:
                     self.intent = dict(updated, followup=True)
                     self.source = "改口"

@@ -119,6 +119,9 @@ function pickupPending() {
 function mealPending() {
   return data?.meal_pending === true && data.pending === "confirm";
 }
+function doorPending() {
+  return data?.pending === "door";
+}
 function selectableMeal(row, index) {
   return Number.isSafeInteger(index) && index > 0 && row?.index === index && row.request === "吃第" + index + "项";
 }
@@ -140,7 +143,7 @@ function canEditPickup(allowed) {
   );
 }
 function reviewPending() {
-  return pickupPending() || stepPending() || mealPending();
+  return pickupPending() || stepPending() || mealPending() || doorPending();
 }
 // Choosing a meal or checking a clause can lead to a new proposal. Keep the
 // same input guards, but never expose the fixed approval button in those states.
@@ -154,26 +157,27 @@ function reviewEvent() {
 function isApproval(text) {
   return text === "确定" || text === "确认";
 }
+function currentSummary(summary) {
+  return (
+    data.frame.mode === "play" && !!data.map &&
+    typeof summary === "string" && !!summary.trim() && !!reviewEvent()
+  );
+}
 function canApprove() {
+  if (doorPending()) return data.door_review === true && currentSummary(data.door_summary);
   if (data?.meal_pending) {
     if (data.meal_index || data.meal_rows?.length) {
       const index = data.meal_index;
       if (!selectableMeal(data.meal_rows?.[index - 1], index)) return false;
     }
-    return (
-      mealPending() &&
-      data.frame.mode === "play" &&
-      !!data.map &&
-      typeof data.meal_summary === "string" &&
-      !!data.meal_summary.trim() &&
-      !!reviewEvent()
-    );
+    return mealPending() && currentSummary(data.meal_summary);
   }
   return pickupPending() ? !!data.ground_summary : !!stepDirection();
 }
 function reviewSummary(step) {
   if (hasDraftInHistory()) return "按 ↓ 取回草稿";
   if (say.value || composing) return "回车发送，Esc 清空";
+  if (doorPending()) return canApprove() ? data.door_summary : "无法核对门，请取消";
   if (mealPending()) return canApprove() ? data.meal_summary : "无法核对食物，请取消";
   if (pickupPending()) return "只捡" + data.ground_summary;
   return step ? "只向" + step + "走一步" : "路线已变化，请取消";
@@ -193,8 +197,15 @@ function stepDirection() {
 function canGlance() {
   return data?.glances === true && mapReady();
 }
+function doorAction() {
+  if (data?.door_review !== true || !data.map || raw || data.pending || data.frame.mode !== "play" || !reviewEvent())
+    return "";
+  return ["打开这扇门", "关上这扇门"].includes(data.door_action) ? data.door_action : "";
+}
 function routeContext() {
   if (data?.routes !== true || !data.map || raw || data.pending || data.frame.mode !== "play") return null;
+  // A route to an adjacent closed door would stop where the player already is.
+  if (doorAction()) return null;
   const event = data.events.at(-1);
   if (event?.glance && [".", "#", "$", "%", "!", "+", "{", "<", ">"].includes(event.glance.glyph))
     return event;
@@ -275,6 +286,8 @@ function instruction() {
       el("h3", "远看地图"),
       el("p", "点击自己以外有符号的格子，金框会标出查看的位置。请先处理游戏提示或输入框里的草稿。"),
     );
+    if (data.door_review)
+      box.append(el("p", "点相邻的门，原版核实后可选「打开这扇门」或「关上这扇门」。核对方向后再确定。"));
     for (const cmd of ["看看宠物", "右上角是什么", "地图上的加号是门还是书", "地上的 $ 是什么"])
       example(cmd, true);
   }
@@ -711,6 +724,17 @@ function renderMealPicks(f) {
 }
 function renderChoices(f) {
   renderMealPicks(f);
+  const doors = $("doorPick");
+  doors.replaceChildren();
+  const action = doorAction();
+  if (action) {
+    const event = reviewEvent();
+    const control = button(doors, action);
+    control.title = "先核对方向，确定后才尝试" + action;
+    onReviewClick(control, (current) => {
+      if (event === current && action === doorAction()) void send(action);
+    });
+  }
   const picks = $("groundPicks");
   picks.replaceChildren();
   const editReply = $("editReply");
@@ -1247,6 +1271,9 @@ function render() {
   if (canEditPickup() && !raw)
     say.placeholder = data.ground_count === 1 ? "可说「多拿一个」，核对后确定" : "可说「只拿一个」，核对后确定";
   else if (pickupPending() && !raw) say.placeholder = "输入「确定」拾取，或「取消」";
+  else if (doorPending() && !raw)
+    say.placeholder = canApprove() ? "核对方向后输入「确定」或「取消」" : "无法核对门，请取消后重选";
+  else if (doorAction()) say.placeholder = "点选后核对方向，确定后才执行";
   else if (mealPending() && !raw)
     say.placeholder = !canApprove()
       ? "无法核对食物，请取消后重选"
@@ -1303,6 +1330,7 @@ function updateSendButton() {
   $("routeStep").disabled = !step || !mapReady();
   if (step) $("routeStep").textContent = "走一步 · " + step;
   for (const b of $("groundPicks").querySelectorAll("button")) b.disabled = !mapReady();
+  for (const b of $("doorPick").querySelectorAll("button")) b.disabled = !mapReady() || !doorAction();
   for (const b of $("mealPicks").querySelectorAll("button")) b.disabled = !b.value || !mapIdle();
   if (data?.meal_pending)
     for (const b of $("replies").querySelectorAll("button")) b.disabled = !mapIdle();
@@ -1573,7 +1601,7 @@ say.oninput = () => {
   approvalInput = guardedReply() ? reviewEvent() : undefined;
   if (
     previewEnabled || data?.glances || data?.routes || data?.route_steps || data?.ground_pickups ||
-    data?.meal_pending || data?.meal_rows?.length
+    data?.meal_pending || data?.meal_rows?.length || data?.door_review || doorPending()
   )
     updateSendButton();
 };

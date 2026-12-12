@@ -11,6 +11,7 @@ from time import monotonic
 import actions
 import contextual
 import dialogue
+import doors
 import glance
 import ground_dialogue
 import ground_pickup
@@ -239,6 +240,8 @@ class Adventure:
     ground_followups = False
     ground_snapshot = None
     ground_edit_filter = None
+    door_review = False
+    door_focus = None
     meal_review = False
     meal_list = False
     meal_snapshot = None
@@ -304,7 +307,9 @@ class Adventure:
         ground_roles=False,
         ground_slot_filter=None,
         meal_list=False,
+        door_review=False,
     ):
+        self.door_review = door_review
         self.meal_review = meal_review or meal_list
         self.meal_list = meal_list
         self.meal_filter = meal_filter
@@ -325,7 +330,7 @@ class Adventure:
         locates = locates or routes
         self.locates = locates
         self.check_locates = check_locates
-        glances = glances or locates
+        glances = glances or locates or self.door_review
         self.quick_cursor = fast_tty and glances
         self.glances = glances
         revisions = revisions or glances
@@ -354,6 +359,7 @@ class Adventure:
         self.start()
 
     def start(self):
+        self.door_focus = None
         self.meal_blocked = None
         self.meal_snapshot = None
         self.meal_receipt = None
@@ -407,6 +413,7 @@ class Adventure:
         )
 
     def press(self, key, *, cursor=False):
+        self.door_focus = None
         self.meal_blocked = None
         self.meal_snapshot = None
         self.meal_receipt = None
@@ -559,6 +566,9 @@ class Adventure:
             "reserves": self.reserves,
             "revisions": self.revisions,
             "glances": self.glances,
+            "door_review": self.door_review,
+            "door_summary": panel.get("summary", "") if panel.get("type") == "door" else "",
+            "door_action": doors.action(self) if self.door_review else "",
             "meal_review": self.meal_review,
             "meal_list": self.meal_list,
             "light_meals": self.meal_filter is not None,
@@ -754,6 +764,10 @@ class Adventure:
 
     def understand(self, text, clock):
         """Only the live game can bind a reference. Practice uses recognize directly."""
+        if self.door_review and ("门" in text or self.door_focus) and (
+            plan := clock.measure("parse_ms", doors.parse, text)
+        ):
+            return plan, "指代" if plan.get("door_reference") else "中文"
         if self.meal_list and (result := clock.measure("parse_ms", meal_choice.resolve, self, text)):
             return result, "指代"
         if (self.dialogue_mode or self.meal_list) and self.meal_review and (plan := self._meal(text, clock)):
@@ -954,7 +968,7 @@ class Adventure:
         return dict(
             revision=self.revision,
             preview_id=preview_id,
-            followup=bool(intent.get("followup") or intent.get("floor_reference")),
+            followup=any(intent.get(k) for k in ("followup", "floor_reference", "door_reference", "door_implicit")),
             prediction=actions.normalize(intent),
             timing=timing,
             source=source,
@@ -996,7 +1010,7 @@ class Adventure:
         self.intent = {}
         self._next_focus = None
         current = self.clock.measure("game_ms", self.tty.read)
-        if current.fingerprint != before.fingerprint or ((self.routes or self.ground_followups or self.meal_list) and current.pets != before.pets):
+        if current.fingerprint != before.fingerprint or ((self.routes or self.ground_followups or self.meal_list or self.door_review) and current.pets != before.pets):
             self.frame = current
             self.pending = None
             reply = "游戏画面已改变，请重新确认。"
@@ -1032,7 +1046,7 @@ class Adventure:
         elif kind == "sync":
             self.intent = {"op": "sync"}
             if self.frame.mode == "play":
-                if self.dialogue_mode or self.meal_review:
+                if self.dialogue_mode or self.meal_review or self.door_review:
                     self.pending = None
                 self.refresh()
             reply = self.hint() or "已返回中文输入。"
@@ -1050,6 +1064,10 @@ class Adventure:
             self.pending and self.pending.get("intent", {}).get("meal_index")
         ):
             self.meal_snapshot = None
+        if self.door_review:
+            self.door_focus = doors.remember(self)
+            if self.intent.get("door_reference") or self.intent.get("door_implicit"):
+                context = None
         if self.ground_followups and not self.ground_info:
             self.ground_snapshot = None
         if self.intent.get("floor_reference"):
@@ -1100,6 +1118,8 @@ class Adventure:
                 if self.ground_followups and self.ground_pickups and text not in ("确定", "取消", "不"):
                     return ground_dialogue.change(self, question, text)
                 return ground_pickup.confirm(self, question, text) if self.ground_pickups else "没有拾取。"
+            if question["type"] == "door":
+                return doors.confirm(self, question, text) if self.door_review else doors.HINT
             if question["type"] == "route_step":
                 if not self.route_steps:
                     return "未开启路线单步。"
@@ -1241,6 +1261,8 @@ class Adventure:
             self.native_menu = False
         if self.frame.mode != "play":
             return self.answer(text, op, intent)
+        if intent.get("door_error"):
+            return intent["door_error"]
         if intent.get("meal_error"):
             return meals.HELP
         if intent.get("list_error"):
@@ -1304,6 +1326,8 @@ class Adventure:
         if re.search("穿|脱|装备|盔甲|盾", text):
             return "输入「脱下盾牌」或「穿上盾牌」。有多件时，可以直接选背包里的字母。"
         if re.search("门", text):
+            if self.door_review:
+                return "点击相邻的门核对，或说「打开左边的门」。请确认方向后再执行。"
             return "靠近门后说「开右边的门」，也可以先说「开门」，再指方向。"
         if re.search("吃|食物", text):
             return (
@@ -1358,6 +1382,8 @@ class Adventure:
         direction = intent.get("direction", "")
         target = intent.get("target", "")
         count = intent.get("count", 1)
+        if self.door_review and op in ("open", "close"):
+            return doors.offer(self, intent) if not approved else doors.HINT
         if self.meal_review:
             if intent.get("meal_query"):
                 return meals.food_list(self)

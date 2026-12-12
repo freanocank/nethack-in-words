@@ -66,6 +66,69 @@ class WebReviewTest(unittest.TestCase):
             timeout=15,
         )
 
+    def test_door_shortcut_and_approval_are_separate_events(self):
+        self.run_client(
+            """
+        const doors = $("doorPick"), route = $("previewRoute"), decision = $("stepDecision");
+        function display(id, action = "", pending = null, extra = {}) {
+          waiting = false;
+          data = { revision:id, events:[{id, glance:{glyph:"+"}}], map:{}, frame:{mode:"play"},
+                   pending, door_review:true, door_action:action, door_summary:"打开右边的门", ...extra };
+          renderChoices(data.frame);
+          lockControls();
+        }
+        display("a", "", null, {routes:true});
+        assert.equal(route.hidden, false);
+        assert.equal(doors.children.length, 0);
+        display("b", "确定");
+        assert.equal(doors.children.length, 0);
+        display("c", "打开这扇门", null, {door_review:false});
+        assert.equal(doors.children.length, 0);
+        display("d", "打开这扇门", null, {routes:true});
+        const old = doors.children[0];
+        assert.equal(old.textContent, "打开这扇门");
+        assert.equal(route.hidden, true);
+        assert.equal(decision.hidden, true);
+        old.onpointerdown();
+        display("e", "打开这扇门");
+        old.onclick({detail:1}); click(old);
+        const open = doors.children[0];
+        input("还没写完"); click(open); input("");
+        say.compositionstart(); click(open); say.compositionend();
+        click(open); click(open);
+        display("f", "打开这扇门", "door");
+        assert.equal(doors.children.length, 0);
+        assert.equal(decision.hidden, false);
+        assert.equal(confirm.title, data.door_summary);
+        click(confirm, 2);
+        confirm.onpointerdown();
+        display("g", "", "door");
+        confirm.onclick({detail:1});
+        for (const text of ["确定", "确认"]) {
+          index = historyList.push({ text });
+          key("ArrowUp"); submit(); key("ArrowDown");
+          input(" " + text); submit(); input("");
+          void send(text);
+        }
+        input("确认"); display("h", "", "door"); submit(); input("");
+        say.compositionstart(); input("确定"); say.compositionend(); submit(); input("");
+        click(cancel);
+        display("i", "关上这扇门");
+        click(doors.children[0]);
+        for (const bad of [{door_summary:"  "}, {door_review:false}, {map:null}, {revision:"stale"}]) {
+          display("j", "", "door", bad);
+          assert.equal(confirm.disabled, true);
+          click(confirm); input("确认"); key("Enter"); submit(); input("");
+        }
+        display("k", "", "door", {door_summary:"关上左边的门"});
+        click(confirm); click(confirm);
+        display("l", "", "door");
+        input("确认"); key("Enter"); submit();
+        assert.deepEqual(calls.map(c => [c.revision, c.text]),
+                         [["e", "打开这扇门"], ["h", "取消"], ["i", "关上这扇门"], ["k", "确定"], ["l", "确认"]]);
+            """
+        )
+
     def test_meal_approval_stays_with_the_displayed_proposal(self):
         self.run_client(
             """

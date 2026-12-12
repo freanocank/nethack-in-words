@@ -185,6 +185,7 @@ def main():
     p.add_argument("--reserves", action="store_true", help="Keep an explicit amount and move the rest")
     p.add_argument("--ground-pickups", action="store_true", help="Review one named stack on the current tile")
     p.add_argument("--light-meals", action="store_true", help="Classify requests for one carried food locally")
+    p.add_argument("--door-review", action="store_true", help="Verify a single adjacent door before asking for consent")
     p.add_argument("--meal-list", action="store_true", help="Choose a numbered food and recheck the list on approval")
     p.add_argument("--meal-review", action="store_true", help="Review carried food separately from floor food")
     p.add_argument("--ground-roles", action="store_true", help="Check paired amounts in a pending pickup edit")
@@ -294,6 +295,7 @@ def main():
         reuse_floor=args.reuse_floor,
         meal_review=args.meal_review,
         meal_list=args.meal_list,
+        door_review=args.door_review,
         meal_filter=meal_filter,
         fast_meals=meal_filter is not None,
         ground_roles=args.ground_roles,

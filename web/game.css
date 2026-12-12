@@ -319,6 +319,7 @@ aside {
   min-width: 0;
 }
 #groundPicks:empty,
+#doorPick:empty,
 #editReply:empty {
   display: none;
 }
@@ -377,6 +378,7 @@ aside {
   }
 }
 #editReply,
+#doorPick,
 #previewRoute,
 #routeStep {
   flex: none;
@@ -386,6 +388,7 @@ aside {
 #groundPicks button,
 #groundAdjust button,
 #editReply button,
+#doorPick button,
 #previewRoute,
 #routeStep {
   color: var(--jade);

@@ -5,7 +5,7 @@ from safetensors import safe_open
 from torch import nn
 
 from experiments.encoder import model
-from experiments.round5.data import EXTRA, LEGACY, OBJECTS, OUT, digest
+from experiments.round5.data import EXTRA, LEGACY, OBJECTS, OUT, VIEWS, digest
 
 OPS = (*model.OPS, *EXTRA)
 ITEMS = model.ITEM | OBJECTS
@@ -62,8 +62,25 @@ def build(encoder, path=WEIGHTS):
         label, prob = unpack(text, *head(pool, tokens, keep), offsets)
         if raw:
             return label
-        if label["op"] in EXTRA and prob >= 0.60:
-            return label if allowed(text, label) else {"op": "unknown"}
+        if label["op"] in EXTRA and prob >= (0.5 if label["op"] in VIEWS else 0.60):
+            if "target" in label:
+                item = label["target"].removeprefix("的")
+                if not item:
+                    return {"op": "unknown"}
+                label = dict(label, target=item)
+            if allowed(text, label):
+                return label
+            # An unsupported view should not displace a valid legacy read-only
+            # result. Never use a refused action as permission for another.
+            if label["op"] in VIEWS and "麻袋" not in text:
+                legacy = encoder.decode(text, *encoder.classify(pool, tokens, keep), offsets)
+                if legacy["op"] in model.VIEWS:
+                    return legacy
+            return {"op": "unknown"}
+        if "麻袋" in text:
+            # The legacy classifier has no sack actions. Don't substitute
+            # inventory, pick-up, or drop for a request about its contents.
+            return {"op": "unknown"}
         # Keep the original operating point for the existing actions.
         return encoder.decode(text, *encoder.classify(pool, tokens, keep), offsets)
 

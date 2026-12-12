@@ -470,6 +470,14 @@ def parse(text: str) -> dict:
         text = text[match.end() :].strip()
     if re.match(r"(?:扔|投|抛)向", text):
         return {"op": "unsafe"}
+    # A hand describes how to rub an object. It isn't the item to apply.
+    if re.match(r"用手(?:指|掌)?(?:摩擦|揉|搓|蹭|擦)", text):
+        return {"op": "unknown"}
+    # Only a counted object explicitly left at the player's feet is a drop.
+    if not direction and (ground := re.fullmatch(r"扔(.+?)在(?:地上|脚下|脚边)", compact)):
+        if _COUNTED.fullmatch(ground[1]):
+            return _item("drop", ground[1], "放下")
+        return {"op": "unsafe"}
     if text.startswith("拿起") and text.endswith("用"):
         return _item("apply", text[2:-1], "用", direction)
     for verb, op in _VERBS:

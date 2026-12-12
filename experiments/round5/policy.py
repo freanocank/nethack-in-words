@@ -9,14 +9,14 @@ from experiments.round5.data import EXTRA, OBJECTS, VIEWS
 
 # Evidence can veto a model proposal, never create one.
 EVIDENCE = {
-    "puton": r"戴|套|佩|装备",
-    "remove": r"摘|取|卸|拿下|脱|解下",
+    "puton": r"戴|套|佩|装备|挂(?:到|上|在)",
+    "remove": r"摘|取|卸|拿下|脱|解下|褪",
     "rub": r"擦|搓|摩|蹭|揉",
     "inspect": r"看|瞅|查|瞧|详情|信息|描述|检视|显示|属性|说明|瞄|资料|数量",
     "stash": r"放|塞|收|存|装|移|扔|挪",
     "retrieve": r"取|拿|掏|移|挪|搬|倒出|捞",
     "drop_some": r"放|丢|扔|留|搁|撂",
-    "talk": r"聊|打.{0,2}招呼|搭话|交谈|对话|说|问好|招呼|谈谈",
+    "talk": r"聊|打.{0,2}招呼|搭个?话|交谈|对话|说|问好|招呼|谈谈",
     "pray": r"祈|祷|神",
     "balance": r"金[币钱]|钱|欠|账|余额|财产|身家|盘缠|存款",
     "sack_contents": r"麻袋",
@@ -52,9 +52,11 @@ def scope(text):
         return None
     if not re.search("多少|啥|什么|哪些|几|看|瞧|瞅|查询|显示|列|查|剩|详情|清单", text):
         return None
-    for name in ("sack_contents", "discoveries", "balance", "inspect"):
+    for name in ("sack_contents", "discoveries", "balance"):
         if re.search(EVIDENCE[name], text):
             return name
+    if re.search("详情|物品信息|详细|数量|物品说明|描述", text):
+        return "inspect"
     return None
 
 
@@ -93,6 +95,8 @@ def allowed(text, label):
         return False
     if op in OBJECTS:
         target = label["target"]
+        if re.search(r"和|与|及|或|另|[、，,]|[这那]些", text):
+            return False
         if re.search(r"它|那个|这个|东西|随便|麻袋里|某个|刚才|这一|那一|手上那|其中|[?？]", target):
             return False
         # Do not silently lose a visible qualifier at the start of an extracted noun.
@@ -112,7 +116,7 @@ def allowed(text, label):
     elif op in ("puton", "remove"):
         if not re.search("戒指|指环|项链|护身符|护符", label["target"]):
             return False
-        if re.search("换|戴.*摘|摘.*戴上", text):
+        if re.search("换|戴上.*摘|摘.*戴上", text):
             return False
     elif op == "rub" and "灯" not in label["target"]:
         return False

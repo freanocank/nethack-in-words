@@ -130,3 +130,73 @@ class LiveTests(unittest.TestCase):
                     self.assertIsNone(g.pending)
                     self.assertFalse(g.steps)
                     self.assertEqual(summary(g), before)
+
+
+class BoundaryTests(unittest.TestCase):
+    def test_classifiers_and_positions(self):
+        import contextual
+        import intents
+
+        self.assertEqual(intents.parse("看看那根橡木魔杖的详情"), dict(op="inspect", target="橡木魔杖"))
+        self.assertEqual(intents.parse("扔两个苹果在脚下"), dict(op="drop_some", target="苹果", count=2))
+        self.assertNotEqual(intents.parse("扔两个苹果在脚下然后离开")["op"], "drop_some")
+        self.assertEqual(intents.parse("用手搓搓这盏油灯")["op"], "unknown")
+        self.assertIsNone(contextual.candidate("包里带的斗篷，看看属性"))
+        self.assertIsNone(policy.scope("这里能看见啥？"))
+
+
+@unittest.skipUnless(os.getenv("NH_WIDE") == "1", "requires local round-five training")
+class TrainedTests(unittest.TestCase):
+    def test_same_encoder_pass_and_mislabel_guard(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+
+        import torch
+        from safetensors.torch import save_file
+
+        from experiments.encoder.model import BASE, load_model
+        from experiments.round5.head import OPS, Head, build, load
+
+        torch.set_num_threads(1)
+        encoder = load_model(data.LEGACY, BASE)
+        self.assertEqual(len(OPS), 37)
+        predict = build(encoder)
+        with patch.object(encoder, "encode", wraps=encoder.encode) as calls:
+            for i, text in enumerate(("查一下我现在的钱数", "请清点随身物品", "给我擦把脸"), 1):
+                predict(text)
+                self.assertEqual(calls.call_count, i)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "wrong.safetensors"
+            save_file(
+                Head(encoder.bottom.config.hidden_size).state_dict(), path, metadata={"ops": "reordered"}
+            )
+            with self.assertRaises(ValueError):
+                load(encoder, path)
+
+    @unittest.skipUnless(os.getenv("NH_REAL") == "1", "requires NetHack")
+    def test_real_model_in_a_disposable_game(self):
+        from adventure import Adviser
+
+        adviser = Adviser("mini5")
+        self.addCleanup(adviser.pool.shutdown)
+        adviser.loader.result()
+        with isolated_game("archeologist") as g:
+            g.review_context = True
+            g.adviser = adviser
+            before = summary(g)
+            g.act("查一下我现在的钱数", typed=True)
+            self.assertEqual(g.events[-1]["source"], "模型")
+            self.assertEqual(g.pending["type"], "clause")
+            self.assertFalse(g.steps)
+            g.act("确定")
+            self.assertEqual([s["key"] for s in g.steps], [KEYS["balance"]])
+            self.assertEqual(summary(g), before)
+            g.act("这回合直接祈祷", typed=True)
+            self.assertEqual(g.pending["type"], "clause")
+            self.assertFalse(g.steps)
+            g.act("确定")
+            self.assertEqual(g.pending["type"], "confirm")
+            self.assertFalse(g.steps)
+            g.act("取消")
+            self.assertEqual(summary(g), before)

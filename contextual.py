@@ -122,6 +122,10 @@ def parse_tail(text):
 def candidate(text):
     tail = split(text)
     if tail and (intent := parse_tail(tail)):
+        if intent["op"] == "status" and "属性" in tail and re.search(
+            r"物品|随身|带的|装备|戒指|药水|卷轴|靴|护符|斗篷", text[: -len(tail)]
+        ):
+            return None
         if intent["op"] in ("ascend", "descend"):
             opposite = "下" if intent["op"] == "ascend" else "上"
             if re.search(rf"(?:向|往)?{opposite}(?:行|去|的)(?:的)?(?:楼梯|台阶)", text[: -len(tail)]):

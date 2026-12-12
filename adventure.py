@@ -361,13 +361,11 @@ class Adventure:
                 return {"op": "unsafe"}, "中文"
         topic = queries.topic(text) if intent["op"] in ("info", "unknown") and text else None
         extended = getattr(self.adviser, "extended", False) is True
-        if extended and intent["op"] in ("info", "unknown"):
-            from experiments.round5.policy import EXTRA, scope
+        if extended and intent["op"] == "info":
+            from experiments.round5.policy import scope
 
             # A question can request a matching read-only view, never a mutation.
-            view = scope(text)
-            if intent["op"] == "info" and view:
-                topic = view
+            topic = scope(text) or topic
         if (intent["op"] == "unknown" or topic) and self.adviser and text:
             try:
                 suggestion = clock.measure("model_ms", self.adviser.suggest, text)
@@ -375,10 +373,13 @@ class Adventure:
                     return {"op": "unsafe"}, "模型"
                 if topic and suggestion.get("op") != topic:
                     return {"op": "info"}, "模型"
-                if extended and suggestion["op"] in EXTRA:
-                    # Resolve the proposed action with the player *before* any
-                    # inventory, sack menu, or gameplay keys are sent.
-                    suggestion = dict(suggestion, clause=text, model_review=True)
+                if extended:
+                    from experiments.round5.data import EXTRA
+
+                    if suggestion["op"] in EXTRA:
+                        # Resolve the proposed action before any inventory,
+                        # sack menu, or gameplay keys are sent.
+                        suggestion = dict(suggestion, clause=text, model_review=True)
                 return suggestion, "模型"
             except Exception as error:
                 return {"op": "unknown", "error": type(error).__name__}, "模型"

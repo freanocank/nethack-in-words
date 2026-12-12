@@ -101,6 +101,23 @@ class MapLocation(unittest.TestCase):
         ):
             self.assertNotEqual((locate.parse(query) or {}).get("op"), "locate", query)
 
+    def test_where_questions_never_offer_a_stair_action(self):
+        g = self.game()
+        g.adviser = SimpleNamespace(suggest=Mock(side_effect=AssertionError))
+        for text, target in (
+            ("往上爬的楼梯在哪块儿", "up"),
+            ("向上那道楼梯的坐标麻烦说一下。", "up"),
+            ("指一下往下一层的楼梯在哪", "down"),
+            ("楼上楼下的两处楼梯分别在哪儿", None),
+            ("楼梯在哪", None),
+            ("我没要你找地上的金币", None),
+        ):
+            intent, _ = g.recognize(text, Clock())
+            self.assertEqual(intent["op"], "locate" if target else "unsafe")
+            self.assertEqual(intent.get("target"), target)
+        g.adviser.suggest.assert_not_called()
+        g.press.assert_not_called()
+
     def test_classifier_cannot_choose_coordinates_or_override_a_clear_target(self):
         g = self.game()
         g.adviser = SimpleNamespace(locates=True, locate=Mock(return_value="food"))

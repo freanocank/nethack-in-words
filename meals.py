@@ -13,9 +13,9 @@ LEVELS = {
     "Fainted": "已经饿晕",
     "Starved": "饿死",
 }
-PACK = r"(?:(?:我的?)?(?:背包|包|物品栏|行囊|身上)(?:里头|里面|里|中|内)?的?|随身(?:带着?)?的?|(?:自己|我)(?:带着?|携带)的)"
+PACK = r"(?:(?:我的?)?(?:背包|包|物品栏|行囊|身上)(?:里头|里面|里|中|内)?的?|随身(?:带着?)?的?|(?:我?自己|我|身上)(?:带着?|携带)的)"
 DINNER = r"(?:吃(?:掉|下去|下|上|点|了|吃)?|啃(?:掉|个)?|食用|进食)"
-HUNGRY = r"(?:我?肚子?|我|现在)?(?:有点儿?|太|好|很|真|快|已经|有些)?(?:饿|饿坏|饿扁|饿死|饿得慌|饥饿)了?"
+HUNGRY = r"(?:我?肚子都?叫了|饿得不行了|(?:我?肚子?|我|现在)?(?:有点儿?|太|好|很|真|快|已经|有些)?(?:饿|饿坏|饿扁|饿死|饿得慌|饥饿)了?)"
 QUERY = re.compile(
     rf"(?:(?:{HUNGRY},?)?(?:看看|看下|看一下|查查|列出|列一下|显示|检查|帮我看看)?(?:{PACK})?(?:还?有)?(?:什么(?:能吃的|吃的|食物)|能吃什么|吃的(?:有啥|有什么)?|食物(?:有哪些|有多少)?|还有什么吃的|有什么可以吃的|还有吃的吗|有什么好吃的|能吃的东西)|{HUNGRY}|(?:我)?(?:现在)?饿不饿|我饿了吗)"
 )
@@ -25,10 +25,10 @@ NAMES = {
 }
 NAMES.update(干粮="口粮", 配给口粮="口粮", 粮食="口粮")
 NOUN = "(?:" + "|".join(NAMES) + ")"
-UNIT = r"(?:[这那]?[1一]?(?P<unit>[点个颗根份枚只块]))?"
+UNIT = r"(?:[这那]?[1一]?(?P<unit>[点个颗根份枚只块片]))?"
 TAKE = r"(?:拿出|取出|掏出|挑出|找出|选出|拿|取|选|找|挑)"
 REQUEST = re.compile(
-    rf"(?:(?P<front>{DINNER})|(?:从|把|将)?)(?:{PACK})?{TAKE}?(?:来)?{UNIT}(?P<name>{NOUN})(?P<end>,?(?:来|拿来|拿出来|给我)?{DINNER}(?:它|[1一](?P<after>[个颗根份枚只块]))?)?"
+    rf"(?:(?P<front>{DINNER})|(?:从|把|将)?)(?:{PACK})?(?:剩下?的)?{TAKE}?(?:来)?{UNIT}(?P<name>{NOUN})(?P<end>,?(?:就|来|拿来|拿出来|给我)?{DINNER}(?:它了?|[1一](?P<after>[个颗根份枚只块片]))?)?"
 )
 FLOOR = re.compile(
     r"There (?:is (?:an?|the) .+ here; eat it|are [1-9][0-9]* .+ here; eat one)\? \[ynq\] \(n\)"
@@ -42,6 +42,45 @@ BUSY = "请核对原版进食提示。没有自动答应。"
 HELP = "请只指定背包里的一份食物，例如「吃一份口粮」。没有进食。"
 
 
+UNITS = {
+    "苹果": "点颗个枚只",
+    "橙子": "点颗个枚只",
+    "口粮": "点份块个",
+    "胡萝卜": "点根个",
+    "幸运饼干": "块片枚个只",
+    "梨": "颗个枚只",
+    "香蕉": "根个",
+}
+STOCK = re.compile(
+    rf"(?:从|把)?{PACK}(?:有|这|那)?(?P<n>[1-9一二两三四五六七八九俩])(?P<unit>[个颗根份枚只块片])?"
+    rf"(?P<name>{NOUN})(?:里面?|中|当中)?,?(?:就|只)?(?:挑|选|拿)?(?:"
+    rf"{DINNER}[一1](?P<end>[个颗根份枚只块片])|[一1](?P<before>[个颗根份枚只块片]){DINNER})"
+)
+RETRACT = re.compile(
+    rf"^(?:不吃{NOUN}了?|刚想吃{NOUN}|{NOUN}(?:先)?算了),"
+    rf"(?:直接|改|还是改|换成|换|改成)?(?=吃|啃)"
+)
+IGNORE_GROUND = re.compile(
+    r"^(?:别(?:动|碰|吃)(?:地上|脚下|脚边)的|(?:地上|脚下|脚边)(?:那个|的)(?:别动|别碰|留着|不要)),"
+)
+
+
+def visible_name(item):
+    return re.sub(r"^(?:未诅咒|祝福) ", "", item["name"])
+
+
+def supported(item):
+    return (
+        item["category"] == "food"
+        and not CAUTION.search(item["raw"])
+        and visible_name(item) in NAMES.values()
+    )
+
+
+def compatible(noun, *units):
+    return all(not u or noun not in UNITS or u in UNITS[noun] for u in units)
+
+
 def parse(text):
     if not text.isprintable() or len(text) > 100:
         return None
@@ -49,7 +88,7 @@ def parse(text):
     if QUERY.fullmatch(s.rstrip("?")):
         return {"op": "inspect", "target": "食物", "meal_query": True}
     if re.fullmatch(
-        rf"用(?:{PACK})?(?:[1一]?[个颗根份枚只块])?{NOUN}(?:充饥|垫垫肚子)吧?", s
+        rf"用(?:{PACK})?(?:[1一]?[个颗根份枚只块片])?{NOUN}(?:充饥|垫垫肚子)吧?", s
     ):
         s = "吃" + s[1:]
     if not re.search(r"吃|啃|食用|进食", s):
@@ -60,25 +99,46 @@ def parse(text):
     ):
         return {"op": "unsafe", "meal_error": True}
     s = re.sub(rf"^{HUNGRY},?", "", s)
+    s = RETRACT.sub("", s)
+    if IGNORE_GROUND.match(s) and re.search(PACK, s):
+        s = IGNORE_GROUND.sub("", s)
     s = re.sub(
         r"^(?:那就|请你?|麻烦你?|给我|帮我|先|现在|我想|我要|让我|我|直接|就|只|想|来){0,4}",
         "",
         s,
     )
-    s = re.sub(r"(?:垫垫肚子|填填肚子|充饥|垫一下|吧|好了|就行|就好|啊){0,2}$", "", s)
+    s = re.sub(
+        r"(?:垫垫(?:肚子)?|填填肚子|解解馋|充饥|垫一下|吧|好了|就行|就好|啊|呀|呗){0,2}$",
+        "",
+        s,
+    )
     s = re.sub(rf"^从{PACK}(?:拿出|取出|掏出|拿|取)?(?={DINNER})", "", s)
+    s = re.sub(
+        rf"^({DINNER})([一1]?[个颗根份枚只块片])({PACK})(?={NOUN}$)", r"\1\3\2", s
+    )
+    s = re.sub(rf",(?:选|要|就要|只要){PACK}(?:那种|那个)?$", "", s)
+    if stock := STOCK.fullmatch(s):
+        noun = NAMES[stock["name"]]
+        num = (
+            "一二三四五六七八九".find(
+                stock["n"].replace("两", "二").replace("俩", "二")
+            )
+            + 1
+        )
+        if not compatible(noun, stock["unit"], stock["end"], stock["before"]):
+            return {"op": "unsafe", "meal_error": True}
+        return {
+            "op": "eat",
+            "target": noun,
+            "meal": True,
+            "meal_stock": num or int(stock["n"]),
+        }
     m = REQUEST.fullmatch(s)
     if not m or bool(m["front"]) == bool(m["end"]):
         return None
     noun = NAMES[m["name"]]
     unit = m["unit"] or m["after"]
-    units = {
-        "苹果": "点颗个枚只",
-        "橙子": "点颗个枚只",
-        "口粮": "点份块个",
-        "胡萝卜": "点根个",
-    }
-    if m["unit"] and m["after"] or unit and noun in units and unit not in units[noun]:
+    if m["unit"] and m["after"] or not compatible(noun, unit):
         return {"op": "unsafe", "meal_error": True}
     return {"op": "eat", "target": noun, "meal": True}
 
@@ -89,7 +149,7 @@ def permits(text, intent):
         return True
     value = unicodedata.normalize("NFKC", text).replace(" ", "")
     return not re.search(
-        r"地上|地面|地板|脚下|脚边|地里|掉在|袋里|箱中|箱里|捡|买|"
+        r"地上|地面|地板|脚下|脚边|脚底|地里|掉在|袋里|箱中|箱里|捡|买|吃光|吃净|给猫|给狗|喂|"
         r"几|多少|能吃|可以吃|吃过|吃完|已经|刚刚|差点|差一点|刚才|上次|之前|曾经|听说|说要|想过|"
         r"俩|两|半|[二三四五六七八九十]|[02-9]|[1一]{2}|[都全每]|再吃|别吃|不|没|吗|么|[?]",
         value,
@@ -118,7 +178,12 @@ def food_list(game):
     prefix = ("当前状态为" + status + "。") if status else "原版没有显示饥饿。"
     if not items:
         return prefix + "背包里没有认出的食物。"
-    if len(items) == 1 and game.dialogue_mode and not CAUTION.search(items[0]["raw"]):
+    if (
+        len(items) == 1
+        and game.dialogue_mode
+        and supported(items[0])
+        and ready(game.frame)
+    ):
         game._next_focus = dict(
             target="食物", item=items[0].copy(), at=game.frame.fingerprint
         )
@@ -184,7 +249,7 @@ def stop(game):
 
 def consume(game, item):
     before = game.frame
-    if not ready(before) or item["category"] != "food" or CAUTION.search(item["raw"]):
+    if not ready(before) or not supported(item):
         return "无法核对背包食物或角色状态，已停止。"
     f = game.press("e")
     seen = set()

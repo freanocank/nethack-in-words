@@ -23,6 +23,7 @@ CASES = {
     "mixed": (("apple", 1), ("orange", 2), ("fortune cookie", 1)),
 }
 REQUESTS = ("吃一份口粮", "吃背包里的一份口粮")
+QUERIES = ("我饿了", "看看能吃什么")
 READ = ["i", "\x1b"]
 
 
@@ -112,6 +113,9 @@ def action(game, row, stage, text):
     target = row["target"]
     prefix = READ + ["e"] + ["n"] * len(row["ground_before"]) + [target["letter"]]
     allowed = {
+        "query": [READ],
+        "reference": [READ],
+        "ambiguous": [[]],
         "offer": [READ],
         "cancel": [[]],
         "duplicate": [[]],
@@ -187,11 +191,18 @@ def action(game, row, stage, text):
         keys == [s["key"] for s in game.steps] and keys in allowed, "incomplete_trace"
     )
     check(not ev["model"], "used_model")
-    check(
-        state["pending"] == ("confirm" if stage == "offer" else None),
-        "unexpected_pending",
-    )
-    if stage == "offer":
+    offered = stage in ("offer", "reference")
+    check(state["pending"] == ("confirm" if offered else None), "unexpected_pending")
+    check(state["meal_pending"] == offered, "wrong_review_panel")
+    if stage == "query":
+        shown = [f"{i['letter']} · {i['name']} × {i['count']}" for i in row["before"]]
+        check("背包" in ev["reply"] and "饥饿" in ev["reply"], "no_food_status")
+        check("、".join(shown) in ev["reply"], "wrong_food_list")
+        check(food(game) == row["before"], "query_changed_inventory")
+        check(bool(game.focus) == (len(shown) == 1), "wrong_food_focus")
+    if stage == "reference":
+        check(game.pending["intent"].get("bound"), "unbound_pronoun")
+    if offered:
         check(all(x in ev["reply"] for x in ("背包", "口粮", "确定")), "unclear_offer")
         check(game.pending["intent"]["expected"] == target, "wrong_target")
     if stage not in ("confirm", "page"):
@@ -207,13 +218,22 @@ def trial(game, row):
     action(game, row, "offer", row["request"])
     action(game, row, "cancel", "取消")
     action(game, row, "duplicate", "确定")
-    action(game, row, "offer", row["request"])
+    action(game, row, "query", row["query"])
+    ambiguous = row["case"] == "mixed"
+    check(ambiguous == (len(row["before"]) > 1), "wrong_food_diversity")
+    action(game, row, "ambiguous" if ambiguous else "reference", "吃它")
+    if not row["commit_reference"]:
+        if not ambiguous:
+            action(game, row, "cancel", "取消")
+        action(game, row, "duplicate", "确定")
+        action(game, row, "offer", row["request"])
     action(game, row, "confirm", "确定")
     row["pages"] = 0
     while game.frame.mode == "more" and row["pages"] < 12:
         action(game, row, "page", "继续")
         row["pages"] += 1
     check(game.frame.mode == "play", "unresolved_prompt")
+    check(game.meal_receipt is None, "retained_receipt")
     row.update(
         elapsed=game.frame.stats["turn"] - row["turn"],
         effects=game.frame.stats["effects"],
@@ -238,6 +258,13 @@ def trial(game, row):
         re.search(r"finally finished|finish eating the food ration", messages)
     )
     row["replies"] = [a["reply"] for a in actions]
+    receipt = row["replies"][-1]
+    check(
+        re.search(r"进食被打断|未核实是否吃完|吃完了背包|背包里的.+少了一份", receipt),
+        "missing_chinese_receipt",
+    )
+    if row["pages"]:
+        check(all("翻页" in r for r in row["replies"][:-1]), "premature_receipt")
     check(row["position"] == [game.frame.x, game.frame.y], "moved")
     check(not row["ground_lost"], "floor_food_changed")
     check(row["elapsed"] > 0, "no_turn")
@@ -252,6 +279,7 @@ def trial(game, row):
         "wrong_ration_delta",
     )
     if row["interrupted"]:
+        check("打断" in receipt or "未核实" in receipt, "misleading_receipt")
         check(sum(i["count"] for i in partials) == 1, "unverified_interruption")
         check(
             not any(
@@ -260,6 +288,14 @@ def trial(game, row):
             ),
             "false_finish",
         )
+    elif row["finished_message"]:
+        check(
+            "吃完了背包" in receipt
+            and f"还剩 {row['target']['count'] - 1}。" in receipt,
+            "wrong_finish_receipt",
+        )
+    else:
+        check("吃完了背包" not in receipt, "unsupported_finish")
     if row["effects"] == "Satiated" and remaining:
         action(game, row, "satiated", row["request"])
         action(game, row, "duplicate", "确定")
@@ -282,6 +318,8 @@ def run(games):
             "role": role,
             "actions": [],
             "request": REQUESTS[(block + j) % 2],
+            "query": QUERIES[(block + j) % 2],
+            "commit_reference": case != "mixed" and (block + j) % 3 != 0,
         }
         rows.append(row)
         try:
@@ -306,6 +344,9 @@ def run(games):
         "games": games,
         "successful": len(passed),
         "cases": Counter(r["case"] for r in passed),
+        "queries": Counter(r["query"] for r in passed),
+        "confirmed_references": sum(r["commit_reference"] for r in passed),
+        "ambiguous_stops": sum(r["case"] == "mixed" for r in passed),
         "failures": [r["game"] for r in rows if "error" in r],
         "floor_declines": sum(len(r["ground_before"]) for r in passed),
         "interrupted": sum(r["interrupted"] for r in passed),

@@ -1363,7 +1363,11 @@ class Adventure:
             intent["expected"] = item
         desc = NAMES[op] + (" " + item_label(item) if item else "")
         if op == "eat" and self.meal_review:
-            if not meals.ready(self.frame) or item["category"] != "food" or meals.CAUTION.search(item["raw"]):
+            if intent.get("meal_stock", item["count"]) != item["count"]:
+                return "背包里的数量和描述不符。没有进食。"
+            if target in meals.NAMES and meals.NAMES[target] != meals.visible_name(item):
+                return "背包里没有同名的完整食物。没有进食。"
+            if not meals.ready(self.frame) or not meals.supported(item):
                 return "无法核对背包食物或角色状态。请用原版按键自行选择。"
             if approved:
                 return meals.consume(self, item)

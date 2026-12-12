@@ -96,6 +96,14 @@ function showDialog(title) {
 function instruction() {
   const box = showDialog("用中文行动");
   box.append(el("p", "点击例句放入输入框。按回车发送，↑ ↓ 翻阅本次输入。地图上 @ 是你，薄荷色标记是宠物。"));
+  if (data?.revisions) {
+    box.append(
+      el("h3", "确认前，随时改数量"),
+      el("small", "把一份口粮放进麻袋 → 多存一份 → 多留一份 → 取消"),
+      el("small", "身上留一份口粮，剩下的放进麻袋 → 改成只存一份 → 确定"),
+      el("p", "每次都以刚显示的数量为准。「多留一份」会少移一份。「多存一份」会少留一份。只说「多一点」会取消旧提议。"),
+    );
+  }
   if (data?.reserves) {
     box.append(
       el("h3", "只说想留下多少"),
@@ -713,7 +721,8 @@ function renderLogs() {
 function showModel() {
   const model = data.model.replace("-MLX-4bit", "");
   const status = data.availability === "就绪" ? "本地" : data.availability;
-  $("model").textContent = [model, data.reserves ? "余量" : data.portions && "分装", status].filter(Boolean).join(" · ");
+  const trial = data.revisions ? (data.edit_filter ? "改口实验" : "改口") : data.reserves ? "余量" : data.portions && "分装";
+  $("model").textContent = [model, trial, status].filter(Boolean).join(" · ");
 }
 function render() {
   const { frame: f, items, events, map } = data;
@@ -803,6 +812,11 @@ function render() {
             : "想做什么？试试「往右走两步」"
         : data.hint;
   if (!raw && data.pending === "keep_destination") say.placeholder = "其余的放进麻袋，还是放到地上？";
+  if (!raw && data.revisions && data.pending === "confirm" && data.followup?.transfer) {
+    say.placeholder = data.followup.keep
+      ? "数字表示留几份，也可以说「多留一份」"
+      : "数字表示移几份，也可以说「改成留一份」";
+  }
   renderChoices(f);
   renderFollowup();
   lockControls();

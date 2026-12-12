@@ -16,6 +16,7 @@ import inventory
 import menu_page
 import portions as transfers
 import predictors
+import quantity_edit
 import queries
 import reserve
 import sacks
@@ -187,6 +188,8 @@ class Adventure:
     portions = False
     reserves = False
     broad_reserves = True
+    revisions = False
+    edit_filter = None
     focus = None
 
     def __init__(
@@ -201,7 +204,12 @@ class Adventure:
         dialogue_mode=False,
         portions=False,
         reserves=False,
+        revisions=False,
+        edit_filter=None,
     ):
+        self.revisions = revisions
+        self.edit_filter = edit_filter
+        reserves = reserves or revisions
         self.review_context = review_context
         self.dialogue_mode = dialogue_mode or portions or reserves
         self.portions = portions or reserves
@@ -249,6 +257,8 @@ class Adventure:
                 welcome = "试试「把一份口粮放进麻袋」，再说「改成两份」。确认后，可以「从麻袋里取出一份口粮」。"
             if self.reserves:
                 welcome = "试试「身上留一份口粮，剩下的放进麻袋」，再说「改成留两份」。核对要留和要存的数量后再确认。"
+            if self.revisions:
+                welcome = "试试「把一份口粮放进麻袋」，再说「多存一份」或「改成留两份」。核对变化后再确定。"
         self.record(
             "进入地城",
             before,
@@ -369,6 +379,8 @@ class Adventure:
             "model": self.adviser.model if self.adviser else "离线规则",
             "portions": self.portions,
             "reserves": self.reserves,
+            "revisions": self.revisions,
+            "edit_filter": self.edit_filter is not None,
             "actions": [
                 a for a in actions.ACTIONS
                 if (self.reserves or a["op"] not in actions.RESERVES)
@@ -694,6 +706,15 @@ class Adventure:
             prior = question["intent"]
             if self.reserves and question["type"] == "keep_destination":
                 return reserve.destination(self, text, prior)
+            if (
+                self.revisions
+                and question["type"] == "confirm"
+                and prior["op"] in quantity_edit.COUNTED
+                and text not in ("确定", "确认")
+            ):
+                answer = quantity_edit.handle(self, text, prior)
+                if answer is not None:
+                    return answer
             if self.reserves and question["type"] == "confirm" and reserve.handles(prior, text):
                 if text not in ("确定", "确认"):
                     return reserve.reply(self, text, prior, op)

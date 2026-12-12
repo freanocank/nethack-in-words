@@ -321,6 +321,14 @@ def describe(intent):
 def panel(game):
     question = game.pending
     if (
+        game.revisions and question and question["type"] == "confirm"
+        and question["at"] == game.frame.fingerprint and question["intent"].get("expected")
+    ):
+        import quantity_edit
+
+        if question["intent"]["op"] in quantity_edit.COUNTED:
+            return quantity_edit.panel(question["intent"])
+    if (
         game.reserves
         and question
         and question["type"] == "confirm"

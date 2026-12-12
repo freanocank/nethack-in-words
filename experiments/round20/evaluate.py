@@ -19,9 +19,15 @@ from experiments.round19.slots import load_light as role_head
 
 HERE = Path(__file__).resolve().parent
 MODES = ("round19", "offline", "mini14")
-HASHES = {"food": "3ebd4856f9b4c4921faccfe33a115ec44a0711998a5169bcced55f9986aaadee"}
-SIZES = {"food": 100}
-PACKS = {"food": "d - 2 uncursed food rations\ne - an apple"}
+HASHES = {
+    "produce": "9be337eaffda057619499842e43d4329ccd7ae049502e4eb6c8132bcd3c81b93",
+    "food": "3ebd4856f9b4c4921faccfe33a115ec44a0711998a5169bcced55f9986aaadee",
+}
+SIZES = {"food": 100, "produce": 120}
+PACKS = {
+    "produce": "d - 3 uncursed carrots\ne - 2 uncursed oranges\nf - an apple",
+    "food": "d - 2 uncursed food rations\ne - an apple",
+}
 
 
 def suites():

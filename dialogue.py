@@ -384,9 +384,12 @@ def panel(game):
         return dict(kind="edit", summary="待确认 · " + describe(intent), examples=examples)
     if not question and game.focus and game.focus["at"] == game.frame.fingerprint:
         item = game.focus["item"]
+        commands = ("把它放进麻袋", "把它放下", "吃掉它", "读它", "喝掉它")
+        if getattr(game, "meal_review", False) and game.focus["target"] == "食物":
+            commands = ("吃它",)
         examples = [
             t
-            for t in ("把它放进麻袋", "把它放下", "吃掉它", "读它", "喝掉它")
+            for t in commands
             if reference(t, game.focus, game.items)
         ]
         if game.portions and "把它放进麻袋" in examples:

@@ -13,8 +13,8 @@ LEVELS = {
     "Fainted": "已经饿晕",
     "Starved": "饿死",
 }
-PACK = r"(?:(?:我的?)?(?:背包|包|物品栏|行囊|身上)(?:里头|里面|里|中|内)?的?|随身(?:带着?)?的?)"
-DINNER = r"(?:吃(?:掉|下去|下|上|点|了)?|啃(?:掉|个)?|食用|进食)"
+PACK = r"(?:(?:我的?)?(?:背包|包|物品栏|行囊|身上)(?:里头|里面|里|中|内)?的?|随身(?:带着?)?的?|(?:自己|我)(?:带着?|携带)的)"
+DINNER = r"(?:吃(?:掉|下去|下|上|点|了|吃)?|啃(?:掉|个)?|食用|进食)"
 HUNGRY = r"(?:我?肚子?|我|现在)?(?:有点儿?|太|好|很|真|快|已经|有些)?(?:饿|饿坏|饿扁|饿死|饿得慌|饥饿)了?"
 QUERY = re.compile(
     rf"(?:(?:{HUNGRY},?)?(?:看看|看下|看一下|查查|列出|列一下|显示|检查|帮我看看)?(?:{PACK})?(?:还?有)?(?:什么(?:能吃的|吃的|食物)|能吃什么|吃的(?:有啥|有什么)?|食物(?:有哪些|有多少)?|还有什么吃的|有什么可以吃的|还有吃的吗|有什么好吃的|能吃的东西)|{HUNGRY}|(?:我)?(?:现在)?饿不饿|我饿了吗)"
@@ -25,9 +25,10 @@ NAMES = {
 }
 NAMES.update(干粮="口粮", 配给口粮="口粮", 粮食="口粮")
 NOUN = "(?:" + "|".join(NAMES) + ")"
-UNIT = r"(?:[这那]?([1一]?)([点个颗根份枚只块]))?"
+UNIT = r"(?:[这那]?[1一]?(?P<unit>[点个颗根份枚只块]))?"
+TAKE = r"(?:拿出|取出|掏出|挑出|找出|选出|拿|取|选|找|挑)"
 REQUEST = re.compile(
-    rf"(?:(?P<front>{DINNER})|(?:从|把|将)?)(?:{PACK})?(?:拿出|取出|掏出|拿|取)?(?:来)?{UNIT}(?P<name>{NOUN})(?P<end>(?:来|拿来|拿出来|给我)?{DINNER})?"
+    rf"(?:(?P<front>{DINNER})|(?:从|把|将)?)(?:{PACK})?{TAKE}?(?:来)?{UNIT}(?P<name>{NOUN})(?P<end>,?(?:来|拿来|拿出来|给我)?{DINNER}(?:它|[1一](?P<after>[个颗根份枚只块]))?)?"
 )
 FLOOR = re.compile(
     r"There (?:is (?:an?|the) .+ here; eat it|are [1-9][0-9]* .+ here; eat one)\? \[ynq\] \(n\)"
@@ -47,6 +48,10 @@ def parse(text):
     s = unicodedata.normalize("NFKC", text).replace(" ", "").strip("。!~")
     if QUERY.fullmatch(s.rstrip("?")):
         return {"op": "inspect", "target": "食物", "meal_query": True}
+    if re.fullmatch(
+        rf"用(?:{PACK})?(?:[1一]?[个颗根份枚只块])?{NOUN}(?:充饥|垫垫肚子)吧?", s
+    ):
+        s = "吃" + s[1:]
     if not re.search(r"吃|啃|食用|进食", s):
         return None
     if re.search(
@@ -66,13 +71,29 @@ def parse(text):
     if not m or bool(m["front"]) == bool(m["end"]):
         return None
     noun = NAMES[m["name"]]
-    if m[3] in ("根", "份", "颗") and (
-        (noun == "苹果" and m[3] != "颗")
-        or (noun == "口粮" and m[3] != "份")
-        or (noun == "胡萝卜" and m[3] != "根")
-    ):
+    unit = m["unit"] or m["after"]
+    units = {
+        "苹果": "点颗个枚只",
+        "橙子": "点颗个枚只",
+        "口粮": "点份块个",
+        "胡萝卜": "点根个",
+    }
+    if m["unit"] and m["after"] or unit and noun in units and unit not in units[noun]:
         return {"op": "unsafe", "meal_error": True}
     return {"op": "eat", "target": noun, "meal": True}
+
+
+def permits(text, intent):
+    """Never let a shortened fallback span remove a veto or replace the source."""
+    if intent["op"] != "eat":
+        return True
+    value = unicodedata.normalize("NFKC", text).replace(" ", "")
+    return not re.search(
+        r"地上|地面|地板|脚下|脚边|地里|掉在|袋里|箱中|箱里|捡|买|"
+        r"几|多少|能吃|可以吃|吃过|吃完|已经|刚刚|差点|差一点|刚才|上次|之前|曾经|听说|说要|想过|"
+        r"俩|两|半|[二三四五六七八九十]|[02-9]|[1一]{2}|[都全每]|再吃|别吃|不|没|吗|么|[?]",
+        value,
+    )
 
 
 def hunger(f):
@@ -102,7 +123,7 @@ def food_list(game):
             target="食物", item=items[0].copy(), at=game.frame.fingerprint
         )
     shown = "、".join(f"{i['letter']} · {i['name']} × {i['count']}" for i in items)
-    return prefix + "背包食物有 " + shown + "。清单只显示种类和数量。"
+    return prefix + "背包食物有 " + shown + "。清单不保证食物安全。"
 
 
 def floor(f):

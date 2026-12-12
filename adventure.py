@@ -240,6 +240,7 @@ class Adventure:
     ground_edit_filter = None
     meal_review = False
     meal_filter = None
+    check_meal_spans = False
     meal_blocked = None
     meal_receipt = None
     ground_roles = False
@@ -461,6 +462,7 @@ class Adventure:
         frame = self.frame
         if frame.mode == "play":
             self.map_frame = frame
+        meal_only = getattr(self.clock, "meal_ms", 0) == self.clock.ms["model_ms"]
         event = dict(
             time=now,
             id=self.revision,
@@ -469,7 +471,7 @@ class Adventure:
             label=None,
             timing=self.clock.snapshot(),
             model=(
-                "本地进食分类器" if intent.get("meal_model") and self.clock.ms["model_ms"]
+                "本地进食分类器" if (intent.get("meal_model") or meal_only) and self.clock.ms["model_ms"]
                 else "本地数量角色分类器" if intent.get("slot_model") and self.clock.ms["model_ms"]
                 else "本地拾取改量分类器" if intent.get("ground_edit_model") and self.clock.ms["model_ms"]
                 else "本地拾取分类器" if intent.get("pickup_filter_used") and self.clock.ms["model_ms"]
@@ -710,7 +712,9 @@ class Adventure:
             if candidate:
                 masked, meal = candidate
                 try:
-                    if clock.measure("model_ms", self.meal_filter, masked) >= self.meal_filter.threshold:
+                    score = clock.measure("model_ms", self.meal_filter, masked)
+                    clock.meal_ms = clock.ms["model_ms"]
+                    if score >= self.meal_filter.threshold:
                         return meal, "模型"
                 except Exception as error:
                     return dict(op="unsafe", meal_error=True, error=type(error).__name__), "模型"
@@ -792,8 +796,14 @@ class Adventure:
 
     def _recognize(self, text, clock):
         intent, source = self._fallback(text, clock)
-        if self.meal_review and not meals.permits(text, intent, model=source == "模型"):
-            return {"op": "unsafe", "meal_error": True}, source
+        if self.meal_review and intent["op"] == "eat":
+            if not meals.permits(text, intent, model=source == "模型"):
+                return {"op": "unsafe", "meal_error": True}, source
+            if (self.meal_filter or self.check_meal_spans) and source == "模型":
+                import meal_words
+
+                if not clock.measure("parse_ms", meal_words.fallback, text, intent):
+                    return {"op": "unsafe", "meal_error": True}, source
         return intent, source
 
     def _fallback(self, text, clock):

@@ -16,15 +16,17 @@ from meal_words import NAME
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "pressure": "fce9dcbc25dd83610b17b392496556ad0bb3db98e14f3d1315d07a8d4af87a15",
     "blind": "3f1b2984973ca68699fa84b533ee7900186e942b7ee6a5dd9e6fb2f57b1d8319",
     "challenge": "d9644206364fbe68f9f8f47d354fc33b2463f49a57d4e39760d2404db78bffca",
 }
 PACKS = {
+    "pressure": "d - 2 uncursed food rations\ne - an apple\nf - 4 uncursed carrots",
     "blind": "d - 3 uncursed pears\ne - 2 uncursed bananas\nf - 3 uncursed food rations",
     "challenge": "d - 2 uncursed apples\ne - 3 uncursed food rations\nf - 2 uncursed fortune cookies",
 }
 SIZES = dict.fromkeys(HASHES, 120)
-MODES = ("round20", "offline", "char", "light", "mini", "only_light")
+MODES = ("round20", "offline", "guarded", "char", "light", "mini", "only_light")
 
 
 def pack(name):
@@ -61,7 +63,9 @@ def suites():
             rows.append(
                 dict(index=i, text=text, target=target, novel=masked not in train)
             )
-        if len(rows) != SIZES[name] or sum(bool(r["target"]) for r in rows) != 60:
+        if len(rows) != SIZES[name] or sum(bool(r["target"]) for r in rows) != (
+            0 if name == "pressure" else 60
+        ):
             raise ValueError(name)
         result[name] = rows
     return result
@@ -87,6 +91,7 @@ def measure(adviser, models, mode, name, rows, repeats, items=None):
         repeats,
         pack=items if items is not None else pack(name),
         scorer=models.get(mode),
+        check_spans=mode == "guarded",
     )
     records = report["rows"]
     fresh = [r for r in records if r.get("novel")]

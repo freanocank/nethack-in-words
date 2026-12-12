@@ -196,6 +196,8 @@ function instruction() {
       ),
       el("small", "同名多组或原版菜单无法核对时会停下。「捡起来」仍使用原版拾取流程。"),
     );
+    if (data.ground_roles)
+      box.append(el("p", "地上有三份口粮时，可以说「拿两份，地上留一份」。两边数量对得上才会更新提议。"));
     for (const cmd of ["看看脚下", "捡起一份口粮", "捡起麻袋"]) example(cmd, true);
   }
   if (data?.route_steps === true) {

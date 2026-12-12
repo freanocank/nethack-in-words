@@ -4,7 +4,7 @@ cd "${0:A:h}"
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
 export TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1
 [[ -x .local/NetHack-5.0.0/nethack ]] || ./setup.sh
-args=(server.py --role archeologist --profile .local/最新试玩 --port 18781 --fast-tty --review-context --dialogue --route-steps --ground-pickups --ground-followups --reuse-floor --open)
+args=(server.py --role archeologist --profile .local/最新试玩 --port 18781 --fast-tty --review-context --dialogue --route-steps --ground-pickups --ground-followups --reuse-floor --ground-roles --open)
 py=.local/encoder/venv/bin/python
 if [[ -x "$py" && -f .local/round2/candidate/fluent/frozen.safetensors ]]; then
     if [[ -f .local/round5/wide.safetensors ]]; then
@@ -12,6 +12,7 @@ if [[ -x "$py" && -f .local/round2/candidate/fluent/frozen.safetensors ]]; then
             if [[ -f .local/round14/model/path.safetensors ]]; then
                 [[ ! -f .local/round15/model/light.json ]] || args+=(--light-steps)
                 [[ ! -f .local/round17/model/light.json ]] || args+=(--light-ground-edits)
+                [[ ! -f .local/round19/model/light.json ]] || args+=(--light-ground-roles)
                 exec "$py" -B "${args[@]}" --model mini14
             fi
             exec "$py" -B "${args[@]}" --model mini7

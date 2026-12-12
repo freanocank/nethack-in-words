@@ -93,17 +93,37 @@ function showDialog(title) {
   guide.showModal();
   return $("details");
 }
-function mapReady() {
+function mapIdle() {
   return (
     !!data?.map &&
     data.frame.mode === "play" &&
-    !data.pending &&
     !raw &&
     !waiting &&
     !composing &&
     !say.value &&
-    !(index < historyList.length && draft.text)
+    !hasDraftInHistory()
   );
+}
+function hasDraftInHistory() {
+  return index < historyList.length && !!draft.text;
+}
+function mapReady() {
+  return mapIdle() && !data.pending;
+}
+function stepPending() {
+  return data?.route_steps === true && data.pending === "route_step";
+}
+function stepDirection() {
+  if (data?.route_steps !== true || !data.step_direction || !data.map || raw || data.frame.mode !== "play")
+    return "";
+  if (data.pending && !stepPending()) return "";
+  const next = data.events.at(-1)?.path?.points?.[0];
+  if (!next) return "";
+  const [x, y] = data.map.cursor;
+  const dx = next[0] - x,
+    dy = next[1] - y;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) !== 1) return "";
+  return directions[(dy + 1) * 3 + dx + 1] === data.step_direction ? data.step_direction : "";
 }
 function canGlance() {
   return data?.glances === true && mapReady();
@@ -138,6 +158,17 @@ function instruction() {
       el("p", "青色虚线是根据现有地图估计的路线，金框标出目标。加号和喷泉的路线只到旁边。预览不会移动角色。"),
     );
     for (const cmd of ["到下楼梯怎么走", "到刚才那格怎么走"]) example(cmd, true);
+  }
+  if (data?.route_steps === true) {
+    box.append(
+      el("h3", "沿路线试走一格"),
+      el(
+        "p",
+        "预览后点「走一步」先看方向。核对亮框后，点或输入「确定」才会尝试走这一格。移动可能遇险，每步都要重新确认。",
+      ),
+      el("small", "输入「取消」或其他指令会放弃这一步。想改做别的事，请取消后重新输入。"),
+    );
+    example("沿路线走一步", true);
   }
   if (data?.locates === true) {
     box.append(
@@ -313,12 +344,22 @@ function markPath(g, path, origin, sx, sy, size, width, height) {
     g.arc(x, y, r, 0, Math.PI * 2);
     g.stroke();
   }
+  const next = stepPending() && stepDirection();
+  if (next) {
+    const [nx, ny] = center(points[0]);
+    g.fillStyle = "#97f2e14d";
+    g.fillRect(nx - r, ny - r, r * 2, r * 2);
+    g.strokeStyle = "#d2fff7";
+    g.strokeRect(nx - r, ny - r, r * 2, r * 2);
+  }
   g.shadowColor = "#e9bb6a";
   g.strokeStyle = "#ffcf7c";
   g.strokeRect(gx - r, gy - r, r * 2, r * 2);
-  const title = points.length
-    ? "预计 " + points.length + " 步到目标" + (adjacent ? "旁" : "")
-    : "已在目标旁，无需移动";
+  const title = next
+    ? "待确认 · 向" + next + "走一步"
+    : points.length
+      ? "预计 " + points.length + " 步到目标" + (adjacent ? "旁" : "")
+      : "已在目标旁，无需移动";
   locationHint(!full && outside ? title + " · 点全图查看" : title, !full && outside, true);
 }
 function markLocations(g, rows, sx, sy, size, width, height) {
@@ -411,6 +452,7 @@ function draw() {
   const glance = data.glances && data.events.at(-1)?.glance;
   const mapHeight = h - 31;
   function inspect(ev) {
+    if (stepPending()) return;
     const col = Math.round((ev.offsetX - sx) / size),
       row = Math.round((ev.offsetY - sy) / size);
     const c = rows[row]?.[col],
@@ -496,7 +538,7 @@ function draw() {
     }
   }
   const path =
-    data.routes === true && !raw && !data.pending && data.frame.mode === "play"
+    data.routes === true && !raw && (!data.pending || stepPending()) && data.frame.mode === "play"
       ? data.events.at(-1)?.path
       : null;
   if (path?.goal && Array.isArray(path.points)) markPath(g, path, f.cursor, sx, sy, size, w, mapHeight);
@@ -513,7 +555,7 @@ $("zoom").onclick = () => {
 function renderFollowup() {
   const box = $("followup"), current = data.followup;
   box.replaceChildren();
-  box.hidden = raw || data.frame.mode === "ended" || !current?.summary;
+  box.hidden = raw || data.frame.mode === "ended" || stepPending() || !current?.summary;
   if (box.hidden) return;
   const summary = el("span", current.summary);
   summary.title = current.summary;
@@ -546,6 +588,7 @@ function renderChoices(f) {
   box.replaceChildren();
   const option = (s, cls) => button(box, s, () => send(s), cls);
   if (raw || f.mode === "ended") return;
+  if (data.pending === "route_step") return;
   if (data.pending === "confirm" || data.pending === "clause" || f.mode === "yesno") {
     if (data.followup?.transfer) {
       button(box, "确定", () => {
@@ -1034,7 +1077,9 @@ function render() {
             ? "试试「把一份口粮放进麻袋」"
             : "想做什么？试试「往右走两步」"
         : data.hint;
-  if (data.routes === true && !raw && !data.pending && f.mode === "play")
+  if (stepPending() && !raw) say.placeholder = "输入「确定」试走一步，或「取消」";
+  else if (stepDirection()) say.placeholder = "试试「沿路线走一步」";
+  else if (data.routes === true && !raw && !data.pending && f.mode === "play")
     say.placeholder = routeContext() ? "试试「到刚才那格怎么走」" : "试试「到下楼梯怎么走」";
   else if (data.locates === true && !raw && !data.pending && f.mode === "play")
     say.placeholder = "试试「下楼梯在哪」或「标出地上的金币」";
@@ -1072,6 +1117,22 @@ function updateSendButton() {
   $("glanceHint").hidden = !ready;
   $("previewRoute").hidden = !routeContext();
   $("previewRoute").disabled = !mapReady();
+  const step = stepDirection();
+  $("routeStep").hidden = !step || !!data.pending;
+  $("routeStep").disabled = !step || !mapReady();
+  if (step) $("routeStep").textContent = "走一步 · " + step;
+  $("stepDecision").hidden = !stepPending() || raw || data.frame.mode !== "play";
+  if (stepPending()) {
+    $("stepSummary").textContent = hasDraftInHistory()
+      ? "按 ↓ 取回草稿"
+      : say.value || composing
+        ? "回车发送，Esc 清空"
+        : step
+          ? "只向" + step + "走一步"
+          : "路线已变化，请取消";
+  }
+  $("confirmStep").disabled = !stepPending() || !step || !mapIdle();
+  $("cancelStep").disabled = !stepPending() || !mapIdle();
   if (!ready) {
     canvas.title = "";
     canvas.style.cursor = "";
@@ -1190,8 +1251,23 @@ function measureDisplay(entry, start, priorMs) {
     void post("/timing", { id: entry.id, client_ms }).catch(() => {});
   });
 }
-async function send(text, kind = "say", { typed = false, preview_id, priorMs = 0, review_only } = {}) {
+async function send(
+  text,
+  kind = "say",
+  { typed = false, preview_id, priorMs = 0, review_only, stepApproval } = {},
+) {
   if (!data || waiting) return;
+  if (stepPending() && kind === "say") {
+    if (!text || composing || raw || guide.open) return;
+    if ((say.value && text !== say.value.trim()) || hasDraftInHistory()) {
+      notify("还有未发的草稿。请先清空，或按下箭头取回草稿。");
+      return;
+    }
+    // A stale generic confirmation must never authorize a route step.
+    if (text.trim() === "确定") {
+      if (text !== "确定" || !stepDirection() || stepApproval !== data.events.at(-1)) return;
+    }
+  }
   const start = performance.now();
   const revision = data.revision;
   waiting = true;
@@ -1238,6 +1314,7 @@ async function send(text, kind = "say", { typed = false, preview_id, priorMs = 0
 }
 function toggleRaw() {
   if (waiting || !data || data.frame.mode === "ended") return;
+  if (stepPending()) return void send("取消");
   raw = !raw;
   render();
   if (raw) $("tty").focus();
@@ -1262,29 +1339,69 @@ $("previewRoute").onclick = () => {
   pressedRoute = undefined;
   if (event && sameTarget && !guide.open && mapReady()) void send("到刚才那格怎么走");
 };
+function bindStepButton(id, text, pending) {
+  const control = $(id);
+  let pressed;
+  control.onpointerdown = () => {
+    pressed = mapIdle() && !control.disabled ? data.events.at(-1) : null;
+  };
+  control.onpointercancel = () => {
+    pressed = null;
+  };
+  control.onclick = (e) => {
+    const current = data?.events.at(-1);
+    const fresh = !e.detail || (e.detail === 1 && pressed === current);
+    pressed = undefined;
+    if (!fresh || !current || control.disabled || control.hidden || guide.open || !mapIdle()) return;
+    if (pending !== stepPending() || (!pending && data.pending)) return;
+    if (text !== "取消" && !stepDirection()) return;
+    void send(text, "say", { stepApproval: text === "确定" ? current : undefined });
+  };
+}
+bindStepButton("routeStep", "沿路线走一步", false);
+bindStepButton("confirmStep", "确定", true);
+bindStepButton("cancelStep", "取消", true);
+let stepInput, stepComposition;
+$("send").onpointerdown = () => {
+  if (!composing) stepComposition = undefined;
+};
 say.addEventListener("compositionstart", () => {
   composing = true;
   updateSendButton();
 });
 say.addEventListener("compositionend", () => {
   composing = false;
+  // Choosing an IME candidate with Enter is not a second Enter to submit it.
+  stepComposition = stepPending() ? data.events.at(-1) : undefined;
   updateSendButton();
 });
 say.oninput = () => {
   typedInput = true;
-  if (previewEnabled || data?.glances || data?.routes) updateSendButton();
+  stepInput = stepPending() ? data.events.at(-1) : undefined;
+  if (previewEnabled || data?.glances || data?.routes || data?.route_steps) updateSendButton();
 };
 $("commands").onsubmit = (e) => {
   e.preventDefault();
   if (raw || waiting || composing) return;
+  if (stepPending() && stepComposition === data.events.at(-1)) return;
   const text = say.value.trim();
+  if (stepPending() && text === "确定") {
+    if (stepInput !== data.events.at(-1) || say.value !== text) {
+      notify("请清空输入框，重新输入「确定」或点击本次的确定按钮。");
+      return;
+    }
+    return void send(text, "say", { stepApproval: stepInput });
+  }
   if (text && shouldPreview()) void preview(text);
   else void send(text, "say", { typed: typedCommand() });
 };
 say.onkeydown = (e) => {
+  if (stepPending() && e.key === "Enter" && e.repeat) return e.preventDefault();
   if (waiting || composing || e.isComposing || e.keyCode === 229) return;
+  if (e.key === "Enter") stepComposition = undefined;
   if (e.key === "ArrowUp" || e.key === "ArrowDown") {
     e.preventDefault();
+    stepInput = undefined;
     if (index === historyList.length) draft = { text: say.value, typed: typedInput };
     index = Math.max(0, Math.min(historyList.length, index + (e.key === "ArrowUp" ? -1 : 1)));
     const item = historyList[index] ?? draft;

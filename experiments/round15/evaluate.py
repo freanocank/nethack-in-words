@@ -122,13 +122,15 @@ def measure(game, rows, repeats, mode):
             clock.ms["model_ms"],
         )
 
-    data, times, models = [], [], []
+    data, times, models, positive = [], [], [], []
     for row in rows[:3]:
         query(row)
     for r in range(repeats):
         for i, row in enumerate(rows):
             result, elapsed, model_ms = query(row)
             times.append(elapsed)
+            if row["target"] == "step":
+                positive.append(elapsed)
             if result["calls"]:
                 models.append(model_ms)
             if not r:
@@ -156,6 +158,7 @@ def measure(game, rows, repeats, mode):
         moves=moves,
         calls=sum(bool(item["calls"]) for item in data),
         ms=timing(times),
+        step_ms=timing(positive),
         model_ms=timing(models),
     )
     return {"stats": stats, "rows": data}

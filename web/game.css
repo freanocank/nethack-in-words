@@ -322,16 +322,35 @@ aside {
   display: none;
 }
 #editReply,
-#previewRoute {
+#previewRoute,
+#routeStep {
   flex: none;
   margin-left: auto;
   align-self: center;
 }
 #editReply button,
-#previewRoute {
+#previewRoute,
+#routeStep {
   color: var(--jade);
   border: 1px solid #41565b;
   font-size: 13px;
+}
+#stepDecision {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 10px;
+  color: var(--dim);
+  font-size: 13px;
+}
+#stepDecision button {
+  flex: none;
+  border: 1px solid #456264;
+  color: var(--jade);
+}
+#stepDecision #confirmStep {
+  background: var(--jade);
+  color: #132428;
 }
 #response {
   line-height: 1.55;
@@ -445,7 +464,7 @@ input::placeholder {
   font-size: 13px;
 }
 @media (max-width: 740px), (max-height: 790px) {
-  .surface:has(#followup:not([hidden])) .stage {
+  .surface:has(#followup:not([hidden]), #stepDecision:not([hidden])) .stage {
     min-height: 120px;
   }
 }

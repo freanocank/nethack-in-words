@@ -154,13 +154,14 @@ class Trial(Session):
         raise Attempt(ch)
 
 
-def measure(rows, mode, adviser, repeat, name):
+def measure(rows, mode, adviser, repeat, name, *, tiles=None, door_filter=None):
     heads = (None,) * 4 if mode == "offline" else (step(), edit(), role(), meal())
 
     def run(row):
-        trial = Trial(HALL if name != "blind" else ROOM)
+        trial = Trial(tiles if tiles is not None else HALL if name != "blind" else ROOM)
         game = trial.game
         game.door_review = mode != "round22"
+        game.door_filter = door_filter
         game.adviser = None if mode == "offline" else adviser
         (
             game.step_filter,
@@ -202,6 +203,11 @@ def measure(rows, mode, adviser, repeat, name):
             source=game.source,
             prediction=actions.normalize(game.intent),
             calls=game.clock.calls,
+            **(
+                {"scored": hasattr(game.clock, "door_score")}
+                if tiles is not None
+                else {}
+            ),
             pending=pending.get("type"),
         ), ms
 

@@ -240,6 +240,7 @@ class Adventure:
     ground_followups = False
     ground_snapshot = None
     ground_edit_filter = None
+    door_filter = None
     door_review = False
     door_focus = None
     door_blocked = False
@@ -773,6 +774,17 @@ class Adventure:
         if self.door_review and ("门" in text or "扇" in text or self.door_focus) and (
             plan := clock.measure("parse_ms", doors.parse, text, bool(self.door_focus))
         ):
+            if self.door_filter and plan.get("door_error"):
+                import door_words
+
+                if extra := clock.measure("parse_ms", door_words.candidate, text):
+                    try:
+                        score = clock.measure("model_ms", self.door_filter, text)
+                        clock.door_score = score
+                        if self.door_filter.threshold <= score <= 1.0:
+                            return extra, "模型"
+                    except Exception as error:
+                        return dict(plan, error=type(error).__name__), "模型"
             return plan, "指代" if plan.get("door_reference") else "中文"
         if self.meal_list and (result := clock.measure("parse_ms", meal_choice.resolve, self, text)):
             return result, "指代"

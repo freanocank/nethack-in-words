@@ -13,21 +13,24 @@ from time import perf_counter
 ROOT = Path(__file__).resolve().parents[2]
 RUN = ROOT / ".local/round3"
 FROZEN = "500e4ed0bccbe2bb48f333be5afcd597ecab76089c8663041a76efcc59031759"
+CHECKPOINT = "aa685ef6d94cacb474488c936681644ccbc2d253f1cf62fabd26e9db8a964cea"
 MODES = ["rules", "mini2", "split", "context-mini", "context-qwen", "hybrid"]
 
 
-def examples():
+def examples(suite="unseen"):
     import actions
     from experiments.pilot import key
     from experiments.round2.score import LOCKED, rows
     from experiments.round2.train_candidate import development
 
-    path = Path(__file__).with_name("unseen.json")
-    if hashlib.sha256(path.read_bytes()).hexdigest() != FROZEN:
+    path = Path(__file__).with_name(suite + ".json")
+    if hashlib.sha256(path.read_bytes()).hexdigest() != {"unseen": FROZEN, "checkpoint": CHECKPOINT}[suite]:
         raise ValueError("Sealed set changed")
     items = json.loads(path.read_bytes())
     blocked = {key(r["text"]) for group in development() for r in group}
-    blocked.update(key(r["text"]) for suite in LOCKED for r in rows(suite))
+    blocked.update(key(r["text"]) for old in [*LOCKED, "dev", "players"] for r in rows(old))
+    if suite == "checkpoint":
+        blocked.update(key(r["text"]) for r in examples())
     for train in [
         RUN / "gate_train.jsonl",
         RUN / "gate_dev.jsonl",
@@ -111,7 +114,7 @@ def main():
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--mode", nargs="+", choices=MODES, default=MODES)
     parser.add_argument("--repeats", type=int, default=3)
-    parser.add_argument("--suite", choices=["unseen", "previous"], default="unseen")
+    parser.add_argument("--suite", choices=["unseen", "previous", "checkpoint"], default="unseen")
     parser.add_argument("--out", type=Path, default=RUN / "results")
     args = parser.parse_args()
     os.environ.update(HF_HUB_OFFLINE="1", TOKENIZERS_PARALLELISM="false")
@@ -119,8 +122,8 @@ def main():
     from experiments.round2.score import LOCKED, rows
 
     tasks = (
-        examples()
-        if args.suite == "unseen"
+        examples(args.suite)
+        if args.suite != "previous"
         else [row for suite in [*LOCKED, "dev", "players"] for row in rows(suite)]
     )
     args.out.mkdir(parents=True, exist_ok=True)

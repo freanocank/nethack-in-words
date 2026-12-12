@@ -1,0 +1,356 @@
+[
+  {
+    "text": "刚才这格好像闪了一下，看看脚下",
+    "group": "context",
+    "label": {
+      "op": "look"
+    }
+  },
+  {
+    "text": "有好几回合没见着猫了，观察一下四周",
+    "group": "context",
+    "label": {
+      "op": "around"
+    }
+  },
+  {
+    "text": "我都忘了上层捡了啥，翻翻背包",
+    "group": "context",
+    "label": {
+      "op": "inventory"
+    }
+  },
+  {
+    "text": "护甲值跟我记的不一样，看看身上的装备",
+    "group": "context",
+    "label": {
+      "op": "gear"
+    }
+  },
+  {
+    "text": "刚才那口泉水味道怪怪的，查一下我的状态",
+    "group": "context",
+    "label": {
+      "op": "status"
+    }
+  },
+  {
+    "text": "这家铺子标价有点高，查一下钱包和账单",
+    "group": "context",
+    "label": {
+      "op": "balance"
+    }
+  },
+  {
+    "text": "左上角那块还是黑的，往西北走两步",
+    "group": "context",
+    "label": {
+      "op": "move",
+      "direction": "nw",
+      "count": 2
+    }
+  },
+  {
+    "text": "右边这一排都是空地，向东挪三格",
+    "group": "context",
+    "label": {
+      "op": "move",
+      "direction": "e",
+      "count": 3
+    }
+  },
+  {
+    "text": "小狗正好堵在下面，往右下走一步",
+    "group": "context",
+    "label": {
+      "op": "move",
+      "direction": "se",
+      "count": 1
+    }
+  },
+  {
+    "text": "上面那段走廊挺直的，往北走四格",
+    "group": "context",
+    "label": {
+      "op": "move",
+      "direction": "n",
+      "count": 4
+    }
+  },
+  {
+    "text": "这堵墙背后像是还有个房间，就地搜五次",
+    "group": "context",
+    "label": {
+      "op": "search",
+      "count": 5
+    }
+  },
+  {
+    "text": "走廊在这儿断得挺突然的，原地搜索三遍",
+    "group": "context",
+    "label": {
+      "op": "search",
+      "count": 3
+    }
+  },
+  {
+    "text": "小猫还落在后面呢，在这等两回合",
+    "group": "context",
+    "label": {
+      "op": "wait",
+      "count": 2
+    }
+  },
+  {
+    "text": "腿上的伤还没好，原地等六个回合",
+    "group": "context",
+    "label": {
+      "op": "wait",
+      "count": 6
+    }
+  },
+  {
+    "text": "这层到处都是水，把口粮收进随身麻袋",
+    "group": "context",
+    "label": {
+      "op": "stash",
+      "target": "口粮"
+    }
+  },
+  {
+    "text": "肚子已经咕咕叫了，从随身麻袋里拿出口粮",
+    "group": "context",
+    "label": {
+      "op": "retrieve",
+      "target": "口粮"
+    }
+  },
+  {
+    "text": "负重就超了一点点，在脚下放一份口粮",
+    "group": "context",
+    "label": {
+      "op": "drop_some",
+      "count": 1,
+      "target": "口粮"
+    }
+  },
+  {
+    "text": "袋子比之前沉了不少，看看随身麻袋里都有什么",
+    "group": "context",
+    "label": {
+      "op": "sack_contents"
+    }
+  },
+  {
+    "text": "刚才那几行字刷得太快了，翻一下消息记录",
+    "group": "context",
+    "label": {
+      "op": "history"
+    }
+  },
+  {
+    "text": "这瓶药的颜色好眼熟，看看已鉴定物品的列表",
+    "group": "context",
+    "label": {
+      "op": "discoveries"
+    }
+  },
+  {
+    "text": "楼上那只蚂蚁应该还在，下楼",
+    "group": "context",
+    "label": {
+      "op": "descend"
+    }
+  },
+  {
+    "text": "这层的怪比我想的猛多了，上楼",
+    "group": "context",
+    "label": {
+      "op": "ascend"
+    }
+  },
+  {
+    "text": "东边这扇门还关着，打开东边的门",
+    "group": "context",
+    "label": {
+      "op": "open",
+      "direction": "e"
+    }
+  },
+  {
+    "text": "追兵还在走廊那头，把南边的门关上",
+    "group": "context",
+    "label": {
+      "op": "close",
+      "direction": "s"
+    }
+  },
+  {
+    "text": "等猫也站到楼梯上了再下楼",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "血量要是还没过半，就原地等两回合",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "除非店主已经走远了，否则别往东走三格",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "只有负重还超标才放下一份口粮",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "攻略里说碰到这种死胡同就原地搜索三次",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "群里大佬刚回了我四个字，看看脚下",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "上局我在这儿输的指令是打开东边的门",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "刚才弹出来的提示好像是查看背包",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "我拿不准该往北走两步还是往西走两步",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "你觉得我现在该不该上楼",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "我想问的是怎么查看装备",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "要是换你来玩会不会先查一下状态",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "给新手的建议是进商店前先查看钱包和账单",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "我一般会劝刚玩的人先看看周围",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "别照着攻略里那句话做，攻略说的是下楼",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "刚才那条作废，先别往东走三格",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "算了，先别从随身麻袋里拿出口粮",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "我想撤回上一条，就是那句看看脚下",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "先把口粮放进随身麻袋，然后往西北走两步",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "检查一下装备，再查看背包",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "往右下挪一格，接着原地等两回合",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "早知道这儿有暗门，刚才就该原地搜索五次",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "要不是猫还在外头，我刚才就会关上南边的门",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "要是能重来，我第一步肯定是翻一下消息记录",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  }
+]

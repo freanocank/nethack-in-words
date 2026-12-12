@@ -55,6 +55,7 @@ _PREFIX = re.compile(
 )
 _NUM = r"([0-9零〇一二两三四五六七八九十百千万几半]+)"
 _UNIT = r"[个件把只瓶卷张块份枚条双根面顶颗本袋柄支套]"
+_DEMONSTRATIVE = re.compile(r"^[这那](?:" + _UNIT + r"|[些堆组摞叠])")
 _COUNTED = re.compile(r"(?:(?:我)?(?:身上|背包里|包里)的?)?" + _NUM + _UNIT + r"\s*(.+)")
 _AMOUNT = re.compile(_NUM + r"|部分|一些|一点|少量|若干|[０-９]")
 _NUMBERS = ("零 一 二 三 四 五 六 七 八 九 十 十一 十二 十三 十四 十五 十六 十七 十八 十九 二十").split()
@@ -119,7 +120,7 @@ _ITEMS = {
     "offer": r"献祭|献上|供奉",
     "rub": r"摩擦|擦拭|擦擦|揉搓",
     "tip": r"倒空|倒出|倾倒",
-    "pickup": r"捡起|拾取|捡|拾",
+    "pickup": r"捡起来|捡起|拾取|捡|拾",
 }
 _VERBS = sorted(
     ((v, op) for op, expr in _ITEMS.items() for v in expr.split("|")),
@@ -190,6 +191,26 @@ def has_amount(text):
 
 def _item(op, target, verb, direction=None):
     target = target.strip()
+    # Keep explicit amounts intact. Whole-stack words may only modify a
+    # named object and cannot be used to turn a partial request into a drop.
+    if target and op in ("pickup", "drop"):
+        if op == "pickup":
+            target = re.sub(r"^(?:脚下|地上|脚边)的", "", target)
+        if op == "drop" and target.endswith(("全", "都", "全部", "全都")):
+            if has_amount(target):
+                return {"op": "unsafe"}
+            target = re.sub(r"(?:全都|全部|全|都)$", "", target)
+        if _DEMONSTRATIVE.match(target):
+            if has_amount(target):
+                return {"op": "unsafe"}
+            target = _DEMONSTRATIVE.sub("", target)
+        if not target or re.search(r"这|那|它|剩下|少许|其余|一部分|^些|^点|^全|^都|^东西$|^物品$", target):
+            return {"op": "unsafe"}
+    if target and op == "eat":
+        target = re.sub(r"(?:垫垫(?:肚子)?|充饥|对付(?:一下)?)$", "", target)
+        target = re.sub(r"^[块份颗]", "", target)
+        if not target or re.search(r"垫垫|对付|充饥|^它", target):
+            return {"op": "unsafe"}
     if (
         re.fullmatch(r"(?:刚才|之前|上次|刚刚)?(?:那个|这个|它|那件|这件|这些|那些|那一个|这一个)", target)
         or re.fullmatch(
@@ -212,8 +233,6 @@ def _item(op, target, verb, direction=None):
         if op != "drop" or direction or not counted or has_amount(counted[2]):
             return {"op": "unsafe"}
         return _repeat("drop_some", counted[1], target=counted[2])
-    if op == "pickup":
-        target = re.sub(r"^(?:脚下|地上|脚边)的(?=.)", "", target)
     if op == "takeoff":
         target = re.sub(r"^(?:脚上|头上|手上|外头|外面|外层)的?(?=[这那一][双顶只件])", "", target)
     if op in ("takeoff", "wear", "puton", "eat", "drink", "read", "drop", "apply", "throw"):
@@ -364,7 +383,10 @@ def parse(text: str) -> dict:
     if match:
         return _repeat("move", match[2], direction=_DIRECTIONS[match[1]])
     for op, action in [
-        ("wait", r"等待|等|休息|原地等待|原地等|原地休息|(?:原地|站着)?歇|发呆|跳过"),
+        (
+            "wait",
+            r"等待|等|休息|原地等待|原地等|原地休息|(?:原地|站着)?歇(?:上(?=[一二两三四五六七八九十0-9]))?|发呆|跳过",
+        ),
         ("search", r"搜寻|搜索|搜|寻找|找"),
     ]:
         extra = r"(?:周围|附近|四周)?(?:的?(?:暗门|隐藏门|密门|陷阱))?" if op == "search" else ""

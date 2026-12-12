@@ -17,6 +17,7 @@ _VIEW = re.compile(
 # the capture, so the target remains a contiguous visible-name phrase.
 _STACK = r"(?:(?:[这那]?(?:一?整|整一)|[这那]一?)[组摞叠堆]的?)?"
 _OBJECT = rf"{_STACK}([\u3400-\u9fff]{{1,18}}?){_STACK}"
+_DEMONSTRATIVE = re.compile(r"^[这那][件本把张枚条根瓶卷块颗个双只份支些]")
 _CARRIED = r"(?:(?:我)?(?:身上|背包里|包里|随身携带)的?|我的)?"
 _TOGETHER = r"(?:统统|全都|全部|全|都)?(?:给我)?(?:直接|先)?"
 _PUT = r"(?:放|装|收|塞|存)(?:进|入|到|回|在)"
@@ -28,7 +29,7 @@ _TRANSFERS = (
         re.compile(rf"(?:把|将)?{_CARRIED}{_OBJECT}{_TOGETHER}(?:{_PUT}{_SACK}{_INSIDE}?|[放塞装]{_BAG})"),
     ),
     ("stash", re.compile(rf"(?:往|向){_BAG}(?:放入?|装入?|塞进?|存入?){_OBJECT}")),
-    ("retrieve", re.compile(rf"(?:从|在){_BAG}{_TAKE}{_OBJECT}")),
+    ("retrieve", re.compile(rf"(?:从|在){_SACK}{_INSIDE}?{_TAKE}{_OBJECT}")),
     ("retrieve", re.compile(rf"(?:从|在){_BAG}(?:把|将)?{_OBJECT}{_TOGETHER}{_TAKE}")),
     ("retrieve", re.compile(rf"(?:从|在){_BAG}(?:拿|取){_OBJECT}出来")),
     ("retrieve", re.compile(rf"(?:把|将)?{_BAG}的{_OBJECT}{_TOGETHER}{_TAKE}")),
@@ -56,9 +57,11 @@ def parse(compact):
     take_text = re.sub(r"(?:备用|[，,](?:别的|其他的)留在里面)$", "", compact)
     for op, pattern in _TRANSFERS:
         if match := pattern.fullmatch(take_text if op == "retrieve" else compact):
-            target = match[1]
-            if _UNSAFE_TARGET.search(target) or re.fullmatch(
-                r"(?:(?:我|身上|背包里|包里|左手|右手)的?)+|东西|物品|整|全|的", target
+            target = _DEMONSTRATIVE.sub("", match[1])
+            if (
+                not target
+                or _UNSAFE_TARGET.search(target)
+                or re.fullmatch(r"(?:(?:我|身上|背包里|包里|左手|右手)的?)+|东西|物品|整|全|的", target)
             ):
                 return {"op": "unsafe"}
             return {"op": op, "target": target}

@@ -43,8 +43,9 @@ cd nethack-in-words
 4. 看着虚线说「沿路线走一步」。核对方向，点「确定」尝试走一格，点「取消」留在原地。每一步都要重新确认。
 5. 说「把一份口粮放进麻袋」，接着说「多存一份」。核对数量后点「确定」或「取消」。
 6. 点「看脚下」查看物品。如果麻袋和口粮在同一格，可以说「只捡起一份口粮」，核对数量后再确定。只说名称会选整组。
+7. [刚看过的清单](experiments/round18/README.md)可以直接用一次。如果第一项是三份口粮，可以说「捡第一项」，再说「地上留一份」。页面会显示拿两份。还可以继续改量，最后点「确定」或「取消」。
 
-详见[定位测试](experiments/round13/README.md)、[路线预览](experiments/round14/README.md)、[单步检查](experiments/round15/README.md)和[指定拾取](experiments/round16/README.md)。下面的例句也适用于常规试玩局。
+详见[定位测试](experiments/round13/README.md)、[路线预览](experiments/round14/README.md)、[单步检查](experiments/round15/README.md)、[指定拾取](experiments/round16/README.md)和[拾取改量](experiments/round17/README.md)。下面的例句也适用于常规试玩局。
 
 金色的 `@` 是自己。点地图符号可以查看中文解释，点「全图」查看整层已知地图。背包里的字母是本局原版物品编号。点物品可以查看原名和操作。中文输入框按回车发送，↑ 和 ↓ 翻阅本页输入历史。
 

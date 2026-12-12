@@ -41,8 +41,9 @@ To try the newest features together, double-click [最新试玩.command](最新�
 4. With the route visible, say `沿路线走一步` (take one step along the route). Check the direction, then select **确定** to try that step or **取消** to stay put. Each step needs a new confirmation.
 5. Try `把一份口粮放进麻袋` (store one ration), then `多存一份` (store one more). Check the quantities, then confirm or cancel.
 6. Select **看脚下** to list items on your tile. If a sack and rations share the tile, say `只捡起一份口粮` (pick up one ration) and check the quantity before confirming. A name without a count selects the whole stack.
+7. You can refer to the [last list](experiments/round18/README.md) on your next turn of dialogue. If it starts with three rations, say `捡第一项` (pick up the first entry), then `地上留一份` (leave one on the floor). The proposal changes to two. You can adjust it again before choosing **确定** or **取消**.
 
-See the [location tests](experiments/round13/README.md), [route previews](experiments/round14/README.md), [single-step checks](experiments/round15/README.md) and [picking from a pile](experiments/round16/README.md). The examples below also work in the standard client.
+See the [location tests](experiments/round13/README.md), [route previews](experiments/round14/README.md), [single-step checks](experiments/round15/README.md), [picking from a pile](experiments/round16/README.md) and [changing the count](experiments/round17/README.md). The examples below also work in the standard client.
 
 The gold `@` marks your character. Click a symbol for its Chinese description or select **全图** for the explored map. Click an inventory item for its original name and available actions. Press Enter to submit a command and ↑ or ↓ to recall earlier inputs.
 

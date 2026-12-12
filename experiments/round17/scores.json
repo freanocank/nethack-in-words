@@ -1,0 +1,1529 @@
+{
+  "revision": "06988e4",
+  "training": {
+    "seed": 17019,
+    "cost": 25,
+    "train": 3780,
+    "dev": 1050,
+    "train_counts": {
+      "move": 540,
+      "stop": 1620,
+      "more": 540,
+      "less": 540,
+      "keep": 540
+    },
+    "dev_counts": {
+      "stop": 450,
+      "less": 150,
+      "more": 150,
+      "keep": 150,
+      "move": 150
+    },
+    "light": "char_cues",
+    "default": "char_cues",
+    "models": {
+      "char": {
+        "epoch": 9,
+        "threshold": 0.975,
+        "hits": 211,
+        "wrong": 2,
+        "wrong_direction": 0,
+        "benefit": 161,
+        "grid": {
+          "0.5": {
+            "hits": 512,
+            "wrong": 99,
+            "wrong_direction": 28,
+            "benefit": -1963
+          },
+          "0.6": {
+            "hits": 484,
+            "wrong": 69,
+            "wrong_direction": 15,
+            "benefit": -1241
+          },
+          "0.65": {
+            "hits": 472,
+            "wrong": 55,
+            "wrong_direction": 9,
+            "benefit": -903
+          },
+          "0.7": {
+            "hits": 454,
+            "wrong": 47,
+            "wrong_direction": 6,
+            "benefit": -721
+          },
+          "0.75": {
+            "hits": 437,
+            "wrong": 39,
+            "wrong_direction": 4,
+            "benefit": -538
+          },
+          "0.8": {
+            "hits": 409,
+            "wrong": 26,
+            "wrong_direction": 1,
+            "benefit": -241
+          },
+          "0.85": {
+            "hits": 366,
+            "wrong": 21,
+            "wrong_direction": 0,
+            "benefit": -159
+          },
+          "0.9": {
+            "hits": 332,
+            "wrong": 10,
+            "wrong_direction": 0,
+            "benefit": 82
+          },
+          "0.925": {
+            "hits": 314,
+            "wrong": 8,
+            "wrong_direction": 0,
+            "benefit": 114
+          },
+          "0.95": {
+            "hits": 270,
+            "wrong": 5,
+            "wrong_direction": 0,
+            "benefit": 145
+          },
+          "0.975": {
+            "hits": 211,
+            "wrong": 2,
+            "wrong_direction": 0,
+            "benefit": 161
+          },
+          "0.99": {
+            "hits": 150,
+            "wrong": 2,
+            "wrong_direction": 0,
+            "benefit": 100
+          },
+          "0.995": {
+            "hits": 102,
+            "wrong": 0,
+            "wrong_direction": 0,
+            "benefit": 102
+          },
+          "0.999": {
+            "hits": 26,
+            "wrong": 0,
+            "wrong_direction": 0,
+            "benefit": 26
+          },
+          "1.0": {
+            "hits": 0,
+            "wrong": 0,
+            "wrong_direction": 0,
+            "benefit": 0
+          }
+        },
+        "file": "char.json",
+        "parameters": 15005,
+        "bytes": 338777,
+        "seconds": 0.267
+      },
+      "char_cues": {
+        "epoch": 1,
+        "threshold": 0.6,
+        "hits": 582,
+        "wrong": 0,
+        "wrong_direction": 0,
+        "benefit": 582,
+        "grid": {
+          "0.5": {
+            "hits": 586,
+            "wrong": 6,
+            "wrong_direction": 0,
+            "benefit": 436
+          },
+          "0.6": {
+            "hits": 582,
+            "wrong": 0,
+            "wrong_direction": 0,
+            "benefit": 582
+          },
+          "0.65": {
+            "hits": 579,
+            "wrong": 0,
+            "wrong_direction": 0,
+            "benefit": 579
+          },
+          "0.7": {
+            "hits": 573,
+            "wrong": 0,
+            "wrong_direction": 0,
+            "benefit": 573
+          },
+          "0.75": {
+            "hits": 555,
+            "wrong": 0,
+            "wrong_direction": 0,
+            "benefit": 555
+          },
+          "0.8": {
+            "hits": 528,
+            "wrong": 0,
+            "wrong_direction": 0,
+            "benefit": 528
+          },
+          "0.85": {
+            "hits": 483,
+            "wrong": 0,
+            "wrong_direction": 0,
+            "benefit": 483
+          },
+          "0.9": {
+            "hits": 423,
+            "wrong": 0,
+            "wrong_direction": 0,
+            "benefit": 423
+          },
+          "0.925": {
+            "hits": 371,
+            "wrong": 0,
+            "wrong_direction": 0,
+            "benefit": 371
+          },
+          "0.95": {
+            "hits": 298,
+            "wrong": 0,
+            "wrong_direction": 0,
+            "benefit": 298
+          },
+          "0.975": {
+            "hits": 200,
+            "wrong": 0,
+            "wrong_direction": 0,
+            "benefit": 200
+          },
+          "0.99": {
+            "hits": 94,
+            "wrong": 0,
+            "wrong_direction": 0,
+            "benefit": 94
+          },
+          "0.995": {
+            "hits": 42,
+            "wrong": 0,
+            "wrong_direction": 0,
+            "benefit": 42
+          },
+          "0.999": {
+            "hits": 3,
+            "wrong": 0,
+            "wrong_direction": 0,
+            "benefit": 3
+          },
+          "1.0": {
+            "hits": 0,
+            "wrong": 0,
+            "wrong_direction": 0,
+            "benefit": 0
+          }
+        },
+        "file": "char_cues.json",
+        "parameters": 15095,
+        "bytes": 345867,
+        "seconds": 0.311
+      },
+      "minilm": {
+        "epoch": 11,
+        "threshold": 0.8,
+        "hits": 517,
+        "wrong": 4,
+        "wrong_direction": 0,
+        "benefit": 417,
+        "grid": {
+          "0.5": {
+            "hits": 573,
+            "wrong": 15,
+            "wrong_direction": 0,
+            "benefit": 198
+          },
+          "0.6": {
+            "hits": 560,
+            "wrong": 12,
+            "wrong_direction": 0,
+            "benefit": 260
+          },
+          "0.65": {
+            "hits": 554,
+            "wrong": 10,
+            "wrong_direction": 0,
+            "benefit": 304
+          },
+          "0.7": {
+            "hits": 545,
+            "wrong": 9,
+            "wrong_direction": 0,
+            "benefit": 320
+          },
+          "0.75": {
+            "hits": 528,
+            "wrong": 7,
+            "wrong_direction": 0,
+            "benefit": 353
+          },
+          "0.8": {
+            "hits": 517,
+            "wrong": 4,
+            "wrong_direction": 0,
+            "benefit": 417
+          },
+          "0.85": {
+            "hits": 500,
+            "wrong": 4,
+            "wrong_direction": 0,
+            "benefit": 400
+          },
+          "0.9": {
+            "hits": 462,
+            "wrong": 4,
+            "wrong_direction": 0,
+            "benefit": 362
+          },
+          "0.925": {
+            "hits": 420,
+            "wrong": 4,
+            "wrong_direction": 0,
+            "benefit": 320
+          },
+          "0.95": {
+            "hits": 363,
+            "wrong": 3,
+            "wrong_direction": 0,
+            "benefit": 288
+          },
+          "0.975": {
+            "hits": 250,
+            "wrong": 1,
+            "wrong_direction": 0,
+            "benefit": 225
+          },
+          "0.99": {
+            "hits": 126,
+            "wrong": 0,
+            "wrong_direction": 0,
+            "benefit": 126
+          },
+          "0.995": {
+            "hits": 64,
+            "wrong": 0,
+            "wrong_direction": 0,
+            "benefit": 64
+          },
+          "0.999": {
+            "hits": 10,
+            "wrong": 0,
+            "wrong_direction": 0,
+            "benefit": 10
+          },
+          "1.0": {
+            "hits": 0,
+            "wrong": 0,
+            "wrong_direction": 0,
+            "benefit": 0
+          }
+        },
+        "file": "edit.safetensors",
+        "parameters": 2015,
+        "bytes": 8404,
+        "seconds": 3.884
+      }
+    },
+    "sha256": {
+      "train.jsonl": "0b1cda54b351970f5dc62b5f9e10dd791c86b1103a587409c43a127cbfcb0a60",
+      "dev.jsonl": "865bf614d8b85fe95f21a65eaafe9a3451ba4eb2041664ac75a58df8b6c996d4",
+      "light.json": "6f969fe19e2ae440287bdaeb76286a5a2d0f84cdbfb3957e783089f5f1ad34ab",
+      "char.json": "fc045dd30847c320e442954acdea9449f8e42c15ec4abc17265a667988ee204d",
+      "char_cues.json": "6f969fe19e2ae440287bdaeb76286a5a2d0f84cdbfb3957e783089f5f1ad34ab",
+      "edit.safetensors": "0720cb7d80c323545f51f7b42bfd363f3cf5b6995bb2c0e3f9ac985307469472"
+    }
+  },
+  "dev_latency": {
+    "cpu_threads": 1,
+    "n": 1050,
+    "warmup": 20,
+    "models": {
+      "char": {
+        "hits": 211,
+        "wrong": 2,
+        "wrong_direction": 0,
+        "threshold": 0.975,
+        "median_ms": 0.006292015314102173,
+        "p95_ms": 0.0085409265011549
+      },
+      "char_cues": {
+        "hits": 582,
+        "wrong": 0,
+        "wrong_direction": 0,
+        "threshold": 0.6,
+        "median_ms": 0.009249895811080933,
+        "p95_ms": 0.012165866792201996
+      },
+      "minilm": {
+        "hits": 517,
+        "wrong": 4,
+        "wrong_direction": 0,
+        "threshold": 0.8,
+        "median_ms": 3.401187597773969,
+        "p95_ms": 4.074250115081668
+      }
+    }
+  },
+  "regression": {
+    "round16": {
+      "spot": {
+        "hits": 0,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 0,
+        "calls": 0,
+        "supplements": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.03,
+          "p95": 0.034
+        },
+        "positive_ms": {
+          "n": 180,
+          "median": 0.03,
+          "p95": 0.033
+        },
+        "model_ms": null
+      },
+      "apple": {
+        "hits": 0,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 0,
+        "calls": 0,
+        "supplements": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.018,
+          "p95": 0.034
+        },
+        "positive_ms": {
+          "n": 180,
+          "median": 0.019,
+          "p95": 0.033
+        },
+        "model_ms": null
+      },
+      "caution": {
+        "hits": 0,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 0,
+        "calls": 0,
+        "supplements": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.02,
+          "p95": 0.035
+        },
+        "positive_ms": null,
+        "model_ms": null
+      },
+      "rows": {
+        "hits": 0,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 0,
+        "calls": 7,
+        "supplements": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.017,
+          "p95": 4.036
+        },
+        "positive_ms": {
+          "n": 150,
+          "median": 0.015,
+          "p95": 0.148
+        },
+        "model_ms": {
+          "n": 21,
+          "median": 4.166,
+          "p95": 4.561
+        }
+      },
+      "carrot": {
+        "hits": 0,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 0,
+        "calls": 0,
+        "supplements": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.017,
+          "p95": 0.034
+        },
+        "positive_ms": {
+          "n": 180,
+          "median": 0.017,
+          "p95": 0.034
+        },
+        "model_ms": null
+      },
+      "field": {
+        "hits": 0,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 1,
+        "calls": 0,
+        "supplements": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.017,
+          "p95": 0.034
+        },
+        "positive_ms": {
+          "n": 180,
+          "median": 0.024,
+          "p95": 0.033
+        },
+        "model_ms": null
+      },
+      "list": {
+        "hits": 0,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 0,
+        "calls": 10,
+        "supplements": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.013,
+          "p95": 4.421
+        },
+        "positive_ms": {
+          "n": 150,
+          "median": 0.012,
+          "p95": 0.076
+        },
+        "model_ms": {
+          "n": 30,
+          "median": 4.351,
+          "p95": 5.337
+        }
+      }
+    },
+    "rules": {
+      "spot": {
+        "hits": 55,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 55,
+        "calls": 0,
+        "supplements": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.073,
+          "p95": 0.103
+        },
+        "positive_ms": {
+          "n": 180,
+          "median": 0.084,
+          "p95": 0.104
+        },
+        "model_ms": null
+      },
+      "apple": {
+        "hits": 34,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 34,
+        "calls": 0,
+        "supplements": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.069,
+          "p95": 0.102
+        },
+        "positive_ms": {
+          "n": 180,
+          "median": 0.079,
+          "p95": 0.104
+        },
+        "model_ms": null
+      },
+      "caution": {
+        "hits": 0,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 0,
+        "calls": 0,
+        "supplements": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.065,
+          "p95": 0.085
+        },
+        "positive_ms": null,
+        "model_ms": null
+      },
+      "rows": {
+        "hits": 49,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 49,
+        "calls": 4,
+        "supplements": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.049,
+          "p95": 0.125
+        },
+        "positive_ms": {
+          "n": 150,
+          "median": 0.05,
+          "p95": 0.086
+        },
+        "model_ms": {
+          "n": 12,
+          "median": 3.676,
+          "p95": 3.927
+        }
+      },
+      "carrot": {
+        "hits": 27,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 27,
+        "calls": 0,
+        "supplements": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.062,
+          "p95": 0.103
+        },
+        "positive_ms": {
+          "n": 180,
+          "median": 0.073,
+          "p95": 0.108
+        },
+        "model_ms": null
+      },
+      "field": {
+        "hits": 39,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 40,
+        "calls": 0,
+        "supplements": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.072,
+          "p95": 0.107
+        },
+        "positive_ms": {
+          "n": 180,
+          "median": 0.083,
+          "p95": 0.114
+        },
+        "model_ms": null
+      },
+      "list": {
+        "hits": 50,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 50,
+        "calls": 6,
+        "supplements": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.048,
+          "p95": 0.135
+        },
+        "positive_ms": {
+          "n": 150,
+          "median": 0.05,
+          "p95": 0.085
+        },
+        "model_ms": {
+          "n": 18,
+          "median": 3.317,
+          "p95": 3.913
+        }
+      }
+    },
+    "offline": {
+      "spot": {
+        "hits": 55,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 55,
+        "calls": 0,
+        "supplements": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.078,
+          "p95": 0.12
+        },
+        "positive_ms": {
+          "n": 180,
+          "median": 0.088,
+          "p95": 0.147
+        },
+        "model_ms": null
+      },
+      "apple": {
+        "hits": 34,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 34,
+        "calls": 0,
+        "supplements": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.071,
+          "p95": 0.105
+        },
+        "positive_ms": {
+          "n": 180,
+          "median": 0.08,
+          "p95": 0.105
+        },
+        "model_ms": null
+      },
+      "caution": {
+        "hits": 0,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 0,
+        "calls": 0,
+        "supplements": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.066,
+          "p95": 0.09
+        },
+        "positive_ms": null,
+        "model_ms": null
+      },
+      "rows": {
+        "hits": 49,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 49,
+        "calls": 0,
+        "supplements": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.049,
+          "p95": 0.084
+        },
+        "positive_ms": {
+          "n": 150,
+          "median": 0.049,
+          "p95": 0.083
+        },
+        "model_ms": null
+      },
+      "carrot": {
+        "hits": 27,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 27,
+        "calls": 0,
+        "supplements": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.061,
+          "p95": 0.1
+        },
+        "positive_ms": {
+          "n": 180,
+          "median": 0.073,
+          "p95": 0.11
+        },
+        "model_ms": null
+      },
+      "field": {
+        "hits": 39,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 40,
+        "calls": 0,
+        "supplements": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.075,
+          "p95": 0.115
+        },
+        "positive_ms": {
+          "n": 180,
+          "median": 0.087,
+          "p95": 0.119
+        },
+        "model_ms": null
+      },
+      "list": {
+        "hits": 50,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 50,
+        "calls": 0,
+        "supplements": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.048,
+          "p95": 0.082
+        },
+        "positive_ms": {
+          "n": 150,
+          "median": 0.049,
+          "p95": 0.083
+        },
+        "model_ms": null
+      }
+    },
+    "char": {
+      "spot": {
+        "hits": 57,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 57,
+        "calls": 6,
+        "supplements": 6,
+        "ms": {
+          "n": 360,
+          "median": 0.075,
+          "p95": 0.105
+        },
+        "positive_ms": {
+          "n": 180,
+          "median": 0.086,
+          "p95": 0.106
+        },
+        "model_ms": {
+          "n": 18,
+          "median": 0.012,
+          "p95": 0.021
+        }
+      },
+      "apple": {
+        "hits": 34,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 34,
+        "calls": 4,
+        "supplements": 4,
+        "ms": {
+          "n": 360,
+          "median": 0.069,
+          "p95": 0.1
+        },
+        "positive_ms": {
+          "n": 180,
+          "median": 0.08,
+          "p95": 0.101
+        },
+        "model_ms": {
+          "n": 12,
+          "median": 0.019,
+          "p95": 0.038
+        }
+      },
+      "caution": {
+        "hits": 0,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 0,
+        "calls": 0,
+        "supplements": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.065,
+          "p95": 0.087
+        },
+        "positive_ms": null,
+        "model_ms": null
+      },
+      "rows": {
+        "hits": 49,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 49,
+        "calls": 4,
+        "supplements": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.05,
+          "p95": 0.133
+        },
+        "positive_ms": {
+          "n": 150,
+          "median": 0.051,
+          "p95": 0.091
+        },
+        "model_ms": {
+          "n": 12,
+          "median": 3.694,
+          "p95": 4.303
+        }
+      },
+      "carrot": {
+        "hits": 27,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 27,
+        "calls": 5,
+        "supplements": 5,
+        "ms": {
+          "n": 360,
+          "median": 0.064,
+          "p95": 0.106
+        },
+        "positive_ms": {
+          "n": 180,
+          "median": 0.076,
+          "p95": 0.113
+        },
+        "model_ms": {
+          "n": 15,
+          "median": 0.015,
+          "p95": 0.027
+        }
+      },
+      "field": {
+        "hits": 41,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 42,
+        "calls": 12,
+        "supplements": 12,
+        "ms": {
+          "n": 360,
+          "median": 0.075,
+          "p95": 0.115
+        },
+        "positive_ms": {
+          "n": 180,
+          "median": 0.092,
+          "p95": 0.119
+        },
+        "model_ms": {
+          "n": 36,
+          "median": 0.013,
+          "p95": 0.018
+        }
+      },
+      "list": {
+        "hits": 50,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 50,
+        "calls": 6,
+        "supplements": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.049,
+          "p95": 0.094
+        },
+        "positive_ms": {
+          "n": 150,
+          "median": 0.05,
+          "p95": 0.085
+        },
+        "model_ms": {
+          "n": 18,
+          "median": 3.32,
+          "p95": 3.549
+        }
+      }
+    },
+    "light": {
+      "spot": {
+        "hits": 60,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 60,
+        "calls": 6,
+        "supplements": 6,
+        "ms": {
+          "n": 360,
+          "median": 0.074,
+          "p95": 0.105
+        },
+        "positive_ms": {
+          "n": 180,
+          "median": 0.086,
+          "p95": 0.108
+        },
+        "model_ms": {
+          "n": 18,
+          "median": 0.014,
+          "p95": 0.025
+        }
+      },
+      "apple": {
+        "hits": 36,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 36,
+        "calls": 4,
+        "supplements": 4,
+        "ms": {
+          "n": 360,
+          "median": 0.071,
+          "p95": 0.108
+        },
+        "positive_ms": {
+          "n": 180,
+          "median": 0.083,
+          "p95": 0.125
+        },
+        "model_ms": {
+          "n": 12,
+          "median": 0.029,
+          "p95": 0.039
+        }
+      },
+      "caution": {
+        "hits": 0,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 0,
+        "calls": 0,
+        "supplements": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.064,
+          "p95": 0.088
+        },
+        "positive_ms": null,
+        "model_ms": null
+      },
+      "rows": {
+        "hits": 49,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 49,
+        "calls": 4,
+        "supplements": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.05,
+          "p95": 0.108
+        },
+        "positive_ms": {
+          "n": 150,
+          "median": 0.05,
+          "p95": 0.084
+        },
+        "model_ms": {
+          "n": 12,
+          "median": 3.394,
+          "p95": 3.912
+        }
+      },
+      "carrot": {
+        "hits": 28,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 28,
+        "calls": 5,
+        "supplements": 5,
+        "ms": {
+          "n": 360,
+          "median": 0.062,
+          "p95": 0.105
+        },
+        "positive_ms": {
+          "n": 180,
+          "median": 0.075,
+          "p95": 0.112
+        },
+        "model_ms": {
+          "n": 15,
+          "median": 0.019,
+          "p95": 0.03
+        }
+      },
+      "field": {
+        "hits": 48,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 49,
+        "calls": 12,
+        "supplements": 12,
+        "ms": {
+          "n": 360,
+          "median": 0.074,
+          "p95": 0.119
+        },
+        "positive_ms": {
+          "n": 180,
+          "median": 0.094,
+          "p95": 0.127
+        },
+        "model_ms": {
+          "n": 36,
+          "median": 0.016,
+          "p95": 0.021
+        }
+      },
+      "list": {
+        "hits": 50,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 50,
+        "calls": 6,
+        "supplements": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.049,
+          "p95": 0.089
+        },
+        "positive_ms": {
+          "n": 150,
+          "median": 0.049,
+          "p95": 0.085
+        },
+        "model_ms": {
+          "n": 18,
+          "median": 3.255,
+          "p95": 3.408
+        }
+      }
+    },
+    "mini": {
+      "spot": {
+        "hits": 60,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 60,
+        "calls": 6,
+        "supplements": 6,
+        "ms": {
+          "n": 360,
+          "median": 0.078,
+          "p95": 0.143
+        },
+        "positive_ms": {
+          "n": 180,
+          "median": 0.087,
+          "p95": 3.313
+        },
+        "model_ms": {
+          "n": 18,
+          "median": 3.237,
+          "p95": 3.388
+        }
+      },
+      "apple": {
+        "hits": 36,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 36,
+        "calls": 4,
+        "supplements": 4,
+        "ms": {
+          "n": 360,
+          "median": 0.069,
+          "p95": 0.115
+        },
+        "positive_ms": {
+          "n": 180,
+          "median": 0.08,
+          "p95": 0.113
+        },
+        "model_ms": {
+          "n": 12,
+          "median": 3.647,
+          "p95": 3.937
+        }
+      },
+      "caution": {
+        "hits": 0,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 0,
+        "calls": 0,
+        "supplements": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.064,
+          "p95": 0.087
+        },
+        "positive_ms": null,
+        "model_ms": null
+      },
+      "rows": {
+        "hits": 49,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 49,
+        "calls": 4,
+        "supplements": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.05,
+          "p95": 0.111
+        },
+        "positive_ms": {
+          "n": 150,
+          "median": 0.05,
+          "p95": 0.085
+        },
+        "model_ms": {
+          "n": 12,
+          "median": 3.751,
+          "p95": 4.366
+        }
+      },
+      "carrot": {
+        "hits": 28,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 28,
+        "calls": 5,
+        "supplements": 5,
+        "ms": {
+          "n": 360,
+          "median": 0.066,
+          "p95": 0.174
+        },
+        "positive_ms": {
+          "n": 180,
+          "median": 0.082,
+          "p95": 3.726
+        },
+        "model_ms": {
+          "n": 15,
+          "median": 3.694,
+          "p95": 4.525
+        }
+      },
+      "field": {
+        "hits": 45,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 46,
+        "calls": 12,
+        "supplements": 12,
+        "ms": {
+          "n": 360,
+          "median": 0.079,
+          "p95": 3.555
+        },
+        "positive_ms": {
+          "n": 180,
+          "median": 0.097,
+          "p95": 3.664
+        },
+        "model_ms": {
+          "n": 36,
+          "median": 3.443,
+          "p95": 3.842
+        }
+      },
+      "list": {
+        "hits": 50,
+        "false_accept": 0,
+        "wrong": 0,
+        "false_indices": [],
+        "wrong_indices": [],
+        "generic_indices": [],
+        "other_indices": [],
+        "pickup_intents": 50,
+        "calls": 6,
+        "supplements": 0,
+        "ms": {
+          "n": 360,
+          "median": 0.049,
+          "p95": 0.096
+        },
+        "positive_ms": {
+          "n": 150,
+          "median": 0.05,
+          "p95": 0.085
+        },
+        "model_ms": {
+          "n": 18,
+          "median": 3.403,
+          "p95": 3.655
+        }
+      }
+    }
+  },
+  "history": {
+    "checked": 5771,
+    "unlabeled": 1618,
+    "changed": 0,
+    "regressed": 0,
+    "improved": 0,
+    "steps": 145
+  },
+  "initial_history": {
+    "checked": 5771,
+    "unlabeled": 1618,
+    "changed": 0,
+    "regressed": 0,
+    "improved": 0,
+    "steps": 145
+  },
+  "native": {
+    "games": 36,
+    "successful": 36,
+    "cases": {
+      "ordinal": 6,
+      "first": 6,
+      "sack": 6,
+      "tool": 6,
+      "keep": 6,
+      "all": 6
+    },
+    "rejected": {
+      "取消": 12,
+      "改成四份": 12,
+      "改成一两份": 12
+    },
+    "letters": {
+      "a": 24,
+      "b": 6,
+      "c": 6
+    },
+    "marked": {
+      "#": 18,
+      "+": 18
+    },
+    "ordinal_menu_pairs": {
+      "3→a": 2,
+      "1→a": 8,
+      "3→b": 2,
+      "2→c": 2,
+      "3→c": 2,
+      "2→a": 2,
+      "1→b": 2,
+      "2→b": 2,
+      "1→c": 2
+    },
+    "paged": 2,
+    "timing_ms": {
+      "unbound": {
+        "n": 36,
+        "median": 0.503,
+        "p95": 0.865
+      },
+      "look": {
+        "n": 72,
+        "median": 12.962,
+        "p95": 14.082
+      },
+      "ordinal": {
+        "n": 54,
+        "median": 12.784,
+        "p95": 13.537
+      },
+      "edit": {
+        "n": 84,
+        "median": 0.471,
+        "p95": 0.806
+      },
+      "reject": {
+        "n": 36,
+        "median": 0.339,
+        "p95": 1.248
+      },
+      "stale": {
+        "n": 36,
+        "median": 0.322,
+        "p95": 1.26
+      },
+      "confirm": {
+        "n": 36,
+        "median": 55.841,
+        "p95": 60.947
+      },
+      "repeat": {
+        "n": 36,
+        "median": 0.375,
+        "p95": 0.716
+      },
+      "first": {
+        "n": 6,
+        "median": 12.963,
+        "p95": 13.376
+      },
+      "named": {
+        "n": 12,
+        "median": 12.539,
+        "p95": 13.311
+      }
+    },
+    "failures": []
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "first": {
+    "flow": {
+      "revision": "191f0c6",
+      "stats": {
+        "round17": {
+          "sha256": "4a3b8cb60c5193def5ce7148634edd72e8c8b87f59d83cbfd22c0b0c2d4fa60f",
+          "hits": 40,
+          "false_accept": 0,
+          "wrong": 0,
+          "keys": 80,
+          "generic": 0,
+          "calls": 6,
+          "ms": {
+            "n": 300,
+            "median": 0.065,
+            "p95": 3.642
+          }
+        },
+        "offline": {
+          "sha256": "692b8335ef05209ccccc9a5028069c121245f0a46a26484d35af6981d0b8068a",
+          "hits": 40,
+          "false_accept": 0,
+          "wrong": 0,
+          "keys": 0,
+          "generic": 0,
+          "calls": 0,
+          "ms": {
+            "n": 300,
+            "median": 0.06,
+            "p95": 0.111
+          }
+        },
+        "reuse": {
+          "sha256": "53ae6231841ac0f96f4ac89aae1680c9f9c202f6f8c4d1f75fcbd3a0c999fadc",
+          "hits": 40,
+          "false_accept": 0,
+          "wrong": 0,
+          "keys": 0,
+          "generic": 0,
+          "calls": 6,
+          "ms": {
+            "n": 300,
+            "median": 0.065,
+            "p95": 3.825
+          }
+        }
+      }
+    }
+  }
+}

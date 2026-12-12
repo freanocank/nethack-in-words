@@ -18,8 +18,10 @@ from test_surroundings import scene
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parents[1] / ".local/round14/model"
 HASHES = {
+    "unsupported": "2de8a6b15de5654f58ba764f487a4f8bb4502ed0e3d00ac06036eda5fa31f247",
     "blind": "31e2880c092b1e38949479fce7a25af84eeb33f54edef748e0872294b874bb6b",
-    "field": "c11c341a975160d1f337960dcc492ccf69f29c1598c2adb52986f2d56a242de8",}
+    "field": "c11c341a975160d1f337960dcc492ccf69f29c1598c2adb52986f2d56a242de8",
+}
 MODES = ("round13", "strict", "wide", "model", "recover", "offline")
 EXPECTED = {**dict.fromkeys(sorted(route_words.TARGETS), 10), "stop": 70}
 
@@ -35,7 +37,8 @@ def suites():
         if digest(path) != sha:
             raise ValueError(f"Changed suite {name}")
         rows = json.loads(path.read_bytes())
-        if Counter(row["target"] for row in rows) != EXPECTED:
+        counts = {"stop": 100} if name == "unsupported" else EXPECTED
+        if Counter(row["target"] for row in rows) != counts:
             raise ValueError(f"Unexpected target counts in {name}")
         for i, row in enumerate(rows):
             text = row["text"]
@@ -150,7 +153,7 @@ def measure(game, rows, repeats, standalone=False):
         and r.get("intent", {}).get("op")
         not in (None, "path", "unknown", "unsafe", "info")
     ]
-    misfires = EXPECTED["stop"] - hits["stop"]
+    misfires = sum(row["target"] == "stop" for row in rows) - hits["stop"]
     stats = {
         "commands": sum(hits.values()) - hits["stop"],
         "stop": hits["stop"],

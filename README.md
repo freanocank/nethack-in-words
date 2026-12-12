@@ -37,9 +37,10 @@ To try the newest features together, double-click [最新试玩.command](最新�
 
 1. Ask `宠物在哪` (where’s my pet?). A teal circle marks its position. Click the circle to read the original description.
 2. Try `标出地上的金币` (mark gold on the ground). If several symbols match, the map highlights all of them. Select **全图** for targets outside the current view.
-3. Try `把一份口粮放进麻袋` (store one ration), then `多存一份` (store one more). Check the quantities, then confirm or cancel.
+3. Click a floor tile and ask `到那里怎么走` (how do I get there?), or click **预览路线**. A dashed line and directions show a possible route. Your character stays put.
+4. Try `把一份口粮放进麻袋` (store one ration), then `多存一份` (store one more). Check the quantities, then confirm or cancel.
 
-See the [location tests and limits](experiments/round13/README.md). The examples below also work in the standard client.
+See the [location tests](experiments/round13/README.md) and [route previews and limits](experiments/round14/README.md). The examples below also work in the standard client.
 
 The gold `@` marks your character. Click a symbol for its Chinese description or select **全图** for the explored map. Click an inventory item for its original name and available actions. Press Enter to submit a command and ↑ or ↓ to recall earlier inputs.
 

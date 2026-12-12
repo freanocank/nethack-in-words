@@ -318,10 +318,17 @@ aside {
 .feedback {
   min-width: 0;
 }
+#editReply:empty {
+  display: none;
+}
+#editReply,
 #previewRoute {
   flex: none;
   margin-left: auto;
   align-self: center;
+}
+#editReply button,
+#previewRoute {
   color: var(--jade);
   border: 1px solid #41565b;
   font-size: 13px;
@@ -333,7 +340,7 @@ aside {
   overflow-wrap: anywhere;
 }
 #original {
-  margin-top: 4px;
+  margin-top: 2px;
   color: var(--dim);
   font: 12px/1.55 var(--mono);
   overflow-wrap: anywhere;

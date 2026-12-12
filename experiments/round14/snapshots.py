@@ -20,6 +20,7 @@ FIRST = {
     "unsupported": "4fb9c2a",
     "transfer": "7c6f1af",
     "open": "dc38d08",
+    "final": "33133d0",
 }
 OUTPUTS = ("round13", "strict", "wide", "model", "recover", "offline", "classifier")
 INPUTS = (

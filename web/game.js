@@ -540,6 +540,8 @@ function renderFollowup() {
   }
 }
 function renderChoices(f) {
+  const editReply = $("editReply");
+  editReply.replaceChildren();
   const box = $("replies");
   box.replaceChildren();
   const option = (s, cls) => button(box, s, () => send(s), cls);
@@ -615,7 +617,7 @@ function renderChoices(f) {
         say.focus();
       }
       const tail = event.edit_clause || "";
-      button(box, "修改原句", () => edit(event.text));
+      button(editReply, "修改原句", () => edit(event.text));
       if (
         tail.length >= 2 &&
         tail.length <= 22 &&
@@ -928,7 +930,7 @@ function showModel() {
   const model = data.model.replace("-MLX-4bit", "");
   const status = data.availability === "就绪" ? "本地" : data.availability;
   let trial;
-  if (data.routes === true) trial = "路线";
+  if (data.routes === true) trial = model.includes("路线") ? "" : "路线";
   else if (data.locates === true) trial = "定位";
   else if (data.glances) trial = "远看";
   else if (data.revisions) trial = data.edit_filter ? "改口实验" : "改口";
@@ -1077,7 +1079,7 @@ function updateSendButton() {
 }
 function lockControls() {
   const dead = data?.frame.mode === "ended";
-  for (const b of document.querySelectorAll("[data-say],#send,#pad button,#replies button,#followup button"))
+  for (const b of document.querySelectorAll("[data-say],#send,#pad button,#replies button,#editReply button,#followup button"))
     b.disabled = waiting || raw || dead;
   $("resume").disabled = waiting;
   $("rawButton").disabled = waiting || dead;

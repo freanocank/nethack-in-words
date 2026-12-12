@@ -10,6 +10,8 @@
 
 ## 结构化动作
 
+[路线预览](../experiments/round14/README.md)使用 `path`。目的地 `target` 为 `down`、`up`、`gold`、`plus`、`food`、`potion`、`fountain` 或 `last`。成功时事件中的 `path.points` 从第一步开始记录地图坐标，`path.goal` 是目标，`path.adjacent` 为真时只到相邻格。已在旁边的成功结果步数为零。没有 `path` 字段表示没有画路线。`last` 依赖上一条远看或唯一定位及未变化的画面，不能独立导出为训练例句。路线不发送游戏按键。
+
 [地图定位](../experiments/round13/README.md)使用 `locate` 和 `target` 记录所查类别。九个可选值为 `down`、`up`、`pet`、`gold`、`plus`、`food`、`potion`、`fountain` 和 `trap`。只从游戏画面查位置，不发送按键。日志的 `locate.cells` 保存所有对应位置，空列表表示当前地图未显示目标。点击其中一个符号会另外产生一次远看操作。
 
 [远看试玩](../experiments/round11/README.md)增加 `glance`。标注只记录目标 `target`，可以是八个相邻方向的英文缩写、`pet`、`+`、`$` 或屏幕坐标 `x,y`。横坐标为 0 至 78，纵坐标为 1 至 21。只有实际查看成功时，日志才另存坐标、符号和原版描述。点击地图不会生成手输训练样本。
@@ -21,6 +23,7 @@
 | 表达 | 标注 |
 |---|---|
 | 往右下走两格 | `{"op":"move","direction":"se","count":2}` |
+| 到金币怎么走 | `{"op":"path","target":"gold"}` |
 | 宠物在哪 | `{"op":"locate","target":"pet"}` |
 | 右上角是什么 | `{"op":"glance","target":"ne"}` |
 | 看看宠物 | `{"op":"glance","target":"pet"}` |

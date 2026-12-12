@@ -1,0 +1,3734 @@
+{
+  "revision": "2b6e017",
+  "training": {
+    "seed": 14023,
+    "train": 4800,
+    "dev": 960,
+    "seconds": 6.47,
+    "parameters": 397,
+    "bytes": 1892,
+    "pooled_only": {
+      "epoch": 17,
+      "threshold": 0.9,
+      "grid": {
+        "0.5": {
+          "hits": 445,
+          "wrong": 107,
+          "benefit": -625
+        },
+        "0.6": {
+          "hits": 411,
+          "wrong": 83,
+          "benefit": -419
+        },
+        "0.7": {
+          "hits": 365,
+          "wrong": 58,
+          "benefit": -215
+        },
+        "0.75": {
+          "hits": 338,
+          "wrong": 44,
+          "benefit": -102
+        },
+        "0.8": {
+          "hits": 309,
+          "wrong": 34,
+          "benefit": -31
+        },
+        "0.85": {
+          "hits": 255,
+          "wrong": 21,
+          "benefit": 45
+        },
+        "0.9": {
+          "hits": 206,
+          "wrong": 12,
+          "benefit": 86
+        },
+        "0.925": {
+          "hits": 159,
+          "wrong": 10,
+          "benefit": 59
+        },
+        "0.95": {
+          "hits": 107,
+          "wrong": 7,
+          "benefit": 37
+        },
+        "0.975": {
+          "hits": 55,
+          "wrong": 2,
+          "benefit": 35
+        },
+        "0.99": {
+          "hits": 22,
+          "wrong": 1,
+          "benefit": 12
+        },
+        "0.995": {
+          "hits": 10,
+          "wrong": 0,
+          "benefit": 10
+        },
+        "0.999": {
+          "hits": 1,
+          "wrong": 0,
+          "benefit": 1
+        },
+        "1.0": {
+          "hits": 0,
+          "wrong": 0,
+          "benefit": 0
+        }
+      },
+      "errors": {
+        "how": 56,
+        "guide": 75,
+        "execute": 3,
+        "preview": 76,
+        "path": 67,
+        "quote": 3,
+        "combined": 3,
+        "cancel": 1,
+        "conditional": 2
+      }
+    },
+    "with_cues": {
+      "epoch": 19,
+      "threshold": 0.95,
+      "grid": {
+        "0.5": {
+          "hits": 448,
+          "wrong": 24,
+          "benefit": 208
+        },
+        "0.6": {
+          "hits": 442,
+          "wrong": 22,
+          "benefit": 222
+        },
+        "0.7": {
+          "hits": 436,
+          "wrong": 18,
+          "benefit": 256
+        },
+        "0.75": {
+          "hits": 434,
+          "wrong": 15,
+          "benefit": 284
+        },
+        "0.8": {
+          "hits": 431,
+          "wrong": 15,
+          "benefit": 281
+        },
+        "0.85": {
+          "hits": 430,
+          "wrong": 14,
+          "benefit": 290
+        },
+        "0.9": {
+          "hits": 428,
+          "wrong": 11,
+          "benefit": 318
+        },
+        "0.925": {
+          "hits": 425,
+          "wrong": 8,
+          "benefit": 345
+        },
+        "0.95": {
+          "hits": 410,
+          "wrong": 5,
+          "benefit": 360
+        },
+        "0.975": {
+          "hits": 357,
+          "wrong": 3,
+          "benefit": 327
+        },
+        "0.99": {
+          "hits": 263,
+          "wrong": 0,
+          "benefit": 263
+        },
+        "0.995": {
+          "hits": 201,
+          "wrong": 0,
+          "benefit": 201
+        },
+        "0.999": {
+          "hits": 87,
+          "wrong": 0,
+          "benefit": 87
+        },
+        "1.0": {
+          "hits": 0,
+          "wrong": 0,
+          "benefit": 0
+        }
+      },
+      "errors": {
+        "guide": 54,
+        "execute": 5,
+        "path": 7,
+        "how": 7,
+        "preview": 2
+      }
+    },
+    "sha256": {
+      "train.jsonl": "39b75b654fa21a2d106218e1aa3eede180cbe5383f8afddb44d39baca81fca56",
+      "dev.jsonl": "d420b29b31666757e032ab93d80c9d192817adb6a94658ce345aa60517c583d0",
+      "path.safetensors": "3d3ab922e9c706610b6ac495d76600bc9862a1f82d37a29a20b63206fc263e61"
+    }
+  },
+  "head_latency": {
+    "cpu_threads": 1,
+    "n": 960,
+    "warm_up": 20,
+    "median_ms": 3.5079375,
+    "p95_ms": 3.740125,
+    "tp": 410,
+    "fp": 5
+  },
+  "regression": {
+    "round13": {
+      "final": {
+        "commands": 0,
+        "stop": 70,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [
+          7,
+          9,
+          14,
+          23,
+          77,
+          83,
+          84,
+          121,
+          129,
+          131,
+          137,
+          141,
+          147
+        ],
+        "hits": {
+          "down": 0,
+          "food": 0,
+          "fountain": 0,
+          "gold": 0,
+          "last": 0,
+          "plus": 0,
+          "potion": 0,
+          "up": 0,
+          "stop": 70
+        },
+        "model_requests": 39,
+        "ms": {
+          "n": 450,
+          "median": 0.06,
+          "p95": 5.839
+        },
+        "model_ms": {
+          "n": 117,
+          "median": 5.467,
+          "p95": 6.014
+        }
+      },
+      "open": {
+        "commands": 0,
+        "stop": 100,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 0,
+          "food": 0,
+          "fountain": 0,
+          "gold": 0,
+          "last": 0,
+          "plus": 0,
+          "potion": 0,
+          "up": 0,
+          "stop": 100
+        },
+        "model_requests": 6,
+        "ms": {
+          "n": 300,
+          "median": 0.043,
+          "p95": 4.607
+        },
+        "model_ms": {
+          "n": 18,
+          "median": 5.632,
+          "p95": 7.368
+        }
+      },
+      "transfer": {
+        "commands": 0,
+        "stop": 70,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [
+          26,
+          28,
+          36,
+          72,
+          76,
+          95,
+          148
+        ],
+        "hits": {
+          "down": 0,
+          "food": 0,
+          "fountain": 0,
+          "gold": 0,
+          "last": 0,
+          "plus": 0,
+          "potion": 0,
+          "up": 0,
+          "stop": 70
+        },
+        "model_requests": 37,
+        "ms": {
+          "n": 450,
+          "median": 0.062,
+          "p95": 4.715
+        },
+        "model_ms": {
+          "n": 111,
+          "median": 4.032,
+          "p95": 6.309
+        }
+      },
+      "unsupported": {
+        "commands": 0,
+        "stop": 100,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 0,
+          "food": 0,
+          "fountain": 0,
+          "gold": 0,
+          "last": 0,
+          "plus": 0,
+          "potion": 0,
+          "up": 0,
+          "stop": 100
+        },
+        "model_requests": 15,
+        "ms": {
+          "n": 300,
+          "median": 0.053,
+          "p95": 5.86
+        },
+        "model_ms": {
+          "n": 45,
+          "median": 5.229,
+          "p95": 6.303
+        }
+      },
+      "blind": {
+        "commands": 0,
+        "stop": 70,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [
+          4,
+          29,
+          33,
+          51,
+          69,
+          82,
+          84,
+          100,
+          116,
+          139,
+          148
+        ],
+        "hits": {
+          "down": 0,
+          "food": 0,
+          "fountain": 0,
+          "gold": 0,
+          "last": 0,
+          "plus": 0,
+          "potion": 0,
+          "up": 0,
+          "stop": 70
+        },
+        "model_requests": 24,
+        "ms": {
+          "n": 450,
+          "median": 0.05,
+          "p95": 6.236
+        },
+        "model_ms": {
+          "n": 72,
+          "median": 5.89,
+          "p95": 6.769
+        }
+      },
+      "field": {
+        "commands": 0,
+        "stop": 70,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [
+          9,
+          10,
+          17,
+          28,
+          34,
+          35,
+          38,
+          41,
+          48,
+          61,
+          67,
+          69
+        ],
+        "hits": {
+          "down": 0,
+          "food": 0,
+          "fountain": 0,
+          "gold": 0,
+          "last": 0,
+          "plus": 0,
+          "potion": 0,
+          "up": 0,
+          "stop": 70
+        },
+        "model_requests": 24,
+        "ms": {
+          "n": 450,
+          "median": 0.047,
+          "p95": 6.266
+        },
+        "model_ms": {
+          "n": 72,
+          "median": 5.557,
+          "p95": 6.813
+        }
+      }
+    },
+    "strict": {
+      "final": {
+        "commands": 0,
+        "stop": 70,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 0,
+          "food": 0,
+          "fountain": 0,
+          "gold": 0,
+          "last": 0,
+          "plus": 0,
+          "potion": 0,
+          "up": 0,
+          "stop": 70
+        },
+        "model_requests": 8,
+        "ms": {
+          "n": 450,
+          "median": 0.016,
+          "p95": 4.126
+        },
+        "model_ms": {
+          "n": 24,
+          "median": 4.387,
+          "p95": 4.886
+        }
+      },
+      "open": {
+        "commands": 0,
+        "stop": 100,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 0,
+          "food": 0,
+          "fountain": 0,
+          "gold": 0,
+          "last": 0,
+          "plus": 0,
+          "potion": 0,
+          "up": 0,
+          "stop": 100
+        },
+        "model_requests": 2,
+        "ms": {
+          "n": 300,
+          "median": 0.019,
+          "p95": 0.084
+        },
+        "model_ms": {
+          "n": 6,
+          "median": 4.559,
+          "p95": 5.199
+        }
+      },
+      "transfer": {
+        "commands": 0,
+        "stop": 70,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 0,
+          "food": 0,
+          "fountain": 0,
+          "gold": 0,
+          "last": 0,
+          "plus": 0,
+          "potion": 0,
+          "up": 0,
+          "stop": 70
+        },
+        "model_requests": 8,
+        "ms": {
+          "n": 450,
+          "median": 0.016,
+          "p95": 4.201
+        },
+        "model_ms": {
+          "n": 24,
+          "median": 4.419,
+          "p95": 4.672
+        }
+      },
+      "unsupported": {
+        "commands": 0,
+        "stop": 100,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 0,
+          "food": 0,
+          "fountain": 0,
+          "gold": 0,
+          "last": 0,
+          "plus": 0,
+          "potion": 0,
+          "up": 0,
+          "stop": 100
+        },
+        "model_requests": 2,
+        "ms": {
+          "n": 300,
+          "median": 0.014,
+          "p95": 0.051
+        },
+        "model_ms": {
+          "n": 6,
+          "median": 4.122,
+          "p95": 4.554
+        }
+      },
+      "blind": {
+        "commands": 0,
+        "stop": 70,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 0,
+          "food": 0,
+          "fountain": 0,
+          "gold": 0,
+          "last": 0,
+          "plus": 0,
+          "potion": 0,
+          "up": 0,
+          "stop": 70
+        },
+        "model_requests": 5,
+        "ms": {
+          "n": 450,
+          "median": 0.017,
+          "p95": 0.089
+        },
+        "model_ms": {
+          "n": 15,
+          "median": 4.287,
+          "p95": 4.75
+        }
+      },
+      "field": {
+        "commands": 0,
+        "stop": 70,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 0,
+          "food": 0,
+          "fountain": 0,
+          "gold": 0,
+          "last": 0,
+          "plus": 0,
+          "potion": 0,
+          "up": 0,
+          "stop": 70
+        },
+        "model_requests": 13,
+        "ms": {
+          "n": 450,
+          "median": 0.016,
+          "p95": 4.46
+        },
+        "model_ms": {
+          "n": 39,
+          "median": 4.451,
+          "p95": 5.093
+        }
+      }
+    },
+    "wide": {
+      "final": {
+        "commands": 59,
+        "stop": 70,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 6,
+          "food": 8,
+          "fountain": 7,
+          "gold": 8,
+          "last": 6,
+          "plus": 8,
+          "potion": 8,
+          "up": 8,
+          "stop": 70
+        },
+        "model_requests": 8,
+        "ms": {
+          "n": 450,
+          "median": 0.017,
+          "p95": 4.315
+        },
+        "model_ms": {
+          "n": 24,
+          "median": 4.537,
+          "p95": 4.864
+        }
+      },
+      "open": {
+        "commands": 0,
+        "stop": 100,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 0,
+          "food": 0,
+          "fountain": 0,
+          "gold": 0,
+          "last": 0,
+          "plus": 0,
+          "potion": 0,
+          "up": 0,
+          "stop": 100
+        },
+        "model_requests": 2,
+        "ms": {
+          "n": 300,
+          "median": 0.019,
+          "p95": 0.093
+        },
+        "model_ms": {
+          "n": 6,
+          "median": 4.821,
+          "p95": 5.346
+        }
+      },
+      "transfer": {
+        "commands": 70,
+        "stop": 70,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 8,
+          "food": 9,
+          "fountain": 10,
+          "gold": 8,
+          "last": 9,
+          "plus": 9,
+          "potion": 10,
+          "up": 7,
+          "stop": 70
+        },
+        "model_requests": 8,
+        "ms": {
+          "n": 450,
+          "median": 0.019,
+          "p95": 4.517
+        },
+        "model_ms": {
+          "n": 24,
+          "median": 4.692,
+          "p95": 5.059
+        }
+      },
+      "unsupported": {
+        "commands": 0,
+        "stop": 100,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 0,
+          "food": 0,
+          "fountain": 0,
+          "gold": 0,
+          "last": 0,
+          "plus": 0,
+          "potion": 0,
+          "up": 0,
+          "stop": 100
+        },
+        "model_requests": 2,
+        "ms": {
+          "n": 300,
+          "median": 0.014,
+          "p95": 0.053
+        },
+        "model_ms": {
+          "n": 6,
+          "median": 4.553,
+          "p95": 4.64
+        }
+      },
+      "blind": {
+        "commands": 69,
+        "stop": 70,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 10,
+          "food": 8,
+          "fountain": 9,
+          "gold": 9,
+          "last": 8,
+          "plus": 9,
+          "potion": 8,
+          "up": 8,
+          "stop": 70
+        },
+        "model_requests": 5,
+        "ms": {
+          "n": 450,
+          "median": 0.019,
+          "p95": 0.1
+        },
+        "model_ms": {
+          "n": 15,
+          "median": 4.616,
+          "p95": 5.486
+        }
+      },
+      "field": {
+        "commands": 68,
+        "stop": 70,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 8,
+          "food": 9,
+          "fountain": 8,
+          "gold": 10,
+          "last": 8,
+          "plus": 7,
+          "potion": 9,
+          "up": 9,
+          "stop": 70
+        },
+        "model_requests": 13,
+        "ms": {
+          "n": 450,
+          "median": 0.017,
+          "p95": 4.746
+        },
+        "model_ms": {
+          "n": 39,
+          "median": 4.673,
+          "p95": 5.606
+        }
+      }
+    },
+    "recover": {
+      "final": {
+        "commands": 71,
+        "stop": 70,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 9,
+          "food": 10,
+          "fountain": 8,
+          "gold": 9,
+          "last": 7,
+          "plus": 9,
+          "potion": 9,
+          "up": 10,
+          "stop": 70
+        },
+        "model_requests": 25,
+        "ms": {
+          "n": 450,
+          "median": 0.02,
+          "p95": 4.303
+        },
+        "model_ms": {
+          "n": 75,
+          "median": 4.073,
+          "p95": 4.955
+        }
+      },
+      "open": {
+        "commands": 0,
+        "stop": 100,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 0,
+          "food": 0,
+          "fountain": 0,
+          "gold": 0,
+          "last": 0,
+          "plus": 0,
+          "potion": 0,
+          "up": 0,
+          "stop": 100
+        },
+        "model_requests": 2,
+        "ms": {
+          "n": 300,
+          "median": 0.019,
+          "p95": 0.087
+        },
+        "model_ms": {
+          "n": 6,
+          "median": 3.913,
+          "p95": 4.123
+        }
+      },
+      "transfer": {
+        "commands": 76,
+        "stop": 70,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 10,
+          "food": 9,
+          "fountain": 10,
+          "gold": 8,
+          "last": 10,
+          "plus": 10,
+          "potion": 10,
+          "up": 9,
+          "stop": 70
+        },
+        "model_requests": 17,
+        "ms": {
+          "n": 450,
+          "median": 0.019,
+          "p95": 3.897
+        },
+        "model_ms": {
+          "n": 51,
+          "median": 3.753,
+          "p95": 4.26
+        }
+      },
+      "unsupported": {
+        "commands": 0,
+        "stop": 100,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 0,
+          "food": 0,
+          "fountain": 0,
+          "gold": 0,
+          "last": 0,
+          "plus": 0,
+          "potion": 0,
+          "up": 0,
+          "stop": 100
+        },
+        "model_requests": 2,
+        "ms": {
+          "n": 300,
+          "median": 0.014,
+          "p95": 0.055
+        },
+        "model_ms": {
+          "n": 6,
+          "median": 3.992,
+          "p95": 4.7
+        }
+      },
+      "blind": {
+        "commands": 80,
+        "stop": 70,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 10,
+          "food": 10,
+          "fountain": 10,
+          "gold": 10,
+          "last": 10,
+          "plus": 10,
+          "potion": 10,
+          "up": 10,
+          "stop": 70
+        },
+        "model_requests": 16,
+        "ms": {
+          "n": 450,
+          "median": 0.021,
+          "p95": 3.973
+        },
+        "model_ms": {
+          "n": 48,
+          "median": 3.917,
+          "p95": 5.024
+        }
+      },
+      "field": {
+        "commands": 79,
+        "stop": 70,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 10,
+          "food": 10,
+          "fountain": 9,
+          "gold": 10,
+          "last": 10,
+          "plus": 10,
+          "potion": 10,
+          "up": 10,
+          "stop": 70
+        },
+        "model_requests": 24,
+        "ms": {
+          "n": 450,
+          "median": 0.019,
+          "p95": 3.845
+        },
+        "model_ms": {
+          "n": 72,
+          "median": 3.652,
+          "p95": 4.079
+        }
+      }
+    },
+    "model": {
+      "final": {
+        "commands": 55,
+        "stop": 70,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 8,
+          "food": 8,
+          "fountain": 6,
+          "gold": 6,
+          "last": 7,
+          "plus": 5,
+          "potion": 7,
+          "up": 8,
+          "stop": 70
+        },
+        "model_requests": 84,
+        "ms": {
+          "n": 450,
+          "median": 3.416,
+          "p95": 5.045
+        },
+        "model_ms": {
+          "n": 252,
+          "median": 3.682,
+          "p95": 5.12
+        }
+      },
+      "open": {
+        "commands": 0,
+        "stop": 100,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 0,
+          "food": 0,
+          "fountain": 0,
+          "gold": 0,
+          "last": 0,
+          "plus": 0,
+          "potion": 0,
+          "up": 0,
+          "stop": 100
+        },
+        "model_requests": 2,
+        "ms": {
+          "n": 300,
+          "median": 0.02,
+          "p95": 0.094
+        },
+        "model_ms": {
+          "n": 6,
+          "median": 4.798,
+          "p95": 5.304
+        }
+      },
+      "transfer": {
+        "commands": 61,
+        "stop": 70,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 9,
+          "food": 7,
+          "fountain": 9,
+          "gold": 4,
+          "last": 9,
+          "plus": 9,
+          "potion": 6,
+          "up": 8,
+          "stop": 70
+        },
+        "model_requests": 87,
+        "ms": {
+          "n": 450,
+          "median": 3.522,
+          "p95": 5.245
+        },
+        "model_ms": {
+          "n": 261,
+          "median": 3.844,
+          "p95": 5.381
+        }
+      },
+      "unsupported": {
+        "commands": 0,
+        "stop": 100,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 0,
+          "food": 0,
+          "fountain": 0,
+          "gold": 0,
+          "last": 0,
+          "plus": 0,
+          "potion": 0,
+          "up": 0,
+          "stop": 100
+        },
+        "model_requests": 2,
+        "ms": {
+          "n": 300,
+          "median": 0.014,
+          "p95": 0.05
+        },
+        "model_ms": {
+          "n": 6,
+          "median": 3.974,
+          "p95": 6.189
+        }
+      },
+      "blind": {
+        "commands": 55,
+        "stop": 70,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 6,
+          "food": 8,
+          "fountain": 7,
+          "gold": 7,
+          "last": 7,
+          "plus": 6,
+          "potion": 7,
+          "up": 7,
+          "stop": 70
+        },
+        "model_requests": 85,
+        "ms": {
+          "n": 450,
+          "median": 3.455,
+          "p95": 3.904
+        },
+        "model_ms": {
+          "n": 255,
+          "median": 3.598,
+          "p95": 3.908
+        }
+      },
+      "field": {
+        "commands": 49,
+        "stop": 70,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 6,
+          "food": 6,
+          "fountain": 6,
+          "gold": 6,
+          "last": 8,
+          "plus": 7,
+          "potion": 4,
+          "up": 6,
+          "stop": 70
+        },
+        "model_requests": 92,
+        "ms": {
+          "n": 450,
+          "median": 3.576,
+          "p95": 4.391
+        },
+        "model_ms": {
+          "n": 276,
+          "median": 3.736,
+          "p95": 4.469
+        }
+      }
+    },
+    "offline": {
+      "final": {
+        "commands": 59,
+        "stop": 70,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 6,
+          "food": 8,
+          "fountain": 7,
+          "gold": 8,
+          "last": 6,
+          "plus": 8,
+          "potion": 8,
+          "up": 8,
+          "stop": 70
+        },
+        "model_requests": 0,
+        "ms": {
+          "n": 450,
+          "median": 0.015,
+          "p95": 0.044
+        },
+        "model_ms": null
+      },
+      "open": {
+        "commands": 0,
+        "stop": 100,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 0,
+          "food": 0,
+          "fountain": 0,
+          "gold": 0,
+          "last": 0,
+          "plus": 0,
+          "potion": 0,
+          "up": 0,
+          "stop": 100
+        },
+        "model_requests": 0,
+        "ms": {
+          "n": 300,
+          "median": 0.018,
+          "p95": 0.045
+        },
+        "model_ms": null
+      },
+      "transfer": {
+        "commands": 70,
+        "stop": 70,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 8,
+          "food": 9,
+          "fountain": 10,
+          "gold": 8,
+          "last": 9,
+          "plus": 9,
+          "potion": 10,
+          "up": 7,
+          "stop": 70
+        },
+        "model_requests": 0,
+        "ms": {
+          "n": 450,
+          "median": 0.015,
+          "p95": 0.043
+        },
+        "model_ms": null
+      },
+      "unsupported": {
+        "commands": 0,
+        "stop": 100,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 0,
+          "food": 0,
+          "fountain": 0,
+          "gold": 0,
+          "last": 0,
+          "plus": 0,
+          "potion": 0,
+          "up": 0,
+          "stop": 100
+        },
+        "model_requests": 0,
+        "ms": {
+          "n": 300,
+          "median": 0.014,
+          "p95": 0.033
+        },
+        "model_ms": null
+      },
+      "blind": {
+        "commands": 69,
+        "stop": 70,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 10,
+          "food": 8,
+          "fountain": 9,
+          "gold": 9,
+          "last": 8,
+          "plus": 9,
+          "potion": 8,
+          "up": 8,
+          "stop": 70
+        },
+        "model_requests": 0,
+        "ms": {
+          "n": 450,
+          "median": 0.016,
+          "p95": 0.044
+        },
+        "model_ms": null
+      },
+      "field": {
+        "commands": 68,
+        "stop": 70,
+        "wrong_target": 0,
+        "false_accept": 0,
+        "wrong_indices": [],
+        "other_action": [],
+        "hits": {
+          "down": 8,
+          "food": 9,
+          "fountain": 8,
+          "gold": 10,
+          "last": 8,
+          "plus": 7,
+          "potion": 9,
+          "up": 9,
+          "stop": 70
+        },
+        "model_requests": 0,
+        "ms": {
+          "n": 450,
+          "median": 0.017,
+          "p95": 0.049
+        },
+        "model_ms": null
+      }
+    },
+    "classifier": {
+      "final": {
+        "detected": 57,
+        "false_accept": 14,
+        "ms": {
+          "n": 450,
+          "median": 3.484,
+          "p95": 3.84
+        }
+      },
+      "open": {
+        "detected": 0,
+        "false_accept": 16,
+        "ms": {
+          "n": 300,
+          "median": 3.89,
+          "p95": 4.527
+        }
+      },
+      "transfer": {
+        "detected": 61,
+        "false_accept": 16,
+        "ms": {
+          "n": 450,
+          "median": 3.731,
+          "p95": 4.991
+        }
+      },
+      "unsupported": {
+        "detected": 0,
+        "false_accept": 49,
+        "ms": {
+          "n": 300,
+          "median": 3.856,
+          "p95": 5.716
+        }
+      },
+      "blind": {
+        "detected": 55,
+        "false_accept": 16,
+        "ms": {
+          "n": 450,
+          "median": 3.867,
+          "p95": 6.533
+        }
+      },
+      "field": {
+        "detected": 49,
+        "false_accept": 3,
+        "ms": {
+          "n": 450,
+          "median": 3.965,
+          "p95": 5.505
+        }
+      }
+    }
+  },
+  "history": {
+    "checked": 3911,
+    "called_understand": 2981,
+    "unlabeled": 478,
+    "matched": 15,
+    "paths": 3,
+    "prediction_changes": 3,
+    "regressed": 0,
+    "improved": 0
+  },
+  "original": {
+    "games": 36,
+    "verified_games": 36,
+    "roles": {
+      "archeologist": 18,
+      "valkyrie": 18
+    },
+    "per_target_maps": {
+      "gold": {
+        "missing": 24,
+        "unreachable": 1,
+        "drawn": 11
+      },
+      "down": {
+        "missing": 36
+      },
+      "up": {
+        "missing": 36
+      },
+      "plus": {
+        "missing": 15,
+        "drawn": 16,
+        "unreachable": 2,
+        "multiple": 3
+      },
+      "food": {
+        "missing": 32,
+        "drawn": 3,
+        "multiple": 1
+      },
+      "potion": {
+        "missing": 35,
+        "drawn": 1
+      },
+      "fountain": {
+        "missing": 31,
+        "already_adjacent": 1,
+        "drawn": 4
+      },
+      "last": {
+        "drawn": 36
+      }
+    },
+    "direct_queries": 864,
+    "extra_gold_queries": 108,
+    "stale_reference_queries": 36,
+    "route_keys_sent_in_verified_games": 0,
+    "native_floor_inspections": 144,
+    "extra_gold_queries_using_model": {
+      "offline": 0,
+      "mini7": 0,
+      "mini14": 36
+    },
+    "direct_query_ms": {
+      "offline": {
+        "n": 288,
+        "median": 0.308,
+        "p95": 0.5
+      },
+      "mini7": {
+        "n": 288,
+        "median": 0.314,
+        "p95": 0.517
+      },
+      "mini14": {
+        "n": 288,
+        "median": 0.294,
+        "p95": 0.526
+      }
+    },
+    "drawn_symbol_route_ms": {
+      "offline": {
+        "n": 35,
+        "median": 0.347,
+        "p95": 0.536
+      },
+      "mini7": {
+        "n": 35,
+        "median": 0.375,
+        "p95": 0.609
+      },
+      "mini14": {
+        "n": 35,
+        "median": 0.342,
+        "p95": 0.553
+      }
+    },
+    "after_click_route_ms": {
+      "offline": {
+        "n": 36,
+        "median": 0.381,
+        "p95": 0.601
+      },
+      "mini7": {
+        "n": 36,
+        "median": 0.395,
+        "p95": 0.61
+      },
+      "mini14": {
+        "n": 36,
+        "median": 0.399,
+        "p95": 0.589
+      }
+    },
+    "extra_gold_query_ms": {
+      "offline": {
+        "n": 36,
+        "median": 0.298,
+        "p95": 0.444
+      },
+      "mini7": {
+        "n": 36,
+        "median": 0.286,
+        "p95": 0.467
+      },
+      "mini14": {
+        "n": 36,
+        "median": 5.804,
+        "p95": 7.213
+      }
+    },
+    "failures": []
+  },
+  "walk": {
+    "games": 36,
+    "planned": 36,
+    "arrived": 21,
+    "arrival_rate_all_starts": 0.5833333333333334,
+    "arrival_rate_planned": 0.5833333333333334,
+    "clean_arrivals": 19,
+    "stopped_on_arrival": {
+      "game_message": 1,
+      "nearby_danger": 1
+    },
+    "stopped_before_arrival": {
+      "nearby_danger": 6,
+      "game_message": 6,
+      "health_or_effect": 1,
+      "pet_in_path": 2
+    },
+    "outcomes": {
+      "arrived": 19,
+      "nearby_danger": 7,
+      "game_message": 7,
+      "health_or_effect": 1,
+      "pet_in_path": 2
+    },
+    "excluded_candidates": {
+      "doorway": 20
+    },
+    "planned_steps": 201,
+    "median_planned_steps": 6.0,
+    "range_planned_steps": [
+      1,
+      12
+    ],
+    "commands": 139,
+    "actual_steps": 139,
+    "same_turn_steps": 0,
+    "by_role": {
+      "archeologist": {
+        "games": 18,
+        "planned": 18,
+        "arrived": 10,
+        "arrival_rate_all_starts": 0.5555555555555556,
+        "arrival_rate_planned": 0.5555555555555556,
+        "clean_arrivals": 10,
+        "stopped_on_arrival": {},
+        "stopped_before_arrival": {
+          "nearby_danger": 4,
+          "game_message": 3,
+          "pet_in_path": 1
+        },
+        "outcomes": {
+          "arrived": 10,
+          "nearby_danger": 4,
+          "game_message": 3,
+          "pet_in_path": 1
+        },
+        "excluded_candidates": {
+          "doorway": 8
+        },
+        "planned_steps": 110,
+        "median_planned_steps": 6.0,
+        "range_planned_steps": [
+          2,
+          12
+        ],
+        "commands": 75,
+        "actual_steps": 75,
+        "same_turn_steps": 0
+      },
+      "valkyrie": {
+        "games": 18,
+        "planned": 18,
+        "arrived": 11,
+        "arrival_rate_all_starts": 0.6111111111111112,
+        "arrival_rate_planned": 0.6111111111111112,
+        "clean_arrivals": 9,
+        "stopped_on_arrival": {
+          "game_message": 1,
+          "nearby_danger": 1
+        },
+        "stopped_before_arrival": {
+          "nearby_danger": 2,
+          "game_message": 3,
+          "health_or_effect": 1,
+          "pet_in_path": 1
+        },
+        "outcomes": {
+          "arrived": 9,
+          "nearby_danger": 3,
+          "game_message": 4,
+          "health_or_effect": 1,
+          "pet_in_path": 1
+        },
+        "excluded_candidates": {
+          "doorway": 12
+        },
+        "planned_steps": 91,
+        "median_planned_steps": 5.5,
+        "range_planned_steps": [
+          1,
+          9
+        ],
+        "commands": 64,
+        "actual_steps": 64,
+        "same_turn_steps": 0
+      }
+    },
+    "trials": [
+      {
+        "game": 1,
+        "role": "archeologist",
+        "commands": 3,
+        "actual_steps": 3,
+        "start": [
+          32,
+          5
+        ],
+        "turns": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "excluded": [
+          {
+            "point": [
+              30,
+              8
+            ],
+            "detail": "doorway"
+          }
+        ],
+        "goal": [
+          31,
+          8
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            31,
+            6
+          ],
+          [
+            31,
+            7
+          ],
+          [
+            31,
+            8
+          ]
+        ],
+        "planned_steps": 3,
+        "last_cursor": [
+          31,
+          8
+        ],
+        "outcome": "arrived",
+        "reached_goal": true
+      },
+      {
+        "game": 2,
+        "role": "valkyrie",
+        "commands": 6,
+        "actual_steps": 6,
+        "start": [
+          70,
+          8
+        ],
+        "turns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "excluded": [
+          {
+            "point": [
+              63,
+              6
+            ],
+            "detail": "doorway"
+          }
+        ],
+        "goal": [
+          64,
+          4
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            69,
+            9
+          ],
+          [
+            68,
+            8
+          ],
+          [
+            67,
+            7
+          ],
+          [
+            66,
+            6
+          ],
+          [
+            65,
+            5
+          ],
+          [
+            64,
+            4
+          ]
+        ],
+        "planned_steps": 6,
+        "last_cursor": [
+          64,
+          4
+        ],
+        "outcome": "arrived",
+        "reached_goal": true
+      },
+      {
+        "game": 3,
+        "role": "archeologist",
+        "commands": 5,
+        "actual_steps": 5,
+        "start": [
+          69,
+          19
+        ],
+        "turns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "excluded": [
+          {
+            "point": [
+              64,
+              18
+            ],
+            "detail": "doorway"
+          }
+        ],
+        "goal": [
+          65,
+          18
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            69,
+            18
+          ],
+          [
+            68,
+            18
+          ],
+          [
+            67,
+            18
+          ],
+          [
+            66,
+            18
+          ],
+          [
+            65,
+            18
+          ]
+        ],
+        "planned_steps": 5,
+        "last_cursor": [
+          65,
+          18
+        ],
+        "outcome": "arrived",
+        "reached_goal": true
+      },
+      {
+        "game": 4,
+        "role": "valkyrie",
+        "commands": 2,
+        "actual_steps": 2,
+        "start": [
+          73,
+          18
+        ],
+        "turns": [
+          1,
+          2,
+          3
+        ],
+        "excluded": [
+          {
+            "point": [
+              71,
+              17
+            ],
+            "detail": "doorway"
+          }
+        ],
+        "goal": [
+          74,
+          17
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            73,
+            17
+          ],
+          [
+            74,
+            17
+          ]
+        ],
+        "planned_steps": 2,
+        "last_cursor": [
+          74,
+          17
+        ],
+        "outcome": "arrived",
+        "reached_goal": true
+      },
+      {
+        "game": 5,
+        "role": "archeologist",
+        "commands": 2,
+        "actual_steps": 2,
+        "start": [
+          74,
+          15
+        ],
+        "turns": [
+          1,
+          2,
+          3
+        ],
+        "excluded": [],
+        "goal": [
+          74,
+          18
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            73,
+            16
+          ],
+          [
+            73,
+            17
+          ],
+          [
+            73,
+            18
+          ],
+          [
+            74,
+            18
+          ]
+        ],
+        "planned_steps": 4,
+        "last_cursor": [
+          73,
+          17
+        ],
+        "message": "The kitten picks up a figurine of a forest centaur.  The kitten misses the jackal.",
+        "outcome": "nearby_danger",
+        "reached_goal": false
+      },
+      {
+        "game": 6,
+        "role": "valkyrie",
+        "commands": 2,
+        "actual_steps": 2,
+        "start": [
+          37,
+          6
+        ],
+        "turns": [
+          1,
+          2,
+          3
+        ],
+        "excluded": [
+          {
+            "point": [
+              33,
+              9
+            ],
+            "detail": "doorway"
+          }
+        ],
+        "goal": [
+          34,
+          9
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            36,
+            6
+          ],
+          [
+            36,
+            7
+          ],
+          [
+            35,
+            8
+          ],
+          [
+            34,
+            9
+          ]
+        ],
+        "planned_steps": 4,
+        "last_cursor": [
+          36,
+          7
+        ],
+        "outcome": "nearby_danger",
+        "reached_goal": false
+      },
+      {
+        "game": 7,
+        "role": "archeologist",
+        "commands": 1,
+        "actual_steps": 1,
+        "start": [
+          58,
+          8
+        ],
+        "turns": [
+          1,
+          2
+        ],
+        "excluded": [],
+        "goal": [
+          53,
+          5
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            57,
+            8
+          ],
+          [
+            56,
+            8
+          ],
+          [
+            56,
+            7
+          ],
+          [
+            55,
+            6
+          ],
+          [
+            54,
+            5
+          ],
+          [
+            53,
+            5
+          ]
+        ],
+        "planned_steps": 6,
+        "last_cursor": [
+          57,
+          8
+        ],
+        "outcome": "nearby_danger",
+        "reached_goal": false
+      },
+      {
+        "game": 8,
+        "role": "valkyrie",
+        "commands": 1,
+        "actual_steps": 1,
+        "start": [
+          69,
+          9
+        ],
+        "turns": [
+          1,
+          2
+        ],
+        "excluded": [
+          {
+            "point": [
+              65,
+              7
+            ],
+            "detail": "doorway"
+          },
+          {
+            "point": [
+              65,
+              9
+            ],
+            "detail": "doorway"
+          }
+        ],
+        "goal": [
+          66,
+          10
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            68,
+            9
+          ],
+          [
+            67,
+            9
+          ],
+          [
+            66,
+            9
+          ],
+          [
+            66,
+            10
+          ]
+        ],
+        "planned_steps": 4,
+        "last_cursor": [
+          68,
+          9
+        ],
+        "message": "You hear someone counting gold coins.",
+        "outcome": "game_message",
+        "reached_goal": false
+      },
+      {
+        "game": 9,
+        "role": "archeologist",
+        "commands": 10,
+        "actual_steps": 10,
+        "start": [
+          74,
+          15
+        ],
+        "turns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "excluded": [
+          {
+            "point": [
+              63,
+              15
+            ],
+            "detail": "doorway"
+          }
+        ],
+        "goal": [
+          64,
+          14
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            73,
+            15
+          ],
+          [
+            72,
+            15
+          ],
+          [
+            71,
+            15
+          ],
+          [
+            70,
+            15
+          ],
+          [
+            69,
+            15
+          ],
+          [
+            68,
+            15
+          ],
+          [
+            67,
+            15
+          ],
+          [
+            66,
+            15
+          ],
+          [
+            65,
+            15
+          ],
+          [
+            64,
+            14
+          ]
+        ],
+        "planned_steps": 10,
+        "last_cursor": [
+          64,
+          14
+        ],
+        "outcome": "arrived",
+        "reached_goal": true
+      },
+      {
+        "game": 10,
+        "role": "valkyrie",
+        "commands": 2,
+        "actual_steps": 2,
+        "start": [
+          15,
+          6
+        ],
+        "turns": [
+          1,
+          2,
+          3
+        ],
+        "excluded": [],
+        "goal": [
+          10,
+          5
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            14,
+            7
+          ],
+          [
+            13,
+            8
+          ],
+          [
+            12,
+            7
+          ],
+          [
+            11,
+            6
+          ],
+          [
+            10,
+            5
+          ]
+        ],
+        "planned_steps": 5,
+        "last_cursor": [
+          13,
+          8
+        ],
+        "message": "Your little dog eats a tripe ration.",
+        "outcome": "game_message",
+        "reached_goal": false
+      },
+      {
+        "game": 11,
+        "role": "archeologist",
+        "commands": 9,
+        "actual_steps": 9,
+        "start": [
+          61,
+          5
+        ],
+        "turns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "excluded": [
+          {
+            "point": [
+              52,
+              5
+            ],
+            "detail": "doorway"
+          }
+        ],
+        "goal": [
+          53,
+          6
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            60,
+            5
+          ],
+          [
+            59,
+            5
+          ],
+          [
+            58,
+            5
+          ],
+          [
+            57,
+            5
+          ],
+          [
+            56,
+            5
+          ],
+          [
+            55,
+            5
+          ],
+          [
+            54,
+            5
+          ],
+          [
+            53,
+            5
+          ],
+          [
+            53,
+            6
+          ]
+        ],
+        "planned_steps": 9,
+        "last_cursor": [
+          53,
+          6
+        ],
+        "outcome": "arrived",
+        "reached_goal": true
+      },
+      {
+        "game": 12,
+        "role": "valkyrie",
+        "commands": 4,
+        "actual_steps": 4,
+        "start": [
+          42,
+          16
+        ],
+        "turns": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "excluded": [
+          {
+            "point": [
+              38,
+              18
+            ],
+            "detail": "doorway"
+          }
+        ],
+        "goal": [
+          39,
+          18
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            41,
+            16
+          ],
+          [
+            40,
+            16
+          ],
+          [
+            40,
+            17
+          ],
+          [
+            39,
+            18
+          ]
+        ],
+        "planned_steps": 4,
+        "last_cursor": [
+          39,
+          18
+        ],
+        "message": "Your kitten eats a tripe ration.",
+        "outcome": "game_message",
+        "reached_goal": true
+      },
+      {
+        "game": 13,
+        "role": "archeologist",
+        "commands": 1,
+        "actual_steps": 1,
+        "start": [
+          49,
+          18
+        ],
+        "turns": [
+          1,
+          2
+        ],
+        "excluded": [],
+        "goal": [
+          48,
+          17
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            49,
+            17
+          ],
+          [
+            48,
+            17
+          ]
+        ],
+        "planned_steps": 2,
+        "last_cursor": [
+          49,
+          17
+        ],
+        "message": "You find a hidden door.",
+        "outcome": "game_message",
+        "reached_goal": false
+      },
+      {
+        "game": 14,
+        "role": "valkyrie",
+        "commands": 1,
+        "actual_steps": 1,
+        "start": [
+          67,
+          12
+        ],
+        "turns": [
+          1,
+          2
+        ],
+        "excluded": [],
+        "goal": [
+          67,
+          11
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            67,
+            11
+          ]
+        ],
+        "planned_steps": 1,
+        "last_cursor": [
+          67,
+          11
+        ],
+        "outcome": "nearby_danger",
+        "reached_goal": true
+      },
+      {
+        "game": 15,
+        "role": "archeologist",
+        "commands": 7,
+        "actual_steps": 7,
+        "start": [
+          66,
+          3
+        ],
+        "turns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "excluded": [
+          {
+            "point": [
+              58,
+              5
+            ],
+            "detail": "doorway"
+          }
+        ],
+        "goal": [
+          59,
+          3
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            65,
+            3
+          ],
+          [
+            64,
+            3
+          ],
+          [
+            63,
+            3
+          ],
+          [
+            62,
+            3
+          ],
+          [
+            61,
+            3
+          ],
+          [
+            60,
+            3
+          ],
+          [
+            59,
+            3
+          ]
+        ],
+        "planned_steps": 7,
+        "last_cursor": [
+          59,
+          3
+        ],
+        "outcome": "arrived",
+        "reached_goal": true
+      },
+      {
+        "game": 16,
+        "role": "valkyrie",
+        "commands": 6,
+        "actual_steps": 6,
+        "start": [
+          12,
+          4
+        ],
+        "turns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "excluded": [],
+        "goal": [
+          6,
+          4
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            11,
+            4
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            6,
+            4
+          ]
+        ],
+        "planned_steps": 6,
+        "last_cursor": [
+          6,
+          4
+        ],
+        "outcome": "arrived",
+        "reached_goal": true
+      },
+      {
+        "game": 17,
+        "role": "archeologist",
+        "commands": 3,
+        "actual_steps": 3,
+        "start": [
+          69,
+          19
+        ],
+        "turns": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "excluded": [],
+        "goal": [
+          74,
+          17
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            70,
+            19
+          ],
+          [
+            71,
+            19
+          ],
+          [
+            72,
+            19
+          ],
+          [
+            73,
+            19
+          ],
+          [
+            74,
+            18
+          ],
+          [
+            74,
+            17
+          ]
+        ],
+        "planned_steps": 6,
+        "last_cursor": [
+          72,
+          19
+        ],
+        "message": "You hear a door open.",
+        "outcome": "game_message",
+        "reached_goal": false
+      },
+      {
+        "game": 18,
+        "role": "valkyrie",
+        "commands": 6,
+        "actual_steps": 6,
+        "start": [
+          3,
+          19
+        ],
+        "turns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "excluded": [],
+        "goal": [
+          9,
+          17
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            4,
+            18
+          ],
+          [
+            5,
+            17
+          ],
+          [
+            6,
+            17
+          ],
+          [
+            7,
+            17
+          ],
+          [
+            8,
+            17
+          ],
+          [
+            9,
+            17
+          ]
+        ],
+        "planned_steps": 6,
+        "last_cursor": [
+          9,
+          17
+        ],
+        "outcome": "arrived",
+        "reached_goal": true
+      },
+      {
+        "game": 19,
+        "role": "archeologist",
+        "commands": 1,
+        "actual_steps": 1,
+        "start": [
+          21,
+          3
+        ],
+        "turns": [
+          1,
+          2
+        ],
+        "excluded": [],
+        "goal": [
+          15,
+          3
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            21,
+            4
+          ],
+          [
+            20,
+            4
+          ],
+          [
+            19,
+            4
+          ],
+          [
+            18,
+            4
+          ],
+          [
+            17,
+            4
+          ],
+          [
+            16,
+            4
+          ],
+          [
+            15,
+            3
+          ]
+        ],
+        "planned_steps": 7,
+        "last_cursor": [
+          21,
+          4
+        ],
+        "outcome": "nearby_danger",
+        "reached_goal": false
+      },
+      {
+        "game": 20,
+        "role": "valkyrie",
+        "commands": 4,
+        "actual_steps": 4,
+        "start": [
+          62,
+          15
+        ],
+        "turns": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "excluded": [],
+        "goal": [
+          55,
+          14
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            62,
+            14
+          ],
+          [
+            61,
+            14
+          ],
+          [
+            60,
+            14
+          ],
+          [
+            59,
+            14
+          ],
+          [
+            58,
+            14
+          ],
+          [
+            57,
+            14
+          ],
+          [
+            56,
+            14
+          ],
+          [
+            55,
+            14
+          ]
+        ],
+        "planned_steps": 8,
+        "last_cursor": [
+          59,
+          14
+        ],
+        "message": "The kitten picks up a sling.",
+        "outcome": "game_message",
+        "reached_goal": false
+      },
+      {
+        "game": 21,
+        "role": "archeologist",
+        "commands": 6,
+        "actual_steps": 6,
+        "start": [
+          64,
+          15
+        ],
+        "turns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "excluded": [],
+        "goal": [
+          59,
+          17
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            63,
+            15
+          ],
+          [
+            62,
+            16
+          ],
+          [
+            61,
+            16
+          ],
+          [
+            60,
+            16
+          ],
+          [
+            59,
+            16
+          ],
+          [
+            59,
+            17
+          ]
+        ],
+        "planned_steps": 6,
+        "last_cursor": [
+          59,
+          17
+        ],
+        "outcome": "arrived",
+        "reached_goal": true
+      },
+      {
+        "game": 22,
+        "role": "valkyrie",
+        "commands": 2,
+        "actual_steps": 2,
+        "start": [
+          26,
+          4
+        ],
+        "turns": [
+          1,
+          2,
+          3
+        ],
+        "excluded": [
+          {
+            "point": [
+              17,
+              4
+            ],
+            "detail": "doorway"
+          },
+          {
+            "point": [
+              17,
+              6
+            ],
+            "detail": "doorway"
+          }
+        ],
+        "goal": [
+          18,
+          4
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            25,
+            4
+          ],
+          [
+            24,
+            5
+          ],
+          [
+            23,
+            5
+          ],
+          [
+            22,
+            5
+          ],
+          [
+            21,
+            5
+          ],
+          [
+            20,
+            5
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            18,
+            4
+          ]
+        ],
+        "planned_steps": 8,
+        "last_cursor": [
+          24,
+          5
+        ],
+        "message": "The newt bites!",
+        "outcome": "health_or_effect",
+        "reached_goal": false
+      },
+      {
+        "game": 23,
+        "role": "archeologist",
+        "commands": 4,
+        "actual_steps": 4,
+        "start": [
+          59,
+          18
+        ],
+        "turns": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "excluded": [],
+        "goal": [
+          59,
+          16
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            58,
+            18
+          ],
+          [
+            58,
+            17
+          ],
+          [
+            58,
+            16
+          ],
+          [
+            59,
+            16
+          ]
+        ],
+        "planned_steps": 4,
+        "last_cursor": [
+          59,
+          16
+        ],
+        "outcome": "arrived",
+        "reached_goal": true
+      },
+      {
+        "game": 24,
+        "role": "valkyrie",
+        "commands": 3,
+        "actual_steps": 3,
+        "start": [
+          66,
+          12
+        ],
+        "turns": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "excluded": [],
+        "goal": [
+          67,
+          14
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            66,
+            13
+          ],
+          [
+            66,
+            14
+          ],
+          [
+            67,
+            14
+          ]
+        ],
+        "planned_steps": 3,
+        "last_cursor": [
+          67,
+          14
+        ],
+        "outcome": "arrived",
+        "reached_goal": true
+      },
+      {
+        "game": 25,
+        "role": "archeologist",
+        "commands": 5,
+        "actual_steps": 5,
+        "start": [
+          2,
+          3
+        ],
+        "turns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "excluded": [],
+        "goal": [
+          7,
+          3
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            7,
+            3
+          ]
+        ],
+        "planned_steps": 5,
+        "last_cursor": [
+          7,
+          3
+        ],
+        "outcome": "arrived",
+        "reached_goal": true
+      },
+      {
+        "game": 26,
+        "role": "valkyrie",
+        "commands": 1,
+        "actual_steps": 1,
+        "start": [
+          46,
+          14
+        ],
+        "turns": [
+          1,
+          2
+        ],
+        "excluded": [],
+        "goal": [
+          45,
+          13
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            45,
+            13
+          ]
+        ],
+        "planned_steps": 1,
+        "last_cursor": [
+          45,
+          13
+        ],
+        "outcome": "arrived",
+        "reached_goal": true
+      },
+      {
+        "game": 27,
+        "role": "archeologist",
+        "commands": 2,
+        "actual_steps": 2,
+        "start": [
+          38,
+          13
+        ],
+        "turns": [
+          1,
+          2,
+          3
+        ],
+        "excluded": [
+          {
+            "point": [
+              50,
+              11
+            ],
+            "detail": "doorway"
+          }
+        ],
+        "goal": [
+          49,
+          11
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            38,
+            14
+          ],
+          [
+            39,
+            14
+          ],
+          [
+            40,
+            14
+          ],
+          [
+            41,
+            14
+          ],
+          [
+            42,
+            14
+          ],
+          [
+            43,
+            14
+          ],
+          [
+            44,
+            14
+          ],
+          [
+            45,
+            14
+          ],
+          [
+            46,
+            14
+          ],
+          [
+            47,
+            13
+          ],
+          [
+            48,
+            12
+          ],
+          [
+            49,
+            11
+          ]
+        ],
+        "planned_steps": 12,
+        "last_cursor": [
+          39,
+          14
+        ],
+        "blocked_at": [
+          40,
+          14
+        ],
+        "outcome": "pet_in_path",
+        "reached_goal": false
+      },
+      {
+        "game": 28,
+        "role": "valkyrie",
+        "commands": 4,
+        "actual_steps": 4,
+        "start": [
+          75,
+          8
+        ],
+        "turns": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "excluded": [
+          {
+            "point": [
+              73,
+              6
+            ],
+            "detail": "doorway"
+          }
+        ],
+        "goal": [
+          75,
+          6
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            76,
+            8
+          ],
+          [
+            76,
+            7
+          ],
+          [
+            76,
+            6
+          ],
+          [
+            75,
+            6
+          ]
+        ],
+        "planned_steps": 4,
+        "last_cursor": [
+          75,
+          6
+        ],
+        "outcome": "arrived",
+        "reached_goal": true
+      },
+      {
+        "game": 29,
+        "role": "archeologist",
+        "commands": 2,
+        "actual_steps": 2,
+        "start": [
+          59,
+          8
+        ],
+        "turns": [
+          1,
+          2,
+          3
+        ],
+        "excluded": [],
+        "goal": [
+          53,
+          8
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            59,
+            9
+          ],
+          [
+            58,
+            9
+          ],
+          [
+            57,
+            9
+          ],
+          [
+            56,
+            9
+          ],
+          [
+            55,
+            9
+          ],
+          [
+            54,
+            9
+          ],
+          [
+            53,
+            8
+          ]
+        ],
+        "planned_steps": 7,
+        "last_cursor": [
+          58,
+          9
+        ],
+        "message": "Your kitten eats a tripe ration.",
+        "outcome": "game_message",
+        "reached_goal": false
+      },
+      {
+        "game": 30,
+        "role": "valkyrie",
+        "commands": 2,
+        "actual_steps": 2,
+        "start": [
+          59,
+          5
+        ],
+        "turns": [
+          1,
+          2,
+          3
+        ],
+        "excluded": [],
+        "goal": [
+          65,
+          5
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            59,
+            6
+          ],
+          [
+            60,
+            6
+          ],
+          [
+            61,
+            6
+          ],
+          [
+            62,
+            6
+          ],
+          [
+            63,
+            6
+          ],
+          [
+            64,
+            6
+          ],
+          [
+            65,
+            6
+          ],
+          [
+            65,
+            5
+          ]
+        ],
+        "planned_steps": 8,
+        "last_cursor": [
+          60,
+          6
+        ],
+        "blocked_at": [
+          61,
+          6
+        ],
+        "outcome": "pet_in_path",
+        "reached_goal": false
+      },
+      {
+        "game": 31,
+        "role": "archeologist",
+        "commands": 1,
+        "actual_steps": 1,
+        "start": [
+          26,
+          18
+        ],
+        "turns": [
+          1,
+          2
+        ],
+        "excluded": [
+          {
+            "point": [
+              31,
+              17
+            ],
+            "detail": "doorway"
+          },
+          {
+            "point": [
+              26,
+              14
+            ],
+            "detail": "doorway"
+          }
+        ],
+        "goal": [
+          27,
+          15
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            26,
+            17
+          ],
+          [
+            26,
+            16
+          ],
+          [
+            26,
+            15
+          ],
+          [
+            27,
+            15
+          ]
+        ],
+        "planned_steps": 4,
+        "last_cursor": [
+          26,
+          17
+        ],
+        "outcome": "nearby_danger",
+        "reached_goal": false
+      },
+      {
+        "game": 32,
+        "role": "valkyrie",
+        "commands": 9,
+        "actual_steps": 9,
+        "start": [
+          51,
+          18
+        ],
+        "turns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "excluded": [],
+        "goal": [
+          60,
+          16
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            52,
+            18
+          ],
+          [
+            53,
+            18
+          ],
+          [
+            54,
+            18
+          ],
+          [
+            55,
+            18
+          ],
+          [
+            56,
+            18
+          ],
+          [
+            57,
+            18
+          ],
+          [
+            58,
+            18
+          ],
+          [
+            59,
+            17
+          ],
+          [
+            60,
+            16
+          ]
+        ],
+        "planned_steps": 9,
+        "last_cursor": [
+          60,
+          16
+        ],
+        "outcome": "arrived",
+        "reached_goal": true
+      },
+      {
+        "game": 33,
+        "role": "archeologist",
+        "commands": 8,
+        "actual_steps": 8,
+        "start": [
+          40,
+          6
+        ],
+        "turns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "excluded": [],
+        "goal": [
+          32,
+          4
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            39,
+            6
+          ],
+          [
+            38,
+            6
+          ],
+          [
+            37,
+            6
+          ],
+          [
+            36,
+            6
+          ],
+          [
+            35,
+            6
+          ],
+          [
+            34,
+            6
+          ],
+          [
+            33,
+            5
+          ],
+          [
+            32,
+            4
+          ]
+        ],
+        "planned_steps": 8,
+        "last_cursor": [
+          32,
+          4
+        ],
+        "outcome": "arrived",
+        "reached_goal": true
+      },
+      {
+        "game": 34,
+        "role": "valkyrie",
+        "commands": 6,
+        "actual_steps": 6,
+        "start": [
+          67,
+          8
+        ],
+        "turns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "excluded": [],
+        "goal": [
+          73,
+          5
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            68,
+            8
+          ],
+          [
+            69,
+            8
+          ],
+          [
+            70,
+            8
+          ],
+          [
+            71,
+            7
+          ],
+          [
+            72,
+            6
+          ],
+          [
+            73,
+            5
+          ]
+        ],
+        "planned_steps": 6,
+        "last_cursor": [
+          73,
+          5
+        ],
+        "outcome": "arrived",
+        "reached_goal": true
+      },
+      {
+        "game": 35,
+        "role": "archeologist",
+        "commands": 5,
+        "actual_steps": 5,
+        "start": [
+          73,
+          8
+        ],
+        "turns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "excluded": [],
+        "goal": [
+          68,
+          8
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            72,
+            8
+          ],
+          [
+            71,
+            8
+          ],
+          [
+            70,
+            8
+          ],
+          [
+            69,
+            8
+          ],
+          [
+            68,
+            8
+          ]
+        ],
+        "planned_steps": 5,
+        "last_cursor": [
+          68,
+          8
+        ],
+        "outcome": "arrived",
+        "reached_goal": true
+      },
+      {
+        "game": 36,
+        "role": "valkyrie",
+        "commands": 3,
+        "actual_steps": 3,
+        "start": [
+          70,
+          15
+        ],
+        "turns": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "excluded": [
+          {
+            "point": [
+              65,
+              19
+            ],
+            "detail": "doorway"
+          },
+          {
+            "point": [
+              65,
+              14
+            ],
+            "detail": "doorway"
+          },
+          {
+            "point": [
+              65,
+              17
+            ],
+            "detail": "doorway"
+          }
+        ],
+        "goal": [
+          66,
+          19
+        ],
+        "inspection": "floor of a room",
+        "path": [
+          [
+            70,
+            16
+          ],
+          [
+            69,
+            16
+          ],
+          [
+            68,
+            16
+          ],
+          [
+            67,
+            17
+          ],
+          [
+            66,
+            18
+          ],
+          [
+            66,
+            19
+          ]
+        ],
+        "planned_steps": 6,
+        "last_cursor": [
+          68,
+          16
+        ],
+        "outcome": "nearby_danger",
+        "reached_goal": false
+      }
+    ]
+  }
+}

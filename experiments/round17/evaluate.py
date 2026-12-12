@@ -22,16 +22,20 @@ from experiments.round17 import head
 HERE = Path(__file__).resolve().parent
 
 HASHES = {
+    "rows": "f7b8caa1675d8ac4b02a3739757c414707cf36b377c88c21e8616769325f1091",
+    "carrot": "8063f9c9ac9ccaa01152ed2d344663f23145bcfa5c8450db655a4759f13079be",
     "field": "9de2e2a302c648dc20a2c12ed262ee2a69724b2a1be0655ec5d7ac75eedcb622",
     "list": "d9a6316bf2bb76b9117d4a8a1e87c2cf2f0b33ba1da0261795db624a6507db87",
 }
 SCENES = {
+    "rows": ("an oil lamp", "4 uncursed carrots", "an empty uncursed sack"),
+    "carrot": ("6 uncursed carrots", "an oil lamp"),
     "field": ("5 uncursed food rations", "an empty uncursed sack"),
     "list": ("4 uncursed food rations", "an empty uncursed sack", "a +0 pick-axe"),
 }
 # Pending proposals always refer to the first row. Others are a fresh list.
-PENDING = {"field": 3}
-POSITIVES = {"field": 60, "list": 50}
+PENDING = {"field": 3, "carrot": 2}
+POSITIVES = {"field": 60, "list": 50, "carrot": 60, "rows": 50}
 MODES = ("round16", "offline", "rules", "char", "light", "mini")
 
 

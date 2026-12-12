@@ -68,6 +68,9 @@ KEYS = dict(
 )
 for _op in "jump sit wipe ride offer rub tip turn dip loot untrap pray".split():
     KEYS[_op] = "#" + _op + "\r"
+# Retaining a quantity uses the same native action as moving its complement.
+for _op in actions.RESERVES:
+    KEYS[_op] = KEYS[_op.removesuffix("_keep") + "_some"]
 CONFIRM = set("drop drop_some eat drink read throw zap pray offer tip dip rub".split())
 # Never answer an unrelated prompt (e.g. eating off the floor) with a bag letter.
 QUESTIONS = {
@@ -924,7 +927,7 @@ class Adventure:
                 return self.execute(move, approved=True)
             if op == "drop_keep":
                 return reserve.offer_drop(self, intent)
-            return sacks.execute(self, intent, False, KEYS["apply"], question_matches)
+            return sacks.execute(self, intent, False, KEYS[op], question_matches)
         if op in sacks.COUNTED and not self.portions:
             return "请在分装试玩中按数量存取物品。"
         if op in sacks.OPS or op == "sack_contents":

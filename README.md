@@ -1,18 +1,26 @@
 # NetHack in Words
 
-Play the original NetHack 5.0.0 on macOS with typed Chinese commands. Optional local inference runs on Apple silicon.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![macOS](https://img.shields.io/badge/macOS-silver.svg)](https://www.apple.com/macos/)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 
-想捡起脚边的金币，却忘了按哪个键？在输入框里打「捡起来」就行。你也可以先问「看看周围」，再决定往哪走。
+English | [中文](README_ZH.md)
 
-这是一个实验性的中文操作界面。你决定每个动作，程序读取原版 NetHack 的终端画面，核对物品和菜单，再把动作转换成按键。它不依赖 NLE，也不会自动替你探索。常用指令离线可用，生僻说法可以交给本地模型。原版消息保留英文，复杂菜单仍可能需要手动操作。
+Play the original NetHack 5.0.0 on macOS by typing commands in Chinese. For example, type `摘下左手的戒指` (“remove the ring on my left hand”). The client checks which ring you are wearing and looks up its current inventory letter.
 
-![在地城的第一回合，角色下方有金币，输入框中写着「往下走一步」](docs/first-turn.png)
+![A NetHack opening room with gold below the player and a Chinese command to move down one square](docs/first-turn.png)
 
-图中这局先输入了「看看周围」。按回车执行「往下走一步」后，游戏提示脚下有 3 枚金币。这时输入「捡起来」即可。每局地图都会变化。
+In this game, `往下走一步` moves onto three gold pieces. Type `捡起来` to pick them up. Each game generates a new map.
 
-## 在 macOS 上运行
+## What it does
 
-需要 Xcode 命令行工具、Python 3.10 或更新版本和 tmux。以下步骤适用于已安装 Homebrew 的 Mac。首次配置开发工具可运行 `xcode-select --install`。
+- Reads the terminal screen of the original game and translates one request at a time into keystrokes. You choose each action. No NLE installation is required.
+- Matches visible item names and equipment slots. If several items match, choose one or cancel.
+- Handles common commands offline. An optional local model on Apple silicon can suggest actions for unfamiliar phrasing. No API key is required.
+
+## Quick start
+
+Install the Xcode Command Line Tools with `xcode-select --install` if needed. You also need Homebrew, Python 3.10 or later and tmux.
 
 ```sh
 brew install python tmux bison flex
@@ -21,73 +29,67 @@ cd nethack-in-words
 ./中文试玩.command
 ```
 
-首次启动会从上游下载 [NetHack 5.0.0](https://www.nethack.org/download/5.0.0/) 和 [Lua 5.4.8](https://www.lua.org/ftp/)，校验 SHA-256 并在项目的 `.local/` 中编译。启动器随后打开 [本地游戏页面](http://127.0.0.1:18767/)。游玩时请保留终端窗口。下次可直接双击 **中文试玩.command**。
+On first launch, the script downloads [NetHack 5.0.0](https://www.nethack.org/download/5.0.0/) and [Lua 5.4.8](https://www.lua.org/ftp/), verifies their SHA-256 checksums and builds them in `.local/`. Leave the terminal open while you play in the [local browser](http://127.0.0.1:18767/). Double-click **中文试玩.command** to return. After setup, `python3 server.py --no-ai --open` starts the client with rules alone.
 
-无需模型或 API 密钥即可试玩。若要明确关闭模型，完成编译后运行 `python3 server.py --no-ai --open`。
+## Playing in Chinese
 
-## 低延迟实验与纠错
+The gold `@` marks your character. Click a symbol for its Chinese description or select **全图** for the explored map. Click an inventory item for its original name and available actions. Press Enter to submit a command and ↑ or ↓ to recall earlier inputs.
 
-安装好 [MiniLM 依赖并完成任务头训练](experiments/encoder/README.md) 后，双击 **低延迟实验.command** 打开 [实验局](http://127.0.0.1:18768/)。使用单独的 `.local/低延迟实验/` 存档和标注。常规启动器维持原来的模型选择和目录。
-
-在「实验」中可启用预览、查看各阶段耗时和导出人工标注。在「记录」中选择「识别正确」或「纠错」。也可以在预览中直接点「纠错，不执行」。详见[动作协议和标注说明](docs/actions.md)及[小模型实测与已知问题](experiments/README.md)。
-
-## 从第一回合开始
-
-金色的 `@` 是自己。点地图符号可以查看中文解释，点「全图」查看整层已知地图。背包里的字母是本局原版物品编号。点物品可以查看原名和操作。中文输入框按回车发送，↑ 和 ↓ 翻阅本页输入历史。
-
-| 想做什么 | 可以这样说 | 会发生什么 |
+| Try typing | What it means | What to expect |
 |---|---|---|
-| 观察 | 观察周围、包里有啥？、看看装备、看看脚下 | 描述可见信息。看完背包可直接输入下一句 |
-| 脱穿 | 脱盔甲、穿上盾牌 | 匹配身上或包里的护具，核对装备变化。防御 AC 越低越好 |
-| 走动 | 往东走两步、左上、上楼、下楼 | 移动逐步执行。撞墙时会报告没走动。移动到生物所在格可能引发互动 |
-| 探索 | 搜索三次、休息一回合、开右边的门、交谈 | 需要方向时可继续用中文回答 |
-| 整理背包 | 放下匕首、捡起匕首、捡起来 | 指名拾取需要脚下能确认该物品。多物品时可以用原版菜单 |
-| 使用 | 吃口粮、喝棕色药水、读卷轴、使用钥匙 | 物品须能匹配，消耗品送键前会请求确认 |
-| 其他交互 | 打开箱子、刻字、施法、祈祷 | 启动对应游戏动作。后续复杂选择可能需要原版按键 |
+| `观察周围` | Look around | Describes visible surroundings without spending a turn. |
+| `搜索三次` | Search three times | Spends turns searching nearby squares. A prompt can interrupt the search. |
+| `往东走两步` | Move two squares east | Moves one step at a time. Walls and creatures may interrupt movement. |
+| `脱下盾牌` | Take off the shield | Checks the equipment change and reports any change in armor class. |
+| `喝棕色药水` | Drink the brown potion | Checks the visible description and asks for confirmation. |
+| `打开箱子` | Open a container underfoot | Starts the original interaction. Follow-up menus may need manual input. |
 
-每句描述一个动作。移动、等待和搜索可指定 1 至 20 次，途中遇到提示或阻挡等情况会提前停。输入「观察周围」只读画面，输入「搜索」会花游戏回合。自动停下不能保证角色安全。
+Movement, waiting and searching accept counts from 1 to 20. The map can contain remembered terrain. Interruptions do not guarantee safety.
 
-## 遇到提问时
+## Prompts and limits
 
-- 有多个合适物品时，点击物品或者输入对应字母。区分大小写。输入「取消」放弃尚未执行的选择。
-- 看到模型建议，核对动作和目标后再点「确定」。不要用空回车确认消耗物品。
-- 原版如果停在翻页提示，按回车或点「继续」。复杂菜单、光标定位、英文命名等可切到「原版按键」直接输入，切回用「返回中文」。部分原版提示只能用原版处理。已发生的行动无法撤回。
-- 游戏的原始消息保留英文。普通地图按原版字符绘制，颜色经过重排，符号可有多种含义。地图包含角色记忆，不能保证每个格子仍与上次看到时一样。
+Check the proposed action and target before pressing **确定**. Choose **取消** to cancel a pending choice. Item letters are case-sensitive. Press Enter or **继续** for the next page. Switch to **原版按键** for complex menus, cursor positioning or naming, then **返回中文** to resume. Original messages remain in English. Completed actions cannot be undone.
 
-## 存档和记录
+## Saves and privacy
 
-点击「存档」后确认，等到显示「进度已保存」。可在此页继续冒险，或关闭终端后下次双击启动器恢复。**关闭网页不会自动存档。** 正常游戏死亡后遵循原版规则。不要清空 `.local`。
+Choose **存档**, confirm and wait for **进度已保存** before closing the terminal. **Closing the browser does not save the game.** Normal NetHack death rules apply.
 
-默认角色为 Hero，守序矮人女武神。跳过教程，关闭自动开门、自动开锁和自动拾取。网页版存档在 `.local/中文游玩/game/save/`。想改名可在首次开局前创建 `.local/中文游玩/player.txt`，写入 1 至 12 个英文字母。恢复存档时需使用原角色名。
+The default character is Hero, a lawful dwarven Valkyrie. The client skips the tutorial and disables automatic pickup, opening and unlocking. To choose a name before the first game, put 1–12 English letters in `.local/中文游玩/player.txt`. Keep that name to resume. Saves live in `.local/中文游玩/game/save/`.
 
-「记录」展示当前服务最近 100 条操作。每次启动服务会创建 `.local/中文游玩/记录/*.jsonl`，保存输入、意图、模型建议、实际按键、画面和回合。日志也包含原版模式下的按键。请勿在游戏中输入账号或密码。日志仅保存在本机，提交问题时请检查截图和日志中的私人内容。
+**记录** shows the latest 100 actions from this session. Local logs in `.local/中文游玩/记录/*.jsonl` include inputs, model suggestions, raw keys, screens and turns. Avoid entering private information and review logs before sharing them.
 
-完成编译后，还可用 **NetHack.command** 启动纯原版，或用 **旧版终端.command** 体验早期的终端输入实验。两者共用另一个游戏目录，请勿用相同角色名同时开局。
+After setup, **NetHack.command** starts the original terminal game. **旧版终端.command** opens an earlier terminal experiment. These two launchers share a separate game directory. Avoid running both with the same character name.
 
-## 可选的本地模型
+## Optional local model
 
-在 Apple 芯片的 Mac 上，启动器会优先使用 `~/venvs/mlx-vlm/bin/python`。若已有该环境，可以直接复用。创建独立环境的示例步骤如下。
+On Apple silicon, the launcher checks for `~/venvs/mlx-vlm/bin/python`. To create this environment, run
 
 ```sh
 python3 -m venv ~/venvs/mlx-vlm
 ~/venvs/mlx-vlm/bin/python -m pip install 'mlx-vlm==0.7.1'
 ```
 
-将 [Qwen3.5-4B 的 MLX 4 位权重](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit/tree/32f3e8ecf65426fc3306969496342d504bfa13f3) 连同分词器和配置文件放在 `~/Models/mlx/Qwen3.5-4B-MLX-4bit/` 下，确保该目录直接包含 `config.json`。启动器不会自动下载模型。存档并重启服务后，页面会显示模型状态。
+Place the [4-bit MLX weights for Qwen3.5-4B](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit/tree/32f3e8ecf65426fc3306969496342d504bfa13f3), tokenizer and configuration under `~/Models/mlx/Qwen3.5-4B-MLX-4bit/` with `config.json` at the top level. Save and restart the service to see model status. The launcher does not download model weights.
 
-只有规则未识别的表达才交给模型。模型只收到当前指令，客户端负责核对方向、数量和背包字母。除查看类操作外，模型建议需要确认后才会执行。
+Only unrecognized requests reach the model, which receives the current sentence. The client checks directions, counts and inventory letters. Model suggestions that change the game require confirmation.
 
-在 74 条中文开发样本上，4B 模型原始匹配 51 条，校验后匹配 64 条。预热后推理耗时中位数为 510 毫秒。这项测试包含应当拒绝的指令，衡量的是单句识别表现。详见[三个模型的对照、失败样例和复跑方式](eval/README.md)。
+On 74 Chinese development examples, Qwen3.5-4B matched 51 before validation and 64 after validation. Warm median inference took 510 ms. These numbers cover single requests, including cases where the client should abstain. See the [model comparison and failure cases](eval/README.md).
 
-## 开发与测试
+## Low-latency experiment and feedback
 
-开发验证可执行以下命令。设置 NH_REAL 后使用随机临时目录里的独立原版对局，测试结束后释放该对局。
+After [preparing MiniLM and training the task heads](experiments/encoder/README.md), double-click **低延迟实验.command** to open a [separate session](http://127.0.0.1:18768/). Its saves and labels live in `.local/低延迟实验/`. The standard launcher keeps its own model and profile.
+
+Use **实验** to preview predictions, see timings and export reviewed JSONL examples. In **记录**, mark a prediction as correct or correct the label. Preview mode also lets you label without executing. See the [action schema](docs/actions.md) and [model evaluation](experiments/README.md).
+
+## Development
+
+With `NH_REAL=1`, integration tests start temporary NetHack games and clean them up afterwards.
 
 ```sh
 NH_REAL=1 python3 -B -m unittest -v test_client test_study test_real test_intents test_inventory test_surroundings eval.test_model_contract
 node --check web/game.js
 ```
 
-## 许可
+## License
 
-本项目自行编写的客户端、脚本、测试和文档采用 [MIT 许可](LICENSE)。这是一个独立的非官方项目。仓库不包含 NetHack 或 Lua 的源码包、游戏可执行文件或模型权重。上述上游项目各自的许可仍适用。
+The original client code, scripts, tests and documentation are available under the [MIT License](LICENSE). This independent project does not bundle NetHack, Lua, game binaries or model weights. Each upstream project retains its own license.

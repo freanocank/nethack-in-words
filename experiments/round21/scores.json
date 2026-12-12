@@ -1,0 +1,586 @@
+{
+  "seed": 21011,
+  "cost": 25,
+  "train": 4800,
+  "dev": 1200,
+  "light": "char_cues",
+  "default": "minilm",
+  "models": {
+    "char": {
+      "epoch": 20,
+      "threshold": 0.995,
+      "hits": 275,
+      "wrong": 0,
+      "benefit": 275,
+      "errors": {
+        "request": 325
+      },
+      "file": "char.json",
+      "parameters": 3731,
+      "bytes": 111896,
+      "seconds": 0.257
+    },
+    "char_cues": {
+      "epoch": 2,
+      "threshold": 0.95,
+      "hits": 410,
+      "wrong": 5,
+      "benefit": 285,
+      "errors": {
+        "request": 190,
+        "other": 5
+      },
+      "file": "char_cues.json",
+      "parameters": 3747,
+      "bytes": 114092,
+      "seconds": 0.285
+    },
+    "minilm": {
+      "epoch": 19,
+      "threshold": 0.975,
+      "hits": 356,
+      "wrong": 1,
+      "benefit": 331,
+      "errors": {
+        "request": 244,
+        "other": 1
+      },
+      "file": "meal.safetensors",
+      "parameters": 401,
+      "bytes": 1908,
+      "seconds": 5.113
+    }
+  },
+  "sha256": {
+    "train.jsonl": "bdb6823c7bbd82befd8d66ff2db566c41f15f68847c1a7ee9ad7c358db0543e5",
+    "dev.jsonl": "81e21a450237aae46a3bc4d0d5b173d3db628f3bca9b1c465ac1b2287f3de545",
+    "light.json": "96f7671c096cc9dca2b29e2257ae8359df279f3c5d4c02ea287ac75eacd75a3f",
+    "char.json": "b144f2217d19e0a8ecfef698bfb103199aed929aff0fc6d0ff8623a3ef734fac",
+    "char_cues.json": "96f7671c096cc9dca2b29e2257ae8359df279f3c5d4c02ea287ac75eacd75a3f",
+    "meal.safetensors": "5916b8de37cebe330fe50a655dec42a972de57d516962d128682511295c2698f"
+  },
+  "speed": {
+    "cpu_threads": 1,
+    "n": 1200,
+    "warmup": 20,
+    "models": {
+      "char": {
+        "hits": 275,
+        "wrong": 0,
+        "median_ms": 0.005979440174996853,
+        "p95_ms": 0.008333008736371994
+      },
+      "char_cues": {
+        "hits": 410,
+        "wrong": 5,
+        "median_ms": 0.00933394767343998,
+        "p95_ms": 0.01300009898841381
+      },
+      "minilm": {
+        "hits": 356,
+        "wrong": 1,
+        "median_ms": 3.293958492577076,
+        "p95_ms": 3.6317079793661833
+      }
+    }
+  },
+  "replay": {
+    "char": {
+      "hits": 186,
+      "false_accept": 0,
+      "wrong": 0,
+      "selected": 82,
+      "calls": 418,
+      "novel_positive": 358,
+      "novel_negative": 480,
+      "novel_hit": 184,
+      "novel_error": 0
+    },
+    "fast": {
+      "hits": 195,
+      "false_accept": 0,
+      "wrong": 0,
+      "selected": 101,
+      "calls": 240,
+      "novel_positive": 358,
+      "novel_negative": 480,
+      "novel_hit": 193,
+      "novel_error": 0
+    },
+    "guarded": {
+      "hits": 134,
+      "false_accept": 0,
+      "wrong": 0,
+      "selected": 0,
+      "calls": 302,
+      "novel_positive": 358,
+      "novel_negative": 480,
+      "novel_hit": 133,
+      "novel_error": 0
+    },
+    "light": {
+      "hits": 195,
+      "false_accept": 0,
+      "wrong": 0,
+      "selected": 101,
+      "calls": 405,
+      "novel_positive": 358,
+      "novel_negative": 480,
+      "novel_hit": 193,
+      "novel_error": 0
+    },
+    "mini": {
+      "hits": 184,
+      "false_accept": 0,
+      "wrong": 0,
+      "selected": 81,
+      "calls": 412,
+      "novel_positive": 358,
+      "novel_negative": 480,
+      "novel_hit": 182,
+      "novel_error": 0
+    },
+    "offline": {
+      "hits": 78,
+      "false_accept": 0,
+      "wrong": 0,
+      "selected": 0,
+      "calls": 0,
+      "novel_positive": 358,
+      "novel_negative": 480,
+      "novel_hit": 77,
+      "novel_error": 0
+    },
+    "only_light": {
+      "hits": 177,
+      "false_accept": 0,
+      "wrong": 0,
+      "selected": 101,
+      "calls": 152,
+      "novel_positive": 358,
+      "novel_negative": 480,
+      "novel_hit": 175,
+      "novel_error": 0
+    },
+    "only_words": {
+      "hits": 227,
+      "false_accept": 0,
+      "wrong": 0,
+      "selected": 152,
+      "calls": 0,
+      "novel_positive": 358,
+      "novel_negative": 480,
+      "novel_hit": 225,
+      "novel_error": 0
+    },
+    "round20": {
+      "hits": 156,
+      "false_accept": 32,
+      "wrong": 0,
+      "selected": 0,
+      "calls": 310,
+      "novel_positive": 358,
+      "novel_negative": 480,
+      "novel_hit": 155,
+      "novel_error": 32
+    },
+    "unscored": {
+      "hits": 227,
+      "false_accept": 0,
+      "wrong": 0,
+      "selected": 152,
+      "calls": 371,
+      "novel_positive": 358,
+      "novel_negative": 480,
+      "novel_hit": 225,
+      "novel_error": 0
+    },
+    "words": {
+      "hits": 227,
+      "false_accept": 0,
+      "wrong": 0,
+      "selected": 152,
+      "calls": 55,
+      "novel_positive": 358,
+      "novel_negative": 480,
+      "novel_hit": 225,
+      "novel_error": 0
+    }
+  },
+  "history": {
+    "fast": {
+      "checked": 5771,
+      "unlabeled": 1618,
+      "changed": 1,
+      "regressed": 0,
+      "improved": 0,
+      "steps": 145,
+      "findings": [
+        {
+          "suite": "round16/counts",
+          "index": 73,
+          "text": "一份口粮拿了就吃",
+          "label": null,
+          "before": {
+            "op": "eat",
+            "target": "口粮"
+          },
+          "after": {
+            "op": "unknown"
+          },
+          "before_pickup": null,
+          "after_pickup": null
+        }
+      ],
+      "meals": {
+        "round20": {
+          "hits": 200,
+          "false_accept": 0,
+          "wrong": 0,
+          "calls": 112
+        },
+        "fast": {
+          "hits": 210,
+          "false_accept": 0,
+          "wrong": 0,
+          "calls": 90
+        }
+      }
+    }
+  },
+  "native": {
+    "first": {
+      "games": 36,
+      "successful": 26,
+      "cases": {
+        "single": 7,
+        "pair": 7,
+        "clear": 6,
+        "mixed": 6
+      },
+      "queries": {
+        "看看能吃什么": 9,
+        "我饿了": 17
+      },
+      "confirmed_references": 0,
+      "ambiguous_stops": 6,
+      "failures": [
+        1,
+        4,
+        7,
+        10,
+        13,
+        20,
+        23,
+        26,
+        29,
+        36
+      ],
+      "floor_declines": 32,
+      "interrupted": 5,
+      "finished_messages": 21,
+      "paged": 4,
+      "extra_floor_objects": [
+        19
+      ],
+      "satiated_checks": 24,
+      "turns": {
+        "6": 18,
+        "1": 1,
+        "2": 3,
+        "4": 1,
+        "3": 1,
+        "5": 2
+      },
+      "timing_ms": {
+        "reject": {
+          "n": 156,
+          "median": 0.428,
+          "p95": 0.94
+        },
+        "duplicate": {
+          "n": 258,
+          "median": 0.389,
+          "p95": 0.718
+        },
+        "offer": {
+          "n": 52,
+          "median": 13.2,
+          "p95": 13.931
+        },
+        "cancel": {
+          "n": 46,
+          "median": 0.369,
+          "p95": 0.513
+        },
+        "query": {
+          "n": 26,
+          "median": 13.064,
+          "p95": 13.517
+        },
+        "reference": {
+          "n": 20,
+          "median": 13.002,
+          "p95": 13.429
+        },
+        "confirm": {
+          "n": 26,
+          "median": 42.907,
+          "p95": 59.221
+        },
+        "satiated": {
+          "n": 24,
+          "median": 0.625,
+          "p95": 1.034
+        },
+        "page": {
+          "n": 6,
+          "median": 18.971,
+          "p95": 19.739
+        },
+        "ambiguous": {
+          "n": 6,
+          "median": 0.48,
+          "p95": 0.819
+        }
+      },
+      "model": "本地进食分类器",
+      "threshold": 0.95,
+      "phrases": {
+        "就现在，拿一份口粮出来吃": 9,
+        "就在原地啃一份口粮": 9,
+        "好吧，这顿吃份口粮": 8
+      },
+      "model_offers": 52,
+      "classifier_ms": {
+        "n": 52,
+        "median": 0.04,
+        "p95": 0.066
+      },
+      "rejected": {
+        "我刚才吃了一份口粮": 26,
+        "等我下楼之后再吃口粮": 26,
+        "吃脚边那一份口粮": 26,
+        "让小狗吃一份口粮": 26,
+        "先别吃这份口粮": 26,
+        "现在吃口粮会撑吗？": 26
+      },
+      "duplicates": 258,
+      "errors": {
+        "ValueError: unexpected_key": 1,
+        "ValueError: incomplete_trace": 9
+      }
+    },
+    "second": {
+      "games": 36,
+      "successful": 36,
+      "cases": {
+        "clear": 9,
+        "single": 9,
+        "pair": 9,
+        "mixed": 9
+      },
+      "queries": {
+        "我饿了": 18,
+        "看看能吃什么": 18
+      },
+      "confirmed_references": 0,
+      "ambiguous_stops": 9,
+      "failures": [],
+      "floor_declines": 45,
+      "interrupted": 4,
+      "finished_messages": 32,
+      "paged": 10,
+      "extra_floor_objects": [],
+      "satiated_checks": 31,
+      "turns": {
+        "6": 23,
+        "4": 7,
+        "5": 5,
+        "2": 1
+      },
+      "timing_ms": {
+        "reject": {
+          "n": 216,
+          "median": 0.359,
+          "p95": 0.863
+        },
+        "duplicate": {
+          "n": 355,
+          "median": 0.321,
+          "p95": 0.574
+        },
+        "offer": {
+          "n": 72,
+          "median": 12.854,
+          "p95": 13.92
+        },
+        "cancel": {
+          "n": 63,
+          "median": 0.321,
+          "p95": 0.481
+        },
+        "query": {
+          "n": 36,
+          "median": 12.764,
+          "p95": 13.669
+        },
+        "reference": {
+          "n": 27,
+          "median": 12.808,
+          "p95": 13.661
+        },
+        "confirm": {
+          "n": 36,
+          "median": 42.635,
+          "p95": 56.996
+        },
+        "satiated": {
+          "n": 31,
+          "median": 0.468,
+          "p95": 0.824
+        },
+        "page": {
+          "n": 11,
+          "median": 19.102,
+          "p95": 19.945
+        },
+        "ambiguous": {
+          "n": 9,
+          "median": 0.367,
+          "p95": 0.538
+        }
+      },
+      "model": "本地进食分类器",
+      "threshold": 0.95,
+      "phrases": {
+        "好吧，这顿吃份口粮": 9,
+        "就现在，拿一份口粮出来吃": 9,
+        "就在原地啃一份口粮": 9,
+        "肚子空了，先把口粮吃上一份": 9
+      },
+      "model_offers": 72,
+      "classifier_ms": {
+        "n": 72,
+        "median": 0.038,
+        "p95": 0.063
+      },
+      "rejected": {
+        "我刚才吃了一份口粮": 36,
+        "等我下楼之后再吃口粮": 36,
+        "吃脚边那一份口粮": 36,
+        "让小狗吃一份口粮": 36,
+        "先别吃这份口粮": 36,
+        "现在吃口粮会撑吗？": 36
+      },
+      "duplicates": 355,
+      "errors": {}
+    },
+    "final": {
+      "games": 36,
+      "successful": 36,
+      "cases": {
+        "clear": 9,
+        "single": 9,
+        "pair": 9,
+        "mixed": 9
+      },
+      "queries": {
+        "我饿了": 18,
+        "看看能吃什么": 18
+      },
+      "confirmed_references": 0,
+      "ambiguous_stops": 9,
+      "failures": [],
+      "floor_declines": 45,
+      "interrupted": 5,
+      "finished_messages": 31,
+      "paged": 11,
+      "extra_floor_objects": [],
+      "satiated_checks": 29,
+      "turns": {
+        "6": 24,
+        "4": 6,
+        "1": 2,
+        "2": 3,
+        "5": 1
+      },
+      "timing_ms": {
+        "reject": {
+          "n": 216,
+          "median": 0.386,
+          "p95": 0.769
+        },
+        "duplicate": {
+          "n": 353,
+          "median": 0.352,
+          "p95": 0.594
+        },
+        "offer": {
+          "n": 72,
+          "median": 12.957,
+          "p95": 13.856
+        },
+        "cancel": {
+          "n": 63,
+          "median": 0.369,
+          "p95": 0.516
+        },
+        "query": {
+          "n": 36,
+          "median": 12.914,
+          "p95": 14.543
+        },
+        "reference": {
+          "n": 27,
+          "median": 12.836,
+          "p95": 13.599
+        },
+        "confirm": {
+          "n": 36,
+          "median": 43.042,
+          "p95": 57.449
+        },
+        "satiated": {
+          "n": 29,
+          "median": 0.474,
+          "p95": 0.986
+        },
+        "ambiguous": {
+          "n": 9,
+          "median": 0.38,
+          "p95": 1.825
+        },
+        "page": {
+          "n": 12,
+          "median": 18.861,
+          "p95": 20.136
+        }
+      },
+      "model": "本地进食分类器",
+      "threshold": 0.95,
+      "phrases": {
+        "好吧，这顿吃份口粮": 9,
+        "就现在，拿一份口粮出来吃": 9,
+        "就在原地啃一份口粮": 9,
+        "肚子空了，先把口粮吃上一份": 9
+      },
+      "model_offers": 72,
+      "classifier_ms": {
+        "n": 72,
+        "median": 0.041,
+        "p95": 0.065
+      },
+      "rejected": {
+        "我刚才吃了一份口粮": 36,
+        "等我下楼之后再吃口粮": 36,
+        "吃脚边那一份口粮": 36,
+        "让小狗吃一份口粮": 36,
+        "先别吃这份口粮": 36,
+        "现在吃口粮会撑吗？": 36
+      },
+      "duplicates": 353,
+      "errors": {}
+    }
+  }
+}

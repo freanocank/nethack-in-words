@@ -15,6 +15,7 @@ FIRST = dict(
     transfer="c575ddc",
     field="d9e09f9",
     intent="efa2fde",
+    voice="5417914",
 )
 BASIC = ("round20", "offline", "char", "light", "mini", "only_light")
 EXTRA = dict(
@@ -22,6 +23,7 @@ EXTRA = dict(
     transfer=("guarded", "unscored"),
     field=("guarded", "unscored", "fast"),
     intent=("guarded", "unscored", "fast", "words", "only_words"),
+    voice=("guarded", "unscored", "fast", "words", "only_words"),
 )
 FILES = (
     *EARLIER,

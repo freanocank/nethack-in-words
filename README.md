@@ -52,7 +52,7 @@ If a sentence goes unrecognized, choose **修改原句** to edit it. For some lo
 
 ### Inspect a map symbol
 
-Open [远看试玩.command](experiments/round11/远看试玩.command) to start the [map inspection trial](http://127.0.0.1:18780/). Ask `右上角是什么` (what’s one square northeast?) or `看看宠物` (look at my pet). You can also click a visible symbol. A `+` might be a door or a spellbook. The client checks that square in NetHack and displays the original description alongside a Chinese gloss when available. If several squares match, click one. The trial has a separate save in `.local/远看试玩/`. See the [tests and limitations](experiments/round11/README.md).
+Open [远看试玩.command](experiments/round11/远看试玩.command) to start the [map inspection trial](http://127.0.0.1:18780/). Ask `右上角是什么` (what’s one square northeast?) or `看看宠物` (look at my pet). You can also click a visible symbol. A `+` might be a door or a spellbook. The client checks that square in NetHack and displays the original description alongside a Chinese gloss when available. If several squares match, click one. The trial has a separate save in `.local/远看试玩/`. See the [tests and limitations](experiments/round11/README.md). See the [paired cursor latency measurements](experiments/round12/README.md) for nearby and distant squares.
 
 ### Try a carried sack
 

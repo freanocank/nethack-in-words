@@ -1,0 +1,437 @@
+{
+  "latency": {
+    "games": 36,
+    "repeats": 3,
+    "waits_ms": {
+      "stock": [
+        1.5,
+        3.0
+      ],
+      "half": [
+        0.5,
+        1.0
+      ],
+      "short": [
+        0.3,
+        0.6
+      ]
+    },
+    "verified_games": 36,
+    "verified_by_role": {
+      "archeologist": 18,
+      "valkyrie": 18
+    },
+    "unavailable_distant": 0,
+    "references": 72,
+    "attempted_timed": 648,
+    "verified_timed": 648,
+    "summary": {
+      "repeat_pet": {
+        "stock": {
+          "inspection_ms": {
+            "n": 108,
+            "median": 18.037,
+            "p95": 18.605
+          },
+          "step_ms": {
+            "n": 108,
+            "median": 5.991,
+            "p95": 6.151
+          },
+          "poll_counts": {
+            "2": 108
+          },
+          "median_paired_saving_ms": 0.0
+        },
+        "half": {
+          "inspection_ms": {
+            "n": 108,
+            "median": 14.318,
+            "p95": 14.827
+          },
+          "step_ms": {
+            "n": 108,
+            "median": 2.232,
+            "p95": 2.404
+          },
+          "poll_counts": {
+            "2": 108
+          },
+          "median_paired_saving_ms": 3.735
+        },
+        "short": {
+          "inspection_ms": {
+            "n": 108,
+            "median": 13.542,
+            "p95": 14.155
+          },
+          "step_ms": {
+            "n": 108,
+            "median": 1.472,
+            "p95": 1.649
+          },
+          "poll_counts": {
+            "2": 108
+          },
+          "median_paired_saving_ms": 4.502
+        }
+      },
+      "distant": {
+        "stock": {
+          "inspection_ms": {
+            "n": 108,
+            "median": 42.49,
+            "p95": 76.637
+          },
+          "step_ms": {
+            "n": 648,
+            "median": 5.988,
+            "p95": 6.195
+          },
+          "poll_counts": {
+            "2": 648
+          },
+          "median_paired_saving_ms": 0.0
+        },
+        "half": {
+          "inspection_ms": {
+            "n": 108,
+            "median": 23.831,
+            "p95": 35.812
+          },
+          "step_ms": {
+            "n": 648,
+            "median": 2.212,
+            "p95": 2.388
+          },
+          "poll_counts": {
+            "2": 648
+          },
+          "median_paired_saving_ms": 19.289
+        },
+        "short": {
+          "inspection_ms": {
+            "n": 108,
+            "median": 19.793,
+            "p95": 29.151
+          },
+          "step_ms": {
+            "n": 648,
+            "median": 1.46,
+            "p95": 1.709
+          },
+          "poll_counts": {
+            "2": 648
+          },
+          "median_paired_saving_ms": 23.052
+        }
+      }
+    },
+    "failures": [],
+    "distant_steps": [
+      3,
+      12
+    ],
+    "paired_faster": {
+      "half": 216,
+      "short": 216
+    }
+  },
+  "production": {
+    "games": 48,
+    "repeats": 3,
+    "waits_ms": {
+      "stock": [
+        1.5,
+        3.0
+      ],
+      "half": [
+        0.5,
+        1.0
+      ],
+      "short": [
+        0.3,
+        0.6
+      ]
+    },
+    "verified_games": 48,
+    "verified_by_role": {
+      "archeologist": 24,
+      "valkyrie": 24
+    },
+    "unavailable_distant": 0,
+    "references": 96,
+    "attempted_timed": 864,
+    "verified_timed": 864,
+    "summary": {
+      "repeat_pet": {
+        "stock": {
+          "inspection_ms": {
+            "n": 144,
+            "median": 21.492,
+            "p95": 22.837
+          },
+          "step_ms": {
+            "n": 144,
+            "median": 7.114,
+            "p95": 7.663
+          },
+          "poll_counts": {
+            "2": 144
+          },
+          "median_paired_saving_ms": 0.0
+        },
+        "half": {
+          "inspection_ms": {
+            "n": 144,
+            "median": 17.063,
+            "p95": 18.786
+          },
+          "step_ms": {
+            "n": 144,
+            "median": 2.664,
+            "p95": 3.151
+          },
+          "poll_counts": {
+            "2": 144
+          },
+          "median_paired_saving_ms": 4.426
+        },
+        "short": {
+          "inspection_ms": {
+            "n": 144,
+            "median": 16.052,
+            "p95": 17.478
+          },
+          "step_ms": {
+            "n": 144,
+            "median": 1.753,
+            "p95": 2.256
+          },
+          "poll_counts": {
+            "2": 144
+          },
+          "median_paired_saving_ms": 5.436
+        }
+      },
+      "distant": {
+        "stock": {
+          "inspection_ms": {
+            "n": 144,
+            "median": 56.209,
+            "p95": 95.878
+          },
+          "step_ms": {
+            "n": 921,
+            "median": 7.114,
+            "p95": 7.88
+          },
+          "poll_counts": {
+            "2": 921
+          },
+          "median_paired_saving_ms": 0.0
+        },
+        "half": {
+          "inspection_ms": {
+            "n": 144,
+            "median": 30.461,
+            "p95": 47.368
+          },
+          "step_ms": {
+            "n": 921,
+            "median": 2.68,
+            "p95": 3.394
+          },
+          "poll_counts": {
+            "2": 921
+          },
+          "median_paired_saving_ms": 25.557
+        },
+        "short": {
+          "inspection_ms": {
+            "n": 144,
+            "median": 25.425,
+            "p95": 36.26
+          },
+          "step_ms": {
+            "n": 921,
+            "median": 1.788,
+            "p95": 2.447
+          },
+          "poll_counts": {
+            "2": 921
+          },
+          "median_paired_saving_ms": 31.926
+        }
+      }
+    },
+    "failures": [],
+    "distant_steps": [
+      3,
+      13
+    ],
+    "paired_faster": {
+      "half": 287,
+      "short": 288
+    }
+  },
+  "mini7": {
+    "games": 24,
+    "inputs": 272,
+    "model": true,
+    "quick_cursor": true,
+    "counts": {
+      "verified": 202,
+      "invisible": 59,
+      "ambiguous": 8,
+      "unresolved": 3
+    },
+    "by_suite": {
+      "challenge": {
+        "verified": 47,
+        "invisible": 17,
+        "ambiguous": 2,
+        "unresolved": 2
+      },
+      "third": {
+        "invisible": 13,
+        "verified": 51,
+        "ambiguous": 3,
+        "unresolved": 1
+      },
+      "second": {
+        "verified": 53,
+        "invisible": 13,
+        "ambiguous": 2
+      },
+      "blind": {
+        "verified": 51,
+        "invisible": 16,
+        "ambiguous": 1
+      }
+    },
+    "targets": {
+      "sw": 14,
+      "ne": 15,
+      "nw": 16,
+      "e": 16,
+      "pet": 48,
+      "+": 15,
+      "n": 16,
+      "$": 14,
+      "s": 16,
+      "w": 16,
+      "se": 16
+    },
+    "unresolved": [
+      [
+        "challenge",
+        55
+      ],
+      [
+        "challenge",
+        111
+      ],
+      [
+        "third",
+        32
+      ]
+    ],
+    "preview_and_execution_ms": {
+      "verified": {
+        "n": 202,
+        "median": 18.031,
+        "p95": 32.968
+      },
+      "invisible": {
+        "n": 59,
+        "median": 0.431,
+        "p95": 0.598
+      },
+      "ambiguous": {
+        "n": 8,
+        "median": 0.393,
+        "p95": 1.078
+      }
+    }
+  },
+  "rules": {
+    "games": 24,
+    "inputs": 272,
+    "model": false,
+    "quick_cursor": true,
+    "counts": {
+      "verified": 206,
+      "invisible": 56,
+      "ambiguous": 7,
+      "unresolved": 3
+    },
+    "by_suite": {
+      "challenge": {
+        "verified": 52,
+        "invisible": 14,
+        "unresolved": 2
+      },
+      "third": {
+        "invisible": 14,
+        "verified": 51,
+        "ambiguous": 2,
+        "unresolved": 1
+      },
+      "second": {
+        "verified": 53,
+        "invisible": 14,
+        "ambiguous": 1
+      },
+      "blind": {
+        "verified": 50,
+        "ambiguous": 4,
+        "invisible": 14
+      }
+    },
+    "targets": {
+      "sw": 14,
+      "ne": 15,
+      "nw": 16,
+      "e": 16,
+      "pet": 48,
+      "n": 16,
+      "$": 12,
+      "s": 16,
+      "+": 21,
+      "w": 16,
+      "se": 16
+    },
+    "unresolved": [
+      [
+        "challenge",
+        55
+      ],
+      [
+        "challenge",
+        111
+      ],
+      [
+        "third",
+        32
+      ]
+    ],
+    "preview_and_execution_ms": {
+      "verified": {
+        "n": 206,
+        "median": 18.236,
+        "p95": 35.192
+      },
+      "invisible": {
+        "n": 56,
+        "median": 0.38,
+        "p95": 0.897
+      },
+      "ambiguous": {
+        "n": 7,
+        "median": 0.423,
+        "p95": 0.534
+      }
+    }
+  }
+}

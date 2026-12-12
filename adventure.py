@@ -772,7 +772,7 @@ class Adventure:
 
     def _recognize(self, text, clock):
         intent, source = self._fallback(text, clock)
-        if self.meal_review and not meals.permits(text, intent):
+        if self.meal_review and not meals.permits(text, intent, model=source == "模型"):
             return {"op": "unsafe", "meal_error": True}, source
         return intent, source
 

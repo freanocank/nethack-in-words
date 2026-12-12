@@ -93,6 +93,8 @@ To try a request with background information, open [语境试玩.command](experi
 
 Open [表达练习.command](experiments/round4/表达练习.command) to try [21 short scenarios](http://127.0.0.1:18772/#practice) without spending a turn. Write a request in your own words before seeing the target. Save a label and an optional second phrasing only if the target matches your intent. You can undo labels in **本地样本**. [Practice and offline evaluation](experiments/round4/README.md) run locally. Nothing is uploaded or trained automatically.
 
+After [training the 36-action head](experiments/round5/README.md), double-click [动作试玩.command](experiments/round5/动作试玩.command) to open a [separate local game](http://127.0.0.1:18774/). Try `查一下我现在的钱数`. Check the proposed action before confirming. The model shares the existing MiniLM encoder and uses a separate save in `.local/动作试玩/`. A partial transfer from a sack is still unsupported.
+
 Use **实验** to preview predictions, see timings and export reviewed JSONL examples. In **记录**, mark a prediction as correct or correct the label. Preview mode also lets you label without executing. See the [action schema](docs/actions.md) and [model evaluation](experiments/README.md).
 
 ## Development

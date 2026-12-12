@@ -98,6 +98,8 @@ python3 -m venv ~/venvs/mlx-vlm
 
 双击[表达练习.command](experiments/round4/表达练习.command) 打开[练一句](http://127.0.0.1:18772/#practice)。21 个情境都不消耗回合。先按自己的习惯说一句，再看识别结果和目标。目标符合本意时，可以保存标注，也可以补一种说法。在「本地样本」里可撤销。[练习与离线评测](experiments/round4/README.md)都在本机进行，不会自动上传或训练。
 
+[训练 36 动作分类器](experiments/round5/README.md)后，双击[动作试玩.command](experiments/round5/动作试玩.command) 打开[独立试玩局](http://127.0.0.1:18774/)。输入「查一下我现在的钱数」，核对模型建议后再确认。新版复用现有的 MiniLM 编码器，独立存档在 `.local/动作试玩/`。暂不支持从麻袋中只取出一组物品的一部分。
+
 在「实验」中可启用预览、查看各阶段耗时和导出人工标注。在「记录」中选择「识别正确」或「纠错」。也可以在预览中直接点「纠错，不执行」。详见[动作协议和标注说明](docs/actions.md)及[小模型实测与已知问题](experiments/README.md)。
 
 ## 开发与测试

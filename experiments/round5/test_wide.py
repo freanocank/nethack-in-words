@@ -133,6 +133,19 @@ class LiveTests(unittest.TestCase):
 
 
 class BoundaryTests(unittest.TestCase):
+    def test_no_partial_reference_or_truncated_modifier(self):
+        import contextual
+        import intents
+
+        for noun in ("其余的", "剩余的", "剩下的", "余下的"):
+            text = f"留三份在外面，{noun}收进麻袋"
+            self.assertIsNone(contextual.candidate(text))
+            self.assertEqual(actions.normalize(intents.parse(text)), {"op": "unknown"})
+        phrase = "放两瓶淡蓝色药水在地上"
+        for item, expected in [("蓝色药水", False), ("淡蓝色药水", True)]:
+            label = policy.arguments(phrase, "drop_some", item)
+            self.assertEqual(policy.allowed(phrase, label), expected)
+
     def test_classifiers_and_positions(self):
         import contextual
         import intents

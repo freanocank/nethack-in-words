@@ -105,12 +105,18 @@ def allowed(text, label):
             return False
     if op in ("stash", "retrieve", "sack_contents"):
         if "麻袋" not in text or re.search(
-            "部分|一些|一半|少量|几个|几份|其余|其他|只拿|只放|留在|次元袋", text
+            "部分|一些|一半|少量|几个|几份|其余|其他|剩余|余下|剩下的|只拿|只放|留在|次元袋", text
         ):
             return False
         if op != "sack_contents" and intents.has_amount(re.sub("一整?[组摞叠堆]", "", text)):
             return False
     elif op == "drop_some":
+        amount = NUMBER.search(text)
+        start = text.index(target)
+        # In a counted noun phrase, don't accept a span starting in the
+        # middle of the noun (e.g. dropping a shade from a colour).
+        if amount is None or amount.end() <= start and text[amount.end() : start] not in ("", "的"):
+            return False
         if re.search("袋|装|收进|剩|留着|分给|交给|给他|总共|里面|仅剩|一半|丢向|扔向", text):
             return False
     elif op in ("puton", "remove"):

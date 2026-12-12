@@ -35,7 +35,8 @@ def build(name, *, checkpoint=None):
             else "encoder/frozen.safetensors"
         )
         if name == "mini5":
-            from experiments.round5.head import WEIGHTS, build as build_wide
+            from experiments.round5.head import WEIGHTS
+            from experiments.round5.head import build as build_wide
 
             encoder = load_model(RUN / weights, BASE)
             predictor = build_wide(encoder, checkpoint or WEIGHTS)

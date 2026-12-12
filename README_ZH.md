@@ -47,6 +47,8 @@ cd nethack-in-words
 8. 说「看看能吃什么」查询背包。只有一组可核对的食物时，可以接着说「吃它」。有多组时可[点选或按序号选择](experiments/round22/README.md)，例如「吃第二项」再说「换下一个吃」。核对字母再确认。[进食时](experiments/round20/README.md)会跳过地上食物，被打断也会提示。清单不保证食物安全。装有[本地分类器](experiments/round21/README.md)时，还可以说「好吧，这顿吃份口粮」。
 9. 点击[相邻的门](experiments/round23/README.md)查看，也可以直接说「请把右下方那扇门推开」。核对方向和坐标后点「确定」，只尝试一次。遇到锁门会停下。装有[门指令分类器](experiments/round24/README.md)时，还能说「劳驾，替我把左上那扇门推开」。
 
+可选的[键位求助实验](experiments/round25/README.md)支持提问「开右边的门按什么键」。点击「填入例句」只会写入草稿。部分提问和问路请求仍会误判，默认关闭。
+
 详见[定位测试](experiments/round13/README.md)、[路线预览](experiments/round14/README.md)、[单步检查](experiments/round15/README.md)、[指定拾取](experiments/round16/README.md)和[拾取改量](experiments/round17/README.md)。下面的例句也适用于常规试玩局。
 
 金色的 `@` 是自己。点地图符号可以查看中文解释，点「全图」查看整层已知地图。背包里的字母是本局原版物品编号。点物品可以查看原名和操作。中文输入框按回车发送，↑ 和 ↓ 翻阅本页输入历史。

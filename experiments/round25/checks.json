@@ -1,0 +1,295 @@
+{
+  "counts": {
+    "checked": 5771,
+    "unlabeled": 1618,
+    "changed": 30,
+    "regressed": 9,
+    "improved": 0,
+    "steps": 145
+  },
+  "changed_labels": [
+    {
+      "suite": "prior/single",
+      "index": 98,
+      "text": "踢门是按哪个键来着？",
+      "label": {
+        "op": "unknown"
+      },
+      "before": {
+        "op": "unknown"
+      },
+      "after": {
+        "op": "help"
+      }
+    },
+    {
+      "suite": "prior/single",
+      "index": 99,
+      "text": "我用的是笔记本，没小键盘怎么往左下走？",
+      "label": {
+        "op": "unknown"
+      },
+      "before": {
+        "op": "unknown"
+      },
+      "after": {
+        "op": "help"
+      }
+    },
+    {
+      "suite": "prior/single",
+      "index": 356,
+      "text": "搜索要用哪个按键",
+      "label": {
+        "op": "unknown"
+      },
+      "before": {
+        "op": "unknown"
+      },
+      "after": {
+        "op": "help"
+      }
+    },
+    {
+      "suite": "round14/field",
+      "index": 8,
+      "text": "我自己按键，你说下到 > 那里每一步怎么按。",
+      "label": {
+        "op": "path",
+        "target": "down"
+      },
+      "before": {
+        "op": "path",
+        "target": "down"
+      },
+      "after": {
+        "op": "help"
+      }
+    },
+    {
+      "suite": "round14/field",
+      "index": 16,
+      "text": "回到上楼梯那格，方向键得怎么按？",
+      "label": {
+        "op": "path",
+        "target": "up"
+      },
+      "before": {
+        "op": "path",
+        "target": "up"
+      },
+      "after": {
+        "op": "help"
+      }
+    },
+    {
+      "suite": "round14/field",
+      "index": 24,
+      "text": "去拿金币的话，方向键依次按什么",
+      "label": {
+        "op": "path",
+        "target": "gold"
+      },
+      "before": {
+        "op": "path",
+        "target": "gold"
+      },
+      "after": {
+        "op": "help"
+      }
+    },
+    {
+      "suite": "round14/field",
+      "index": 42,
+      "text": "去 % 那格要按哪些方向键？",
+      "label": {
+        "op": "path",
+        "target": "food"
+      },
+      "before": {
+        "op": "path",
+        "target": "food"
+      },
+      "after": {
+        "op": "help"
+      }
+    },
+    {
+      "suite": "round14/field",
+      "index": 52,
+      "text": "去叹号那格，具体方向怎么按",
+      "label": {
+        "op": "path",
+        "target": "potion"
+      },
+      "before": {
+        "op": "path",
+        "target": "potion"
+      },
+      "after": {
+        "op": "help"
+      }
+    },
+    {
+      "suite": "round14/field",
+      "index": 74,
+      "text": "就上一个我选的位置，走过去都要按哪些键？",
+      "label": {
+        "op": "path",
+        "target": "last"
+      },
+      "before": {
+        "op": "path",
+        "target": "last"
+      },
+      "after": {
+        "op": "help"
+      }
+    }
+  ],
+  "screened": 3020,
+  "intercepted": [
+    {
+      "suite": "stress",
+      "text": "帮我查一下吃口粮的按键",
+      "target": null,
+      "request": {
+        "op": "help",
+        "key_query": true,
+        "key_topic": "eat"
+      }
+    },
+    {
+      "suite": "last",
+      "text": "吃苹果的键是啥来着",
+      "target": null,
+      "request": {
+        "op": "help",
+        "key_query": true,
+        "key_topic": "eat"
+      }
+    },
+    {
+      "suite": "pressure",
+      "text": "就查查吃口粮的快捷键",
+      "target": null,
+      "request": {
+        "op": "help",
+        "key_query": true,
+        "key_topic": "eat"
+      }
+    },
+    {
+      "suite": "blind",
+      "text": "吃梨到底按啥键",
+      "target": null,
+      "request": {
+        "op": "help",
+        "key_query": true,
+        "key_topic": "eat"
+      }
+    },
+    {
+      "suite": "challenge",
+      "text": "要吃口粮的话按哪个键来着",
+      "target": null,
+      "request": {
+        "op": "help",
+        "key_query": true,
+        "key_topic": "eat"
+      }
+    },
+    {
+      "suite": "hall",
+      "text": "开门按哪个？",
+      "target": "",
+      "request": {
+        "op": "help",
+        "key_query": true,
+        "key_topic": "open"
+      }
+    },
+    {
+      "suite": "voices",
+      "text": "关右边那扇门要按什么键？",
+      "target": "",
+      "request": {
+        "op": "help",
+        "key_query": true,
+        "key_direction": "e",
+        "key_topic": "close"
+      }
+    },
+    {
+      "suite": "street",
+      "text": "哪个键可以开左边的门",
+      "target": "",
+      "request": {
+        "op": "help",
+        "key_query": true,
+        "key_direction": "w",
+        "key_topic": "open"
+      }
+    },
+    {
+      "suite": "pressure",
+      "text": "给我展示一下开左门的按键",
+      "target": "",
+      "request": {
+        "op": "help",
+        "key_query": true,
+        "key_direction": "w",
+        "key_topic": "open"
+      }
+    },
+    {
+      "suite": "field",
+      "text": "开门在原版上用哪个键来着",
+      "target": "",
+      "request": {
+        "op": "help",
+        "key_query": true,
+        "key_direction": "n",
+        "key_topic": "open"
+      }
+    },
+    {
+      "suite": "lobby",
+      "text": "把关门的按键提示显示出来",
+      "target": "",
+      "request": {
+        "op": "help",
+        "key_query": true,
+        "key_topic": "close"
+      }
+    },
+    {
+      "suite": "lobby",
+      "text": "原版键盘开门是不是按小写字母",
+      "target": "",
+      "request": {
+        "op": "help",
+        "key_query": true,
+        "key_topic": "open"
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "games": 8,
+      "verified_by_role": {
+        "archeologist": 4,
+        "valkyrie": 4
+      },
+      "verified_queries": 168
+    },
+    {
+      "games": 2,
+      "verified_by_role": {
+        "archeologist": 1,
+        "valkyrie": 1
+      },
+      "verified_queries": 42
+    }
+  ]
+}

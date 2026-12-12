@@ -125,9 +125,13 @@ class Trials:
                     "model_ms",
                     "step_ms",
                     "positive_ms",
+                    "key_ms",
                 }:
                     if saved[key] != result[key]:
                         raise ValueError(f"Mismatch in {suite}/{mode}/{key}")
+                if "key_ms" in saved or "key_ms" in result:
+                    if saved["key_ms"]["n"] != 3 * result["key_ms"]["n"]:
+                        raise ValueError(f"Unexpected query sample count in {suite}/{mode}")
                 n = result["ms"]["n"]
                 if saved["ms"]["n"] != n * 3:
                     raise ValueError(

@@ -11,7 +11,7 @@ THRESHOLD = 0.70
 # Rejection remains independent of the model. A high score cannot approve a
 # game action, supply a missing object, replace the verb or choose a quantity.
 REPORT = re.compile(
-    r"听.{0,3}说|说过|上次|上回|昨天|之前|记得|记错|当时|以前|曾经|刚(?:才|刚)?(?:吃|扔|放下|丢|收|装|做)过?|"
+    r"谁|来着|听.{0,3}说|说过|上次|上回|昨天|之前|记得|记错|当时|以前|曾经|刚(?:才|刚)?(?:吃|扔|放下|丢|收|装|做)过?|"
     r"已经|做过|吃过|丢过|扔过|好像|曾说|讲过|好像|想起|看见|听见|问过|听到|见过|记着|刚.*完了|我把.+了$"
 )
 VETO = re.compile(

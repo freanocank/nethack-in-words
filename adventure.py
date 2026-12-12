@@ -333,6 +333,9 @@ class Adventure:
             "choices": panel.get("choices", []),
             "pending": panel.get("type"),
             "dialogue": self.dialogue_mode,
+            "reply_model": self.supports_replies()
+            and not self.adviser.fast_replies
+            and self.adviser.status() == "就绪",
             "followup": dialogue.panel(self) if self.dialogue_mode else None,
             "select_page": frame.mode == "menu" and menu_page.supported(self),
             "saved": frame.dead and self.tty.has_save(),

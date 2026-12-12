@@ -105,6 +105,14 @@ function instruction() {
       el("p", "指代或改口后，只有「确定」或「确认」才能继续。若没能识别你的改口，原提议会自动取消。"),
     );
   }
+  if (data?.reply_model) {
+    box.append(
+      el("h3", "用自己的说法改口"),
+      el("small", "放下一份口粮 → 总共放两份吧 → 取消"),
+      el("small", "查看口粮的详情 → 把它们都收进麻袋里头吧 → 取消"),
+      el("p", "本地模型只在常用说法没有匹配时补充建议。请核对物品名和数量，尤其注意「整组」。"),
+    );
+  }
   const groups = [
     ["观察", ["包里有啥？", "看看装备", "看看脚下", "观察周围", "查看状态", "搜索三次", "已鉴定物品"]],
     ["走动", ["往右走两步", "左上", "等一回合", "开右边的门", "关门", "上楼", "下楼"]],
@@ -791,6 +799,7 @@ async function pollModel() {
       return;
     }
     data.availability = current.availability;
+    data.reply_model = current.reply_model;
     $("model").textContent =
       data.model.replace("-MLX-4bit", "") +
       " · " +

@@ -183,6 +183,7 @@ def main():
     )
     p.add_argument("--dialogue", action="store_true", help="Allow reviewed edits and inventory references")
     p.add_argument("--reserves", action="store_true", help="Keep an explicit amount and move the rest")
+    p.add_argument("--glances", action="store_true", help="Inspect a visible map cell in vanilla NetHack")
     p.add_argument("--revisions", action="store_true", help="Revise a pending transfer by a count or delta")
     p.add_argument("--micro-edits", action="store_true", help="Test the optional local edit classifier")
     p.add_argument("--portions", action="store_true", help="Counted sack transfers with confirmation")
@@ -227,6 +228,7 @@ def main():
         portions=args.portions,
         reserves=args.reserves,
         revisions=args.revisions,
+        glances=args.glances,
         edit_filter=edit_filter,
     )
     s.practice = Practice(s.game.study, s.game.recognize)

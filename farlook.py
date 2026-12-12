@@ -19,7 +19,7 @@ class Glance:
     reason: str = ""
 
 
-def _map_cell(x, y):
+def map_cell(x, y):
     # Stock tty draws dungeon columns 1..79 at zero-based columns 0..78.
     return type(x) is int and type(y) is int and 0 <= x < 79 and 1 <= y <= 21
 
@@ -59,11 +59,11 @@ def inspect_cell(game, x, y):
         or game.pending
         or game.native_menu
         or "turn" not in start.stats
-        or not _map_cell(start.x, start.y)
+        or not map_cell(start.x, start.y)
         or start.cell(start.x, start.y) != "@"
     ):
         return Glance(False, reason="not_playing")
-    if not _map_cell(x, y) or (x, y) == (start.x, start.y):
+    if not map_cell(x, y) or (x, y) == (start.x, start.y):
         return Glance(False, reason="invalid_cell")
     glyph = start.cell(x, y)
     if not glyph.strip() or not glyph.isascii() or not glyph.isprintable():

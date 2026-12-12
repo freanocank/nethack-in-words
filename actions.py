@@ -2,11 +2,13 @@
 
 import re
 
+from farlook import map_cell
 from nhtty import DIRECTIONS
 
 SCHEMA = "nhiw.action.v1"
 NAMES = dict(
     unknown="不执行",
+    glance="查看地图格",
     around="观察周围",
     gear="查看装备",
     inventory="查看背包",
@@ -86,7 +88,7 @@ DIRECTED = {
 }
 PORTIONS = {"stash_some", "retrieve_some"}
 RESERVES = {"stash_keep", "retrieve_keep", "drop_keep"}
-TARGETED = ITEMS | RESERVES | PORTIONS | {"pickup", "name", "cast", "stash", "retrieve", "inspect"}
+TARGETED = ITEMS | RESERVES | PORTIONS | {"glance", "pickup", "name", "cast", "stash", "retrieve", "inspect"}
 REPEATED = RESERVES | PORTIONS | {"move", "search", "wait", "drop_some"}
 
 ACTIONS = [
@@ -117,7 +119,15 @@ def validate(label):
         if type(count) is not int or not 1 <= count <= 20:
             raise ValueError("次数须为 1 至 20 的整数。")
         out["count"] = count
-    if op in TARGETED and (
+    if op == "glance":
+        target = label.get("target")
+        if not isinstance(target, str) or not (
+            target in DIRECTIONS or target in ("pet", "+", "$")
+            or (re.fullmatch(r"[0-9]{1,2},[0-9]{1,2}", target) and map_cell(*map(int, target.split(","))))
+        ):
+            raise ValueError("请选择地图上的一格。")
+        out["target"] = target
+    elif op in TARGETED and (
         "target" in label or op in RESERVES or op in PORTIONS or op in ("stash", "retrieve", "inspect", "drop_some")
     ):
         target = label.get("target")

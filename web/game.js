@@ -93,9 +93,41 @@ function showDialog(title) {
   guide.showModal();
   return $("details");
 }
+function canGlance() {
+  return (
+    data?.glances === true &&
+    !!data.map &&
+    data.frame.mode === "play" &&
+    !data.pending &&
+    !raw &&
+    !waiting &&
+    !composing &&
+    !say.value &&
+    !(index < historyList.length && draft.text)
+  );
+}
 function instruction() {
   const box = showDialog("用中文行动");
   box.append(el("p", "点击例句放入输入框。按回车发送，↑ ↓ 翻阅本次输入。地图上 @ 是你，薄荷色标记是宠物。"));
+  function example(cmd, glance = false) {
+    const b = button(box, cmd, () => {
+      if (glance && !canGlance()) return;
+      guide.close();
+      say.value = cmd;
+      typedInput = false;
+      lockControls();
+      say.focus();
+    });
+    b.disabled = glance && !canGlance();
+  }
+  if (data?.glances) {
+    box.append(
+      el("h3", "远看地图"),
+      el("p", "点击自己以外有符号的格子，金框会标出查看的位置。请先处理游戏提示或输入框里的草稿。"),
+    );
+    for (const cmd of ["看看宠物", "右上角是什么", "地图上的加号是门还是书", "地上的 $ 是什么"])
+      example(cmd, true);
+  }
   if (data?.revisions) {
     box.append(
       el("h3", "确认前，随时改数量"),
@@ -153,14 +185,7 @@ function instruction() {
   ]]);
   for (const [name, options] of groups) {
     box.append(el("h3", name));
-    for (const cmd of options)
-      button(box, cmd, () => {
-        guide.close();
-        say.value = cmd;
-        typedInput = false;
-        lockControls();
-        say.focus();
-      });
+    for (const cmd of options) example(cmd);
   }
   box.append(
     el("h3", "当游戏提问时"),
@@ -216,8 +241,19 @@ $("stats").onclick = () => {
     el("p", "防御等级 AC 越低，防护越强。"),
   );
 };
+// Blurring the input can finish IME composition between pointerdown and click.
+let pressedMap;
+canvas.onpointerdown = () => {
+  pressedMap = canGlance() ? data.map : null;
+};
+canvas.onpointercancel = () => {
+  pressedMap = undefined;
+};
 function draw() {
-  if (!data?.map) return;
+  if (!data?.map) {
+    canvas.onmousemove = canvas.onclick = null;
+    return;
+  }
   const f = data.map;
   const scale = window.devicePixelRatio || 1,
     w = canvas.clientWidth,
@@ -268,14 +304,24 @@ function draw() {
   for (let x = (sx - stride / 2) % stride; x < w; x += stride)
     for (let y = (sy - stride / 2) % stride; y < h - 33; y += stride) g.fillRect(x, y, 1.5, 1.5);
   const pets = new Set(f.pets.map((v) => v.join(",")));
+  const glance = data.glances && data.events.at(-1)?.glance;
+  const mapHeight = h - 31;
   function inspect(ev) {
     const col = Math.round((ev.offsetX - sx) / size),
       row = Math.round((ev.offsetY - sy) / size);
-    const c = rows[row]?.[col];
-    let label = col === px && row === py ? "你" : pets.has(col + "," + row) ? "宠物" : data.legend?.[c];
-    if (!c || c === " " || row < 1 || row > 21) label = "";
-    canvas.title = label ? c + "  " + label + " · " + col + ", " + row : "";
-    if (ev.type === "click" && label) notify(canvas.title);
+    const c = rows[row]?.[col],
+      hero = col === px && row === py,
+      visible = ev.offsetY < mapHeight && row >= 1 && row <= 21 && !!c?.trim(),
+      ready = visible && !hero && col < 79 && f === data.map && !guide.open && canGlance();
+    const label = hero ? "你" : pets.has(col + "," + row) ? "宠物" : data.legend?.[c];
+    const title = visible && label ? c + "  " + label + " · " + col + ", " + row : "";
+    canvas.title = ready ? [title, "点击远看"].filter(Boolean).join(" · ") : title;
+    canvas.style.cursor = ready ? "pointer" : "";
+    if (ev.type !== "click") return;
+    const sameMap = pressedMap === undefined || pressedMap === f;
+    pressedMap = undefined;
+    if (ready && sameMap) void send("远看坐标 " + col + "," + row);
+    else if (title) notify(title);
   }
   canvas.onmousemove = inspect;
   canvas.onclick = inspect;
@@ -283,7 +329,7 @@ function draw() {
   g.textBaseline = "middle";
   g.save();
   g.beginPath();
-  g.rect(0, 0, w, h - 31);
+  g.rect(0, 0, w, mapHeight);
   g.clip();
   for (const [col, row, c] of cells) {
     const x = sx + col * size,
@@ -338,6 +384,11 @@ function draw() {
     } else {
       g.font = "600 " + size * 0.69 + "px Menlo,monospace";
       g.fillText(c, x, y + size * 0.03);
+    }
+    if (glance?.x === col && glance.y === row) {
+      g.strokeStyle = "#ffcf7c";
+      g.lineWidth = Math.min(2, Math.max(1, size * 0.08));
+      g.strokeRect(x - size * 0.45, y - size * 0.45, size * 0.9, size * 0.9);
     }
   }
   g.restore();
@@ -468,6 +519,7 @@ function renderChoices(f) {
 }
 // Experiment controls are local to this page. Only explicit reviews become labels.
 const headings = { n: "上", ne: "右上", e: "右", se: "右下", s: "下", sw: "左下", w: "左", nw: "左上" };
+const glanceTargets = { ...headings, pet: "宠物" };
 const stages = [
   ["parse_ms", "解析"],
   ["model_ms", "模型"],
@@ -483,12 +535,17 @@ function post(path, body) {
     body: JSON.stringify(body),
   });
 }
+function displayTarget(label) {
+  return label?.op === "glance" && Object.hasOwn(glanceTargets, label.target)
+    ? glanceTargets[label.target]
+    : label?.target;
+}
 function describe(label) {
   if (!label || label.op === "unknown") return "不执行";
   return [
-    data.actions.find((a) => a.op === label.op)?.name || label.op,
+    data.actions.find((a) => a.op === label.op)?.name || (label.op === "glance" ? "远看" : label.op),
     headings[label.direction],
-    label.target,
+    displayTarget(label),
     label.count && (label.op.endsWith("_keep") ? "留 " : "× ") + label.count,
   ]
     .filter(Boolean)
@@ -643,9 +700,8 @@ function correct(entry) {
   const count = field("数量或次数", "input");
   Object.assign(count, { type: "number", min: 1, max: 20, value: label?.count || 1, required: true });
   const target = field("目标", "input");
-  target.placeholder = "可选，保留原话中的物品名称";
   target.maxLength = 160;
-  target.value = label?.target || "";
+  target.value = displayTarget(label) || "";
   target.autocomplete = "off";
   const rewrite = field("改写", "input");
   rewrite.placeholder = "选填，换种说法表达同一个动作";
@@ -666,6 +722,8 @@ function correct(entry) {
     count.parentNode.firstChild.textContent = caption;
     count.setAttribute("aria-label", caption);
     dir.required = op.value === "move";
+    target.required = op.value === "glance";
+    target.placeholder = target.required ? "方向、宠物、+、$ 或坐标 12,5" : "可选，保留原话中的物品名称";
   };
   op.onchange();
   form.append(status, el("button", "保存标注", "primary"));
@@ -674,7 +732,13 @@ function correct(entry) {
     const corrected = { op: op.value };
     if (!dir.disabled && dir.value) corrected.direction = dir.value;
     if (!count.disabled) corrected.count = count.valueAsNumber;
-    if (!target.disabled && target.value.trim()) corrected.target = target.value.trim();
+    if (!target.disabled && target.value.trim()) {
+      const value = target.value.trim();
+      corrected.target =
+        op.value === "glance"
+          ? Object.keys(glanceTargets).find((k) => glanceTargets[k] === value) || value
+          : value;
+    }
     void review(entry, corrected, status, rewrite.value.trim());
   };
   op.focus();
@@ -721,8 +785,19 @@ function renderLogs() {
 function showModel() {
   const model = data.model.replace("-MLX-4bit", "");
   const status = data.availability === "就绪" ? "本地" : data.availability;
-  const trial = data.revisions ? (data.edit_filter ? "改口实验" : "改口") : data.reserves ? "余量" : data.portions && "分装";
+  let trial;
+  if (data.glances) trial = "远看";
+  else if (data.revisions) trial = data.edit_filter ? "改口实验" : "改口";
+  else if (data.reserves) trial = "余量";
+  else if (data.portions) trial = "分装";
   $("model").textContent = [model, trial, status].filter(Boolean).join(" · ");
+}
+function feedbackBadge(ev) {
+  if (raw) return "键盘";
+  if (data.pending === "keep_destination") return "选位置";
+  if (data.pending) return "请确认";
+  if (data.frame.mode !== "play") return "提示";
+  return data.glances && ev.glance ? "远看" : "回显";
 }
 function render() {
   const { frame: f, items, events, map } = data;
@@ -757,7 +832,7 @@ function render() {
   $("practice").hidden = !data.actions?.length || typeof openPractice !== "function";
   if (ev.op === "inventory" || ev.op === "gear") tab(false);
   else if (ev.op === "history" || !$("logs").hidden) tab(true);
-  $("badge").textContent = raw ? "键盘" : data.pending === "keep_destination" ? "选位置" : data.pending ? "请确认" : f.mode === "play" ? "回显" : "提示";
+  $("badge").textContent = feedbackBadge(ev);
   $("response").textContent = raw
     ? "原版按键已开启，键盘将直接操作游戏。"
     : ev.reply || ev.message || data.hint;
@@ -839,6 +914,14 @@ function updateSendButton() {
   const action = shouldPreview() ? "预览" : "执行";
   $("send").firstChild.nodeValue = waiting ? "处理中 " : action + " ";
   $("send").setAttribute("aria-label", action + "指令");
+  const ready = canGlance();
+  $("glancePet").hidden = !data?.glances;
+  $("glancePet").disabled = !ready;
+  $("glanceHint").hidden = !ready;
+  if (!ready) {
+    canvas.title = "";
+    canvas.style.cursor = "";
+  }
 }
 function lockControls() {
   const dead = data?.frame.mode === "ended";
@@ -1009,11 +1092,20 @@ function toggleRaw() {
 $("rawButton").onclick = toggleRaw;
 $("resume").onclick = () => send("继续游戏", "resume");
 for (const b of document.querySelectorAll("[data-say]")) b.onclick = () => send(b.dataset.say);
-say.addEventListener("compositionstart", () => (composing = true));
-say.addEventListener("compositionend", () => (composing = false));
+$("glancePet").onclick = () => {
+  if (!guide.open && canGlance()) void send("看看宠物");
+};
+say.addEventListener("compositionstart", () => {
+  composing = true;
+  updateSendButton();
+});
+say.addEventListener("compositionend", () => {
+  composing = false;
+  updateSendButton();
+});
 say.oninput = () => {
   typedInput = true;
-  if (previewEnabled) updateSendButton();
+  if (previewEnabled || data?.glances) updateSendButton();
 };
 $("commands").onsubmit = (e) => {
   e.preventDefault();

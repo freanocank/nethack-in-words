@@ -33,10 +33,11 @@ def verify():
     groups["retained"] = [r for rows in groups.values() for r in rows if "prior" in r]
     sets["history"] = groups.pop("retained")
     sets["single"] = [r for rows in groups.values() for r in rows if "prior" not in r]
-    if [len(sets[k]) for k in ("blind", "transfer", "caution", "history", "single")] != [
+    if [len(sets[k]) for k in ("blind", "transfer", "caution", "field", "history", "single")] != [
         100,
         80,
         60,
+        100,
         146,
         925,
     ]:
@@ -77,8 +78,6 @@ def measure(mode, sets, repeats):
         report = {}
         for name, rows in sets.items():
             elapsed, learned, records = [], [], []
-            if name == "single" and mode == "checks":
-                continue
             for repeat in range(repeats):
                 for i, r in enumerate(rows):
                     result, ms, model = predict(g, r, TRANSFER if name == "transfer" else PACK)

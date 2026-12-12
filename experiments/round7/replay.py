@@ -58,7 +58,8 @@ def propose(game, kind, text, before, *, preview=False):
     game.act(text, typed=kind == "refer", preview_id=preview_id)
     elapsed = 1000 * (perf_counter() - start)
     unchanged(game, before, "confirm")
-    check(game.intent.get("learned") is True, "not_learned")
+    check(game.intent.get("recovered_reply") is True, "old_path")
+    check(game.intent.get("learned") is not game.adviser.fast_replies, "wrong_route")
     check(
         game.pending is not previous and actions.normalize(game.pending["intent"]) == expected,
         "stale_confirmation",
@@ -118,13 +119,14 @@ def main():
     parser.add_argument(
         "--repeats", type=int, default=30, help="Timed direct requests per kind, 0 skips timing"
     )
+    parser.add_argument("--model", choices=["mini7", "mini7fast"], default="mini7")
     args = parser.parse_args()
     if args.repeats < 0:
         parser.error("--repeats must be non-negative")
     os.environ.update(HF_HUB_OFFLINE="1", TOKENIZERS_PARALLELISM="false", NH_FAST_TTY="1")
     verify()
-    adviser = Adviser("mini7")
-    report, failures = {}, []
+    adviser = Adviser(args.model)
+    report, failures = dict(model=args.model), []
 
     def run(name, index, test, *params):
         try:
@@ -146,7 +148,7 @@ def main():
                 for index, accept in enumerate([False, True]):
                     name = kind + ("_confirm" if accept else "_cancel")
                     report[name] = bool(run(kind, index, dialogue, kind, accept))
-                    report["learned_" + name] = bool(
+                    report["new_" + name] = bool(
                         run("learned_" + kind, index, learned_dialogue, kind, text, accept)
                     )
             if args.repeats:

@@ -28,6 +28,7 @@ CONTEXTS = {
     "inspect": "刚查看物品",
 }
 HASHES = {
+    "field": "03c6399d39b17b968695fa6b0d8a92789ca1199aee4be1fe30daf38648751f8c",
     "blind": "9d828a43d76d3ed951d3d4379e2b8c5dbfc63d03c0235429f57a134826e3754f",
     "transfer": "aba1bdfdfcf354cab21560b828a593d71b56466dcc3a8cd5524d43b912e379e4",
     "caution": "7d5f84d0c512a18b787b61f5a1c3fcb619a52e70002a3adc8c89217e25e48434",

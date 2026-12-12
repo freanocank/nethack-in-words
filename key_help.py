@@ -1,0 +1,144 @@
+"""Read-only help for the stock tty bindings used by the local client."""
+
+import re
+import unicodedata
+
+from doors import COMPASS
+from nhtty import DIR_CN, DIRECTIONS
+
+HINT = "请一次问一个动作的键位，例如「开右边的门按什么键」。没有发送按键。"
+BUSY = "请先处理当前提示，回到地图再查键位。没有发送按键。"
+KEY = re.compile(
+    r"(?<!关)键|快捷方式|按法|哪个?字母|什么字母|哪个?按钮|什么按钮|按(?:哪|啥|什么|几)|"
+    r"怎么按|如何按|怎样按|咋按|敲(?:哪|啥|什么)|[按敲].{0,4}(?:字母|符号|组合)"
+)
+QUESTION = re.compile(
+    r"哪|什么|啥|怎|如何|咋|几|查|告诉|请问|教|求|忘|不知道|不记得|[?？]|"
+    r"快捷键|键位|按法|按键|对应|原版键|热键|键是|键叫"
+)
+OTHER = re.compile(
+    r"然后|接着|顺便|同时|并且|还是|或者|先.+再|如果|假如|要是|的话|"
+    r"转述|翻译|写着|喊|他问|她问|举例|示例|复述|不要告诉|别告诉|不用告诉|"
+    r"改键|按错|按过|已经按|刚才按|按了|按住|没反应|失灵|坏了|[「」『』“”]"
+)
+SIDE = re.compile(r"左上|左下|右上|右下|东北|东南|西北|西南|[左右上下东西南北]")
+TOPICS = {
+    "inventory": r"背包|物品栏|道具栏|行囊|包裹|随身物品|身上带",
+    "look": r"脚下|脚底|脚边|所在格|当前格|地面|地上",
+    "glance": r"远看|远处|远眺|光标|地图上|别的格|其他格|那一格|那个格",
+    "search": r"搜|查找|找.{0,4}(?:暗门|密门|陷阱|隐藏)",
+    "wait": r"等|原地不动|待机|休息|跳过|空过|过一回合",
+    "pickup": r"捡|拾|拿起|拿走|收起",
+    "drop": r"丢|扔下|放下|放到地|放在地|放地上|弃掉",
+    "eat": r"吃|进食|食用|啃|充饥",
+    "ascend": r"上楼|上一层|上层|上台阶|往上爬|上行楼梯|爬上",
+    "descend": r"下楼|下一层|下层|下台阶|往下爬|下行楼梯|爬下",
+    "save": r"存档|存盘|保存|存个档|存一下档",
+    "open": r"开|推门",
+    "close": r"关|合上|带上|掩上",
+    "move": r"移动|走|挪|迈|行进|方向|前进",
+}
+TOPICS = {name: re.compile(pattern) for name, pattern in TOPICS.items()}
+
+# The example is a draft chosen from this table, never text copied from a player.
+GUIDE = {
+    "inventory": ("背包", "查看背包", "查看随身物品和对应字母。"),
+    "look": ("脚下", "看看脚下", "查看当前格的物品或地形。"),
+    "glance": (
+        "远看",
+        "看看右边那一格",
+        "移动光标到目标格，再按 ; 查看。首次使用时按原版提示翻页。",
+    ),
+    "search": ("搜索", "搜索一次", "搜索身边的隐藏目标，会消耗回合。"),
+    "wait": ("等待", "等一回合", "英文句号让角色在原地等一回合。"),
+    "pickup": ("拾取", "捡起来", "按英文逗号拾取脚下物品，有菜单时按提示选择。"),
+    "drop": ("放下", "放下一份口粮", "出现物品提示后，再选背包里的字母。"),
+    "eat": ("进食", "吃一份口粮", "先核对食物来源。原版可能先问要不要吃地上的食物。"),
+    "ascend": ("上楼", "上楼", "站在上行楼梯上使用。离开第一层可能结束本局。"),
+    "descend": ("下楼", "下楼", "站在下行楼梯上使用。"),
+    "save": ("存档", "存档", "大写 S 会询问是否存档并退出。确认前先核对提示。"),
+    "open": ("开门", "开门", "看到方向提示后，再选相邻的门。"),
+    "close": ("关门", "关门", "看到方向提示后，再选相邻的门。"),
+    "move": (
+        "移动",
+        "往右走一步",
+        "方向键可走一步。斜向用左上 y、右上 u、左下 b、右下 n。",
+    ),
+}
+
+
+def subject(s):
+    matches = {op for op, p in TOPICS.items() if p.search(s)}
+    if "门" not in s:
+        matches -= {"open", "close"}
+    if "search" in matches and re.search("暗门|隐藏|密门", s):
+        matches -= {"open", "close"}
+    if matches & {"pickup", "drop", "eat"}:
+        matches -= {"look", "inventory"}
+    if matches & {"ascend", "descend", "open", "close", "pickup", "glance"}:
+        matches.discard("move")
+    if len(matches) != 1:
+        return None
+    return matches.pop()
+
+
+def direction(s):
+    s = re.sub(
+        r"关上(?![面方边侧头])|一下|上下文|键盘上|东西|按下|手上|身上|地图上", "", s
+    )
+    s = re.sub(r"([左右])斜([上下])", r"\1\2", s)
+    sides = {COMPASS[w] for w in SIDE.findall(s)}
+    if len(sides) > 1:
+        raise ValueError("ambiguous direction")
+    return next(iter(sides), None)
+
+
+def parse(text):
+    if not KEY.search(text):
+        return None
+    s = unicodedata.normalize("NFKC", text).replace(" ", "").strip()
+    if not QUESTION.search(s) and not KEY.search(s.replace("键", "")):
+        return None
+    result = dict(op="help", key_query=True)
+    if not text.isprintable() or len(s) > 100 or OTHER.search(s):
+        return result
+    topic = subject(s)
+    if topic:
+        if topic in ("open", "close", "move"):
+            try:
+                side = direction(s)
+            except ValueError:
+                return result
+            if side:
+                result["key_direction"] = side
+        result["key_topic"] = topic
+    return result
+
+
+def describe(intent, bindings):
+    topic = intent.get("key_topic")
+    if topic not in GUIDE:
+        return None, HINT
+    title, example, reply = GUIDE[topic]
+    side = intent.get("key_direction")
+    keys = (
+        []
+        if topic == "move"
+        else [bindings["inspect" if topic == "inventory" else topic]]
+    )
+    if topic in ("open", "close", "move"):
+        keys.append(DIRECTIONS[side] if side else "方向")
+        if side:
+            name = DIR_CN[side]
+            if topic == "move":
+                title = f"向{name}走一步"
+                example = f"往{name}走一步"
+                reply = "按一次移动一格，前方有目标时请先核对。"
+            else:
+                title = ("打开" if topic == "open" else "关闭") + name + "方的门"
+                example = title
+    elif topic == "glance":
+        keys += ["移动光标", bindings["glance"]]
+    elif topic == "drop":
+        keys.append("物品字母")
+    return dict(topic=topic, title=title, keys=keys, example=example), reply

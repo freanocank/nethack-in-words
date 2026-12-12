@@ -40,6 +40,8 @@ class WebReviewTest(unittest.TestCase):
             setAttribute(name, value) { this[name] = value; },
             addEventListener(name, fn) { this[name] = fn; },
             append(...children) { this.children.push(...children); },
+            contains(child) { return this.children.includes(child); },
+            focus() { document.activeElement = this; },
             replaceChildren() { this.children = []; },
             querySelectorAll() { return this.children; },
           };
@@ -64,6 +66,77 @@ class WebReviewTest(unittest.TestCase):
             check=True,
             text=True,
             timeout=15,
+        )
+
+    def test_key_help_fills_a_draft_without_sending_or_overwriting(self):
+        self.run_client(
+            """
+        const card = $("keyTip"), example = "打开右边的门";
+        const tip = {topic:"open", title:"开门", keys:["o", "l"], example};
+        function display(id, extra = {}) {
+          data = {revision:id, events:[{id,reviewable:true,prediction:{op:"unknown"}}],
+                  frame:{mode:"play"}, map:{}, key_help:true, key_tip:tip, ...extra};
+          renderChoices(data.frame);
+          lockControls();
+          return card.children.at(-1);
+        }
+        const old = display("a");
+        assert.equal(card.hidden, false);
+        assert.equal(card.children[0].textContent, "开门");
+        assert.deepEqual(card.children[1].children.map(e => e.textContent), ["o", "→", "l"]);
+        assert.equal(old.textContent, "填入例句");
+        assert.equal($("editReply").children.length, 0);
+        guide.showModal = () => { guide.open = true; };
+        instruction();
+        assert.ok($("details").children.some(b => b.textContent === "开右边的门按什么键"));
+        click(old);
+        guide.open = false;
+        old.onpointerdown();
+        const fill = display("b");
+        old.onclick({detail:1}); click(old);
+        assert.equal(say.value, "");
+        index = historyList.push({text:"开右边的门按什么键", typed:true});
+        input("我有自己的草稿"); click(fill);
+        key("ArrowUp"); key("Escape"); click(fill);
+        assert.equal(say.value, "");
+        assert.equal(fill.disabled, true);
+        key("ArrowDown");
+        assert.equal(say.value, "我有自己的草稿");
+        key("Escape");
+        say.compositionstart(); fill.onpointerdown(); say.compositionend(); fill.onclick({detail:1});
+        click(fill, 2);
+        assert.equal(say.value, "");
+        click(fill); click(fill);
+        assert.equal(say.value, example);
+        assert.equal(document.activeElement, say);
+        assert.equal(fill.disabled, true);
+        assert.equal(historyList.length, 1);
+        let prevented = false;
+        say.onkeydown({key:"Enter", repeat:true, preventDefault() { prevented = true; }});
+        assert.equal(prevented, true);
+        key("ArrowUp"); key("ArrowDown");
+        assert.equal(say.value, example);
+        assert.equal(typedInput, false);
+        key("Escape");
+        data.revision = "stale"; click(fill);
+        assert.equal(say.value, "");
+        for (const extra of [{pending:"confirm"}, {pending:"door"}, {key_help:false}, {key_tip:null},
+                             {frame:{mode:"direction"}}, {revision:"stale"}]) {
+          display("c", extra);
+          assert.equal(card.hidden, true);
+        }
+        raw = true;
+        display("d");
+        assert.equal(card.hidden, true);
+        raw = false;
+        display("e", {key_tip:{title:"使用", keys:["a","物品字母","方向"], example:""}});
+        assert.equal(card.children.length, 2);
+        assert.deepEqual(card.children[1].children.map(e => e.textContent), ["a","→","物品字母","→","方向"]);
+        click(display("f"));
+        assert.deepEqual(calls, []);
+        submit();
+        assert.deepEqual(calls.map(c => [c.kind, c.text]), [["say", example]]);
+            """
         )
 
     def test_door_shortcut_and_approval_are_separate_events(self):

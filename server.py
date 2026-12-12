@@ -186,6 +186,7 @@ def main():
     p.add_argument("--ground-pickups", action="store_true", help="Review one named stack on the current tile")
     p.add_argument("--light-meals", action="store_true", help="Classify requests for one carried food locally")
     p.add_argument("--light-doors", action="store_true", help="Score single door requests with the local character classifier")
+    p.add_argument("--key-help", action="store_true", help="Explain stock tty bindings without sending game keys")
     p.add_argument("--door-review", action="store_true", help="Verify a single adjacent door before asking for consent")
     p.add_argument("--meal-list", action="store_true", help="Choose a numbered food and recheck the list on approval")
     p.add_argument("--meal-review", action="store_true", help="Review carried food separately from floor food")
@@ -305,6 +306,7 @@ def main():
         reuse_floor=args.reuse_floor,
         meal_review=args.meal_review,
         meal_list=args.meal_list,
+        key_help=args.key_help,
         door_review=args.door_review,
         door_filter=door_filter,
         meal_filter=meal_filter,

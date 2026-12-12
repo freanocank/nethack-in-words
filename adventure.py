@@ -18,6 +18,7 @@ import ground_pickup
 import ground_words
 import intents
 import inventory
+import key_help
 import locate
 import meal_choice
 import meals
@@ -240,6 +241,8 @@ class Adventure:
     ground_followups = False
     ground_snapshot = None
     ground_edit_filter = None
+    key_help = False
+    key_tip = None
     door_filter = None
     door_review = False
     door_focus = None
@@ -311,7 +314,9 @@ class Adventure:
         meal_list=False,
         door_review=False,
         door_filter=None,
+        key_help=False,
     ):
+        self.key_help = key_help
         self.door_review = door_review
         self.door_filter = door_filter
         self.meal_review = meal_review or meal_list
@@ -363,6 +368,7 @@ class Adventure:
         self.start()
 
     def start(self):
+        self.key_tip = None
         self.door_focus = None
         self.door_blocked = False
         self.meal_blocked = None
@@ -418,6 +424,7 @@ class Adventure:
         )
 
     def press(self, key, *, cursor=False):
+        self.key_tip = None
         self.door_focus = None
         self.door_blocked = False
         self.meal_blocked = None
@@ -577,6 +584,8 @@ class Adventure:
             "reserves": self.reserves,
             "revisions": self.revisions,
             "glances": self.glances,
+            "key_help": self.key_help,
+            "key_tip": self.key_tip if self.key_help and frame.mode == "play" and not panel else None,
             "door_review": self.door_review,
             "light_doors": self.door_filter is not None,
             "door_blocked": self.door_blocked and frame.mode == "direction",
@@ -777,6 +786,8 @@ class Adventure:
 
     def understand(self, text, clock):
         """Only the live game can bind a reference. Practice uses recognize directly."""
+        if self.key_help and (request := clock.measure("parse_ms", key_help.parse, text)):
+            return request, "中文"
         if self.door_review and ("门" in text or "扇" in text or self.door_focus) and (
             plan := clock.measure("parse_ms", doors.parse, text, bool(self.door_focus))
         ):
@@ -1019,6 +1030,7 @@ class Adventure:
             ):
                 raise ValueError("预览已变化或失效，请重新预览。")
         self.preview_cache = None
+        self.key_tip = None
         self.path_info = None
         self.ground_info = None
         self.locate_info = None
@@ -1124,6 +1136,9 @@ class Adventure:
         return self.state()
 
     def interpret(self, text, cache=None):
+        if self.key_help and (self.pending or self.frame.mode != "play") and key_help.parse(text):
+            self.intent = dict(op="help", key_query=True)
+            return key_help.BUSY
         if cache:
             intent, self.source = cache["intent"].copy(), cache["source"]
         elif self.frame.mode == "play" and not self.pending:
@@ -1287,6 +1302,9 @@ class Adventure:
             self.native_menu = False
         if self.frame.mode != "play":
             return self.answer(text, op, intent)
+        if self.key_help and intent.get("key_query"):
+            self.key_tip, reply = key_help.describe(intent, KEYS)
+            return reply
         if intent.get("door_error"):
             return intent["door_error"]
         if intent.get("meal_error"):

@@ -228,6 +228,13 @@ function instruction() {
     });
     b.disabled = onMap && !mapReady();
   }
+  if (data?.key_help) {
+    box.append(
+      el("h3", "查原版按键"),
+      el("p", "可以直接问「开右边的门按什么键」。按键从左到右排列。「填入例句」只写入草稿，按回车才会发送。"),
+    );
+    example("开右边的门按什么键", true);
+  }
   if (data?.routes === true) {
     box.append(
       el("h3", "预览路线"),
@@ -658,10 +665,39 @@ $("zoom").onclick = () => {
   $("zoom").querySelector("span").textContent = full ? "跟随" : "全图";
   draw();
 };
+function renderKeyTip() {
+  const box = $("keyTip"), tip = data.key_tip, event = reviewEvent();
+  box.replaceChildren();
+  box.hidden = true;
+  if (data.key_help !== true || raw || data.pending || data.frame.mode !== "play" || !event) return;
+  if (!tip?.title || !Array.isArray(tip.keys) || !tip.keys.length) return;
+  box.hidden = false;
+  const title = el("strong", tip.title);
+  title.title = tip.title;
+  const sequence = el("span", undefined, "sequence");
+  for (const [i, key] of tip.keys.entries()) {
+    if (i) sequence.append(el("span", "→"));
+    sequence.append(el("kbd", key));
+  }
+  box.append(title, sequence);
+  const example = tip.example;
+  if (typeof example !== "string" || !example.trim()) return;
+  const fill = button(box, "填入例句");
+  fill.title = "填入「" + example + "」，按回车发送";
+  onReviewClick(fill, (current) => {
+    if (current !== event || data.key_tip !== tip || !box.contains(fill) || !mapReady()) return;
+    say.value = example;
+    typedInput = false;
+    index = historyList.length;
+    updateSendButton();
+    say.focus({ preventScroll: true });
+  });
+}
 function renderFollowup() {
   const box = $("followup"), current = data.followup;
   box.replaceChildren();
-  box.hidden = raw || data.door_blocked || data.frame.mode === "ended" || reviewPending() || !current?.summary;
+  box.hidden =
+    raw || data.door_blocked || data.frame.mode === "ended" || reviewPending() || !current?.summary || !$("keyTip").hidden;
   if (box.hidden) return;
   const summary = el("span", current.summary);
   summary.title = current.summary;
@@ -723,6 +759,7 @@ function renderMealPicks(f) {
     box.scrollTop = selected.offsetTop + selected.offsetHeight - box.clientHeight + 4;
 }
 function renderChoices(f) {
+  renderKeyTip();
   renderMealPicks(f);
   const doors = $("doorPick");
   doors.replaceChildren();
@@ -742,7 +779,7 @@ function renderChoices(f) {
   const box = $("replies");
   box.replaceChildren();
   const option = (s, cls) => button(box, s, () => send(s), cls);
-  if (raw || f.mode === "ended") return;
+  if (raw || f.mode === "ended" || !$("keyTip").hidden) return;
   if (data.door_blocked) {
     option("取消");
     return;
@@ -1180,6 +1217,7 @@ function feedbackBadge(ev) {
   if (data.pending === "keep_destination") return "选位置";
   if (data.pending) return "请确认";
   if (data.frame.mode !== "play") return "提示";
+  if (data.key_help && data.key_tip) return "键位";
   if (data.ground_pickups && ev.ground) return "脚下";
   if (data.routes === true && ev.path) return "路线";
   if (data.locates === true && ev.locate) return "定位";
@@ -1336,6 +1374,7 @@ function updateSendButton() {
   if (step) $("routeStep").textContent = "走一步 · " + step;
   for (const b of $("groundPicks").querySelectorAll("button")) b.disabled = !mapReady();
   for (const b of $("doorPick").querySelectorAll("button")) b.disabled = !mapReady() || !doorAction();
+  for (const b of $("keyTip").querySelectorAll("button")) b.disabled = !mapReady() || !reviewEvent();
   for (const b of $("mealPicks").querySelectorAll("button")) b.disabled = !b.value || !mapIdle();
   if (data?.meal_pending)
     for (const b of $("replies").querySelectorAll("button")) b.disabled = !mapIdle();
@@ -1613,7 +1652,7 @@ say.oninput = () => {
   approvalInput = guardedReply() ? reviewEvent() : undefined;
   if (
     previewEnabled || data?.glances || data?.routes || data?.route_steps || data?.ground_pickups ||
-    data?.meal_pending || data?.meal_rows?.length || data?.door_review || doorPending()
+    data?.meal_pending || data?.meal_rows?.length || data?.door_review || doorPending() || data?.key_tip
   )
     updateSendButton();
 };
@@ -1633,7 +1672,7 @@ $("commands").onsubmit = (e) => {
   else void send(text, "say", { typed: typedCommand() });
 };
 say.onkeydown = (e) => {
-  if (guardedReply() && e.key === "Enter" && e.repeat) return e.preventDefault();
+  if ((guardedReply() || data?.key_tip) && e.key === "Enter" && e.repeat) return e.preventDefault();
   if (waiting || composing || e.isComposing || e.keyCode === 229) return;
   if (e.key === "Enter") approvalComposition = undefined;
   if (e.key === "ArrowUp" || e.key === "ArrowDown") {

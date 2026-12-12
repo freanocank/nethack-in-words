@@ -318,6 +318,77 @@ aside {
 .feedback {
   min-width: 0;
 }
+.reading:has(#keyTip:not([hidden])) {
+  align-items: center;
+}
+#keyTip {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  max-width: 56%;
+  margin-left: auto;
+  padding: 5px 6px 5px 10px;
+  border: 1px solid #354b52;
+  border-radius: 8px;
+  background: #101c22;
+  font-size: 13px;
+  white-space: nowrap;
+}
+#keyTip strong {
+  flex: none;
+  max-width: min(7em, 30vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--gold);
+}
+#keyTip .sequence {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  color: var(--dim);
+}
+#keyTip kbd {
+  flex: none;
+  min-width: 25px;
+  padding: 0 5px;
+  border: 1px solid #49616a;
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: #253941;
+  color: var(--ink);
+  text-align: center;
+  font: 13px/21px var(--mono);
+}
+#keyTip button {
+  flex: none;
+  margin-left: auto;
+  padding: 5px 8px;
+  background: #203b3b;
+  color: var(--jade);
+}
+#keyTip button:hover:not(:disabled) {
+  background: #2b4e4b;
+}
+@media (max-width: 1060px) {
+  .reading:has(#keyTip:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+    padding-block: 6px;
+  }
+  .reading:has(#keyTip:not([hidden])) .badge {
+    display: none;
+  }
+  #keyTip {
+    gap: 7px;
+    max-width: 100%;
+    margin-left: 0;
+    padding: 3px 4px 3px 8px;
+  }
+}
 #groundPicks:empty,
 #doorPick:empty,
 #editReply:empty {

@@ -103,7 +103,12 @@ def measure(game, mode, name, rows, repeats):
                 item,
             )
             start = perf_counter()
+            # A literal confirmation consumes the prompt, without proposing an edit.
+            # Stop exactly at the mandatory TTY refresh boundary.
+            game.refresh = lambda: False
             game.interpret(row["text"])
+            if bool(game.intent.get("confirmed")) != (row["text"] == "确定"):
+                raise AssertionError(row["index"])
             elapsed = 1000 * (perf_counter() - start)
             intent, source = game.intent, game.source
             if game.pending:
@@ -131,6 +136,7 @@ def measure(game, mode, name, rows, repeats):
             dict(
                 **row,
                 actual=actual,
+                confirmation=bool(intent.get("confirmed")),
                 prediction=actions.normalize(intent),
                 source=source,
                 calls=clock.calls,

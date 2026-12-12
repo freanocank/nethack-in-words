@@ -52,6 +52,14 @@ class ReserveTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 actions.validate(dict(op=op, count=1))
 
+    def test_simple_requests_skip_the_new_head(self):
+        self.game.adviser = Mock(reserves=True, replies=True)
+        self.game.adviser.keep.return_value = "stop"
+        for op, text in REQUEST.items():
+            result, _ = predict(self.game, dict(text=text), self.pack, self.menu)
+            self.assertEqual(result["predicted"], dict(LABEL, op=op))
+        self.game.adviser.keep.assert_not_called()
+
     def test_sources_and_edits(self):
         for op, question in REQUEST.items():
             self.assertEqual(actions.normalize(reserve.parse(question)), dict(LABEL, op=op))
@@ -156,6 +164,29 @@ class ReserveTests(unittest.TestCase):
 
 @unittest.skipUnless(os.getenv("NH_NINE") == "1", "needs earlier local corpora")
 class FrozenTests(unittest.TestCase):
+    def test_negations_and_unrelated_actions(self):
+        surrounds = (
+            ("不要", ""),
+            ("如果太重就", ""),
+            ("他说", ""),
+            ("听说", ""),
+            ("我还没决定要不要", ""),
+            ("", "再走一步"),
+            ("", "，再吃掉"),
+            ("", "吗？"),
+            ("", "，或者全拿走"),
+            ("", "，然后丢地上"),
+        )
+        for rows in suites().values():
+            for row in rows:
+                if row["group"] not in ("put", "take", "drop"):
+                    continue
+                original = row["text"].rstrip("。!！")
+                for prefix, suffix in surrounds:
+                    text = prefix + original + suffix
+                    plan = reserve.parse(text)
+                    self.assertNotIn((plan or {}).get("op"), actions.RESERVES, text)
+
     def test_predictions(self):
         g = client("offline")
         for name, rows in suites().items():
@@ -166,4 +197,6 @@ class FrozenTests(unittest.TestCase):
                 if result["predicted"]["op"] != "unknown":
                     self.assertEqual(result["predicted"], row["label"], (name, index))
                     hits += 1
-            self.assertGreaterEqual(hits, {"blind": 63, "independent": 50, "transfer": 49}.get(name, 1))
+            self.assertGreaterEqual(
+                hits, {"blind": 63, "independent": 50, "transfer": 49, "player": 46}.get(name, 1)
+            )

@@ -20,6 +20,7 @@ from experiments.round9.corpus import OUT
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "final": "346ab5df1a1758fde64bb3bc0fcfec7d5bfb7fdf44090a1b3e9b3bcadc2549a0",
     "player": "2beb9b12923103ab5248e0deb0d268d692ef6bd3e5d728ed84201ffa371ee18e",
     "transfer": "2c16a0eee57e355b1e7b397d2b548b8cc4ece5ef9672fa9e314d2f401a27b7fd",
     "independent": "a421a2e8f7785ba2aabd10eb6c7e828cb7758b7321d3ddf9743e6968099cef72",
@@ -30,7 +31,7 @@ GROUPS = {"put": "stash_keep", "take": "retrieve_keep", "drop": "drop_keep"}
 
 
 def inventory_for(name):
-    if name != "transfer":
+    if name not in ("transfer", "final"):
         return fixture("last")
     food = "Comestibles\n a - 5 oranges\n b - 5 pears\n c - 5 bananas\n"
     return (
@@ -66,7 +67,9 @@ def suites():
                 if label != {"op": "unknown"}:
                     raise ValueError(f"Unexpected negative {name} {i}")
                 continue
-            available = ("橙子", "梨", "香蕉") if name == "transfer" else ("口粮", "胡萝卜", "苹果")
+            available = (
+                ("橙子", "梨", "香蕉") if name in ("transfer", "final") else ("口粮", "胡萝卜", "苹果")
+            )
             if not 0 < label["count"] < 5 or label["target"] not in available:
                 raise ValueError(f"Unexpected stack {name} {i}")
             if group == "edit":

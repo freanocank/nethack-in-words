@@ -15,12 +15,12 @@ _KEEP = re.compile(r"保留|留下来|留下|留着|留出|留住|留|只剩下?
 _REST = re.compile(
     r"(?<![还只])剩下来的?|(?<![还只])剩下的?|余下的?|剩余的?|其余的?|其他的?|其它的?|多余的?|多出来的?|多的|别的|剩的|余者|余量"
 )
-_SOURCE = re.compile(r"我?(?:身上|手上|手头|手里|背包里?|包里|物品栏里?|随身|身边|手边|自己)")
+_SOURCE = re.compile(r"我?(?:身上|手上|手头|手里|背包里?|包里|物品栏里?|兜里|随身|身边|手边|自己)")
 _PREFIX = re.compile(
     r"^(?:麻烦你?|请你?|帮我|给我|替我|我想要?|我要|我得|先|就|只|把|将|我的|这次|现在|这回){0,6}"
 )
 _SIMPLE = r"(?:I|S|B|的|,|只|就|给我|我|在|把|将|先){0,9}"
-_DIRECT = re.compile(rf"{_SIMPLE}KQ{_SIMPLE}R(?:都|全部?|统统|把|给我|就|直接|先|,){0, 8}([PTD])")
+_DIRECT = re.compile(rf"{_SIMPLE}KQ{_SIMPLE}R(?:都|全部?|统统|把|给我|就|直接|先|,){{0,8}}([PTD])")
 _STASH = re.compile(r"(?:放|装|存|塞|放置|搁|收|挪|移|丢|藏)(?:到|进|入|回|在)?B|(?:放|收|装|入)袋")
 _TAKE = re.compile(r"(?:拿|取|掏|摸|抽)(?:出来?|回来?|回到?S|到S|走)|(?:挪|移|带)回S")
 _DROP = re.compile(
@@ -28,12 +28,12 @@ _DROP = re.compile(
 )
 # Only known tokens in a complete request are allowed to reach the optional classifier.
 _FILLER = re.compile(
-    r"给我|替我|帮我|帮忙|我想|我要|让我|给自己|只要|仅仅|只需|只用|只想|"
+    r"麻烦你?|请你?|给我|替我|帮我|帮忙|我打算|我想|我要|我希望|我得|让我|给自己|只要|仅仅|只需|只用|只想|"
     r"全部|全都|一律|统统|通通|全数|尽数|直接|都|全|就|先|只|仅|"
-    r"这一组|这组|这些|这堆|那堆|记得|给|只想|只要|那组|存着的|顺手|把|将|从|往|在|的|我|来|,|备用|应急|随身|够了"
+    r"这一组|这组|这些|这堆|那堆|记得|给|那组|存着的|顺手|把|将|从|往|在|的|我|来|,|备用|应急|随身|够了|作储备|垫底|留作备用"
 )
 _HINT = re.compile(
-    r"留|只剩|还剩|只带|只拿|自己带|随身带|除了|除去|除开|超过|多于|减到|减至|多的|多出来|只要|得剩|就剩|要剩|多出|到剩|只存|身上剩|里剩|就揣|别的|其他|其它|余下|其余|剩下|剩余|多余|除.{0,8}外"
+    r"留|只剩|还剩|只带|只拿|自己带|随身带|揣|为限|不动|除了|除去|除开|超过|多于|减到|减至|多的|多出来|只要|得剩|就剩|要剩|多出|到剩|只存|身上剩|里剩|就揣|别的|其他|其它|余下|其余|剩下|剩余|多余|除.{0,8}外"
 )
 _DIRECT_REST = re.compile(r",(?:别的|其他的?)(?:留着|留在(?:袋子里|麻袋里|里面))$")
 _EDIT = re.compile(
@@ -62,10 +62,35 @@ def _direct_amount(s):
     return bool(tail and not _HINT.search(s[: tail.start()].replace("只要", "")))
 
 
+def _phrasing(s):
+    """Normalize conversational modifiers without removing unknown words or negation."""
+    s = re.sub(r"(?:就(?:好|成|行|够)了?|得了|就可以了)?[啊呀哈嘛啦呗吧]?(?=,|$)", "", s)
+    s = re.sub(r"(?:这|那)几[根份只个颗]|这摞|那摞|那些", "这组", s)
+    s = re.sub(r"我站的地方|这块地上|脚底下|这层地上|这里地上|这儿地上", "脚下", s)
+    s = re.sub(r"随身携带|带在身上|继续带着|跟我走", "随身", s)
+    s = re.sub(r"(?:麻袋|袋子|袋)(?:里面|里头|内|底)", "麻袋里", s)
+    s = re.sub(r"留上|留够|继续保留", "留", s)
+    s = re.sub(r"转存|归到|收一收", "收", s)
+    s = re.sub(r"往(地上|麻袋里|袋子里)一(放|搁|装)", r"往\1\2", s)
+    s = re.sub(r"另外的|多出的|超出部分", "其余", s)
+    s = re.sub(r"在外头|在外面", "在身上", s)
+    s = re.sub(r"随身揣|兜里揣|就揣", "随身带", s)
+    s = re.sub(r"拿到我?身上来?", "拿到身上", s)
+    return s
+
+
 def _shape(s):
     """Normalize named objects and locations before considering only complete known clauses."""
     s = portions._BAG.sub("B", s)
     s = portions._NOUN.sub("I", portions._AMOUNT.sub("Q", s))
+    s = re.sub(r"以Q为限", "KQ", s)
+    s = re.sub(r"(?<=Q)不动(?=,R|,其余|,余下|,剩)", "K", s)
+    s = re.sub(r"(?<=I)(?:啊|嘛|呀)(?=,)", "", s)
+    s = re.sub(r"(?<=I)里(?=留)", "", s)
+    s = re.sub(r"(?<=I)带(?=Q)", "K", s)
+    s = re.sub(r"(?:随身|身上)有(QI?)就够了?", r"SK\1", s)
+    s = re.sub(r"(?<=Q)在原处", "", s)
+    s = re.sub(r"(?<=Q)在袋子里", "B", s)
     # Exclusions, upper limits and explicit endpoints all describe a remainder.
     # Never treat "拿两份" or "多拿两份" as a quantity to keep.
     s = re.sub(r"除(?:了|开|去)?(QI?)(?:以外|之外|外)", r"K\1R", s)
@@ -93,6 +118,8 @@ def _shape(s):
     s = _KEEP.sub("K", s)
     s = _SOURCE.sub("S", s)
     s = re.sub(r"(?<=[SB])剩(?=Q)", "K", s)
+    s = re.sub(r"(?<=,)除了(?=K)", "", s)
+    s = re.sub(r"(?<=R)才(?=装|放|塞|丢|扔)", "", s)
     if "K" not in s:
         s = re.sub(r"(?<=Q)(I?)S带(?=,R)", r"\1KS", s)
     s = re.sub(r"(?<=,)(?:给我)?(?:在)?外头(?=K)", "S", s)
@@ -121,6 +148,7 @@ def _shape(s):
     s = re.sub(r"([DP]),(?:丢|放|扔|收|存|装)到([S]?)(?=K)", r"\1,\2", s)
     s = re.sub(r"KQ(I?)走(?=,R)", r"KQ\1", s)
     s = re.sub(r"(?<=,R)再(?=[DP])", "", s)
+    s = re.sub(r"(?<=I)在这儿(?=D)", "", s)
     s = re.sub(r"就够(?=,R)", "", s)
     s = re.sub(r"(?<=I)吧(?=,)", "", s)
     s = re.sub(r"(?<=B)那几个(?=I)", "", s)
@@ -163,8 +191,10 @@ def parse(text, broad=True):
         return rejected()
     if not re.fullmatch(r"[\u3400-\u9fff0-9,]+", s):
         return rejected()
-    if not re.search("留|剩|带|拿着|减到|只要|只存|余下|超过|多于|除|多出|揣", s):
+    if not re.search("留|剩|带|拿着|减到|只要|只存|余下|超过|多于|除|多出|揣|为限|不动", s):
         return None
+    generic = "麻袋" not in s
+    s = _phrasing(s)
     s = re.sub(r"(?<=[一二两三四五六七八九十0-9])只", "个", s)
     s = re.sub(r"(?<=留)个(?=在)", "一个", s)
     s = re.sub(r"(?<=留)(" + dialogue.UNIT + r")(?=" + portions._NOUN.pattern + r")", r"一\1", s)
@@ -173,14 +203,13 @@ def parse(text, broad=True):
     if len(amounts) != 1 or not nouns or len(nouns) > 2 or len(set(nouns)) != 1:
         return rejected()
     amount, target = portions.quantity(amounts[0]), nouns[0]
-    generic = "麻袋" not in s
     shape = _shape(s)
     if shape.count("K") != 1 or shape.count("R") > 1 or len(re.findall("[PTD]", shape)) != 1:
         return rejected()
     verb = re.search("[PTD]", shape)[0]
     if verb == "T":
         # Retain in the sack only. A stated amount kept on the person is a different goal.
-        if "B" not in shape or "S" in shape or not re.search("留|剩|除|只存|减到|超过|多于", s):
+        if "B" not in shape or "S" in shape or not re.search("留|剩|除|只存|减到|超过|多于|不动", s):
             return rejected()
         shape = re.sub("里面|里头|里边|袋底|原B", "B", shape)
     elif "B" in shape:
@@ -300,11 +329,12 @@ def correction(text, prior):
     # A complete restatement must match the old item *and* direction, even if
     # the new amount is valid for another stack. No inference on edits.
     restated = re.sub(
-        r"^(?:等等|等下|等会儿|我改主意了|刚才数量说错了|刚才说反了|搞反了|不对|我是想|我是说|改成|改为|还是|改一下|更正一下|重新算),?",
+        r"^(?:等等|等下|等会儿|我改主意了|刚才数量说错了|刚才说的数量改一下|刚那条改成|"
+        r"(?:刚才)?说反了|搞反[了啦]|哎?不对|我是想|我是说|改成|改为|还是|改一下|更正(?:一下)?|重新算|重说一遍),?",
         "",
         s,
     )
-    restated = re.sub(r"^(?:我是说|改成|改为)", "", restated)
+    restated = re.sub(r"^(?:我是说|改成|改为|是)", "", restated)
     if op == "stash_keep":
         restated = re.sub(
             r"(剩下的?|其余的?|其他的?)(?:都|才)?(?:装起来|放进去|存进去)$", r"\1放进麻袋", restated

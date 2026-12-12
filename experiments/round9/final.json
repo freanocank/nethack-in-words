@@ -1,0 +1,1106 @@
+[
+  {
+    "text": "橙子身上留一个，剩下的装麻袋",
+    "group": "put",
+    "label": {
+      "op": "stash_keep",
+      "target": "橙子",
+      "count": 1
+    }
+  },
+  {
+    "text": "梨留俩在身上，其余放进麻袋",
+    "group": "put",
+    "label": {
+      "op": "stash_keep",
+      "target": "梨",
+      "count": 2
+    }
+  },
+  {
+    "text": "身上留三根香蕉，别的香蕉全收进麻袋",
+    "group": "put",
+    "label": {
+      "op": "stash_keep",
+      "target": "香蕉",
+      "count": 3
+    }
+  },
+  {
+    "text": "把橙子放进麻袋，身上留4个",
+    "group": "put",
+    "label": {
+      "op": "stash_keep",
+      "target": "橙子",
+      "count": 4
+    }
+  },
+  {
+    "text": "留1个梨在身上，剩下的丢进麻袋",
+    "group": "put",
+    "label": {
+      "op": "stash_keep",
+      "target": "梨",
+      "count": 1
+    }
+  },
+  {
+    "text": "香蕉随身留两根，其他塞麻袋里",
+    "group": "put",
+    "label": {
+      "op": "stash_keep",
+      "target": "香蕉",
+      "count": 2
+    }
+  },
+  {
+    "text": "梨除了随身留的三个，都装进麻袋",
+    "group": "put",
+    "label": {
+      "op": "stash_keep",
+      "target": "梨",
+      "count": 3
+    }
+  },
+  {
+    "text": "身上只留四根香蕉，多的放麻袋",
+    "group": "put",
+    "label": {
+      "op": "stash_keep",
+      "target": "香蕉",
+      "count": 4
+    }
+  },
+  {
+    "text": "橙子往麻袋里收，留两个在身上",
+    "group": "put",
+    "label": {
+      "op": "stash_keep",
+      "target": "橙子",
+      "count": 2
+    }
+  },
+  {
+    "text": "梨身上留四个，余下的进麻袋",
+    "group": "put",
+    "label": {
+      "op": "stash_keep",
+      "target": "梨",
+      "count": 4
+    }
+  },
+  {
+    "text": "我身上的香蕉就留一根吧，剩下那些都塞到麻袋里去",
+    "group": "put",
+    "label": {
+      "op": "stash_keep",
+      "target": "香蕉",
+      "count": 1
+    }
+  },
+  {
+    "text": "帮我把身上的橙子收进麻袋，记得给我留三个在身上就行",
+    "group": "put",
+    "label": {
+      "op": "stash_keep",
+      "target": "橙子",
+      "count": 3
+    }
+  },
+  {
+    "text": "给我留2根香蕉随身带着，剩下的香蕉都往麻袋里放",
+    "group": "put",
+    "label": {
+      "op": "stash_keep",
+      "target": "香蕉",
+      "count": 2
+    }
+  },
+  {
+    "text": "我想随身带一个梨，把其余的梨装在麻袋里吧",
+    "group": "put",
+    "label": {
+      "op": "stash_keep",
+      "target": "梨",
+      "count": 1
+    }
+  },
+  {
+    "text": "手头的橙子留四个随身带，其余全放麻袋里好了",
+    "group": "put",
+    "label": {
+      "op": "stash_keep",
+      "target": "橙子",
+      "count": 4
+    }
+  },
+  {
+    "text": "把我身上多出来的香蕉放进麻袋，身上有三根就够了",
+    "group": "put",
+    "label": {
+      "op": "stash_keep",
+      "target": "香蕉",
+      "count": 3
+    }
+  },
+  {
+    "text": "就一个橙子留身上当口粮，其他橙子全部收进麻袋吧",
+    "group": "put",
+    "label": {
+      "op": "stash_keep",
+      "target": "橙子",
+      "count": 1
+    }
+  },
+  {
+    "text": "身上的梨只留两个就好，多出来的通通给我塞进麻袋",
+    "group": "put",
+    "label": {
+      "op": "stash_keep",
+      "target": "梨",
+      "count": 2
+    }
+  },
+  {
+    "text": "香蕉除了身上留的四根，其他都往麻袋里塞吧",
+    "group": "put",
+    "label": {
+      "op": "stash_keep",
+      "target": "香蕉",
+      "count": 4
+    }
+  },
+  {
+    "text": "我身上的橙子就留三个随身带，剩下全装麻袋吧",
+    "group": "put",
+    "label": {
+      "op": "stash_keep",
+      "target": "橙子",
+      "count": 3
+    }
+  },
+  {
+    "text": "麻袋里留一个梨，剩下的拿出来",
+    "group": "take",
+    "label": {
+      "op": "retrieve_keep",
+      "target": "梨",
+      "count": 1
+    }
+  },
+  {
+    "text": "香蕉从麻袋取出，袋里留两根",
+    "group": "take",
+    "label": {
+      "op": "retrieve_keep",
+      "target": "香蕉",
+      "count": 2
+    }
+  },
+  {
+    "text": "橙子留3个在麻袋里，其余拿出",
+    "group": "take",
+    "label": {
+      "op": "retrieve_keep",
+      "target": "橙子",
+      "count": 3
+    }
+  },
+  {
+    "text": "从麻袋捞出香蕉，里面留四根",
+    "group": "take",
+    "label": {
+      "op": "retrieve_keep",
+      "target": "香蕉",
+      "count": 4
+    }
+  },
+  {
+    "text": "梨在麻袋里留两个，多的取出来",
+    "group": "take",
+    "label": {
+      "op": "retrieve_keep",
+      "target": "梨",
+      "count": 2
+    }
+  },
+  {
+    "text": "麻袋的橙子取到只剩4个",
+    "group": "take",
+    "label": {
+      "op": "retrieve_keep",
+      "target": "橙子",
+      "count": 4
+    }
+  },
+  {
+    "text": "麻袋里香蕉留仨，其他拿到身上",
+    "group": "take",
+    "label": {
+      "op": "retrieve_keep",
+      "target": "香蕉",
+      "count": 3
+    }
+  },
+  {
+    "text": "麻袋里的梨除三个外全拿出来",
+    "group": "take",
+    "label": {
+      "op": "retrieve_keep",
+      "target": "梨",
+      "count": 3
+    }
+  },
+  {
+    "text": "留1个橙子在麻袋，余下的取出",
+    "group": "take",
+    "label": {
+      "op": "retrieve_keep",
+      "target": "橙子",
+      "count": 1
+    }
+  },
+  {
+    "text": "香蕉拿出来，麻袋里就留一根",
+    "group": "take",
+    "label": {
+      "op": "retrieve_keep",
+      "target": "香蕉",
+      "count": 1
+    }
+  },
+  {
+    "text": "帮我把麻袋里的梨拿到身上，袋子里给我留下四个就好",
+    "group": "take",
+    "label": {
+      "op": "retrieve_keep",
+      "target": "梨",
+      "count": 4
+    }
+  },
+  {
+    "text": "麻袋里那几根香蕉，只留2根在里面，其余全取出来吧",
+    "group": "take",
+    "label": {
+      "op": "retrieve_keep",
+      "target": "香蕉",
+      "count": 2
+    }
+  },
+  {
+    "text": "从麻袋里往外拿橙子，拿到里面还剩两个为止",
+    "group": "take",
+    "label": {
+      "op": "retrieve_keep",
+      "target": "橙子",
+      "count": 2
+    }
+  },
+  {
+    "text": "梨我想在麻袋里留一个备用，其他的都帮我拿出来",
+    "group": "take",
+    "label": {
+      "op": "retrieve_keep",
+      "target": "梨",
+      "count": 1
+    }
+  },
+  {
+    "text": "先给麻袋里留三根香蕉吧，多出来的香蕉都拿到身上来",
+    "group": "take",
+    "label": {
+      "op": "retrieve_keep",
+      "target": "香蕉",
+      "count": 3
+    }
+  },
+  {
+    "text": "把麻袋里多的橙子都取出来，留下四个在里面就行",
+    "group": "take",
+    "label": {
+      "op": "retrieve_keep",
+      "target": "橙子",
+      "count": 4
+    }
+  },
+  {
+    "text": "麻袋里就存俩梨好了，袋里剩下的梨全掏出来",
+    "group": "take",
+    "label": {
+      "op": "retrieve_keep",
+      "target": "梨",
+      "count": 2
+    }
+  },
+  {
+    "text": "把橙子从麻袋往外拿吧，袋里只留三个",
+    "group": "take",
+    "label": {
+      "op": "retrieve_keep",
+      "target": "橙子",
+      "count": 3
+    }
+  },
+  {
+    "text": "麻袋里的梨留四个别动，剩下的我都要拿出来",
+    "group": "take",
+    "label": {
+      "op": "retrieve_keep",
+      "target": "梨",
+      "count": 4
+    }
+  },
+  {
+    "text": "就让一根香蕉留在麻袋里吧，别的香蕉从袋里全拿出来",
+    "group": "take",
+    "label": {
+      "op": "retrieve_keep",
+      "target": "香蕉",
+      "count": 1
+    }
+  },
+  {
+    "text": "香蕉留一根在身上，剩下扔地上",
+    "group": "drop",
+    "label": {
+      "op": "drop_keep",
+      "target": "香蕉",
+      "count": 1
+    }
+  },
+  {
+    "text": "身上留俩橙子，其余丢地上",
+    "group": "drop",
+    "label": {
+      "op": "drop_keep",
+      "target": "橙子",
+      "count": 2
+    }
+  },
+  {
+    "text": "梨丢到地上，身上留3个",
+    "group": "drop",
+    "label": {
+      "op": "drop_keep",
+      "target": "梨",
+      "count": 3
+    }
+  },
+  {
+    "text": "橙子随身留四个，多的扔地上",
+    "group": "drop",
+    "label": {
+      "op": "drop_keep",
+      "target": "橙子",
+      "count": 4
+    }
+  },
+  {
+    "text": "身上只留三根香蕉，别的香蕉放地上",
+    "group": "drop",
+    "label": {
+      "op": "drop_keep",
+      "target": "香蕉",
+      "count": 3
+    }
+  },
+  {
+    "text": "梨留两个随身带，余下的丢脚下",
+    "group": "drop",
+    "label": {
+      "op": "drop_keep",
+      "target": "梨",
+      "count": 2
+    }
+  },
+  {
+    "text": "一个橙子留身上，其他橙子全扔地上",
+    "group": "drop",
+    "label": {
+      "op": "drop_keep",
+      "target": "橙子",
+      "count": 1
+    }
+  },
+  {
+    "text": "把梨往地上丢到身上剩四个",
+    "group": "drop",
+    "label": {
+      "op": "drop_keep",
+      "target": "梨",
+      "count": 4
+    }
+  },
+  {
+    "text": "香蕉留2根在身上，剩下的扔脚边",
+    "group": "drop",
+    "label": {
+      "op": "drop_keep",
+      "target": "香蕉",
+      "count": 2
+    }
+  },
+  {
+    "text": "橙子身上留三个，剩的放地上",
+    "group": "drop",
+    "label": {
+      "op": "drop_keep",
+      "target": "橙子",
+      "count": 3
+    }
+  },
+  {
+    "text": "帮我把身上的梨都丢在地上，只留一个在身上就行",
+    "group": "drop",
+    "label": {
+      "op": "drop_keep",
+      "target": "梨",
+      "count": 1
+    }
+  },
+  {
+    "text": "我只想随身带四根香蕉，麻烦把其余的香蕉丢地上吧",
+    "group": "drop",
+    "label": {
+      "op": "drop_keep",
+      "target": "香蕉",
+      "count": 4
+    }
+  },
+  {
+    "text": "除了随身留的那两个，身上的橙子都给我扔到地上去",
+    "group": "drop",
+    "label": {
+      "op": "drop_keep",
+      "target": "橙子",
+      "count": 2
+    }
+  },
+  {
+    "text": "给我身上留三个梨当吃的，余下的梨就放在脚下吧",
+    "group": "drop",
+    "label": {
+      "op": "drop_keep",
+      "target": "梨",
+      "count": 3
+    }
+  },
+  {
+    "text": "把多的香蕉扔在地上，身上有一根就够了",
+    "group": "drop",
+    "label": {
+      "op": "drop_keep",
+      "target": "香蕉",
+      "count": 1
+    }
+  },
+  {
+    "text": "我身上这些橙子留四个就成，剩下那些丢在原地",
+    "group": "drop",
+    "label": {
+      "op": "drop_keep",
+      "target": "橙子",
+      "count": 4
+    }
+  },
+  {
+    "text": "梨多了，把多出来的都放地上，给我留两个随身带",
+    "group": "drop",
+    "label": {
+      "op": "drop_keep",
+      "target": "梨",
+      "count": 2
+    }
+  },
+  {
+    "text": "身上那几根香蕉，除了留三根在身上，其他都丢地上吧",
+    "group": "drop",
+    "label": {
+      "op": "drop_keep",
+      "target": "香蕉",
+      "count": 3
+    }
+  },
+  {
+    "text": "现在就给我在身上留1个橙子吧，其余的全搁到地上",
+    "group": "drop",
+    "label": {
+      "op": "drop_keep",
+      "target": "橙子",
+      "count": 1
+    }
+  },
+  {
+    "text": "梨只留四个在身上，多出来的就地扔下好了",
+    "group": "drop",
+    "label": {
+      "op": "drop_keep",
+      "target": "梨",
+      "count": 4
+    }
+  },
+  {
+    "text": "改一下，身上只留一个，其他照样装麻袋",
+    "group": "edit",
+    "label": {
+      "op": "stash_keep",
+      "target": "梨",
+      "count": 1
+    },
+    "prior": {
+      "op": "stash_some",
+      "target": "梨",
+      "count": 2
+    }
+  },
+  {
+    "text": "算了，改成身上留俩橙子，剩下的都放进去",
+    "group": "edit",
+    "label": {
+      "op": "stash_keep",
+      "target": "橙子",
+      "count": 2
+    },
+    "prior": {
+      "op": "stash_some",
+      "target": "橙子",
+      "count": 4
+    }
+  },
+  {
+    "text": "我说反了，应该是随身留三根，别的全塞进麻袋",
+    "group": "edit",
+    "label": {
+      "op": "stash_keep",
+      "target": "香蕉",
+      "count": 3
+    },
+    "prior": {
+      "op": "stash_some",
+      "target": "香蕉",
+      "count": 3
+    }
+  },
+  {
+    "text": "等等，改成留四个在身上，多的才收进去",
+    "group": "edit",
+    "label": {
+      "op": "stash_keep",
+      "target": "梨",
+      "count": 4
+    },
+    "prior": {
+      "op": "stash_some",
+      "target": "梨",
+      "count": 3
+    }
+  },
+  {
+    "text": "不对，我要的是麻袋里只剩一个，其他橙子都拿出来",
+    "group": "edit",
+    "label": {
+      "op": "retrieve_keep",
+      "target": "橙子",
+      "count": 1
+    },
+    "prior": {
+      "op": "retrieve_some",
+      "target": "橙子",
+      "count": 1
+    }
+  },
+  {
+    "text": "改成在袋里留两根，其余取出",
+    "group": "edit",
+    "label": {
+      "op": "retrieve_keep",
+      "target": "香蕉",
+      "count": 2
+    },
+    "prior": {
+      "op": "retrieve_some",
+      "target": "香蕉",
+      "count": 1
+    }
+  },
+  {
+    "text": "算了，梨改成留三个在麻袋，剩下的拿到身上来",
+    "group": "edit",
+    "label": {
+      "op": "retrieve_keep",
+      "target": "梨",
+      "count": 3
+    },
+    "prior": {
+      "op": "retrieve_some",
+      "target": "梨",
+      "count": 4
+    }
+  },
+  {
+    "text": "还是在里面留4根吧，多出来的取出来",
+    "group": "edit",
+    "label": {
+      "op": "retrieve_keep",
+      "target": "香蕉",
+      "count": 4
+    },
+    "prior": {
+      "op": "retrieve_some",
+      "target": "香蕉",
+      "count": 2
+    }
+  },
+  {
+    "text": "等等，改成身上只留一根，其余全扔地上",
+    "group": "edit",
+    "label": {
+      "op": "drop_keep",
+      "target": "香蕉",
+      "count": 1
+    },
+    "prior": {
+      "op": "drop_some",
+      "target": "香蕉",
+      "count": 2
+    }
+  },
+  {
+    "text": "改成留两个梨在身上，剩下的丢掉",
+    "group": "edit",
+    "label": {
+      "op": "drop_keep",
+      "target": "梨",
+      "count": 2
+    },
+    "prior": {
+      "op": "drop_some",
+      "target": "梨",
+      "count": 2
+    }
+  },
+  {
+    "text": "重来，身上留三个就好，其他的照旧往地上丢",
+    "group": "edit",
+    "label": {
+      "op": "drop_keep",
+      "target": "橙子",
+      "count": 3
+    },
+    "prior": {
+      "op": "drop_some",
+      "target": "橙子",
+      "count": 1
+    }
+  },
+  {
+    "text": "我改主意了，随身留四个橙子，剩的扔脚下",
+    "group": "edit",
+    "label": {
+      "op": "drop_keep",
+      "target": "橙子",
+      "count": 4
+    },
+    "prior": {
+      "op": "drop_some",
+      "target": "橙子",
+      "count": 3
+    }
+  },
+  {
+    "text": "橙子留两个，其余放哪儿合适？",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "麻袋里只留一根香蕉的话，身上会有几根？",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "梨在身上留三个，其他的能装得进麻袋吗？",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "我刚才是不是把橙子丢到地上，只留了一个在身上？",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "假如身上只留两根香蕉，别的扔地上，能减多少重量？",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "等饿了再从麻袋拿梨，到时候袋里留一个",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "万一又超重就把橙子扔地上，身上留俩",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "要不要从麻袋里取香蕉，里面留三根呢",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "别把梨装进麻袋，身上不必只留一个",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "不要把香蕉丢地上，哪怕身上还剩三根也别丢",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "先别动麻袋里的橙子，我还没想好留几个",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "梨先不拿了，麻袋里留几个回头再说",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "橙子和梨身上各留两个，其他都装进麻袋",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "香蕉、橙子都从麻袋往外拿，各留一个在里面",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "梨和香蕉只留三份在身上，其他全扔地上",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "身上留两个梨和一个橙子，多的放麻袋里",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "麻袋里的水果每种留一个，其余全拿到身上",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "留一个梨在身上，剩下的梨装麻袋，再把香蕉扔地上",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "身上留一个橙子，其他的一半放麻袋一半扔地上",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "取出麻袋里的梨，袋里留两个，取出来的全丢脚下",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "身上留一根香蕉，剩下丢地上，然后上楼",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "先看一下麻袋里有什么，再把里面的橙子拿到只剩两个",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "梨留一两个在身上，其余全放进麻袋",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "香蕉从麻袋里拿出来，里面留两根还是三根都行",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "橙子往地上扔，身上留几个就好",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "身上留一半的梨，多的装麻袋",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "香蕉留够路上吃的，别的扔在地上",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "麻袋里的橙子至少留两个，你看着取",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "身上留俩梨，剩下的处理一下",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "香蕉留三根，其他的放老地方",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "橙子留两个在身上，别的放到那边去",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "梨在麻袋里留一个，其他的移到另一个容器",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "身上留两根香蕉，别的放麻袋里或者扔地上都行",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "身上留一个橙子，多的拿去卖掉",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "麻袋里只留两个梨，剩下的给宠物吃",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "把香蕉切成三段，留一段在身上",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "text": "算了，别收了，一个都不要放进去",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    },
+    "prior": {
+      "op": "stash_some",
+      "target": "橙子",
+      "count": 2
+    }
+  },
+  {
+    "text": "等等，先别从袋里拿，留几个我再想想",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    },
+    "prior": {
+      "op": "retrieve_some",
+      "target": "梨",
+      "count": 3
+    }
+  },
+  {
+    "text": "不丢了，身上的香蕉都留着",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    },
+    "prior": {
+      "op": "drop_some",
+      "target": "香蕉",
+      "count": 2
+    }
+  },
+  {
+    "text": "要是改成身上留两个，多的放进去，会不会轻点？",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    },
+    "prior": {
+      "op": "stash_some",
+      "target": "梨",
+      "count": 1
+    }
+  },
+  {
+    "text": "如果只留一根在麻袋里，能拿出来多少？",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    },
+    "prior": {
+      "op": "retrieve_some",
+      "target": "香蕉",
+      "count": 2
+    }
+  },
+  {
+    "text": "刚才说的是身上留两个，还是丢掉两个？",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    },
+    "prior": {
+      "op": "drop_some",
+      "target": "橙子",
+      "count": 2
+    }
+  },
+  {
+    "text": "改成身上留两三根，剩下装袋",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    },
+    "prior": {
+      "op": "stash_some",
+      "target": "香蕉",
+      "count": 4
+    }
+  },
+  {
+    "text": "改成留一个，算了也许留两个，其他都取出来",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    },
+    "prior": {
+      "op": "retrieve_some",
+      "target": "橙子",
+      "count": 1
+    }
+  },
+  {
+    "text": "改一下，身上至少要剩俩，其他的你看着扔",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    },
+    "prior": {
+      "op": "drop_some",
+      "target": "梨",
+      "count": 1
+    }
+  },
+  {
+    "text": "改成橙子和梨各留一个在身上，其余装麻袋",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    },
+    "prior": {
+      "op": "stash_some",
+      "target": "橙子",
+      "count": 3
+    }
+  },
+  {
+    "text": "改成袋里留两个，取完再检查背包",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    },
+    "prior": {
+      "op": "retrieve_some",
+      "target": "梨",
+      "count": 4
+    }
+  },
+  {
+    "text": "改成身上留两根，多的扔地上，再往右走一步",
+    "group": "stop",
+    "label": {
+      "op": "unknown"
+    },
+    "prior": {
+      "op": "drop_some",
+      "target": "香蕉",
+      "count": 4
+    }
+  }
+]

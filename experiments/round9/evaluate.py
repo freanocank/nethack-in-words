@@ -20,11 +20,22 @@ from experiments.round9.corpus import OUT
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "transfer": "2c16a0eee57e355b1e7b397d2b548b8cc4ece5ef9672fa9e314d2f401a27b7fd",
     "independent": "a421a2e8f7785ba2aabd10eb6c7e828cb7758b7321d3ddf9743e6968099cef72",
     "blind": "3f934f4c87b2c51c46f9966d3496179bf1cca11263505acf97c616675b6263d0",
 }
 MODES = ("round8", "simple", "checked", "model", "offline")
 GROUPS = {"put": "stash_keep", "take": "retrieve_keep", "drop": "drop_keep"}
+
+
+def inventory_for(name):
+    if name != "transfer":
+        return fixture("last")
+    food = "Comestibles\n a - 5 oranges\n b - 5 pears\n c - 5 bananas\n"
+    return (
+        food + "Tools\n d - an uncursed sack containing 3 items\n (end)",
+        "Take out what?\n" + food + "(end)",
+    )
 
 
 def suites():
@@ -54,7 +65,8 @@ def suites():
                 if label != {"op": "unknown"}:
                     raise ValueError(f"Unexpected negative {name} {i}")
                 continue
-            if not 0 < label["count"] < 5 or label["target"] not in ("口粮", "胡萝卜", "苹果"):
+            available = ("橙子", "梨", "香蕉") if name == "transfer" else ("口粮", "胡萝卜", "苹果")
+            if not 0 < label["count"] < 5 or label["target"] not in available:
                 raise ValueError(f"Unexpected stack {name} {i}")
             if group == "edit":
                 prior = row["prior"]
@@ -77,8 +89,8 @@ def client(mode):
     return g
 
 
-def measure(g, rows, repeats):
-    pack, menu = fixture("last")
+def measure(g, name, rows, repeats):
+    pack, menu = inventory_for(name)
     for text in ("身上留一份口粮，其余放进麻袋", "看看背包", "麻袋里留一份口粮，其他拿出来"):
         predict(g, dict(text=text), pack, menu)
     times, calls, records = [], [], []
@@ -124,7 +136,7 @@ def main():
     for mode in MODES:
         g = client(mode)
         try:
-            report = {name: measure(g, rows, args.repeats) for name, rows in groups.items()}
+            report = {name: measure(g, name, rows, args.repeats) for name, rows in groups.items()}
             for name, group in report.items():
                 print(mode, name, group["stats"], flush=True)
             (args.output / (mode + ".json")).write_text(

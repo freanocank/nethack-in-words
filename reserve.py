@@ -32,7 +32,9 @@ _FILLER = re.compile(
     r"全部|全都|一律|统统|通通|全数|尽数|直接|都|全|就|先|只|仅|"
     r"这一组|这组|这些|这堆|那堆|记得|给|只想|只要|那组|存着的|顺手|把|将|从|往|在|的|我|来|,|备用|应急|随身|够了"
 )
-_HINT = re.compile(r"留|只剩|还剩|只带|只拿|自己带|随身带|除了|除去|余下|其余|剩下|剩余|多余|除.{0,8}外")
+_HINT = re.compile(
+    r"留|只剩|还剩|只带|只拿|自己带|随身带|除了|除去|除开|超过|多于|减到|多的|多出来|只要|得剩|就剩|多出|别的|其他|其它|余下|其余|剩下|剩余|多余|除.{0,8}外"
+)
 _DIRECT_REST = re.compile(r",(?:别的|其他的?)(?:留着|留在(?:袋子里|麻袋里|里面))$")
 _EDIT = re.compile(
     r"(?:等等,?|不对,?|我改主意了,?|改一下,?|更正一下,?|我说的是)?"
@@ -64,10 +66,29 @@ def _shape(s):
     """Normalize named objects and locations before considering only complete known clauses."""
     s = portions._BAG.sub("B", s)
     s = portions._NOUN.sub("I", portions._AMOUNT.sub("Q", s))
+    # Exclusions, upper limits and explicit endpoints all describe a remainder.
+    # Never treat "拿两份" or "多拿两份" as a quantity to keep.
+    s = re.sub(r"除(?:了|开|去)?(QI?)(?:以外|之外|外)", r"K\1R", s)
+    s = re.sub(r"除(?:了|开|去)(QI?),?(?=全|都|统统)", r"K\1R", s)
+    s = re.sub(r"(?:超过|多于)Q的?(?:那)?部分", "KQR", s)
+    s = re.sub(r"(?:减到|减至|只要|得剩|就剩|要剩|只存)(?=Q)", "K", s)
+    s = re.sub(r"(?:给我|我)(?:拿着|只想带|就带)(?=Q)", "K", s)
+    s = re.sub(r"(?:我就带|只想带|就带)(?=QI?(?:在S|走|,))", "K", s)
+    s = re.sub(r"这摞(?=I)", "这组", s)
+    s = re.sub(r"扣下(QI?)自留", r"K\1", s)
+    s = re.sub(r"随身带着?(?=的Q)", "SK", s)
+    s = re.sub(r"(?<=Q)(I?)随身带着?", r"\1S", s)
+    s = re.sub(r"(?<=Q)(I?)在外面", r"\1S", s)
+    s = re.sub(r"(?<=[QI])就(?:好|行|够)(?=,)", "", s)
+    s = re.sub(r"(?:拿|掏|取)到(?:里面|B)?(?:只|还)?剩(?=Q)", "TK", s)
+    s = re.sub(r"(?:丢|扔|放)到(?:还|只)剩(?=Q)", "DK", s)
+    s = re.sub(r"(?<=Q)(?:就停|为止|才对)$", "", s)
     s = re.sub(r"(?<![还只])剩下那些", "剩下的", s)
     s = _REST.sub("R", s)
     s = _KEEP.sub("K", s)
     s = _SOURCE.sub("S", s)
+    s = re.sub(r"S带(?=的I)", "S", s)
+    s = re.sub(r"(?<=S)要(?=K)", "", s)
     s = re.sub(r"S带(?=,|R)", "S", s)
     s = re.sub(r"Q带在S", "QKS", s)
     s = re.sub(r"(?<=K)在(?:里面|原处)的?", "B", s)
@@ -77,11 +98,21 @@ def _shape(s):
     s = re.sub(r"(?:在)?外面(?=K)", "S", s)
     s = _PREFIX.sub("", s)
     s = re.sub(r"往B(装|塞|放|收|存)", "P", s)
+    s = re.sub(r"(?<=B)拿I出来", "TI", s)
+    s = re.sub(r"拿到外面来?", "T", s)
+    s = re.sub(r"(?:拿|掏|取)出R", "RT", s)
+    s = re.sub(r"(?<=R)(?:全|都)?进B", "P", s)
     s = re.sub(r"(?:往外(?:拿|掏|取)|(?:拿|掏|取)(?=I?,))", "T", s)
     s = re.sub(r"(?:原地|就地|往地上)(?:扔|丢|放下|放)(?:掉|了)?", "D", s)
     s = _DROP.sub("D", _STASH.sub("P", _TAKE.sub("T", s)))
     s = re.sub(r"入B", "P", s)
+    s = re.sub(r"T(I?),TK", r"T\1,K", s)
+    s = re.sub(r"([DP]),(?:丢|放|扔|收)到([S]?)(?=K)", r"\1,\2", s)
+    s = re.sub(r"KQ(I?)走(?=,R)", r"KQ\1", s)
+    s = re.sub(r"(?<=,R)再(?=[DP])", "", s)
     s = re.sub(r"就够(?=,R)", "", s)
+    s = re.sub(r"^T(B)(KQ)R的?I$", r"\1I\2RT", s)
+    s = re.sub(r"([PTD])的?R$", r"R\1", s)
     if "R" in s and "K" in s:
         s = re.sub(r"除(?:了|去)(?=[SB]?K)", "", s)
     elif "K" in s and re.search(r"除(?:了|去).+?,(?:全|都)", s):
@@ -106,7 +137,9 @@ def parse(text, broad=True):
         return None
     if re.search("还剩|只剩", s) and not re.search("留|放|存|装|拿|取|丢|扔|收|塞|挪|掏|移", s):
         return None
-    if "还剩" in s or re.search(r"^(?:我|我身上|身上|麻袋里)?只剩[^,]+了?,", s):
+    if ("还剩" in s and not re.search("(?:拿|掏|取|丢|扔|放)到还剩", s)) or re.search(
+        r"^(?:我|我身上|身上|麻袋里)?只剩[^,]+了?,", s
+    ):
         return rejected()
     if re.search("只拿|只带|随身带|自己带", s) and not re.search("留|剩|除|其余|其他|余下", s):
         if "," not in s:
@@ -114,6 +147,8 @@ def parse(text, broad=True):
         return rejected()
     if not re.fullmatch(r"[\u3400-\u9fff0-9,]+", s):
         return rejected()
+    if not re.search("留|剩|带|拿着|减到|只要|只存|余下|超过|多于|除|多出", s):
+        return None
     s = re.sub(r"(?<=留)(" + dialogue.UNIT + r")(?=" + portions._NOUN.pattern + r")", r"一\1", s)
     amounts = list(portions._AMOUNT.finditer(s))
     nouns = [m[0] for m in portions._NOUN.finditer(portions._BAG.sub("B", s))]
@@ -127,9 +162,9 @@ def parse(text, broad=True):
     verb = re.search("[PTD]", shape)[0]
     if verb == "T":
         # Retain in the sack only. A stated amount kept on the person is a different goal.
-        if "B" not in shape or "S" in shape or not re.search("留|只剩|还剩", s):
+        if "B" not in shape or "S" in shape or not re.search("留|剩|除|只存|减到|超过|多于", s):
             return rejected()
-        shape = re.sub("里面|里头|袋底", "B", shape)
+        shape = re.sub("里面|里头|里边|袋底|原B", "B", shape)
     elif "B" in shape:
         return rejected()
     compact = _FILLER.sub("", shape)
@@ -221,7 +256,7 @@ def offer_drop(game, intent):
 def handles(prior, text):
     return prior["op"] in KEEP or (
         prior["op"] in sacks.OPS | {"drop_some", "drop"}
-        and re.search(r"留|只剩|还剩|除.{0,8}外|余下|剩下|其余|只带", text)
+        and re.search(r"留|只剩|还剩|除.{0,8}外|余下|剩下|其余|只带|减到|多余|得剩|就剩", text)
         and not _direct_amount(_clean(text))
     )
 
@@ -229,6 +264,28 @@ def handles(prior, text):
 def correction(text, prior):
     """Switch from a moved quantity only on explicit keep wording. Never infer the other way."""
     s = _clean(text)
+    if re.search(r"再(?:给我|只|多|少)?(?:留|剩)|多留|少留|多拿|少拿", s):
+        return None
+    op = prior["op"].split("_")[0] + "_keep"
+    # A complete restatement must match the old item *and* direction, even if
+    # the new amount is valid for another stack. No inference on edits.
+    restated = re.sub(
+        r"^(?:等等|等下|等会儿|我改主意了|刚才数量说错了|刚才说反了|我是说|改成|改为|还是|改一下|更正一下|重新算),?",
+        "",
+        s,
+    )
+    restated = re.sub(r"^(?:我是说|改成|改为)", "", restated)
+    replacement = parse(restated)
+    if replacement and replacement["op"] in KEEP:
+        if replacement["op"] != op or replacement["target"] != prior.get("target"):
+            return None
+        n = replacement["count"]
+        updated = dict(prior, op=op, count=n, followup=True)
+        if replacement.get("generic_bag"):
+            updated["generic_bag"] = True
+        if movement(updated) and (op != prior["op"] or n != prior["count"]):
+            return updated
+        return None
     if "还剩" in s and not re.search("改成|改为|换成|调到", s):
         return None
     if not re.fullmatch(r"[\u3400-\u9fff0-9,]+", s) or "再" in s:
@@ -238,7 +295,6 @@ def correction(text, prior):
         if nouns != [prior.get("target")]:
             return None
         s = s.replace(nouns[0], "")
-    op = prior["op"].split("_")[0] + "_keep"
     n = dialogue.amount(s) if prior["op"] in KEEP else None
     if n is None:
         quantities = list(portions._AMOUNT.finditer(s))
@@ -263,6 +319,8 @@ def reply(game, text, prior, answer):
     if not taking and game.frame.mode != "play":
         return "画面有变化，请重新选择。"
     changed = game.clock.measure("parse_ms", correction, text, prior)
+    if changed and changed.get("generic_bag") and not sacks.only_bag(game.items, changed.get("bag")):
+        changed = None
     if changed:
         game.intent, game.source = changed, "改口"
         game.ask("confirm", changed)

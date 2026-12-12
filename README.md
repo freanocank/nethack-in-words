@@ -58,6 +58,8 @@ Open [分装试玩.command](experiments/round8/分装试玩.command) for the [sp
 
 To keep a specific amount, open [余量试玩.command](experiments/round9/余量试玩.command) and try `身上留一份口粮` in the [separate game](http://127.0.0.1:18778/). Choose `放进麻袋` or `放到地上`, then check both the amount you keep and the amount you move. Say `改成留两份` to change the remainder, or `取消` to cancel. You can also ask `麻袋里留一份口粮，其余的取出来` if the sack contains more than one ration. This trial uses its own save in `.local/余量试玩/`. See [tests and model comparison](experiments/round9/README.md).
 
+For [consecutive edits](http://127.0.0.1:18779/), launch [改口试玩.command](experiments/round10/改口试玩.command). Say `把一份口粮放进麻袋`, then `多存一份` to store one more, or `多留一份` to keep one more. Each edit updates the two counts in the current proposal. Confirm once with `确定`, or cancel with `取消`. This trial has a separate save in `.local/改口试玩/`. See the [model comparison and limitations](experiments/round10/README.md).
+
 ## Prompts and limits
 
 Check the proposed action, item and quantity before pressing **确定**. Choose **取消** to cancel a pending choice. Item letters are case-sensitive. Press Enter or **继续** at a message break. On supported item menus, **全选本页** checks just the current page. **下一页** only advances when another page exists. Choose **确认提交** to submit. Switch to **原版按键** for other menus, cursor positioning or naming, then **返回中文** to resume. Original messages remain in English. Completed actions cannot be undone.

@@ -19,16 +19,18 @@ from experiments.round19 import slots
 
 HERE = Path(__file__).resolve().parent
 SCENES = {
+    "pressure": (5, ("9 uncursed apples", "an oil lamp")),
     "carrot": (2, ("6 uncursed carrots", "an oil lamp")),
     "field": (3, ("7 uncursed food rations", "an empty uncursed sack")),
     "extra": (5, ("9 uncursed apples", "an oil lamp")),
 }
 HASHES = {
+    "pressure": "bf9441f19fae552233055bd037f84c958070f989b91b71000967760ba61f4581",
     "carrot": "4d2b0df7199ee9a76ddc765aef1f03d844e5e8c840c653dfbc56aff16d246fdb",
     "field": "40a8ec57f436175b26ffdbc2b69c6d6f5331aef4519dd91c67e0a533558f583c",
     "extra": "f8ec84c423910d8ffef13e455895d9f1676e831fe6b0f2e4328dd564042e110b",
 }
-SIZES = {"carrot": 100, "field": 120, "extra": 120}
+SIZES = {"pressure": 120, "carrot": 100, "field": 120, "extra": 120}
 MODES = ("round18", "offline", "rules", "char", "light", "mini")
 
 
@@ -59,9 +61,8 @@ def suites():
                 raise ValueError((name, i))
             known.add(key(text))
             rows.append(dict(index=i, text=text, target=n))
-        if (
-            len(rows) != SIZES[name]
-            or sum(r["target"] is not None for r in rows) != len(rows) // 2
+        if len(rows) != SIZES[name] or sum(r["target"] is not None for r in rows) != (
+            0 if name == "pressure" else len(rows) // 2
         ):
             raise ValueError(name)
         result[name] = rows

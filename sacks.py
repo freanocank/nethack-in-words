@@ -61,7 +61,7 @@ def parse(compact):
             if (
                 not target
                 or _UNSAFE_TARGET.search(target)
-                or re.fullmatch(r"(?:(?:我|身上|背包里|包里|左手|右手)的?)+|东西|物品|整|全|的", target)
+                or re.fullmatch(r"(?:(?:我|身上|背包里|包里|左手|右手)的?)+|东西|物品|整|全|的|来|出来|去|回去", target)
             ):
                 return {"op": "unsafe"}
             return {"op": op, "target": target}

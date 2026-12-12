@@ -29,6 +29,8 @@ _DETAIL = re.compile(
 def parse(text):
     if _LOOK.fullmatch(text):
         return {"op": "look"}
+    if re.fullmatch(rf"(?:{_SHOW})?(?:我的)?(?:钱包和账单|账单和钱包)", text):
+        return {"op": "balance"}
     for op, pattern in _VIEWS.items():
         if re.fullmatch(pattern, text):
             return {"op": op}

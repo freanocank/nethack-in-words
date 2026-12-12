@@ -25,11 +25,12 @@ def summary(g):
     )
 
 
-def case(adviser, row):
+def case(adviser, row, *, review_context=False):
     gold = row["label"]
     text = row["text"]
     op = gold["op"]
     with isolated_game() as g:
+        g.review_context = review_context
         g.adviser = adviser
         if op == "wear" and "盾" in gold.get("target", ""):
             g.act("脱下盾牌")

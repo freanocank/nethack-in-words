@@ -304,10 +304,38 @@ def consume(game, item):
     if not same_turn(before, f) or not eligible(f, item["letter"]):
         return stop(game)
     game.press(item["letter"])
-    return feedback(game, before.stats["turn"], item)
+    return feedback(game, before.stats["turn"], item, (before.x, before.y))
 
 
-def feedback(game, turn, item, finished=False, interrupted=False):
+FRUIT = {
+    "苹果": re.compile(r"^Delicious!  Must be a Macintosh!(?=$|  |--More--)"),
+    "橙子": re.compile(r"^This orange is delicious!(?=$|  |--More--)"),
+}
+
+
+def one_less(before, after, item, match):
+    """Compare all food rows when one action didn't advance the displayed turn."""
+
+    def others(rows):
+        return [
+            i for i in rows if i["category"] == "food" and i["letter"] != item["letter"]
+        ]
+
+    if item not in before or others(before) != others(after):
+        return False
+    if item["count"] == 1:
+        return match is None
+    return bool(
+        match
+        and match["count"] == item["count"] - 1
+        and supported(match)
+        and {**match, "raw": item["raw"], "count": item["count"]} == item
+    )
+
+
+def feedback(
+    game, turn, item, position, finished=False, interrupted=False, fruit=False
+):
     """Only carry evidence through explicit message-page advances, never consent."""
     result = game.frame
     game.native = result.message
@@ -317,17 +345,25 @@ def feedback(game, turn, item, finished=False, interrupted=False):
             result.message,
         )
     )
-    # macOS has its own apple feedback, sometimes before --More--.
-    if visible_name(item) == "苹果" and re.match(
-        r"^Delicious!  Must be a Macintosh!(?=$|  |--More--)", result.message
-    ):
-        finished = True
+    # Only a complete, item-specific message can establish a same-turn meal.
+    pattern = FRUIT.get(visible_name(item))
+    fruit = fruit or bool(pattern and pattern.match(result.message))
+    finished = finished or fruit
     interrupted = interrupted or "You stop eating" in result.message
     if result.mode == "more":
-        game.meal_receipt = (result.fingerprint, turn, item, finished, interrupted)
+        game.meal_receipt = (
+            result.fingerprint,
+            turn,
+            item,
+            position,
+            finished,
+            interrupted,
+            fruit,
+        )
         return "已选择背包里的食物。点「继续」翻页，查看原版结果。"
     if result.mode != "play":
         return stop(game)
+    before = game.items
     if not game.refresh():
         return game.hint()
     match = next((i for i in game.items if i["letter"] == item["letter"]), None)
@@ -335,7 +371,15 @@ def feedback(game, turn, item, finished=False, interrupted=False):
     partial = any("partly eaten" in i["raw"] for i in game.items)
     if interrupted:
         return "进食被打断。" + ("背包里有吃剩的食物。" if partial else "请核对背包。")
-    if result.stats.get("turn", 0) > turn and n == item["count"] - 1 and not partial:
+    now = result.stats.get("turn", 0)
+    same = (
+        now == turn
+        and fruit
+        and position == (game.frame.x, game.frame.y)
+        and game.frame.stats == result.stats
+        and one_less(before, game.items, item, match)
+    )
+    if (now > turn or same) and n == item["count"] - 1 and not partial:
         if finished:
             return f"吃完了背包里的{item['name']}，这一组还剩 {n}。"
         return f"背包里的{item['name']}少了一份，还剩 {n}。请核对原版消息。"

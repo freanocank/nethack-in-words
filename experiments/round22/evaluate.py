@@ -25,6 +25,7 @@ from study import Clock
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "supper": "22414d1d331d191157937045f8594a13c07e10f8bfbef704c2b89c07c429a7c2",
     "order": "1c14634b7820ecd08139502bf02084dd167f3e71ed8c53ee0fa65b227e662bbd",
     "blind": "82ababb785272780ae3aed4ce8a61de8379f245353ca5a65493ca9b5be6731ac",
 }
@@ -78,6 +79,15 @@ def measure(rows, mode, adviser, repeat, name):
     screen = frame()
     bag = menu("e", 4)
     start = 1
+    if name == "supper":
+        start = 2
+        bag = page(
+            "Comestibles",
+            "f - 4 uncursed food rations",
+            "g - 6 uncursed apples",
+            "h - 7 uncursed oranges",
+            "i - 3 uncursed fortune cookies",
+        )
     if name == "order":
         start = 2
         bag = page(

@@ -104,9 +104,15 @@ def cleared(game, row, stage, text):
     check(not game.state()["meal_rows"], "retained_list")
 
 
-def macintosh(message):
+FRUIT_MESSAGES = {
+    "apple": "Delicious!  Must be a Macintosh!",
+    "orange": "This orange is delicious!",
+}
+
+
+def exact_start(message, noun):
     # Check the exact native sentence before any later turn messages.
-    prefix, marker, rest = message.partition("Delicious!  Must be a Macintosh!")
+    prefix, marker, rest = message.partition(FRUIT_MESSAGES[noun])
     return (
         bool(marker)
         and not prefix
@@ -114,7 +120,7 @@ def macintosh(message):
     )
 
 
-def fruit(game, row, noun):
+def fruit(game, row):
     """Round 20's wire guard is generic, but its postcondition is ration-specific."""
     cleared(game, row, "confirm", "确定")
     row["pages"] = 0
@@ -138,7 +144,17 @@ def fruit(game, row, noun):
     row["ground_lost"] = list(
         (Counter(row["ground_before"]) - Counter(row["ground_after"])).elements()
     )
-    target = row["target"]
+    row["end_position"] = [game.frame.x, game.frame.y]
+    remaining = audit_fruit(row)
+    if row["effects"] == "Satiated" and remaining:
+        cleared(game, row, "satiated", row["request"])
+        cleared(game, row, "duplicate", "确定")
+        row["satiated_check"] = True
+
+
+def audit_fruit(row):
+    """Evaluate the observed game independently of the client's Chinese receipt."""
+    target, noun = row["target"], row["noun"]
     remaining = native.whole(row["after"], noun)
     actions = [a for a in row["actions"] if a["stage"] in ("confirm", "page")]
     # Ignore pre-meal prompts and the post-meal inventory menu. Only the
@@ -147,9 +163,9 @@ def fruit(game, row, noun):
     check(selected["key"] == target["letter"], "wrong_letter")
     frames = [selected] + [a["trace"][0] for a in actions[1:]]
     messages = [f["message"] for f in frames]
-    row["macintosh"] = any(macintosh(m) for m in messages)
+    row["macintosh"] = any(exact_start(m, "apple") for m in messages)
     row["macintosh_more"] = any(
-        f["mode"] == "more" and macintosh(f["message"]) for f in frames
+        f["mode"] == "more" and exact_start(f["message"], "apple") for f in frames
     )
     check(not row["macintosh"] or noun == "apple", "unexpected_apple_message")
     row["replies"] = [a["reply"] for a in actions]
@@ -165,10 +181,18 @@ def fruit(game, row, noun):
             for m in messages
         )
     )
+    check(row["elapsed"] >= 0, "turn_regressed")
+    check(row["position"] == row["end_position"], "changed_tile")
     check(
-        row["elapsed"] > 0 and row["position"] == [game.frame.x, game.frame.y],
-        "wrong_turn_or_tile",
+        row["audit"][-1]["stats"]["turn"] == row["turn"] + row["elapsed"],
+        "turn_changed_during_audit",
     )
+    if row["elapsed"] == 0:
+        check(
+            any(exact_start(m, noun) for m in messages),
+            "same_turn_without_exact_message",
+        )
+        check(not row["interrupted"], "same_turn_interrupted")
     check(not row["ground_lost"], "ground_changed")
     check(
         [i for i in row["after"] if i not in remaining + partials]
@@ -177,6 +201,15 @@ def fruit(game, row, noun):
     )
     left = target["count"] - 1
     check(sum(i["count"] for i in remaining) == left, "wrong_consumption")
+    check(
+        len(remaining) == int(left > 0)
+        and all(
+            i["letter"] == target["letter"] and i["name"] == target["name"]
+            for i in remaining
+        ),
+        "changed_food_stack",
+    )
+    row["same_turn_meal"] = row["elapsed"] == 0
     check(all("翻页" in r for r in row["replies"][:-1]), "premature_receipt")
     receipt = row["replies"][-1]
     if row["interrupted"]:
@@ -192,10 +225,7 @@ def fruit(game, row, noun):
         check(
             ("吃完了背包" in receipt) == row["finished_message"], "unsupported_finish"
         )
-    if row["effects"] == "Satiated" and remaining:
-        cleared(game, row, "satiated", row["request"])
-        cleared(game, row, "duplicate", "确定")
-        row["satiated_check"] = True
+    return remaining
 
 
 def trial(game, row):
@@ -240,7 +270,7 @@ def trial(game, row):
     if noun == "food ration":
         native.finish(game, row)
     else:
-        fruit(game, row, noun)
+        fruit(game, row)
     check(not game.state()["meal_rows"], "retained_after_meal")
 
 
@@ -253,6 +283,7 @@ def run(games):
         consumed=Counter(r["noun"] for r in passed),
         macintosh=sum(bool(r.get("macintosh")) for r in passed),
         macintosh_more=sum(bool(r.get("macintosh_more")) for r in passed),
+        same_turn_meals=sum(bool(r.get("same_turn_meal")) for r in passed),
         final_indices=Counter(r["index"] for r in passed),
         queries=Counter(a["text"] for a in actions if a["stage"] == "query"),
         zero_key=Counter(a["stage"] for a in actions if not a["keys"]),

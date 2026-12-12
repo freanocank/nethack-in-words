@@ -72,14 +72,14 @@ def no_keys(*args, **kwargs):
     raise AssertionError("Unexpected game key during offline interpretation")
 
 
-def prepare(game, prior):
+def prepare(game, prior, pack=PACK):
     """Recreate the precondition independently for each turn, outside the timer."""
     game.pending = game.focus = None
     game.clock = Clock()
     game.intent, game.source = {}, "中文"
     if prior is None:
         return
-    game.items = inventory.parse_inventory(PACK)
+    game.items = inventory.parse_inventory(pack)
     intent = prior.copy()
     if "target" in prior:
         (item,) = inventory.candidates(game.items, prior["op"], prior["target"])
@@ -91,9 +91,9 @@ def prepare(game, prior):
         game.ask("confirm", intent)
 
 
-def predict(game, row):
+def predict(game, row, pack=PACK):
     prior = row.get("prior")
-    prepare(game, prior)
+    prepare(game, prior, pack)
     attempted = []
     game.execute = lambda intent, *args, **kwargs: attempted.append(intent.copy())
     text = row["text"]

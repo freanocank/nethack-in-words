@@ -115,7 +115,8 @@ class Adviser:
     # Keep all MLX calls on one thread. The game and its item letters never enter the prompt.
     def __init__(self, model, *, checkpoint=None):
         self.model = predictors.NAMES[model]
-        self.extended = model in ("mini5", "mini6")
+        self.extended = model in ("mini5", "mini6", "mini7")
+        self.replies = model == "mini7"
         self.context = model in ("context-mini", "context-qwen", "hybrid")
         self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="nl")
         self.loader = self.pool.submit(predictors.build, model, checkpoint=checkpoint)
@@ -129,6 +130,9 @@ class Adviser:
 
     def suggest(self, text):
         return self.pool.submit(lambda: self.loader.result()(text)).result(timeout=35)
+
+    def reply(self, op, text):
+        return self.pool.submit(lambda: self.loader.result().reply(op, text)).result(timeout=35)
 
     def route(self, text):
         return self.pool.submit(lambda: self.loader.result().route(text)).result(timeout=35)
@@ -346,11 +350,23 @@ class Adventure:
                 return event
         raise ValueError("找不到可标注的独立中文指令。")
 
-    def _propose(self, clock, resolver, *args):
+    def has_reply_model(self):
+        return self.dialogue_mode and getattr(self.adviser, "replies", False) is True
+
+    def _learned(self, text, prior, clock, focus=None):
+        import reply_policy
+
+        try:
+            return self._propose(clock, reply_policy.resolve, text, prior, self.items, focus, reply=True)
+        except Exception as error:
+            return dict(op="unsafe", followup=True, error=type(error).__name__)
+
+    def _propose(self, clock, resolver, *args, reply=False):
         """Time local parsing separately from optional inference inside a resolver."""
 
-        def suggest(sentence):
-            return clock.measure("model_ms", self.adviser.suggest, sentence)
+        def suggest(*args):
+            fn = self.adviser.reply if reply else self.adviser.suggest
+            return clock.measure("model_ms", fn, *args)
 
         model_before = clock.ms["model_ms"]
         started = monotonic()
@@ -362,7 +378,14 @@ class Adventure:
 
     def understand(self, text, clock):
         """Only the live game can bind a reference. Practice uses recognize directly."""
-        if self.dialogue_mode and clock.measure("parse_ms", dialogue.is_reference, text):
+        if not self.dialogue_mode:
+            return self.recognize(text, clock)
+        referred = clock.measure("parse_ms", dialogue.is_reference, text)
+        if self.has_reply_model() and not referred and self.focus:
+            import reply_policy
+
+            referred = clock.measure("parse_ms", reply_policy.references, text)
+        if referred:
             focus = self.focus
             if focus and focus["at"] == self.frame.fingerprint:
                 try:
@@ -371,6 +394,10 @@ class Adventure:
                     return dict(op="unsafe", followup=True, error=type(error).__name__), "模型"
                 if proposal:
                     return dict(proposal, followup=True), "模型" if proposal.get("via_model") else "指代"
+                if self.has_reply_model():
+                    extra = self._learned(text, dict(op="inspect"), clock, focus)
+                    if extra:
+                        return extra, "模型"
             return dict(op="unsafe", followup=True), "指代"
         return self.recognize(text, clock)
 
@@ -608,11 +635,17 @@ class Adventure:
                     self.items,
                     question["choices"],
                 )
+                if not updated and question["type"] != "choose" and self.has_reply_model():
+                    updated = self._learned(text, question["intent"], self.clock)
+                    if updated and "error" in updated:
+                        self.source, self.intent = "模型", updated
+                        return "口语模型暂时不可用，原提议已取消。"
                 if updated:
                     self.intent = dict(updated, followup=True)
-                    self.source = "改口"
+                    self.source = "模型" if updated.get("learned") else "改口"
                     self.ask("confirm", self.intent)
-                    return f"改为「{dialogue.describe(updated)}」。请重新确认或取消，尚未执行。"
+                    prefix = "模型建议改为" if updated.get("learned") else "改为"
+                    return f"{prefix}「{dialogue.describe(updated)}」。请重新确认或取消，尚未执行。"
                 if question["type"] != "choose" or not re.fullmatch(r"[a-zA-Z$]", text):
                     return "没有确认新的动作，原提议已取消。请重新说完整指令。"
             if (
@@ -678,6 +711,8 @@ class Adventure:
             if not intent.get("bound"):
                 return "没有执行。请先查看一件物品的详情，再明确说要对它做什么。"
             self.ask("confirm", intent)
+            if intent.get("learned"):
+                return f"模型建议「{dialogue.describe(intent)}」。请确认或取消，尚未执行。"
             return f"你指的是「{dialogue.describe(intent)}」吗？请确认或取消，尚未执行。"
         if intent.get("clause"):
             self.ask("clause", intent)

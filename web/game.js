@@ -102,6 +102,7 @@ function instruction() {
       el("p", "每次发一句。输入框上方会显示「它」指什么，或哪一步还在等你确认。点「填入」旁的例句可以先改再发。"),
       el("small", "查看口粮的详情 → 把它放进麻袋 → 取消"),
       el("small", "放下一份口粮 → 改成两份 → 确定"),
+      el("p", "指代或改口后，只有「确定」或「确认」才能继续。若没能识别你的改口，原提议会自动取消。"),
     );
   }
   const groups = [
@@ -812,7 +813,14 @@ async function preview(text) {
     if (!r.ok || !p.preview_id || p.revision !== data.revision)
       throw new Error(p.error || "预览已失效，请检查游戏画面。");
     const box = showDialog("识别预览");
-    const unknown = p.prediction?.op === "unknown";
+    const unknown = !p.prediction?.op || p.prediction.op === "unknown";
+    const hint = p.followup
+      ? unknown
+        ? "请先查看物品详情，确保只匹配到一项，再用「它」接着说。也可以直接说完整指令。"
+        : "尚未执行。下一步还需要核对并确认具体物品。"
+      : unknown
+        ? "没有可执行的动作。可直接纠错，或记入记录后再标注。"
+        : "尚未执行。若识别有误，可直接纠错。";
     box.append(
       el("p", "「" + text + "」", "utterance"),
       el("h3", describe(p.prediction)),
@@ -824,13 +832,11 @@ async function preview(text) {
           " ms" +
           (p.timing.model_ms > 0 ? " · 模型 " + ms(p.timing.model_ms) + " ms" : ""),
       ),
-      el(
-        "p",
-        unknown ? "没有可执行的动作。可直接纠错，或记入记录后再标注。" : "尚未执行。若识别有误，可直接纠错。",
-      ),
+      el("p", hint),
     );
-    let elapsed;
     button(box, "返回编辑", () => guide.close());
+    if (p.followup && unknown) return;
+    let elapsed;
     function submit(reviewOnly) {
       guide.close();
       void send(text, "say", {
@@ -840,12 +846,14 @@ async function preview(text) {
         review_only: reviewOnly,
       });
     }
-    const correction = button(box, "纠错，不执行", () => submit(true));
-    const action = button(box, unknown ? "记入记录" : "继续执行", () => submit(false), "primary");
-    correction.disabled = action.disabled = true;
+    const controls = [];
+    if (!p.followup) controls.push(button(box, "纠错，不执行", () => submit(true)));
+    const action = p.followup ? "核对物品" : unknown ? "记入记录" : "继续执行";
+    controls.push(button(box, action, () => submit(false), "primary"));
+    for (const b of controls) b.disabled = true;
     requestAnimationFrame(() => {
       elapsed = performance.now() - start;
-      correction.disabled = action.disabled = false;
+      for (const b of controls) b.disabled = false;
     });
   } catch (e) {
     notify(e.message);

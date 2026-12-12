@@ -14,10 +14,23 @@ ITEM_OPS = {"eat", "drink", "read", "drop", "drop_some", "wear", "takeoff", "rem
 COUNT_OPS = {"drop", "drop_some", "search", "wait", "move"}
 DIRECTION_OPS = {"move", "open", "close", "talk"}
 REFERENCE = re.compile(
-    r"它们?|(?:刚才|刚刚|刚|方才|前面)(?:查过?|看过?|瞧过?|检查过?)?的?(?:这|那)(?:个|件|样|些|种|份|一组)|[这那](?:个|件|些|东西|一组|一摞|一堆|玩意儿?)(?=吧|给|先|就|全|都|拿|放|丢|扔|吃|喝|读|装|塞|收|$)"
+    r"它们?|(?:刚才|刚刚|刚|方才|前面|上次)(?:查|瞧|看|翻|检查|查看|看到|看见|说|提到)?(?:过|出来|了)?的?"
+    r"(?:这|那)(?:一?[个件样种份组堆摞叠]|些)|"
+    r"[这那](?:个|件|些|东西|一?[组摞堆叠]|玩意儿?)(?=[，,嘛啊吧我给先就全都拿放丢扔吃喝读装塞收里中整通搁]|$)"
 )
-CORRECTION = re.compile(
-    r"^(?:不对|不是|说错|改|换|纠正|搞错|错了|应该是|我(?:是说|说的是|指的是|要的是)|算了|别|取消|只要|数量|方向|另一|另外|还是|那就)"
+# Consume only a self-correction or a comment about the previous parameter.
+# A second request, a condition or a quotation cannot be trimmed as filler.
+_REPAIR = re.compile(
+    r"^(?:啊|呃|哎呀|哦)?(?:我|刚才|刚刚|我刚才)?(?:不对|错了|口误了?|搞反了?|说反了?|"
+    r"说错了?|说岔了?|搞错了?|弄错了?|选错了?|看错了?|纠正一下|更正一下|等一下|等等|想了下|想了一下|"
+    r"没必要那么久|换个方向|换个数量|找错人了?|刚才那样|"
+    r"(?:步数|方向|数量|物品|次数|东西)我?(?:说|弄|报|选|写)错了?|"
+    r"(?:手滑)?(?:少说|多说|说少|说多)了(?:一[个次份步])?)[,，]?"
+)
+_REPLACE = re.compile(
+    r"^(?:请|帮我|给我)?(?:把)?(?:数量|次数|方向|步数|目标|物品|数目)?(?:就|只)?"
+    r"(?:改成|改为|改到|换成|换作|换到|换个|换|改|(?:往[上下])?调到|该是|应该是?|是说|就要|只要|"
+    r"我?要的是|我?指的是|我?说的是|我是说|我想要|我要|选|要|用|是|还是|那就)?"
 )
 UNSAFE = re.compile(
     r"[?？;；/…、:：“”‘’「」\x00-\x1f]|如果|假如|假设|要是|除非|万一|的话|一旦|才|不|别|勿|"
@@ -58,16 +71,13 @@ def correction(text, prior, items, choices=None):
     """Change exactly one argument without authorizing the original or edited action."""
     if not actions.is_utterance(text) and not text.isdecimal():
         return None
-    value = clean(text)
-    value = re.sub(
-        r"^(?:啊|呃|哎呀|哦)?(?:不对|说错了?|错了|搞错了?|纠正一下|更正一下|等一下|等等)[,，]?", "", value
-    )
-    value = re.sub(
-        r"^(?:请|帮我|给我)?(?:把)?(?:数量|次数|方向|步数|目标|物品)?(?:就|只)?(?:改成|改为|换成|换作|换到|换个|换|改|该是|应该是|是说|就要|只要|我要的是|我指的是|我说的是|我是说|我想要|我要|选|要|用|是)?",
-        "",
-        value,
-    )
-    value = re.sub(r"(?:就好|就行|够了|好了|吧|啊|呀|啦|喔|哦)$", "", value)
+    original = clean(text)
+    if re.search(r"要是|只要.+就|如果|假如|[?？]|或者|还是.+还是|只在|条件", original):
+        return None
+    value = _REPLACE.sub("", _REPAIR.sub("", original))
+    edited = value != original
+    value = re.sub(r"[,，](?:其他|别的|剩下的)(?:都)?(?:留着|保留)$|[,，]再远(?:可)?不行$", "", value)
+    value = re.sub(r"(?:就好|就行|就够了|够了|好了|得了|才对|吧|啊|呀|啦|喔|哦){1,2}$", "", value)
     op = prior["op"]
     if not value or UNSAFE.search(value) or re.search("[，,。！!]", value):
         return None
@@ -78,13 +88,14 @@ def correction(text, prior, items, choices=None):
         match = re.fullmatch(rf"(?:只|就)?(?:{verb})?({COUNT})(?:{unit})?", value)
         if match:
             count = amount(match[1])
-            if count == label.get("count") or (op == "drop" and not label.get("target")):
+            if count == label.get("count") or (op in {"drop", "drop_some"} and not label.get("target")):
                 return None
             if op in {"drop", "drop_some"}:
                 return bound(dict(label, op="drop_some", count=count), items)
             return dict(label, count=count)
     if op in DIRECTION_OPS:
-        match = re.fullmatch(intents._DIR + r"(?:那边|那扇门|的门|那位|走)?", value)
+        suffix = {"talk": "那位|那个人|那只", "move": "走|那头|那边"}.get(op, "那扇门?|的门|那边的?")
+        match = re.fullmatch(intents._DIR + rf"(?:{suffix}|的)?", value)
         if match:
             d = intents._DIRECTIONS[match[1]]
             return dict(label, direction=d) if d != prior.get("direction") else None
@@ -113,11 +124,7 @@ def correction(text, prior, items, choices=None):
         return dict(label, target=selected["letter"], expected=selected.copy(), bound=True)
     elif not re.fullmatch(r"[\u3400-\u9fff]{1,24}", value) or intents.has_amount(value):
         return None
-    if (
-        not choices
-        and not CORRECTION.match(clean(text))
-        and not re.match("^(?:选|要|用|我|是)", clean(text))
-    ):
+    if not choices and not edited and not original.startswith(("另", "另外")):
         return None
     item = resolve_item(pool, op, value)
     if not item or item == prior.get("expected"):
@@ -136,33 +143,55 @@ def reference(text, focus, items, suggest=None):
     target = focus["target"]
     before, after = value[: refs[0].start()], value[refs[0].end() :]
     rest = before + "它" + after
-    if UNSAFE.search(rest) or re.search(r"[,，。!！]|和|其他|另外|那边|剩余|其余", rest):
-        return None
+    # Track whether the only container has been named before “放进去”.
+    bag_topic = re.match(r"^(?:我的?|随身的?)?麻袋(?:里|中)(?:还)?(?:有空|有空间|有空位)[，,]", rest)
+    if bag_topic:
+        rest = rest[bag_topic.end() :]
     rest = re.sub(r"^(?:现在|那就|那|请|先|给我|帮我|我想|我要|直接|就|把|将)+", "", rest)
     rest = re.sub(r"(?:吧|啊|呀|啦|好了|就行|就好)$", "", rest)
+    rest = re.sub(r"^它(?:嘛|啊|呀)?[,，]", "它", rest)
+    rest = re.sub(r"[,，](?:填填肚子|垫垫肚子)$", "", rest)
+    if UNSAFE.search(rest) or re.search(r"[,，。!！]|和|其他|另外|那边|剩余|其余", rest):
+        return None
+    single = rf"(?:一|1){UNIT}"
     verbs = {
-        "eat": "吃掉|吃下去|吃了|吃|啃掉|食用",
+        "eat": "吃掉|吃下去|吃了|吃|啃掉|啃|食用",
         "drink": "喝下去|喝掉|喝了|喝|饮用",
         "read": "读一下|读完|读|念一下|念",
-        "drop": "放下|丢下|丢掉|扔掉|扔下|放到地上|放在地上|放在脚边|放到脚下",
     }
     label = None
     for op, verb in verbs.items():
-        if re.fullmatch(rf"(?:它(?:给我|给|就)?(?:{verb})|(?:{verb})它)", rest):
+        if re.fullmatch(
+            rf"(?:(?:从)?它(?:里面?|中)?(?:给我|给|就|先)?(?:拿出?|取出?)?(?:{single})?(?:{verb})|(?:{verb})它|它(?:{verb}){single})",
+            rest,
+        ):
             label = dict(op=op, target=target)
             break
+
+    whole = r"(?:整组|整个|整堆|整摞|全都|都|全部|全|统统|通通)?"
+    place = r"(?:在|到)?(?:脚下|地上|脚边|地面上)"
     if re.fullmatch(
-        r"它(?:整组|全都|都|全部|全)?(?:装|放|收|塞|存)(?:进|入|到|回)(?:我的|随身的?)?麻袋(?:里|中|里去)?",
+        rf"它{whole}(?:放下|丢下|丢掉|扔掉|扔下|(?:放|丢|扔|搁|留){place})", rest
+    ) or re.fullmatch(r"(?:放下|丢下|扔下|扔掉|丢掉)它", rest):
+        label = dict(op="drop", target=target)
+    if re.fullmatch(
+        rf"它{whole}(?:装|放|收|塞|存)(?:进|入|到|回)?(?:我?的?|我?带着?的|随身的?)?麻袋(?:里|中|里去)?",
         rest,
     ):
         label = dict(op="stash", target=target)
+    if bag_topic:
+        if not re.fullmatch(rf"它{whole}(?:装|放|收|塞|存)(?:进|入)(?:去|来)", rest):
+            return None
+        label = dict(op="stash", target=target)
     if m := re.fullmatch(
-        rf"(?:从)?它(?:里|里面|中)?(?:只|就)?(?:放下?|丢下?|扔下?|留下?|拿出)({COUNT}){UNIT}(?:放|扔|留)?(?:在|到)?(?:脚下|地上|脚边)?",
+        rf"(?:从)?它(里面?|中)?(?:只|就)?(放下?|丢下?|扔下?|扔掉|丢掉|留下?|拿出?|取出?)"
+        rf"(?:({COUNT}){UNIT}|(俩|仨))(?:(?:放|扔|留)?({place}))?",
         rest,
     ):
-        if "拿出" in rest and not re.search("地上|脚下|脚边", rest):
+        if not m[5] and (m[2][0] in "留拿取" or m[1] and m[2] == "放"):
             return None
-        label = dict(op="drop_some", target=target, count=amount(m[1]))
+        count = amount(m[3]) if m[3] else {"俩": 2, "仨": 3}[m[4]]
+        label = dict(op="drop_some", target=target, count=count)
     if (
         label is None
         and suggest
@@ -186,6 +215,14 @@ def reference(text, focus, items, suggest=None):
         ):
             label = dict(op=op, target=target, via_model=True)
     if not label:
+        return None
+    if (
+        label["op"] in ("eat", "read", "drink")
+        and re.search("它们|这些|那些|堆|组|摞", refs[0][0])
+        and not re.search(single, rest)
+    ):
+        return None
+    if label["op"] in ("stash", "drop") and re.search(r"[这那]一?[份颗张瓶件]$", refs[0][0]):
         return None
     result = bound(label, items)
     if result and result["expected"] == focus["item"]:
@@ -263,7 +300,20 @@ def panel(game):
 def is_reference(text):
     if not REFERENCE.search(text):
         return False
-    # Explicit subjects before the comma belong to the current utterance.
-    if re.fullmatch(r"[^,，它]+[,，].*它.*", text):
+    # Only a named topic can supply a referent inside the same utterance.
+    if re.fullmatch(
+        r"[^,，它]*(?:药水|药剂|口粮|苹果|卷轴|戒指|指环|护身符|项链|灯|靴|斗篷|宝石|法术书|魔杖|梨)(?:就在我身上)?[,，].*它.*",
+        text,
+    ):
         return False
     return not re.search(r"等它[0-9一二两三四五六七八九十]+个?回合", text)
+
+
+def edit_only(text):
+    """Out-of-context replacement words must not start a fresh move."""
+    return bool(
+        re.match(
+            r"^(?:请|帮我|先|那就|我)?(?:改为|改成|换成|换到|改到|说错|不对|纠正|搞错|还是改|改下方向|改下数量)",
+            clean(text),
+        )
+    )

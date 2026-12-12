@@ -23,7 +23,7 @@ HASHES = {
 PACK = "Comestibles\n a - 4 apples\n b - 4 food rations\n c - 4 pears\nTools\n d - an empty uncursed sack\n (end)"
 
 
-def datasets():
+def datasets(holdout=False):
     verify()
     previous = [row for name in ("previous", "blind", "challenge") for row in suite(name)]
     if len(previous) != 795:
@@ -37,7 +37,10 @@ def datasets():
     ):
         blocked.update(key(json.loads(line)["text"]) for line in source.read_text().splitlines())
     result = {"previous": previous}
-    for name, expected in HASHES.items():
+    hashes = HASHES.copy()
+    if holdout:
+        hashes["holdout"] = "d94a31d09e13cef16259a7df4faffc17a86084166c62eeae8390ae8fca77c9b4"
+    for name, expected in hashes.items():
         path = Path(__file__).with_name(name + ".json")
         if digest(path) != expected:
             raise ValueError(f"Sealed evaluation changed: {name}")
@@ -49,10 +52,14 @@ def datasets():
             blocked.add(key(text))
             if (row["group"] == "stop") != (label["op"] == "unknown"):
                 raise ValueError(f"Inconsistent group in {name} {i}")
-            if name == "dialogues":
+            if name == "dialogues" or "prior" in row:
                 actions.validate(row["prior"])
             elif label.get("target", "") not in text:
                 raise ValueError(f"Missing target in {name} {i}")
+    if holdout:
+        fresh = result.pop("holdout")
+        result["new_requests"] = [r for r in fresh if "prior" not in r]
+        result["new_dialogues"] = [r for r in fresh if "prior" in r]
     return result
 
 
@@ -173,11 +180,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--repeats", type=int, default=3)
+    parser.add_argument("--holdout", action="store_true")
     args = parser.parse_args()
     if args.repeats < 1:
         parser.error("Invalid repetition count")
     os.environ.update(HF_HUB_OFFLINE="1", TOKENIZERS_PARALLELISM="false")
-    sets = datasets()
+    sets = datasets(args.holdout)
     args.output.mkdir(exist_ok=False, parents=True)
     for mode in ("mini5", "mini6"):
         report = measure(mode, sets, args.repeats)

@@ -166,8 +166,15 @@ class Adventure:
     focus = None
 
     def __init__(
-        self, home=PROFILE, ai=True, player=None, model="qwen", fast_tty=False, role="valkyrie",
-        review_context=False, dialogue_mode=False,
+        self,
+        home=PROFILE,
+        ai=True,
+        player=None,
+        model="qwen",
+        fast_tty=False,
+        role="valkyrie",
+        review_context=False,
+        dialogue_mode=False,
     ):
         self.review_context = review_context
         self.dialogue_mode = dialogue_mode
@@ -344,11 +351,14 @@ class Adventure:
         if self.dialogue_mode and dialogue.is_reference(text):
             focus = self.focus
             if focus and focus["at"] == self.frame.fingerprint:
+
                 def suggest(sentence):
                     return clock.measure("model_ms", self.adviser.suggest, sentence)
 
                 try:
-                    proposal = dialogue.reference(text, focus, self.items, suggest if self.adviser else None)
+                    proposal = dialogue.reference(
+                        text, focus, self.items, suggest if self.adviser else None
+                    )
                 except Exception as error:
                     return dict(op="unsafe", followup=True, error=type(error).__name__), "模型"
                 if proposal:
@@ -357,17 +367,29 @@ class Adventure:
         return self.recognize(text, clock)
 
     def recognize(self, text, clock):
-        result, source = self._single(text, clock)
-        if (self.dialogue_mode and getattr(self.adviser, "extended", False) is True
-                and result["op"] in ("unsafe", "info", "unknown") and "error" not in result):
-            from rephrase import recover
+        if not self.dialogue_mode:
+            return self._single(text, clock)
+        import rephrase
 
-            try:
-                proposal = recover(text, lambda t: clock.measure("model_ms", self.adviser.suggest, t))
-            except Exception as error:
-                return {"op": "unknown", "error": type(error).__name__}, "模型"
-            if proposal:
-                return dict(proposal, clause=text, model_review=True, recovered=True), "模型"
+        if rephrase.blocked(text) or dialogue.is_reference(text) or dialogue.edit_only(text):
+            return {"op": "unsafe"}, "中文"
+        result, source = self._single(text, clock)
+        target = result.get("target", "")
+        if "error" in result:
+            return result, source
+        malformed = "它" in target or rephrase.incomplete(text, target)
+        if result["op"] in ("unsafe", "unknown", "info") or malformed:
+            if getattr(self.adviser, "extended", False) is True:
+                try:
+                    proposal = rephrase.recover(
+                        text, lambda t: clock.measure("model_ms", self.adviser.suggest, t)
+                    )
+                except Exception as error:
+                    return {"op": "unknown", "error": type(error).__name__}, "模型"
+                if proposal:
+                    return dict(proposal, clause=text, model_review=True, recovered=True), "模型"
+            if malformed:
+                return {"op": "unsafe"}, "中文"
         return result, source
 
     def _single(self, text, clock):
@@ -445,6 +467,7 @@ class Adventure:
         return dict(
             revision=self.revision,
             preview_id=preview_id,
+            followup=bool(intent.get("followup")),
             prediction=actions.normalize(intent),
             timing=timing,
             source=source,
@@ -561,17 +584,29 @@ class Adventure:
             self.pending = None
             if self.frame.fingerprint != question["at"]:
                 return "画面有变化，请重新选择。"
-            if (self.dialogue_mode and self.frame.mode == "play"
-                    and question["type"] in ("clause", "confirm", "choose")
-                    and op not in ("no", "cancel", "yes")):
+            if (
+                self.dialogue_mode
+                and self.frame.mode == "play"
+                and question["type"] in ("clause", "confirm", "choose")
+                and text not in ("确定", "确认")
+                and op not in ("no", "cancel")
+            ):
                 updated = dialogue.correction(text, question["intent"], self.items, question["choices"])
                 if updated:
                     self.intent = dict(updated, followup=True)
                     self.source = "改口"
                     self.ask("confirm", self.intent)
                     return f"改为「{dialogue.describe(updated)}」。请重新确认或取消，尚未执行。"
-                if dialogue.CORRECTION.search(text) or question["intent"].get("followup"):
+                if question["type"] != "choose" or not re.fullmatch(r"[a-zA-Z$]", text):
                     return "没有确认新的动作，原提议已取消。请重新说完整指令。"
+            if (
+                self.dialogue_mode
+                and question["type"] == "confirm"
+                and op == "yes"
+                and text not in ("确定", "确认")
+            ):
+                self.pending = question
+                return "请明确输入「确定」或「取消」。"
             if question["type"] == "clause":
                 if op in ("no", "cancel"):
                     return "已取消，没有执行。"

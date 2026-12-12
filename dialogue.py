@@ -309,15 +309,26 @@ def describe(intent):
         parts.append(intent["target"])
     if "count" in intent:
         parts.append(f"× {intent['count']}")
-    elif item and op in ("stash", "drop"):
+    elif item and op in ("stash", "retrieve", "drop"):
         parts.append(f"× {item['count']}（整组）")
     return " ".join(parts)
 
 
 def panel(game):
+    question = game.pending
+    if (
+        game.portions
+        and question
+        and question["type"] == "confirm"
+        and question["intent"]["op"] in sacks.OPS
+        and question["at"] == game.frame.fingerprint
+        and question["intent"].get("expected")
+    ):
+        import portions
+
+        return portions.panel(question["intent"])
     if game.frame.mode != "play":
         return None
-    question = game.pending
     if question and question["at"] == game.frame.fingerprint:
         intent = question["intent"]
         op = intent["op"]
@@ -355,6 +366,8 @@ def panel(game):
             for t in ("把它放进麻袋", "把它放下", "吃掉它", "读它", "喝掉它")
             if reference(t, game.focus, game.items)
         ]
+        if game.portions and "把它放进麻袋" in examples:
+            examples.insert(0, "把其中一份放进麻袋")
         if examples:
             return dict(
                 kind="refer",

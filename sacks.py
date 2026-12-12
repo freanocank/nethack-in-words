@@ -2,9 +2,11 @@
 
 import re
 
+import actions
 import inventory
 
-OPS = {"stash", "retrieve"}
+COUNTED = actions.PORTIONS
+OPS = {"stash", "retrieve"} | COUNTED
 _SACK = r"(?:(?:我)?(?:带着|背着|带在身上|身上|随身携带|随身|背包里|包里)的?)?(?:[这那][个只])?麻袋"
 _INSIDE = r"(?:里(?:面|头)?|中)"
 _VIEW = re.compile(
@@ -91,28 +93,38 @@ def _choices(frame):
     return [row[left:].strip() for row in frame.rows[1 : frame.y]]
 
 
-def _select(game, choice, prompt):
+def _select(game, choice, prompt, *, partial=None):
     """Require one explicit toggle on the same page before committing it."""
+    if not _menu(game.frame, prompt):
+        return False
     before = _choices(game.frame)
     if before.count(choice) != 1 or any(re.match(r"^. [+#*] ", row) for row in before):
         return False
-    after = game.press(choice[0])
-    before[before.index(choice)] = choice.replace(" - ", " + ", 1)
+    # The tty marks an explicitly split stack with '#'. A '+' here would
+    # commit the entire stack, even if the count prefix was ignored.
+    prefix, mark = ("", " + ") if partial is None else (str(partial), " # ")
+    after = game.press(prefix + choice[0])
+    before[before.index(choice)] = choice.replace(" - ", mark, 1)
     if not _menu(after, prompt) or _choices(after) != before:
         return False
     game.press("\r")
     return True
 
 
-def _contents(game):
-    game.press("o")
-    types = "Take out what type of objects?"
+def _contents(game, *, putting=False):
+    game.press("i" if putting else "o")
+    verb = "Put in" if putting else "Take out"
+    types = verb + " what type of objects?"
     # All types only widens the list. Never choose auto-select (capital A).
     if _menu(game.frame, types) and not _select(game, "a - All types", types):
         return None
-    if not _menu(game.frame, "Take out what?"):
+    return _items(game.frame, verb + " what?")
+
+
+def _items(frame, prompt):
+    if not _menu(frame, prompt):
         return None
-    rows = _choices(game.frame)
+    rows = _choices(frame)
     if any(not (row in inventory.HEADERS or re.fullmatch(r"[a-zA-Z$] - .+", row)) for row in rows if row):
         return None
     entries = [r for r in rows if r and r not in inventory.HEADERS]
@@ -142,12 +154,59 @@ def _finish(game, item, change):
     return ("已放进麻袋" if change < 0 else "已从麻袋取出") + " " + _description(item) + "。"
 
 
+def _propose(game, intent, item, bag, *, putting):
+    count = intent.get("count")
+    what = f"整组「{_description(item)}」"
+    if count is not None:
+        if count > item["count"]:
+            if not putting:
+                game.press("\x1b")
+            return f"只有「{_description(item)}」，不足 {count}。没有移动物品。"
+        what = f"「{item['name']} × {count}」（共有 {item['count']}）"
+    intent.update(expected=item.copy(), bag=bag.copy())
+    game.ask("confirm", intent)
+    return f"要把{what}放进麻袋吗？" if putting else f"要从麻袋取出{what}吗？"
+
+
+def _counted(game, intent, items, *, putting):
+    """Compare the actual transfer menu with the approved stack before toggling."""
+    prompt = "Put in what?" if putting else "Take out what?"
+    op = "drop" if putting else "retrieve"
+    item, count, bag = intent.get("expected"), intent["count"], intent.get("bag")
+    if (
+        item
+        and items
+        and inventory.candidates(items, op, intent["target"]) == [item]
+        and count <= item["count"]
+        and bag
+        and _ordinary(bag)
+        and inventory.candidates(game.items, "apply", "麻袋") == [bag]
+    ):
+        partial = count if count < item["count"] else None
+        choice = f"{item['letter']} - {item['raw']}"
+        if _select(game, choice, prompt, partial=partial):
+            return _finish(game, dict(item, count=count), -1 if putting else 1)
+    # A rejected toggle might still be highlighted. Never leave that selection
+    # armed for an unrelated Enter. Do not answer an unfamiliar prompt.
+    if _menu(game.frame, prompt):
+        game.press("\x1b")
+    return "没有核实当前菜单中的物品和数量，已停止。请查看原版画面。"
+
+
 def execute(game, intent, approved, apply_key, question_matches):
     """Drive one bounded transaction. Leave unexpected screens to the player."""
     op, target = intent["op"], intent.get("target")
     if op in OPS and not target:
         return "请指明要存取的物品。"
+    count = intent.get("count")
+    if op in COUNTED:
+        if type(count) is not int or not 1 <= count <= 20:
+            return "存取数量须为 1 至 20 的整数。没有移动物品。"
+    elif "count" in intent:
+        return "请重新说明要存取的数量。没有移动物品。"
     stop = "没有确认当前菜单，已停止。请查看原版画面。"
+    if op == "retrieve_some" and approved:
+        return _counted(game, intent, _items(game.frame, "Take out what?"), putting=False)
     if op == "retrieve" and approved:
         # Adventure has verified the fingerprint since we proposed this stack.
         item = intent["expected"]
@@ -163,16 +222,14 @@ def execute(game, intent, approved, apply_key, question_matches):
     if len(bags) != 1 or not _ordinary(bags[0]):
         return "需要随身携带且能唯一确认的普通麻袋。没有执行。"
     bag = bags[0]
-    if op == "stash":
+    if op in ("stash", "stash_some"):
         options = inventory.candidates(game.items, "drop", target)
         if len(options) != 1 or options[0] == bag or options[0]["slot"] or "unpaid" in options[0]["raw"]:
             return "没有找到唯一可放入麻袋的物品。"
         item = options[0]
         if not approved:
-            intent.update(expected=item, bag=bag)
-            game.ask("confirm", intent)
-            return f"要把整组「{_description(item)}」放进麻袋吗？"
-        if item != intent["expected"] or bag != intent["bag"]:
+            return _propose(game, intent, item, bag, putting=True)
+        if item != intent.get("expected") or bag != intent.get("bag") or (count and count > item["count"]):
             return "物品或麻袋有变化，请重新选择。"
     elif "empty " in bag["raw"]:
         return "麻袋是空的。"
@@ -184,6 +241,10 @@ def execute(game, intent, approved, apply_key, question_matches):
         _menu(frame, "Your sack is empty.  Do what with it?") or _menu(frame, "Do what with your sack?")
     ):
         return stop
+    if op == "stash_some":
+        if "i - put something in" not in _choices(frame):
+            return stop
+        return _counted(game, intent, _contents(game, putting=True), putting=True)
     if op == "stash":
         if "s - stash one item into the sack" not in _choices(frame):
             return stop
@@ -205,6 +266,4 @@ def execute(game, intent, approved, apply_key, question_matches):
     if len(matches) != 1:
         game.press("\x1b")
         return "麻袋里没有唯一匹配的物品。没有取出任何东西。"
-    intent["expected"] = matches[0]
-    game.ask("confirm", intent)
-    return f"要从麻袋取出整组「{_description(matches[0])}」吗？"
+    return _propose(game, intent, matches[0], bag, putting=False)

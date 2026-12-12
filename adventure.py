@@ -14,6 +14,7 @@ import dialogue
 import intents
 import inventory
 import menu_page
+import portions as transfers
 import predictors
 import queries
 import sacks
@@ -42,6 +43,8 @@ KEYS = dict(
     apply="a",
     stash="a",
     retrieve="a",
+    stash_some="a",
+    retrieve_some="a",
     sack_contents="a",
     eat="e",
     drink="q",
@@ -168,6 +171,7 @@ def short_status(frame):
 class Adventure:
     review_context = False
     dialogue_mode = False
+    portions = False
     focus = None
 
     def __init__(
@@ -180,9 +184,11 @@ class Adventure:
         role="valkyrie",
         review_context=False,
         dialogue_mode=False,
+        portions=False,
     ):
         self.review_context = review_context
-        self.dialogue_mode = dialogue_mode
+        self.dialogue_mode = dialogue_mode or portions
+        self.portions = portions
         self.tty = Tty(home, player, persistent=fast_tty, role=role)
         self.logs = self.tty.home / "记录"
         self.logs.mkdir(exist_ok=True, mode=0o700)
@@ -222,6 +228,8 @@ class Adventure:
         )
         if not resumed and any("麻袋" in i["name"] for i in self.items):
             welcome = "试试「把口粮放进麻袋」，确认后输入「看看麻袋里有什么」或「从麻袋里拿出口粮」。"
+            if self.portions:
+                welcome = "试试「把一份口粮放进麻袋」，再说「改成两份」。确认后，可以「从麻袋里取出一份口粮」。"
         self.record(
             "进入地城",
             before,
@@ -340,7 +348,8 @@ class Adventure:
             "select_page": frame.mode == "menu" and menu_page.supported(self),
             "saved": frame.dead and self.tty.has_save(),
             "model": self.adviser.model if self.adviser else "离线规则",
-            "actions": actions.ACTIONS,
+            "portions": self.portions,
+            "actions": actions.ACTIONS if self.portions else [a for a in actions.ACTIONS if a["op"] not in actions.PORTIONS],
             "availability": self.adviser.status() if self.adviser else "仅规则",
             "log": self.path.name,
         }
@@ -386,6 +395,11 @@ class Adventure:
         """Only the live game can bind a reference. Practice uses recognize directly."""
         if not self.dialogue_mode:
             return self.recognize(text, clock)
+        if self.portions and "麻袋" in text:
+            focus = self.focus if self.focus and self.focus["at"] == self.frame.fingerprint else None
+            portion = clock.measure("parse_ms", transfers.parse, text, focus, self.items)
+            if portion:
+                return portion, "指代" if portion.get("followup") else "中文"
         referred = clock.measure("parse_ms", dialogue.is_reference, text)
         if self.supports_replies() and not referred and self.focus:
             import reply_policy
@@ -408,6 +422,9 @@ class Adventure:
         return self.recognize(text, clock)
 
     def recognize(self, text, clock):
+        if self.portions and "麻袋" in text:
+            if portion := clock.measure("parse_ms", transfers.parse, text):
+                return portion, "中文"
         if not self.dialogue_mode:
             return self._single(text, clock)
         import rephrase
@@ -626,6 +643,25 @@ class Adventure:
             self.pending = None
             if self.frame.fingerprint != question["at"]:
                 return "画面有变化，请重新选择。"
+            prior = question["intent"]
+            if self.portions and question["type"] == "confirm" and prior["op"] in sacks.OPS:
+                taking = prior["op"] in ("retrieve", "retrieve_some")
+                if taking and not sacks._menu(self.frame, "Take out what?"):
+                    return "取出菜单有变化，请重新选择。"
+                if not taking and self.frame.mode != "play":
+                    return "画面有变化，请重新选择。"
+                if text not in ("确定", "确认"):
+                    changed = self.clock.measure("parse_ms", transfers.correct, text, prior)
+                    if changed:
+                        self.intent, self.source = changed, "改口"
+                        self.ask("confirm", changed)
+                        return f"改为「{dialogue.describe(changed)}」。请重新确认或取消，尚未转移。"
+                    if taking:
+                        self.press("\x1b")
+                    self.intent = {"op": "cancel" if op in ("no", "cancel") else "unsafe"}
+                    if op in ("no", "cancel"):
+                        return "已取消，没有移动物品。"
+                    return "未能确认新数量，已取消原提议。没有移动物品。"
             if (
                 self.dialogue_mode
                 and self.frame.mode == "play"
@@ -713,6 +749,8 @@ class Adventure:
             self.native_menu = False
         if self.frame.mode != "play":
             return self.answer(text, op, intent)
+        if intent.get("portion_error"):
+            return "没有移动物品。请说清一项物品和存取数量，例如「把两份口粮放进麻袋」。"
         if intent.get("followup"):
             if not intent.get("bound"):
                 return "没有执行。请先查看一件物品的详情，再明确说要对它做什么。"
@@ -820,6 +858,8 @@ class Adventure:
             )
         if op == "status":
             return short_status(self.frame)
+        if op in sacks.COUNTED and not self.portions:
+            return "请在分装试玩中按数量存取物品。"
         if op in sacks.OPS or op == "sack_contents":
             return sacks.execute(self, intent, approved, KEYS[op], question_matches)
         if op not in KEYS and op != "move":

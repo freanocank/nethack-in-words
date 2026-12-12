@@ -182,6 +182,7 @@ def main():
         "--review-context", action="store_true", help="Review single requests after a description"
     )
     p.add_argument("--dialogue", action="store_true", help="Allow reviewed edits and inventory references")
+    p.add_argument("--portions", action="store_true", help="Counted sack transfers with confirmation")
     p.add_argument("--practice", action="store_true", help="Open the optional practice dialog")
     p.add_argument("--model", choices=tuple(predictors.NAMES), default="qwen")
     p.add_argument("--fast-tty", action="store_true")
@@ -212,7 +213,8 @@ def main():
         fast_tty=args.fast_tty,
         role=args.role,
         review_context=args.review_context,
-        dialogue_mode=args.dialogue,
+        dialogue_mode=args.dialogue or args.portions,
+        portions=args.portions,
     )
     s.practice = Practice(s.game.study, s.game.recognize)
     print(

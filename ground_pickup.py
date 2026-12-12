@@ -148,6 +148,16 @@ def valid(intent):
 def offer(game, intent):
     if not valid(intent):
         return LOST
+    listing = game.ground_snapshot
+    if "list_index" in intent:
+        import ground_dialogue
+
+        if (
+            not game.ground_followups
+            or not listing
+            or listing[0] != ground_dialogue.stamp(game.frame)
+        ):
+            return ground_dialogue.NO_LIST
     rows = _read(game)
     if not rows:
         return LOST + game.hint()
@@ -155,14 +165,29 @@ def offer(game, intent):
     item = resolve(rows, target)
     if not item:
         return f"脚下找不到唯一能核对的「{target}」。没有拾取。"
+    if "list_index" in intent:
+        index = intent["list_index"]
+        if (
+            rows != listing[1]
+            or type(index) is not int
+            or not 1 <= index <= len(rows)
+            or item.raw != rows[index - 1]
+        ):
+            return LOST
+    return ask(game, intent, rows, item)
+
+
+def ask(game, intent, rows, item):
     count = intent.get("count", item.count)
-    if not resolve(rows, target, intent.get("count")):
+    if not resolve(rows, intent["target"], intent.get("count")):
         return f"脚下只有{item.name} × {item.count}，请核对数量。没有拾取。"
     game.ask("ground_pickup", intent)
     game.pending.update(
         rows=rows, item=item, count=count, pets=tuple(map(tuple, game.frame.pets or ()))
     )
     mode = "整组" if "count" not in intent and count > 1 else f"地上有 {item.count}"
+    if game.ground_followups:
+        return f"只拿{item.name} × {count}，地上留 {item.count - count}。可以改数量，点「确定」拾取。"
     return f"只捡起{item.name} × {count}（{mode}）？请点「确定」或「取消」。"
 
 
@@ -274,5 +299,12 @@ def describe(game):
             dict(name=item.name, count=item.count, request=request if usable else "")
         )
     game.ground_info = items
+    if game.ground_followups:
+        import ground_dialogue
+
+        game.ground_snapshot = (ground_dialogue.stamp(game.frame), rows)
+        return "　".join(
+            f"{index}. {i['name']} × {i['count']}" for index, i in enumerate(items, 1)
+        )
     names = "、".join(f"{i['name']} × {i['count']}" for i in items)
     return f"脚下有{names}。"

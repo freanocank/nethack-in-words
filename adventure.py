@@ -12,6 +12,7 @@ import actions
 import contextual
 import dialogue
 import glance
+import ground_dialogue
 import ground_pickup
 import ground_words
 import intents
@@ -232,6 +233,9 @@ class Adventure:
     walk_plan = None
     ground_receipt = None
     ground_info = None
+    ground_followups = False
+    ground_snapshot = None
+    ground_edit_filter = None
     ground_pickups = False
     pickup_filter = None
     route_steps = False
@@ -276,8 +280,12 @@ class Adventure:
         step_filter=None,
         ground_pickups=False,
         pickup_filter=None,
+        ground_followups=False,
+        ground_edit_filter=None,
     ):
-        self.ground_pickups = ground_pickups
+        self.ground_followups = ground_followups
+        self.ground_edit_filter = ground_edit_filter
+        self.ground_pickups = ground_pickups or ground_followups
         self.pickup_filter = pickup_filter
         self.route_steps = route_steps
         self.step_filter = step_filter
@@ -326,6 +334,7 @@ class Adventure:
         self.clock = Clock()
         self.pickup_page = None
         self.ground_receipt = None
+        self.ground_snapshot = None
         self.last_look = None
         self.preview_cache = None
         self.pending = None
@@ -370,6 +379,7 @@ class Adventure:
         before = self.frame
         self.pickup_page = None
         self.ground_receipt = None
+        self.ground_snapshot = None
         self.last_look = None
         sender = self.tty.move_cursor if cursor else self.tty.send
         try:
@@ -435,7 +445,8 @@ class Adventure:
             label=None,
             timing=self.clock.snapshot(),
             model=(
-                "本地拾取分类器" if intent.get("pickup_filter_used") and self.clock.ms["model_ms"]
+                "本地拾取改量分类器" if intent.get("ground_edit_model") and self.clock.ms["model_ms"]
+                else "本地拾取分类器" if intent.get("pickup_filter_used") and self.clock.ms["model_ms"]
                 else "本地单步分类器" if intent.get("light_step") and self.clock.ms["model_ms"]
                 else "本地改口分类器" if intent.get("edit_filter_used") and self.clock.ms["model_ms"]
                 else self.adviser.model if self.adviser and self.clock.ms["model_ms"] else None
@@ -500,6 +511,7 @@ class Adventure:
             "reserves": self.reserves,
             "revisions": self.revisions,
             "glances": self.glances,
+            "ground_followups": self.ground_followups,
             "ground_pickups": self.ground_pickups,
             "ground_summary": f"{panel['item'].name} × {panel['count']}" if panel.get("type") == "ground_pickup" else "",
             "route_steps": self.route_steps,
@@ -657,6 +669,10 @@ class Adventure:
 
     def understand(self, text, clock):
         """Only the live game can bind a reference. Practice uses recognize directly."""
+        if self.ground_followups and (proposal := clock.measure(
+            "parse_ms", ground_dialogue.selection, text, self.ground_snapshot, self.frame
+        )):
+            return proposal, "指代"
         if not self.dialogue_mode:
             return self.recognize(text, clock)
         if self.route_steps and (plan := self._step(text, clock, live=True)):
@@ -914,6 +930,10 @@ class Adventure:
                 reply = self.interpret(text.strip(), cache)
         else:
             reply = "无效输入。"
+        if self.ground_followups and not self.ground_info:
+            self.ground_snapshot = None
+        if self.intent.get("floor_reference"):
+            context = None
         self.focus = self._next_focus
         if self.routes:
             self.map_focus = route_words.focus(self)
@@ -957,6 +977,8 @@ class Adventure:
             if self.frame.fingerprint != question["at"]:
                 return "画面有变化，请重新选择。"
             if question["type"] == "ground_pickup":
+                if self.ground_followups and self.ground_pickups and text not in ("确定", "取消", "不"):
+                    return ground_dialogue.change(self, question, text)
                 return ground_pickup.confirm(self, question, text) if self.ground_pickups else "没有拾取。"
             if question["type"] == "route_step":
                 if not self.route_steps:
@@ -1082,6 +1104,8 @@ class Adventure:
             self.native_menu = False
         if self.frame.mode != "play":
             return self.answer(text, op, intent)
+        if intent.get("list_error"):
+            return intent["list_error"]
         if intent.get("ground_error"):
             return ground_words.HINT
         if intent.get("step_error"):

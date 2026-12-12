@@ -13,7 +13,8 @@ from test_real import finish_messages, isolated_game
 class ProtocolTests(unittest.TestCase):
     def test_coverage(self):
         self.assertEqual(
-            set(KEYS) | {"gear", "move", "inventory", "around", "locate", "path", "route_step", "help", "unknown"}, set(actions.NAMES)
+            set(KEYS) | {"gear", "move", "inventory", "around", "locate", "path", "route_step", "pickup_some", "help", "unknown"},
+            set(actions.NAMES),
         )
         for row in holdout():
             self.assertEqual(row["label"], actions.validate(row["label"]))
@@ -35,6 +36,9 @@ class ProtocolTests(unittest.TestCase):
             {"op": "open", "direction": "up"},
             {"op": "move", "direction": "w", "count": True},
             {"op": "search", "count": 21},
+            {"op": "pickup_some", "count": 1},
+            {"op": "pickup_some", "target": "苹果"},
+            {"op": "pickup_some", "target": "苹果", "count": True},
             {"op": "drink", "target": "\n"},
             {"op": "status", "count": 1},
         ]:

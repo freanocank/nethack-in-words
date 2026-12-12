@@ -99,7 +99,7 @@ function instruction() {
   if (data?.reserves) {
     box.append(
       el("h3", "只说想留下多少"),
-      el("small", "身上留一份口粮，剩下的放进麻袋 → 改成留两份 → 确定"),
+      el("small", "身上留一份口粮 → 放进麻袋 → 改成留两份 → 确定"),
       el("small", "麻袋里留一份口粮，其余的取出来 → 取消"),
       el("small", "口粮留一份，其余的放到地上 → 取消"),
       el("p", "先核对来源、保留量和要移动的数量。保留和移动都限 1 到 20 件。等待确认时，直接输入数字会修改当前显示的保留量。"),
@@ -386,6 +386,18 @@ function renderChoices(f) {
         void send("确定");
       }, "primary");
     } else option("确定", "primary");
+    option("取消");
+  } else if (data.pending === "keep_destination") {
+    for (const where of ["放进麻袋", "放到地上"]) {
+      button(box, where, () => {
+        if (say.value.trim() || composing) {
+          notify("输入框里还有改动。按回车发送，或清空后再选位置。");
+          say.focus();
+          return;
+        }
+        void send(where);
+      });
+    }
     option("取消");
   } else if (data.pending === "choose") {
     for (const i of data.choices) button(box, i.letter + " · " + i.name, () => send(i.letter));
@@ -736,7 +748,7 @@ function render() {
   $("practice").hidden = !data.actions?.length || typeof openPractice !== "function";
   if (ev.op === "inventory" || ev.op === "gear") tab(false);
   else if (ev.op === "history" || !$("logs").hidden) tab(true);
-  $("badge").textContent = raw ? "键盘" : data.pending ? "请确认" : f.mode === "play" ? "回显" : "提示";
+  $("badge").textContent = raw ? "键盘" : data.pending === "keep_destination" ? "选位置" : data.pending ? "请确认" : f.mode === "play" ? "回显" : "提示";
   $("response").textContent = raw
     ? "原版按键已开启，键盘将直接操作游戏。"
     : ev.reply || ev.message || data.hint;
@@ -790,6 +802,7 @@ function render() {
             ? "试试「把一份口粮放进麻袋」"
             : "想做什么？试试「往右走两步」"
         : data.hint;
+  if (!raw && data.pending === "keep_destination") say.placeholder = "其余的放进麻袋，还是放到地上？";
   renderChoices(f);
   renderFollowup();
   lockControls();

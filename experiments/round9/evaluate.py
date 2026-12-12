@@ -20,6 +20,7 @@ from experiments.round9.corpus import OUT
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "player": "2beb9b12923103ab5248e0deb0d268d692ef6bd3e5d728ed84201ffa371ee18e",
     "transfer": "2c16a0eee57e355b1e7b397d2b548b8cc4ece5ef9672fa9e314d2f401a27b7fd",
     "independent": "a421a2e8f7785ba2aabd10eb6c7e828cb7758b7321d3ddf9743e6968099cef72",
     "blind": "3f934f4c87b2c51c46f9966d3496179bf1cca11263505acf97c616675b6263d0",

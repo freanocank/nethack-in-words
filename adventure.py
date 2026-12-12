@@ -689,6 +689,8 @@ class Adventure:
             if self.frame.fingerprint != question["at"]:
                 return "画面有变化，请重新选择。"
             prior = question["intent"]
+            if self.reserves and question["type"] == "keep_destination":
+                return reserve.destination(self, text, prior)
             if self.reserves and question["type"] == "confirm" and reserve.handles(prior, text):
                 if text not in ("确定", "确认"):
                     return reserve.reply(self, text, prior, op)
@@ -800,6 +802,8 @@ class Adventure:
         if intent.get("inventory_error"):
             return "请核对随身物品。需要唯一匹配的一组，留在身上和移走的数量都须为 1 到 20。没有执行。"
         if intent.get("reserve_error"):
+            if question := reserve.clarify(self, text):
+                return question
             return "没有移动物品。请说清留在哪里、留几份、其余放到哪里。例如「口粮留一份，其余的放到地上」。"
         if intent.get("portion_error"):
             return "没有移动物品。请说清一项物品和存取数量，例如「把两份口粮放进麻袋」。"

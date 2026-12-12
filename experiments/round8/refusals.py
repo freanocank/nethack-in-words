@@ -28,6 +28,8 @@ def exercise(game, row):
     elif previous != "none":
         amount = "两份" if previous.endswith("_some") else ""
         prompt = f"从麻袋取出{amount}口粮" if taking else f"把{amount}口粮放进麻袋"
+        if previous == "drop_some":
+            prompt = "放下两份口粮"
         game.act(prompt, typed=True)
         pending = game.pending or {}
         check(pending.get("type") == "confirm" and pending["intent"]["op"] == previous, "wrong_prior")
@@ -46,9 +48,8 @@ def exercise(game, row):
     return previous
 
 
-def main():
+def run(groups, *, reserves=False):
     os.environ.update(HF_HUB_OFFLINE="1", TOKENIZERS_PARALLELISM="false", NH_FAST_TTY="1")
-    groups = suites()
     adviser = Adviser("mini7")
     counts, failures = {}, []
     try:
@@ -61,6 +62,7 @@ def main():
                 try:
                     with isolated_game("archeologist") as game:
                         game.portions = game.dialogue_mode = game.review_context = True
+                        game.reserves = reserves
                         game.adviser = adviser
                         counts[name][exercise(game, row)] += 1
                 except Exception as exc:
@@ -71,6 +73,10 @@ def main():
     print(json.dumps(dict(passed=counts, failures=failures), indent=2))
     if failures:
         raise SystemExit(1)
+
+
+def main():
+    run(suites())
 
 
 if __name__ == "__main__":

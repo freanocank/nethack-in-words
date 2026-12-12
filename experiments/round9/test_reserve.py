@@ -166,4 +166,4 @@ class FrozenTests(unittest.TestCase):
                 if result["predicted"]["op"] != "unknown":
                     self.assertEqual(result["predicted"], row["label"], (name, index))
                     hits += 1
-            self.assertGreaterEqual(hits, {"blind": 63, "independent": 50}.get(name, 1))
+            self.assertGreaterEqual(hits, {"blind": 63, "independent": 50, "transfer": 49}.get(name, 1))

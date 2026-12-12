@@ -33,7 +33,7 @@ _FILLER = re.compile(
     r"这一组|这组|这些|这堆|那堆|记得|给|只想|只要|那组|存着的|顺手|把|将|从|往|在|的|我|来|,|备用|应急|随身|够了"
 )
 _HINT = re.compile(
-    r"留|只剩|还剩|只带|只拿|自己带|随身带|除了|除去|除开|超过|多于|减到|多的|多出来|只要|得剩|就剩|多出|别的|其他|其它|余下|其余|剩下|剩余|多余|除.{0,8}外"
+    r"留|只剩|还剩|只带|只拿|自己带|随身带|除了|除去|除开|超过|多于|减到|减至|多的|多出来|只要|得剩|就剩|要剩|多出|到剩|只存|身上剩|里剩|就揣|别的|其他|其它|余下|其余|剩下|剩余|多余|除.{0,8}外"
 )
 _DIRECT_REST = re.compile(r",(?:别的|其他的?)(?:留着|留在(?:袋子里|麻袋里|里面))$")
 _EDIT = re.compile(
@@ -59,7 +59,7 @@ def _clean(text):
 def _direct_amount(s):
     """A trailing instruction to leave everything else alone doesn't quantify the remainder."""
     tail = _DIRECT_REST.search(s)
-    return bool(tail and not _HINT.search(s[: tail.start()]))
+    return bool(tail and not _HINT.search(s[: tail.start()].replace("只要", "")))
 
 
 def _shape(s):
@@ -77,16 +77,27 @@ def _shape(s):
     s = re.sub(r"这摞(?=I)", "这组", s)
     s = re.sub(r"扣下(QI?)自留", r"K\1", s)
     s = re.sub(r"随身带着?(?=的Q)", "SK", s)
-    s = re.sub(r"(?<=Q)(I?)随身带着?", r"\1S", s)
+    if "留" in s:
+        s = re.sub(r"(?<=Q)(I?)随身带着?", r"\1S", s)
     s = re.sub(r"(?<=Q)(I?)在外面", r"\1S", s)
     s = re.sub(r"(?<=[QI])就(?:好|行|够)(?=,)", "", s)
     s = re.sub(r"(?:拿|掏|取)到(?:里面|B)?(?:只|还)?剩(?=Q)", "TK", s)
     s = re.sub(r"(?:丢|扔|放)到(?:还|只)剩(?=Q)", "DK", s)
     s = re.sub(r"(?<=Q)(?:就停|为止|才对)$", "", s)
+    s = re.sub(r"(?<=Q)带着走", "S", s)
+    s = re.sub(r"挑(?=Q留)", "", s)
+    s = re.sub(r"(?:除去|除开)(?=Q,)", "K", s)
+    s = re.sub(r"我?就揣(?=Q)", "K", s)
     s = re.sub(r"(?<![还只])剩下那些", "剩下的", s)
     s = _REST.sub("R", s)
     s = _KEEP.sub("K", s)
     s = _SOURCE.sub("S", s)
+    s = re.sub(r"(?<=[SB])剩(?=Q)", "K", s)
+    if "K" not in s:
+        s = re.sub(r"(?<=Q)(I?)S带(?=,R)", r"\1KS", s)
+    s = re.sub(r"(?<=,)(?:给我)?(?:在)?外头(?=K)", "S", s)
+    s = re.sub(r"(?<=R)I进B", "IP", s)
+    s = re.sub(r"取些I出来(?=,B)", "TI", s)
     s = re.sub(r"S带(?=的I)", "S", s)
     s = re.sub(r"(?<=S)要(?=K)", "", s)
     s = re.sub(r"S带(?=,|R)", "S", s)
@@ -107,10 +118,15 @@ def _shape(s):
     s = _DROP.sub("D", _STASH.sub("P", _TAKE.sub("T", s)))
     s = re.sub(r"入B", "P", s)
     s = re.sub(r"T(I?),TK", r"T\1,K", s)
-    s = re.sub(r"([DP]),(?:丢|放|扔|收)到([S]?)(?=K)", r"\1,\2", s)
+    s = re.sub(r"([DP]),(?:丢|放|扔|收|存|装)到([S]?)(?=K)", r"\1,\2", s)
     s = re.sub(r"KQ(I?)走(?=,R)", r"KQ\1", s)
     s = re.sub(r"(?<=,R)再(?=[DP])", "", s)
     s = re.sub(r"就够(?=,R)", "", s)
+    s = re.sub(r"(?<=I)吧(?=,)", "", s)
+    s = re.sub(r"(?<=B)那几个(?=I)", "", s)
+    s = re.sub(r"([PTD])一些(?=,)", r"\1", s)
+    s = re.sub(r"(?<=都)要(?=[PTD])", "", s)
+    s = re.sub(r"还得(?=K)", "", s)
     s = re.sub(r"^T(B)(KQ)R的?I$", r"\1I\2RT", s)
     s = re.sub(r"([PTD])的?R$", r"R\1", s)
     if "R" in s and "K" in s:
@@ -135,7 +151,7 @@ def parse(text, broad=True):
     # constraint, and direct requests whose trailing clause says to leave the rest.
     if re.fullmatch(r"给(?:猫|狗|宠物)留个?吃的,[^,留]+", s) and portions._AMOUNT.search(s):
         return None
-    if re.search("还剩|只剩", s) and not re.search("留|放|存|装|拿|取|丢|扔|收|塞|挪|掏|移", s):
+    if re.search("还剩|只剩|就剩", s) and not re.search("留|放|存|装|拿|取|丢|扔|收|塞|挪|掏|移", s):
         return None
     if ("还剩" in s and not re.search("(?:拿|掏|取|丢|扔|放)到还剩", s)) or re.search(
         r"^(?:我|我身上|身上|麻袋里)?只剩[^,]+了?,", s
@@ -147,8 +163,10 @@ def parse(text, broad=True):
         return rejected()
     if not re.fullmatch(r"[\u3400-\u9fff0-9,]+", s):
         return rejected()
-    if not re.search("留|剩|带|拿着|减到|只要|只存|余下|超过|多于|除|多出", s):
+    if not re.search("留|剩|带|拿着|减到|只要|只存|余下|超过|多于|除|多出|揣", s):
         return None
+    s = re.sub(r"(?<=[一二两三四五六七八九十0-9])只", "个", s)
+    s = re.sub(r"(?<=留)个(?=在)", "一个", s)
     s = re.sub(r"(?<=留)(" + dialogue.UNIT + r")(?=" + portions._NOUN.pattern + r")", r"一\1", s)
     amounts = list(portions._AMOUNT.finditer(s))
     nouns = [m[0] for m in portions._NOUN.finditer(portions._BAG.sub("B", s))]
@@ -232,6 +250,8 @@ def panel(intent):
 
 
 def offer(game, intent, item, bag=None):
+    if intent.get("bound") and intent.get("expected") != item:
+        return "物品信息已变化，原选择已取消。"
     plan = dict(intent, expected=item.copy())
     if bag:
         plan["bag"] = bag.copy()
@@ -267,14 +287,37 @@ def correction(text, prior):
     if re.search(r"再(?:给我|只|多|少)?(?:留|剩)|多留|少留|多拿|少拿", s):
         return None
     op = prior["op"].split("_")[0] + "_keep"
+    # Explicitly retracting the old transferred amount is only meaningful
+    # if it is the number in the question that is still on screen.
+    if prior["op"].endswith("_some"):
+        verb = {"stash_keep": "装|存|放", "retrieve_keep": "取|拿", "drop_keep": "扔|丢"}[op]
+        retract = re.fullmatch(rf"不是(?:{verb})(.+?),我?是(?:说)?(.+)", s)
+        if retract:
+            old = portions._AMOUNT.fullmatch(retract[1])
+            if not old or portions.quantity(old) != prior.get("count"):
+                return None
+            s = retract[2]
     # A complete restatement must match the old item *and* direction, even if
     # the new amount is valid for another stack. No inference on edits.
     restated = re.sub(
-        r"^(?:等等|等下|等会儿|我改主意了|刚才数量说错了|刚才说反了|我是说|改成|改为|还是|改一下|更正一下|重新算),?",
+        r"^(?:等等|等下|等会儿|我改主意了|刚才数量说错了|刚才说反了|搞反了|不对|我是想|我是说|改成|改为|还是|改一下|更正一下|重新算),?",
         "",
         s,
     )
     restated = re.sub(r"^(?:我是说|改成|改为)", "", restated)
+    if op == "stash_keep":
+        restated = re.sub(
+            r"(剩下的?|其余的?|其他的?)(?:都|才)?(?:装起来|放进去|存进去)$", r"\1放进麻袋", restated
+        )
+    if op == "drop_keep":
+        restated = re.sub(r"(剩下的?|其余的?|其他的?)(?:都|才)?(?:丢|扔)$", r"\1放到地上", restated)
+    # An omitted noun may refer only to the stack we just showed, never another item.
+    if (
+        prior.get("target")
+        and not portions._NOUN.search(portions._BAG.sub("B", restated))
+        and re.search("剩下|其余|其他|多的|别的", restated)
+    ):
+        restated = prior["target"] + restated
     replacement = parse(restated)
     if replacement and replacement["op"] in KEEP:
         if replacement["op"] != op or replacement["target"] != prior.get("target"):
@@ -332,3 +375,45 @@ def reply(game, text, prior, answer):
     if cancelled:
         return "已取消，没有移动物品。"
     return "未能核实要保留的数量，原提议已取消。没有移动物品。"
+
+
+def clarify(game, text):
+    """Ask where the rest should go. A direction is never inferred or preselected."""
+    value = _clean(text)
+    if not re.fullmatch(r"[\u3400-\u9fff0-9]+", value):
+        return None
+    amounts, names = list(portions._AMOUNT.finditer(value)), list(portions._NOUN.finditer(value))
+    if len(amounts) != 1 or len(names) != 1:
+        return None
+    shape = _SOURCE.sub("S", portions._NOUN.sub("I", portions._AMOUNT.sub("Q", value)))
+    if not re.fullmatch(
+        r"(?:请|帮我|给我|我想|我要|就|只|把|在|的|I|S){0,7}(?:保留|留下?|留着)QI?(?:在S|S)?", shape
+    ):
+        return None
+    plan = dict(target=names[0][0], count=portions.quantity(amounts[0]))
+    if not carried(dict(plan, op="drop_keep"), game.items):
+        return None
+    (item,) = inventory.candidates(game.items, "drop", plan["target"])
+    # No movement action exists until the player supplies a destination.
+    game.ask("keep_destination", dict(op="unknown", expected=item.copy(), **plan))
+    return f"身上有 {item['name']} × {item['count']}。留 {plan['count']}，其余 {item['count'] - plan['count']} 放在哪里？"
+
+
+def destination(game, text, prior):
+    destinations = {
+        "放进麻袋": "stash_keep",
+        "存进麻袋": "stash_keep",
+        "麻袋": "stash_keep",
+        "麻袋里": "stash_keep",
+        "放到地上": "drop_keep",
+        "放地上": "drop_keep",
+        "地上": "drop_keep",
+        "脚下": "drop_keep",
+    }
+    op = destinations.get(_clean(text))
+    game.intent = dict(op="unknown", followup=True)
+    if not op or game.frame.mode != "play":
+        return "已取消，没有移动物品。"
+    plan = dict(prior, op=op, followup=True, bound=True)
+    game.intent, game.source = plan, "补充"
+    return game.execute(plan)

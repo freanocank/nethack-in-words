@@ -19,6 +19,8 @@ _DIR = {
     "东南": "se",
     "左": "w",
     "右": "e",
+    "头顶": "n",
+    "我底下": "s",
     "上": "n",
     "下": "s",
     "西": "w",
@@ -27,16 +29,24 @@ _DIR = {
     "南": "s",
 }
 _ALIASES = {
-    "pet": r"宠物|跟班|伙伴|同伴|随从|(?:跟着我|我养|我带|我家|高亮)(?:的)?(?:[那这]只|小动物|小家伙|动物)(?:宠物)?|(?:我养|我带)的(?=.{0,6}[猫狗])",
-    "plus": r"十字加号|加号|十字(?:号|形|标记)?|\+",
-    "gold": r"美元(?:符号|号)?|美金(?:符号|号)?|(?:金币|金钱|钱币|钱袋)(?:符号|图标|标记)|\$",
-    "direction": r"[左右][上下]|[东西][南北]|[左右南北]|(?<!东)西|东(?!西)|"
+    "pet": (
+        r"(?:跟着我|跟在我|跟我|我养|我带|我家|高亮|开局送我)(?:的)?"
+        r"(?:在?屁股后头|一块儿?下来|跑)?(?:的)?(?:[那这]只|[这那]?小动物|[这那]?小家伙|动物)?"
+        r"(?:小?伙伴|小?跟宠|宠物|[这那]?小动物|[这那]?小家伙|跟班|同伴|随从)"
+        r"|宠物|跟宠|跟班|伙伴|同伴|随从"
+        r"|(?:跟着我|我养|我带|我家|高亮|开局送我)(?:的)?[那这]只"
+        r"|跟在我(?:屁股)?后(?:头|面)的?那只|(?:我养|我带)的(?=.{0,6}[猫狗])"
+        r"|我(?:这把)?养了(?=.{0,4}[啥猫狗])"
+    ),
+    "plus": r"(?:十字(?:号|形|标记)?的?)?(?:加号|\+)|十字(?:号|形|标记)?",
+    "gold": r"美元(?:符号|号)?|美金(?:符号|号)?|(?:金币|金钱|钱币|钱袋|钱)的?(?:符号|图标|标记)|\$",
+    "direction": r"头顶|我底下|[左右][上下]|[东西][南北]|[左右南北]|(?<!东)西|东(?!西)|"
     r"(?<![一脚底地格图身面墙门剩])(?:上|下)(?=面|边|方|侧|[一1]格|那格|这格)|"
-    r"(?<=[向往朝正])(?:上|下)(?=头|的|是|有|看|瞧|瞅|$)",
+    r"(?<=[向往朝正])(?:上|下)(?=头|的|是|有|看|瞧|瞅|数|$)",
 }
 _TARGET = re.compile("|".join(f"(?P<{k}>{v})" for k, v in _ALIASES.items()))
-_SEE = r"看看|看|远看|查看|瞅瞅|瞧瞧|观察|辨认|识别|瞧|瞅|打量|端详|认认|认出|认一下|分辨|告诉我|弄清|查一下|查下"
-_WHAT = r"什么|啥|谁|哪种|哪类|是不是|是个|怎么回事|是[一本扇只个]*(?:门|书|法术书|猫|狗|钱|金[币子])|有几"
+_SEE = r"看看|看|远看|查看|瞅瞅|瞧瞧|观察|辨认|识别|瞧|瞅|打量|端详|认认|认出|认得|认一下|分辨|告诉我|弄清|查一下|查下"
+_WHAT = r"什么|啥|谁|哪种|哪类|是不是|是个|怎么回事|是[一本扇只个小]*(?:门|书|法术书|猫|狗|钱|金[币子])|有几"
 _REQUEST = re.compile(f"{_SEE}|{_WHAT}")
 _SIMPLE = re.compile(
     r"(?:请|请你|帮我|能不能|我想|麻烦)?(?:帮我)?"
@@ -47,14 +57,33 @@ _SIMPLE = re.compile(
     r"(?:啊|呀|吧|呢|吗)?"
 )
 _STOP = re.compile(
-    r"不(?!是)|(?<!是)不是|(?<!识)别(?!的|一下)|不要|不用|莫|取消|算了|停止|甭|禁止|没让|如果|假如|假设|若|要是|的话|除非|倘|万一|只要|等到|才会|之前|以后|等|回合|有必要|需要|能否先|消耗|得先|是否要|是否能|适合|要不要|可以不|该不该"
+    r"不(?!是|清|懂|像|$)|(?<!是)不是|(?<!识)别(?!的|一下)|不要|不用|莫|取消|算了|停止|甭|禁止|没让|如果|假如|假设|若|要是|的话|除非|倘|万一|只要|等到|才会|之前|以后|等|回合|有必要|需要|能否先|消耗|得先|是否要|是否能|适合|要不要|可以不|该不该"
     r"|据说|听说|别人|[他她人谁]说|说过|说的|有人|举例|例如|转述|台词|翻译|复述|[“”「」『』‘’\"'《》]"
     r"|打算|想过|说完|说要|询问|问你|意思是|教程|告诉他|刚才|上次|以前|再(?!说)|接着|然后|随后|顺便|同时|并且|一起|都看|各自|分别|全部|所有|、|和|以及|或者|之后|还要|再捡"
     r"|走|挪|移动|前进|去到|靠近|跑|开门|关门|打开|关上|拾|捡|过去|吃|喝|摸|拿|取|放进|扔|踢|推|购买|买下|搜索|等一|读|喂|施法|攻击"
-    r"|怎么(?!回事)|如何|应该|攻略|建议|是否该|有用|用途|作用|规则|技巧|好不好|值得|最好|在哪|哪里|通常|一般|快捷键|按键|总是"
+    r"|为什么|为啥|怎么(?!回事|有个)|如何|应该|攻略|建议|是否该|有用|用途|作用|规则|技巧|好不好|值得|最好|在哪|哪里|通常|一般|快捷键|按键|总是"
     r"|隐藏|密门|未探|看不到|背后|底下|下面藏|属性|价值|价格|诅咒|状态|陷阱|背包|装备|血量|钱包|等级|名字|脚下|周围|好感"
-    r"|(?:[0-9一二两三四五六七八九十百]{2,}|[02-9二两三四五六七八九十百几多])(?:个)?[格步只处]|远处|尽头|墙角|角落|(?:屏幕|地图|画面)(?:的)?[左右][上下]角|隔|最[上下左右东南西北]|距离|以外|之外"
+    r"|(?:[0-9一二两三四五六七八九十百]{2,}|[02-9二两三四五六七八九十百几多])(?:个)?[格步只处]|远(?!看)|尽头|墙角|角落|隔|最@|距离|以外|之外"
 )
+
+
+# In a location phrase two perpendicular, one-square offsets can name one
+# diagonal. Two targets, verbs of motion or any longer distance stay distinct.
+_AXIS = r"([上下左右东西南北])(?:边|面|方|侧|去)?(?:数|偏)?[一1]格"
+_PAIR = re.compile(_AXIS + r",?(?:再)?(?:往|向|朝|偏)?" + _AXIS)
+_VECTOR = {_DIR[k]: k for k in ("左上", "左下", "右上", "右下")}
+_INVERSE = {offset: direction for direction, offset in OFFSET.items()}
+
+
+def _diagonals(line):
+    pair = _PAIR.search(line)
+    if not pair:
+        return line
+    a, b = (OFFSET[_DIR[d]] for d in pair.groups())
+    direction = _INVERSE.get((a[0] + b[0], a[1] + b[1]))
+    if direction not in _VECTOR or _PAIR.search(line, pair.end()):
+        return None
+    return line[: pair.start()] + _VECTOR[direction] + "一格" + line[pair.end() :]
 
 
 def rejected():
@@ -75,14 +104,23 @@ def parse(text, broad=True):
     line = re.sub(r'[「“"‘]([+$])[」”"’]', r"\1", line)
     if not _REQUEST.search(line):
         return None
+    line = _diagonals(line.replace("头顶上", "头顶"))
+    if not line:
+        return rejected()
     matches = list(_TARGET.finditer(line))
     if not matches:
         return None
     if not re.search(_WHAT, line) and re.search(
-        r"看反|看岔|看错|看不|再说|看着办|看着处理", line
+        r"看反|看岔|看错|看不见|再说|看着办|看着处理", line
     ):
         return None
-    if len(matches) != 1 or not line.isprintable():
+    if (
+        len(matches) != 1
+        or not line.isprintable()
+        or len(re.findall(r"(?:[一1]|两|二|几|半)[格步]", line)) > 1
+    ):
+        return rejected()
+    if re.search(r"(?:地图|屏幕|画面)的?[左右][上下]角|最[上下左右东西南北]", line):
         return rejected()
     match = matches[0]
     target = (
@@ -98,7 +136,9 @@ def parse(text, broad=True):
     strict = _SIMPLE.fullmatch(template)
     if strict and (strict["verb"] or strict["query"]):
         return dict(op="glance", target=target)
-    if not broad or len(line) > 80 or _STOP.search(line):
+    # Ignore motion words within a complete noun phrase, e.g. the animal following me.
+    # Do not grant the same exception to any other part of the sentence.
+    if not broad or len(line) > 80 or _STOP.search(template):
         return rejected()
     return dict(op="glance", target=target, broad=True)
 

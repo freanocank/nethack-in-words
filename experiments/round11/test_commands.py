@@ -47,6 +47,30 @@ class CommandTests(unittest.TestCase):
             glance.parse("远看坐标 ０，１"), dict(op="glance", target="0,1")
         )
 
+    def test_one_location_or_two_actions(self):
+        for horizontal, ew in (("左", "w"), ("东", "e")):
+            for vertical, ns in (("上", "n"), ("南", "s")):
+                target = ns + ew
+                for a, b in ((horizontal, vertical), (vertical, horizontal)):
+                    for join in ("再往", "，向", ""):
+                        question = f"我往{a}一格{join}{b}一格，那儿是什么"
+                        self.assertEqual(
+                            glance.parse(question)["target"], target, question
+                        )
+                    text = f"往{a}走一格，再往{b}一格看看"
+                    self.assertEqual(glance.parse(text), glance.rejected())
+        for question in (
+            "左一格再左一格是什么",
+            "看看上面一格和右边一格",
+            "往东一格再往西一格是什么",
+            "左边一格上去两格是什么",
+            "为什么有些门标成加号",
+            "看看东边很远的东西",
+            "右一格，向下两格，那里是什么",
+            "右边一格再往下一格，左边一格是什么",
+        ):
+            self.assertEqual(glance.parse(question), glance.rejected(), question)
+
     def test_other_actions(self):
         for text in (
             "看下背包",

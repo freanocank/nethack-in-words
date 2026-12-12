@@ -4,8 +4,8 @@ import re
 
 from farlook import map_cell
 from locate import TARGETS as LOCATIONS
-from route_words import TARGETS as DESTINATIONS
 from nhtty import DIRECTIONS
+from route_words import TARGETS as DESTINATIONS
 
 SCHEMA = "nhiw.action.v1"
 NAMES = dict(

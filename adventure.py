@@ -328,7 +328,10 @@ class Adventure:
             reviewable=context is not None,
             label=None,
             timing=self.clock.snapshot(),
-            model=self.adviser.model if self.adviser and self.clock.ms["model_ms"] else None,
+            model=(
+                "本地改口分类器" if intent.get("edit_filter_used") and self.clock.ms["model_ms"]
+                else self.adviser.model if self.adviser and self.clock.ms["model_ms"] else None
+            ),
             previewed=previewed,
             review_only=review_only,
             context=context,

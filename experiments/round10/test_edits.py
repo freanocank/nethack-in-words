@@ -98,6 +98,12 @@ class RevisionTests(unittest.TestCase):
             target = "身上" if verb == "取" else "麻袋里"
             for text in (
                 "取消",
+                "我还剩一份口粮。",
+                "袋里还剩一份",
+                "我只剩三份",
+                "再给我留一份",
+                "身上剩两份了",
+                "麻袋里只剩下两份",
                 "多一份",
                 "少两份",
                 "比刚才少一点",
@@ -159,6 +165,20 @@ class RevisionTests(unittest.TestCase):
         self.assertEqual(self.g.pending["intent"]["count"], 1)
         self.g.edit_filter.assert_not_called()
 
+    def test_which_side_is_kept(self):
+        for op in ("retrieve_keep", "retrieve_some"):
+            for text in ("改成只带一份口粮", "我自己带两份", "改成带着三份"):
+                self.start(op)
+                self.g.interpret(text)
+                self.assertIsNone(self.g.pending)
+                self.g.execute.assert_not_called()
+                self.g.press.assert_called_once_with("\x1b")
+        for op in quantity_edit.COUNTED:
+            prior = self.start(op)
+            self.g.interpret("再给我多留一份")
+            plan = self.g.pending["intent"]
+            self.assertEqual(quantity_edit.amounts(plan)[1], quantity_edit.amounts(prior)[1] + 1)
+
     def test_changed_screen_discards_edits(self):
         self.start("retrieve_some")
         self.g.pending["at"] = "old"
@@ -175,9 +195,42 @@ class FrozenTests(unittest.TestCase):
     def test_no_unconfirmed_execution(self):
         g = client("offline")
         for name, rows in suites().items():
+            hits = 0
             for i, row in enumerate(rows):
                 result, _ = predict(g, row, *fixture(name))
+                if result["predicted"]["op"] != "unknown":
+                    self.assertEqual(result["predicted"], row["label"], (name, i))
+                    hits += 1
                 self.assertFalse(
                     result["attempted"] or result["stale"] or result["unexpected_keys"],
                     (name, i),
                 )
+            self.assertGreaterEqual(
+                hits, {"edits": 60, "relative": 60, "mixed": 56, "fresh": 31}[name]
+            )
+
+    def test_conditional_and_quoted_edits_are_not_commands(self):
+        g = client("offline")
+        for name, rows in suites().items():
+            pack, menu = fixture(name)
+            for i, row in enumerate(rows):
+                if row["group"] == "stop":
+                    continue
+                original = row["text"].rstrip("。!！")
+                for text in (
+                    "先别" + original,
+                    "如果饿了就" + original,
+                    "他说" + original,
+                    original + "吗？",
+                    original + "，接着等三轮",
+                    original + "，还是算了",
+                ):
+                    result, _ = predict(g, dict(row, text=text), pack, menu)
+                    self.assertEqual(
+                        result["predicted"], {"op": "unknown"}, (name, i, text)
+                    )
+                    self.assertFalse(
+                        result["attempted"]
+                        or result["stale"]
+                        or result["unexpected_keys"]
+                    )

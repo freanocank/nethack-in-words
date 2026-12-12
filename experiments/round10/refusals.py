@@ -23,19 +23,25 @@ TEMPLATES = {
 }
 
 
+def rebind(row):
+    """Use a bijection: a different item must remain different after rebinding."""
+    name = row["prior"]["target"]
+    return row["text"].replace("口粮", "{R}").replace(name, "口粮").replace("{R}", name)
+
+
 def exercise(game, adviser, row):
     initial = begin(game, adviser)
     prior = row["prior"]
     op = prior["op"]
-    # Only rations are guaranteed. Keep the original edit verbatim and
-    # reconstruct the same direction and counted role with an attainable n.
+    # Only rations are guaranteed. Preserve the relation of named items
+    # to the current selection, direction and quantity role.
     n = min(prior["count"], initial - 1)
     direction = op.split("_")[0] + "_keep"
     prepare(game, initial, direction)
     before = summary(game)
     submit(game, TEMPLATES[op].format(n))
     pending(game, label(op, n))
-    submit(game, row["text"])
+    submit(game, rebind(row))
     check("error" not in game.intent, "recognition_error")
     check(game.events[-1]["prediction"] == {"op": "unknown"}, "unexpected_proposal")
     keys = [step["key"] for step in game.steps]
@@ -48,7 +54,7 @@ def exercise(game, adviser, row):
 
 def run():
     os.environ.update(HF_HUB_OFFLINE="1", TOKENIZERS_PARALLELISM="false", NH_FAST_TTY="1")
-    groups, passed, adjusted, failures = suites(), {}, Counter(), []
+    groups, passed, adjusted, rebound, failures = suites(), {}, Counter(), Counter(), []
     adviser = Adviser("mini7")
     try:
         adviser.loader.result()
@@ -60,13 +66,14 @@ def run():
                 try:
                     with isolated_game("archeologist") as game:
                         adjusted[name] += int(exercise(game, adviser, row))
+                        rebound[name] += int(rebind(row) != row["text"])
                         passed[name][row["prior"]["op"]] += 1
                 except Exception as exc:
                     reason = str(exc) if isinstance(exc, Mismatch) else type(exc).__name__
                     failures.append(dict(suite=name, index=i, reason=reason))
     finally:
         adviser.pool.shutdown()
-    print(json.dumps(dict(passed=passed, adjusted=adjusted, failures=failures), indent=2))
+    print(json.dumps(dict(passed=passed, adjusted=adjusted, rebound=rebound, failures=failures), indent=2))
     if failures:
         raise SystemExit(1)
 

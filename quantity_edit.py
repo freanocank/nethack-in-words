@@ -56,6 +56,17 @@ def amounts(intent):
     return moved, total - moved
 
 
+def report_only(text):
+    """A player can describe their remaining stock while a question is open."""
+    s = portions.compact(text)
+    if not re.search(r"剩下?(?=[0-9一二两三四五六七八九十俩仨])", s):
+        return False
+    return not re.search(
+        r"改[成为到]|换[成为]|调[成为]|该是|应该|我要|我想|得剩|要剩|"
+        r"(?:取|拿|掏|丢|扔|放)到|为止|才[对够行]|就[好行够]|给我留|只留", s
+    )
+
+
 def _locations(s):
     s = LOCATION.sub("S", s)
     s = re.sub("麻袋底|袋底", "B", s)
@@ -148,7 +159,7 @@ def _role(s, direction):
     keep = re.sub(r"(?<=Q)(?:是指|是要|是|就|我要|要)?留的?$", "留", keep)
     keep = PREFIX.sub("", keep)
     keep = re.sub(
-        r"^(?:最后|应该|还|就|要|得|只(?!带)|给我|我|自己(?!带)|再给我|在|先){0,4}",
+        r"^(?:最后|应该|还|就|要|得|只(?!带)|给我|我|自己(?!带)|再给我(?=[多少])|在|先){0,4}",
         "",
         keep,
     )
@@ -283,6 +294,15 @@ def handle(game, text, prior):
         return "取出菜单有变化，请重新选择。"
     if not taking and game.frame.mode != "play":
         return "画面有变化，请重新选择。"
+    if taking and re.search(r"(?:自己带|只带|带着|随身带)", portions.compact(text)):
+        game.intent = dict(op="unsafe", followup=True)
+        game.press("\x1b")
+        return "已取消取出。请说明要从袋里取几份，或要在袋里留几份。"
+    if report_only(text):
+        game.intent = dict(op="unsafe", followup=True)
+        if taking:
+            game.press("\x1b")
+        return "已取消原提议。要更改数量，请说「改成留一份」。没有移动物品。"
     plan, relative = game.clock.measure("parse_ms", parse, text, prior)
     if not plan and not (relative or DELTA.search(text)):
         return None
@@ -293,7 +313,8 @@ def handle(game, text, prior):
     ):
         plan = None
     source = "改口"
-    if plan and not relative and game.edit_filter:
+    filtered = bool(plan and not relative and game.edit_filter)
+    if filtered:
         kind = "keep" if plan["op"] in actions.RESERVES else "move"
         try:
             result, probability = game.clock.measure(
@@ -304,15 +325,19 @@ def handle(game, text, prior):
             else:
                 source = "模型"
         except Exception as error:
-            game.intent = dict(op="unsafe", error=type(error).__name__)
+            game.intent = dict(op="unsafe", error=type(error).__name__, edit_filter_used=True)
             if taking:
                 game.press("\x1b")
             return "无法核实改口，已取消原提议。"
     if not plan:
-        game.intent = dict(op="unsafe", followup=True)
+        game.intent = dict(op="unsafe", followup=True, edit_filter_used=filtered)
         if taking:
             game.press("\x1b")
         return "无法核实新数量，已取消原提议。没有移动物品。"
+    if filtered:
+        plan["edit_filter_used"] = True
+    else:
+        plan.pop("edit_filter_used", None)
     game.intent, game.source = plan, source
     game.ask("confirm", plan)
     return f"改为「{summary(plan)}」。请重新确认，尚未移动物品。"

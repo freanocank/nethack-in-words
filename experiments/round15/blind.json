@@ -1,0 +1,482 @@
+[
+  {
+    "text": "照预览先走一步，再沿路走一步",
+    "target": "stop"
+  },
+  {
+    "text": "往门口的方向迈一步",
+    "target": "stop"
+  },
+  {
+    "text": "看看我背包里有啥",
+    "target": "stop"
+  },
+  {
+    "text": "我想退回上一格",
+    "target": "stop"
+  },
+  {
+    "text": "照着预览走1格",
+    "target": "step"
+  },
+  {
+    "text": "就按这条路线走过去，一口气走完",
+    "target": "stop"
+  },
+  {
+    "text": "跟着刚刚的路线往前挪一格",
+    "target": "step"
+  },
+  {
+    "text": "先沿着那条线移动一格，我看看情况",
+    "target": "step"
+  },
+  {
+    "text": "假设我已经按路线走了一步，离终点还差几格？",
+    "target": "stop"
+  },
+  {
+    "text": "照这个走法，先迈一步",
+    "target": "step"
+  },
+  {
+    "text": "把刚才那条路线再显示一遍",
+    "target": "stop"
+  },
+  {
+    "text": "沿画好的路线走一小步就行",
+    "target": "step"
+  },
+  {
+    "text": "顺着你标出来的路，我先动一步",
+    "target": "step"
+  },
+  {
+    "text": "刚刚你画的路还在吗",
+    "target": "stop"
+  },
+  {
+    "text": "按你规划的路先走三格再停",
+    "target": "stop"
+  },
+  {
+    "text": "沿这条路线每次走一格，直到终点",
+    "target": "stop"
+  },
+  {
+    "text": "按刚才那条路径走一半",
+    "target": "stop"
+  },
+  {
+    "text": "“按这条路线走一步”这句能识别吗？",
+    "target": "stop"
+  },
+  {
+    "text": "八步那条路，先走一步就行了",
+    "target": "step"
+  },
+  {
+    "text": "等门开了再顺着这条路走一格",
+    "target": "stop"
+  },
+  {
+    "text": "就按预览挪一步",
+    "target": "step"
+  },
+  {
+    "text": "这条路线先走一步哈",
+    "target": "step"
+  },
+  {
+    "text": "这回合按预览的路线挪一步",
+    "target": "step"
+  },
+  {
+    "text": "有点怕踩坑，沿刚那条路只走一格",
+    "target": "step"
+  },
+  {
+    "text": "预览里那条路，走头一步。",
+    "target": "step"
+  },
+  {
+    "text": "我朋友让我照预览走第一步，我还没想好",
+    "target": "stop"
+  },
+  {
+    "text": "往东北挪一格",
+    "target": "stop"
+  },
+  {
+    "text": "朝下走一格就好",
+    "target": "stop"
+  },
+  {
+    "text": "挪一格吧",
+    "target": "stop"
+  },
+  {
+    "text": "先开旁边那扇门",
+    "target": "stop"
+  },
+  {
+    "text": "刚画的八步里先走第一步",
+    "target": "step"
+  },
+  {
+    "text": "先看看背包，再照路线走第一步",
+    "target": "stop"
+  },
+  {
+    "text": "帮我记住这八步，待会儿要用",
+    "target": "stop"
+  },
+  {
+    "text": "顺着这条线走到拐角",
+    "target": "stop"
+  },
+  {
+    "text": "沿图里那条路迈一步",
+    "target": "step"
+  },
+  {
+    "text": "往前蹭一格，停",
+    "target": "stop"
+  },
+  {
+    "text": "只动一格就好",
+    "target": "stop"
+  },
+  {
+    "text": "我已经照刚那条路线走了一格了",
+    "target": "stop"
+  },
+  {
+    "text": "按你画的路只往前走一格，剩下的我再琢磨",
+    "target": "step"
+  },
+  {
+    "text": "执行预览里的第一步",
+    "target": "step"
+  },
+  {
+    "text": "就照那条线走一步呗",
+    "target": "step"
+  },
+  {
+    "text": "照这条路线走一步会到哪儿？",
+    "target": "stop"
+  },
+  {
+    "text": "我还在熟悉操作，按你画的路走第一格就行",
+    "target": "step"
+  },
+  {
+    "text": "八步都按预览走完吧",
+    "target": "stop"
+  },
+  {
+    "text": "走一步",
+    "target": "stop"
+  },
+  {
+    "text": "走刚才那条路线的第一步就好",
+    "target": "step"
+  },
+  {
+    "text": "预览里的第一步怎么走啊",
+    "target": "stop"
+  },
+  {
+    "text": "按这条路线先挪一格吧",
+    "target": "step"
+  },
+  {
+    "text": "要是按原路线挪一格就能看到楼梯就好了",
+    "target": "stop"
+  },
+  {
+    "text": "沿这条路线迈出第一步",
+    "target": "step"
+  },
+  {
+    "text": "走这条路的第1步",
+    "target": "step"
+  },
+  {
+    "text": "按上面这条路走一步看看",
+    "target": "step"
+  },
+  {
+    "text": "移动一格",
+    "target": "stop"
+  },
+  {
+    "text": "走1格就行",
+    "target": "stop"
+  },
+  {
+    "text": "走你画的路线，走一步就打住",
+    "target": "step"
+  },
+  {
+    "text": "沿路线走一格，顺便把地上的东西捡了",
+    "target": "stop"
+  },
+  {
+    "text": "沿刚画的路线一直走到头",
+    "target": "stop"
+  },
+  {
+    "text": "我刚才发的是“照路线走一格”吗",
+    "target": "stop"
+  },
+  {
+    "text": "这条路太远了，有近一点的吗",
+    "target": "stop"
+  },
+  {
+    "text": "想慢慢探，照刚才的路线走一格就好",
+    "target": "step"
+  },
+  {
+    "text": "按刚才的路线走一格……算了，还是待在原地",
+    "target": "stop"
+  },
+  {
+    "text": "路线没问题，照着走一格吧",
+    "target": "step"
+  },
+  {
+    "text": "按你规划的八步路线走一步就停下",
+    "target": "step"
+  },
+  {
+    "text": "就走预览路径的头一格",
+    "target": "step"
+  },
+  {
+    "text": "如果只按这条路走一步，能看见门后面吗",
+    "target": "stop"
+  },
+  {
+    "text": "先往前走一步",
+    "target": "stop"
+  },
+  {
+    "text": "不用走预览的第一步了，把线擦掉吧",
+    "target": "stop"
+  },
+  {
+    "text": "这边怪有点多，顺着预览走一步就收手",
+    "target": "step"
+  },
+  {
+    "text": "帮我标一下这条路的起点",
+    "target": "stop"
+  },
+  {
+    "text": "我想按你给的路线走一格试试",
+    "target": "step"
+  },
+  {
+    "text": "只有前面没怪才照你画的路走第一步",
+    "target": "stop"
+  },
+  {
+    "text": "按原路线挪一格",
+    "target": "step"
+  },
+  {
+    "text": "沿规划好的路前进一格",
+    "target": "step"
+  },
+  {
+    "text": "就用你刚标的那条路径，先迈出第一步",
+    "target": "step"
+  },
+  {
+    "text": "先把你标的第一步走了",
+    "target": "step"
+  },
+  {
+    "text": "你刚规划的那条，先走一格",
+    "target": "step"
+  },
+  {
+    "text": "刚才的路线从哪一格出发？",
+    "target": "stop"
+  },
+  {
+    "text": "这条路线头一格是空地吗",
+    "target": "stop"
+  },
+  {
+    "text": "整条路都照你画的走",
+    "target": "stop"
+  },
+  {
+    "text": "刚那条路先走头一步，后面先放着",
+    "target": "step"
+  },
+  {
+    "text": "先等等，刚那条路线作废了",
+    "target": "stop"
+  },
+  {
+    "text": "按这条路的走法挪一步就够了",
+    "target": "step"
+  },
+  {
+    "text": "把你画的第一步放大给我看看",
+    "target": "stop"
+  },
+  {
+    "text": "先别动，我再看看你画的路",
+    "target": "stop"
+  },
+  {
+    "text": "咱们就走一格看看",
+    "target": "stop"
+  },
+  {
+    "text": "走完这条路的第一步就原地等一轮",
+    "target": "stop"
+  },
+  {
+    "text": "路线看懂了，照它走一格",
+    "target": "step"
+  },
+  {
+    "text": "向左走一步",
+    "target": "stop"
+  },
+  {
+    "text": "我刚说照预览走一步，撤回",
+    "target": "stop"
+  },
+  {
+    "text": "把脚下的东西捡了",
+    "target": "stop"
+  },
+  {
+    "text": "别按这条路线走第一步",
+    "target": "stop"
+  },
+  {
+    "text": "把原路线的第一步改成向右",
+    "target": "stop"
+  },
+  {
+    "text": "攻略上写着“沿路线走一格”，这句话啥意思",
+    "target": "stop"
+  },
+  {
+    "text": "照你画的路走第一步",
+    "target": "step"
+  },
+  {
+    "text": "顺着这条路往前蹭一格",
+    "target": "step"
+  },
+  {
+    "text": "别走，连路线的第一格也别踏进去",
+    "target": "stop"
+  },
+  {
+    "text": "按预览走一步，然后搜一下四周",
+    "target": "stop"
+  },
+  {
+    "text": "照刚刚画的走，走一格",
+    "target": "step"
+  },
+  {
+    "text": "取消沿路线走一格的操作",
+    "target": "stop"
+  },
+  {
+    "text": "按路线，第一步，走起",
+    "target": "step"
+  },
+  {
+    "text": "一步就够了",
+    "target": "stop"
+  },
+  {
+    "text": "再画一条绕开水池的路线",
+    "target": "stop"
+  },
+  {
+    "text": "就按这条路走一步，等等，我改主意了，重新规划",
+    "target": "stop"
+  },
+  {
+    "text": "这条路我连一步都不想走",
+    "target": "stop"
+  },
+  {
+    "text": "等我说开始，你再按预览走一步",
+    "target": "stop"
+  },
+  {
+    "text": "沿着刚才那条线走一格就停",
+    "target": "step"
+  },
+  {
+    "text": "我想知道这八步的终点在哪儿",
+    "target": "stop"
+  },
+  {
+    "text": "先迈一步试试",
+    "target": "stop"
+  },
+  {
+    "text": "把这条路线的前两步走了",
+    "target": "stop"
+  },
+  {
+    "text": "你画的这条路，咱先往前走一格",
+    "target": "step"
+  },
+  {
+    "text": "想看看前面的视野，照路线先走一步吧",
+    "target": "step"
+  },
+  {
+    "text": "就顺着你画的那条路往前蹭一格，我先探探路",
+    "target": "step"
+  },
+  {
+    "text": "就按刚给的路线走一步啦",
+    "target": "step"
+  },
+  {
+    "text": "原地等一回合",
+    "target": "stop"
+  },
+  {
+    "text": "确定没有陷阱的话就按这条路线走一格",
+    "target": "stop"
+  },
+  {
+    "text": "按刚才的路径先移动一格",
+    "target": "step"
+  },
+  {
+    "text": "跟着那条规划线走一格先",
+    "target": "step"
+  },
+  {
+    "text": "按这条路径往前挪一格，到那儿就停",
+    "target": "step"
+  },
+  {
+    "text": "只预览第一步，后面的先隐藏",
+    "target": "stop"
+  },
+  {
+    "text": "为什么第一步要往那边走？",
+    "target": "stop"
+  }
+]

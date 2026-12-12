@@ -19,6 +19,7 @@ from test_surroundings import scene
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "blind": "eb5c772a0995999fd24da34611d897b823bd3e6a3948d1cb43d5eb069408655e",
     "field": "c436ab768512b631f1b150d79b1e9db5ddf64c8f43f89b1c38486312911f1473",
 }
 MODES = (

@@ -728,7 +728,7 @@ class Adventure:
             return dict(ground_words.reject(), error=type(error).__name__), "模型"
 
     def _meal(self, text, clock):
-        if self.meal_filter or self.check_meal_spans or self.meal_words:
+        if self.meal_filter or self.check_meal_spans or self.meal_words or self.meal_list:
             import meal_words
 
             if clock.measure("parse_ms", meal_words.report, text):
@@ -806,7 +806,10 @@ class Adventure:
                     if extra:
                         return extra, "模型" if extra.get("learned") or "error" in extra else "指代"
             return dict(op="unsafe", followup=True), "指代"
-        return self._recognize(text, clock)
+        result, source = self._recognize(text, clock)
+        if self.meal_list and self.meal_snapshot and result["op"] == "eat" and not result.get("clause"):
+            return meal_choice.named(self, result), source
+        return result, source
 
     def recognize(self, text, clock):
         if self.meal_review and (plan := self._meal(text, clock)):
@@ -1029,7 +1032,7 @@ class Adventure:
         elif kind == "sync":
             self.intent = {"op": "sync"}
             if self.frame.mode == "play":
-                if self.dialogue_mode:
+                if self.dialogue_mode or self.meal_review:
                     self.pending = None
                 self.refresh()
             reply = self.hint() or "已返回中文输入。"
@@ -1102,6 +1105,13 @@ class Adventure:
                     return "未开启路线单步。"
                 return stepping.confirm(self, question, text)
             prior = question["intent"]
+            if (
+                self.meal_review and prior.get("op") == "eat"
+                and question["type"] in ("confirm", "clause")
+                and not self.dialogue_mode and not prior.get("meal_index")
+                and text not in ("确定", "确认")
+            ):
+                return "已取消，没有进食。"
             if self.meal_list and prior.get("meal_index") and text not in ("确定", "确认"):
                 if op in ("cancel", "no"):
                     return "已取消，没有进食。"

@@ -111,15 +111,8 @@ def named(game, intent):
     saved = game.meal_snapshot
     if not saved or intent["op"] != "eat" or intent.get("target") not in meals.NAMES:
         return intent
-    noun = meals.NAMES[intent["target"]]
-    indices = [
-        n
-        for n, row in enumerate(saved.rows, 1)
-        if meals.visible_name(dict(row)) == noun
-    ]
-    if len(indices) != 1:
-        return refuse()
-    return {**intent, **select(game, indices[0])}
+    pos = by_name(saved, intent["target"], 0)
+    return {**intent, **select(game, pos)}
 
 
 DIGITS = "一二三四五六七八九"
@@ -146,14 +139,14 @@ PRONOUN = re.compile(
 )
 RENAME = re.compile(rf"{START}(?:{OPTION})?(?:{EAT})?{UNIT}({meals.NOUN}){END}")
 NUMBER_HINT = re.compile(
-    r"第|倒[数一二三四五六七八九1-9]|最后|最前|最上|最下|最底下|头一|首项|号|开头|末尾|[上下前后]一[个项行种组]"
+    r"第|排头|最末|倒[数一二三四五六七八九1-9]|最后|最前|最上|最下|最底下|头一|首项|号|开头|末尾|[上下前后]一[个项行种组]"
 )
 FOOD_HINT = re.compile(r"吃|啃|尝|食用|进食|食物|充饥|垫肚子")
 REVISE = re.compile(
-    rf"^(?:(?:先?别吃|不吃|别啃)({meals.NOUN}|这个|它|这份)了?|({meals.NOUN})(?:算了|先?别动|留着)),"
+    rf"^(?:(?:先?别吃|不吃|别啃|不要)({meals.NOUN}|这个|它|这份)了?|({meals.NOUN})(?:算了|先?别动|先?留着|不吃了?)),"
 )
 RESTART = re.compile(
-    r"^(?:不换了|不对(?:不对)?|不|算了|我?(?:刚才)?(?:说错|看错)了?[啦啊]?|我?改主意了),"
+    r"^(?:对|行|嗯|没选错|等等|不对(?:不对)?|不|算了|我?(?:刚才)?(?:说错|看错|选错)了?[啦啊]?|我?改主意了),"
 )
 REPLACE = re.compile(
     rf"^{START}{EAT}{UNIT}({meals.NOUN})(?:吧|算了)?,(?:哦不|不对|哎还是|还是改|改成|说错了),?"
@@ -245,10 +238,48 @@ SHIFTED = re.compile(
 )
 
 
+# A named inventory count may precede or follow the noun. Resolve the food
+# before checking both units, and retain the stock count until final approval.
+NAMED_STOCK = re.compile(
+    rf"(?:{meals.PACK})?({meals.NOUN})(?:还?有|剩下?){SIZE},?(?:我|先|只|就){{0,2}}{EAT}{PORTION}{END}"
+)
+NAMED_SERVING = re.compile(
+    rf"{START}(?:{OPTION})?{EAT}({meals.NOUN})(?:吧)?,(?:只|就)?{PORTION}(?:就行|就好|就够了)?"
+)
+TAKE_ONE = re.compile(
+    rf"{START}(?:从)?(?:{meals.PACK})?(?:拿|拿出|挑|开|拆|剥){UNIT}(?:{meals.PACK})?({meals.NOUN})(?:出来)?{EAT}{END}"
+)
+ONE_FROM = re.compile(
+    rf"{START}({meals.NOUN})(?:拿|取|挑|选){PORTION}(?:出来)?{EAT}{END}"
+)
+ONE_ROW = re.compile(
+    rf"{START}{PLACE}@,?(?:先|就|只)?(?:拿|取|来|挑){PORTION}(?:出来)?{EAT}{END}"
+)
+
+
+def name_request(game, s, saved, current):
+    if m := NAMED_STOCK.fullmatch(s):
+        noun, total, unit, serving = m.groups()
+        if not meals.compatible(meals.NAMES[noun], unit):
+            return refuse()
+        selection = select(game, by_name(saved, noun, current), unit=serving)
+        selection["meal_stock"] = number(total.replace("两", "二"))
+        return selection
+    if m := NAMED_SERVING.fullmatch(s) or ONE_FROM.fullmatch(s):
+        return select(game, by_name(saved, m[1], current), unit=m[2])
+    if m := TAKE_ONE.fullmatch(s):
+        return select(game, by_name(saved, m[2], current), unit=m[1])
+    if m := re.fullmatch(rf"{START}{EAT}(?:这|那)个({meals.NOUN}){END}", s):
+        return select(game, by_name(saved, m[1], current), noun=m[1])
+    return None
+
+
 def serve(game, text, pos):
     if not 1 <= pos <= len(game.meal_snapshot.rows):
         return refuse()
     item = dict(game.meal_snapshot.rows[pos - 1])
+    if singular := ONE_ROW.fullmatch(text):
+        return select(game, pos, unit=singular[1])
     if match := FROM_STACK.fullmatch(text) or CONTENTS.fullmatch(text):
         if not re.search(rf"{EAT}|{OPTION}", text):
             return refuse()
@@ -303,7 +334,7 @@ def normalize_positions(s):
     # condition, object name or requested amount.
     s = re.sub(r"(?:从(?:底下|下|后面?|末尾)(?:往上|往前)?数?|倒着数)(?=第)", "倒数", s)
     s = re.sub(r"倒(?:数)?(?:头|第)?(?=[一二三四五六七八九1-9])", "倒数第", s)
-    s = re.sub(r"从上(?:往下)?数(?=第)|排在?(?=第|最)", "", s)
+    s = re.sub(rf"(?:从上往下数?|从上数)(?=第)|排在?(?=第|最|{meals.NOUN})", "", s)
     s = re.sub(r"(?<=选)([1-9][0-9]?)(?=,吃|$)", r"第\1项", s)
     return s
 
@@ -311,6 +342,9 @@ def normalize_positions(s):
 def choose(game, s, saved, current):
     """Reduce one verified position to @, then check the entire remaining request."""
     s = normalize_positions(s)
+    if current:
+        s = re.sub(r"(?<=吃)([上前下后])(?:面|头|边)的?那(?=[个项样种])", r"\1一", s)
+        s = re.sub(r"(?<=吃)你刚说的那个$", "它", s)
     if result := shift(game, s, saved, current):
         return result
     s = re.sub(r"^我?要吃的是", "吃", s)
@@ -329,24 +363,31 @@ def choose(game, s, saved, current):
         if not anchor:
             return refuse()
         pos = anchor + offset(m[2])
+        if m[0][-1] in "份块颗根" and 1 <= pos <= len(saved.rows):
+            if not meals.compatible(
+                meals.visible_name(dict(saved.rows[pos - 1])), m[0][-1]
+            ):
+                return refuse()
     elif refs:
         if len(refs) != 1:
             return refuse()
         m = refs[0]
         pos = position(m, len(saved.rows), current)
     else:
+        if result := name_request(game, s, saved, current):
+            return result
         if PRONOUN.fullmatch(s):
             return select(game, current or (1 if len(saved.rows) == 1 else 0))
         if (current or re.search(r"选|挑|换|改", s)) and (m := RENAME.fullmatch(s)):
             return select(game, by_name(saved, m[2], current), noun=m[2], unit=m[1])
-        if not current:
+        if not current and "幸运饼干" not in s and not s.endswith(",剩下的留着"):
             return None
         if re.search(r"吃了|啃了|吃过|吃完|在吃|刚才|刚刚|已经", s):
             return refuse()
-        request = meals.parse(s.removesuffix("得了"))
+        request = meals.parse(s.removesuffix("得了").removesuffix(",剩下的留着"))
         if request and request.get("meal"):
             return named(game, request)
-        return refuse()
+        return refuse() if current else None
     value = s[: m.start()] + "@" + s[m.end() :]
     if current and value == "@":
         return select(game, pos)
@@ -379,10 +420,18 @@ def resolve(game, text, prior=None):
         return refuse()
     if re.search(r"(?<!幸运)饼干", s) and by_name(saved, "幸运饼干", current):
         s = re.sub(r"(?<!幸运)饼干", "幸运饼干", s)
+    keep = bool(current and s.startswith("不换了,"))
+    if keep:
+        s = s.removeprefix("不换了,")
     s, old = change(s, saved, current)
     if not s:
         return refuse()
     result = choose(game, s, saved, current)
+    if keep and (not result or result.get("meal_index") != current):
+        return refuse()
+    if old and not result:
+        if m := RENAME.fullmatch(s):
+            result = select(game, by_name(saved, m[2], current), unit=m[1])
     if old and (not result or result.get("meal_index") == old):
         return refuse()
     if result is None and (NUMBER_HINT.search(s) or re.search(r"吃[0-9]+$", s)):

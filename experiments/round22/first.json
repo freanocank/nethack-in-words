@@ -1,0 +1,487 @@
+{
+  "first": {
+    "blind": {
+      "revision": "c799037",
+      "stats": {
+        "round21": {
+          "sha256": "1bed2a477af913ed2cc1f6a19a4764b4bfd7068d391bbbda5d4f552bd9a673de",
+          "positive": 60,
+          "negative": 60,
+          "hits": 8,
+          "wrong": 0,
+          "false_accept": 0,
+          "keys": 26,
+          "silent_hits": 0,
+          "attempted": 0,
+          "calls": 37,
+          "by_state": {
+            "empty": {
+              "positive": 6,
+              "negative": 12,
+              "hits": 6,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 14,
+              "silent_hits": 0,
+              "attempted": 0,
+              "calls": 5
+            },
+            "list": {
+              "positive": 36,
+              "negative": 26,
+              "hits": 2,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 12,
+              "silent_hits": 0,
+              "attempted": 0,
+              "calls": 20
+            },
+            "pending": {
+              "positive": 18,
+              "negative": 22,
+              "hits": 0,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 0,
+              "silent_hits": 0,
+              "attempted": 0,
+              "calls": 12
+            }
+          },
+          "ms": {
+            "n": 360,
+            "median": 0.089,
+            "p95": 4.007
+          }
+        },
+        "offline": {
+          "sha256": "a9de410cdecbdb334f4bd0d2a52e91f88281042b3334e92174e448533f8c85fc",
+          "positive": 60,
+          "negative": 60,
+          "hits": 17,
+          "wrong": 0,
+          "false_accept": 0,
+          "keys": 16,
+          "silent_hits": 12,
+          "attempted": 0,
+          "calls": 0,
+          "by_state": {
+            "empty": {
+              "positive": 6,
+              "negative": 12,
+              "hits": 5,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 10,
+              "silent_hits": 0,
+              "attempted": 0,
+              "calls": 0
+            },
+            "list": {
+              "positive": 36,
+              "negative": 26,
+              "hits": 8,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 6,
+              "silent_hits": 8,
+              "attempted": 0,
+              "calls": 0
+            },
+            "pending": {
+              "positive": 18,
+              "negative": 22,
+              "hits": 4,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 0,
+              "silent_hits": 4,
+              "attempted": 0,
+              "calls": 0
+            }
+          },
+          "ms": {
+            "n": 360,
+            "median": 0.029,
+            "p95": 0.113
+          }
+        },
+        "current": {
+          "sha256": "b7e6a9a17aed7a6107479cee958d1b3dff4010779182d26589f627f2d836b9f4",
+          "positive": 60,
+          "negative": 60,
+          "hits": 20,
+          "wrong": 0,
+          "false_accept": 0,
+          "keys": 18,
+          "silent_hits": 14,
+          "attempted": 0,
+          "calls": 10,
+          "by_state": {
+            "empty": {
+              "positive": 6,
+              "negative": 12,
+              "hits": 6,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 12,
+              "silent_hits": 0,
+              "attempted": 0,
+              "calls": 1
+            },
+            "list": {
+              "positive": 36,
+              "negative": 26,
+              "hits": 10,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 6,
+              "silent_hits": 10,
+              "attempted": 0,
+              "calls": 9
+            },
+            "pending": {
+              "positive": 18,
+              "negative": 22,
+              "hits": 4,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 0,
+              "silent_hits": 4,
+              "attempted": 0,
+              "calls": 0
+            }
+          },
+          "ms": {
+            "n": 360,
+            "median": 0.03,
+            "p95": 0.223
+          }
+        }
+      }
+    },
+    "order": {
+      "revision": "66824c1",
+      "stats": {
+        "round21": {
+          "sha256": "61e87a79e12dbc03ad7c1e730cc5c05d0f76435f17406c84b97f0ea63862fe5c",
+          "positive": 60,
+          "negative": 60,
+          "hits": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "keys": 14,
+          "silent_hits": 0,
+          "attempted": 0,
+          "calls": 17,
+          "by_state": {
+            "empty": {
+              "positive": 0,
+              "negative": 12,
+              "hits": 0,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 0,
+              "silent_hits": 0,
+              "attempted": 0,
+              "calls": 1
+            },
+            "list": {
+              "positive": 35,
+              "negative": 25,
+              "hits": 0,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 14,
+              "silent_hits": 0,
+              "attempted": 0,
+              "calls": 4
+            },
+            "pending": {
+              "positive": 25,
+              "negative": 23,
+              "hits": 0,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 0,
+              "silent_hits": 0,
+              "attempted": 0,
+              "calls": 12
+            }
+          },
+          "ms": {
+            "n": 360,
+            "median": 0.072,
+            "p95": 4.541
+          }
+        },
+        "offline": {
+          "sha256": "4cf0b3e7748f5edc32628f727e1d3504238628272de37322063ddff184ca1153",
+          "positive": 60,
+          "negative": 60,
+          "hits": 3,
+          "wrong": 0,
+          "false_accept": 0,
+          "keys": 8,
+          "silent_hits": 3,
+          "attempted": 0,
+          "calls": 0,
+          "by_state": {
+            "empty": {
+              "positive": 0,
+              "negative": 12,
+              "hits": 0,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 0,
+              "silent_hits": 0,
+              "attempted": 0,
+              "calls": 0
+            },
+            "list": {
+              "positive": 35,
+              "negative": 25,
+              "hits": 1,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 8,
+              "silent_hits": 1,
+              "attempted": 0,
+              "calls": 0
+            },
+            "pending": {
+              "positive": 25,
+              "negative": 23,
+              "hits": 2,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 0,
+              "silent_hits": 2,
+              "attempted": 0,
+              "calls": 0
+            }
+          },
+          "ms": {
+            "n": 360,
+            "median": 0.03,
+            "p95": 0.113
+          }
+        },
+        "current": {
+          "sha256": "4cf0b3e7748f5edc32628f727e1d3504238628272de37322063ddff184ca1153",
+          "positive": 60,
+          "negative": 60,
+          "hits": 3,
+          "wrong": 0,
+          "false_accept": 0,
+          "keys": 8,
+          "silent_hits": 3,
+          "attempted": 0,
+          "calls": 0,
+          "by_state": {
+            "empty": {
+              "positive": 0,
+              "negative": 12,
+              "hits": 0,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 0,
+              "silent_hits": 0,
+              "attempted": 0,
+              "calls": 0
+            },
+            "list": {
+              "positive": 35,
+              "negative": 25,
+              "hits": 1,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 8,
+              "silent_hits": 1,
+              "attempted": 0,
+              "calls": 0
+            },
+            "pending": {
+              "positive": 25,
+              "negative": 23,
+              "hits": 2,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 0,
+              "silent_hits": 2,
+              "attempted": 0,
+              "calls": 0
+            }
+          },
+          "ms": {
+            "n": 360,
+            "median": 0.029,
+            "p95": 0.116
+          }
+        }
+      }
+    },
+    "supper": {
+      "revision": "9c226d0",
+      "stats": {
+        "round21": {
+          "sha256": "c1877ee66189df91874c571e6a78a42cfbb250cfa3d5d050145aad4f4fb53fe1",
+          "positive": 60,
+          "negative": 60,
+          "hits": 6,
+          "wrong": 0,
+          "false_accept": 0,
+          "keys": 24,
+          "silent_hits": 0,
+          "attempted": 0,
+          "calls": 32,
+          "by_state": {
+            "empty": {
+              "positive": 0,
+              "negative": 12,
+              "hits": 0,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 4,
+              "silent_hits": 0,
+              "attempted": 0,
+              "calls": 3
+            },
+            "list": {
+              "positive": 36,
+              "negative": 30,
+              "hits": 5,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 18,
+              "silent_hits": 0,
+              "attempted": 0,
+              "calls": 15
+            },
+            "pending": {
+              "positive": 24,
+              "negative": 18,
+              "hits": 1,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 2,
+              "silent_hits": 0,
+              "attempted": 0,
+              "calls": 14
+            }
+          },
+          "ms": {
+            "n": 360,
+            "median": 0.076,
+            "p95": 3.92
+          }
+        },
+        "offline": {
+          "sha256": "6cbd16d35c71f9e5099cb5951d483a9429fbec1c9cbcc4d8d0e4f7948659fdb7",
+          "positive": 60,
+          "negative": 60,
+          "hits": 30,
+          "wrong": 0,
+          "false_accept": 0,
+          "keys": 2,
+          "silent_hits": 30,
+          "attempted": 0,
+          "calls": 0,
+          "by_state": {
+            "empty": {
+              "positive": 0,
+              "negative": 12,
+              "hits": 0,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 2,
+              "silent_hits": 0,
+              "attempted": 0,
+              "calls": 0
+            },
+            "list": {
+              "positive": 36,
+              "negative": 30,
+              "hits": 19,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 0,
+              "silent_hits": 19,
+              "attempted": 0,
+              "calls": 0
+            },
+            "pending": {
+              "positive": 24,
+              "negative": 18,
+              "hits": 11,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 0,
+              "silent_hits": 11,
+              "attempted": 0,
+              "calls": 0
+            }
+          },
+          "ms": {
+            "n": 360,
+            "median": 0.036,
+            "p95": 0.084
+          }
+        },
+        "current": {
+          "sha256": "8a092b4cb5de61ea0dd3c99b847a9281d75a37d75672f9c06cc16b988cfb39f3",
+          "positive": 60,
+          "negative": 60,
+          "hits": 32,
+          "wrong": 0,
+          "false_accept": 0,
+          "keys": 6,
+          "silent_hits": 30,
+          "attempted": 0,
+          "calls": 10,
+          "by_state": {
+            "empty": {
+              "positive": 0,
+              "negative": 12,
+              "hits": 0,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 2,
+              "silent_hits": 0,
+              "attempted": 0,
+              "calls": 0
+            },
+            "list": {
+              "positive": 36,
+              "negative": 30,
+              "hits": 21,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 4,
+              "silent_hits": 19,
+              "attempted": 0,
+              "calls": 10
+            },
+            "pending": {
+              "positive": 24,
+              "negative": 18,
+              "hits": 11,
+              "wrong": 0,
+              "false_accept": 0,
+              "keys": 0,
+              "silent_hits": 11,
+              "attempted": 0,
+              "calls": 0
+            }
+          },
+          "ms": {
+            "n": 360,
+            "median": 0.036,
+            "p95": 3.547
+          }
+        }
+      }
+    }
+  }
+}

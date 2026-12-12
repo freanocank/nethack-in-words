@@ -11,11 +11,49 @@ from unittest.mock import patch
 from experiments.round11.replay import check
 from experiments.round20 import replay as native
 
+ORDINARY_FLOOR = native.floor
+BLIND_STAIRS = (
+    "You try to feel what is lying here on the stairs.  "
+    "There is a staircase up out of the dungeon here.--More--"
+)
 MIXED = (
     (("吃第二项", 2), ("换第三项", 3), ("还是吃第一项", 1)),
     (("吃第三项", 3), ("换第二项", 2)),
     (("吃第二项", 2), ("换第三项", 3)),
 )
+
+
+def audit_floor(game):
+    """A blind look can lead with a message page, not the pile itself."""
+    before = game.frame
+    if "Blind" not in before.stats.get("effects", "").split():
+        return ORDINARY_FLOOR(game)
+    check(before.mode == "play", "blind_look_not_ready")
+    view = game.press(":")
+    if view.mode == "more" and view.y == 0:
+        check(
+            view.prompt == view.message == BLIND_STAIRS and view.stats == before.stats,
+            "unknown_blind_message",
+        )
+        view = game.press(" ")
+    if view.mode == "more" and view.y > 0 and view.prompt.endswith("--More--"):
+        col = view.at(view.y).rindex("--More--")
+        lines = [s[col:].strip() for s in view.rows[: view.y] if s[col:].strip()]
+        check("Things that are here:" in lines, "unreadable_blind_list")
+        objects = lines[lines.index("Things that are here:") + 1 :]
+        check(bool(objects), "missing_blind_items")
+        game.press(" ")
+    else:
+        found = re.fullmatch(r"You feel here (.+)\.", view.message)
+        check(view.mode == "play" and found, "unverified_blind_floor")
+        objects = [found[1]]
+    check(
+        game.frame.mode == "play"
+        and game.frame.stats == before.stats
+        and (game.frame.x, game.frame.y) == (before.x, before.y),
+        "changed_during_blind_look",
+    )
+    return objects
 
 
 def listing(items):
@@ -275,7 +313,10 @@ def trial(game, row):
 
 
 def run(games):
-    with patch.object(native, "trial", trial):
+    with (
+        patch.object(native, "trial", trial),
+        patch.object(native, "floor", audit_floor),
+    ):
         result = native.run(games)
     passed = [r for r in result["trials"] if "error" not in r]
     actions = [a for r in passed for a in r["actions"]]

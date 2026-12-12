@@ -1,0 +1,162 @@
+"""Compare direct one-item meal proposals on fixed inventories, without any TTY."""
+
+import argparse
+import json
+import os
+from pathlib import Path
+from time import perf_counter
+
+import actions
+import inventory
+from adventure import Adventure, Adviser
+from experiments.pilot import key
+from experiments.round3.compare import timing
+from experiments.round5.data import digest
+from experiments.round11.evaluate import Meter
+from experiments.round16.evaluate import client
+from experiments.round17.head import load_light as edit_head
+from experiments.round19.slots import load_light as role_head
+
+HERE = Path(__file__).resolve().parent
+MODES = ("round19", "offline", "mini14")
+HASHES = {"food": "3ebd4856f9b4c4921faccfe33a115ec44a0711998a5169bcced55f9986aaadee"}
+SIZES = {"food": 100}
+PACKS = {"food": "d - 2 uncursed food rations\ne - an apple"}
+
+
+def suites():
+    seen = set()
+    result = {}
+    for name, sha in HASHES.items():
+        f = HERE / f"{name}.json"
+        if digest(f) != sha:
+            raise ValueError(name)
+        rows = []
+        pack = items(name)
+        for index, (text, target) in enumerate(json.loads(f.read_bytes())):
+            if (
+                not text.isprintable()
+                or not text.strip()
+                or key(text) in seen
+                or target is not None
+                and len(inventory.candidates(pack, "eat", target)) != 1
+            ):
+                raise ValueError((name, index))
+            seen.add(key(text))
+            rows.append(dict(index=index, text=text, target=target))
+        if (
+            len(rows) != SIZES[name]
+            or sum(r["target"] is not None for r in rows) != len(rows) // 2
+        ):
+            raise ValueError(name)
+        result[name] = rows
+    return result
+
+
+def items(name):
+    return inventory.parse_inventory("Comestibles\n" + PACKS[name] + "\n(end)")
+
+
+def measure(mode, adviser, name, rows, repeats):
+    game = client(adviser, {}, "offline" if mode == "offline" else "rules")
+    game.ground_followups = game.reuse_floor = game.ground_roles = True
+    game.meal_review = mode != "round19"
+    if mode != "offline":
+        game.ground_edit_filter = edit_head()
+        game.ground_slot_filter = role_head()
+    game.items = items(name)
+    game.refresh = lambda: True
+    game.execute = Adventure.execute.__get__(game)
+
+    def run(row):
+        game.clock = clock = Meter()
+        game.focus = game.pending = None
+        game.source = "中文"
+        start = perf_counter()
+        intent, source = game.understand(row["text"], clock)
+        ms = 1000 * (perf_counter() - start)
+        if "error" in intent or game.steps or game.pending:
+            raise AssertionError((name, row["index"]))
+        actual = None
+        if intent["op"] == "eat":
+            game.interpret(row["text"], dict(intent=intent, source=source))
+            if game.pending and game.pending["type"] == "confirm":
+                item = game.pending["intent"]["expected"]
+                actual = item["name"].removeprefix("未诅咒 ")
+        entry = dict(
+            **row,
+            actual=actual,
+            prediction=actions.normalize(intent),
+            source=source,
+            calls=clock.calls,
+            pending=game.pending["type"] if game.pending else None,
+        )
+        return entry, ms, clock.ms["model_ms"]
+
+    data, times, positive, model = [], [], [], []
+    for row in rows[:4]:
+        run(row)
+    for r in range(repeats):
+        for i, row in enumerate(rows):
+            entry, ms, cost = run(row)
+            if not r:
+                data.append(entry)
+            elif data[i] != entry:
+                raise AssertionError((name, i))
+            times.append(ms)
+            if row["target"]:
+                positive.append(ms)
+            if entry["calls"]:
+                model.append(cost)
+    hits = [a for a in data if a["target"] and a["actual"] == a["target"]]
+    false = [a["index"] for a in data if a["actual"] and not a["target"]]
+    wrong = [
+        a["index"]
+        for a in data
+        if a["actual"] and a["target"] and a["actual"] != a["target"]
+    ]
+    return dict(
+        rows=data,
+        stats=dict(
+            hits=len(hits),
+            false_accept=len(false),
+            wrong=len(wrong),
+            false_indices=false,
+            wrong_indices=wrong,
+            calls=sum(a["calls"] for a in data),
+            ms=timing(times),
+            model_ms=timing(model),
+            positive_ms=timing(positive),
+        ),
+    )
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--output", required=True, type=Path)
+    p.add_argument("--repeats", type=int, default=3)
+    args = p.parse_args()
+    if args.repeats < 1:
+        p.error("repeats must be positive")
+    os.environ.update(HF_HUB_OFFLINE="1", TOKENIZERS_PARALLELISM="false")
+    tests = suites()
+    args.output.mkdir(parents=True, exist_ok=False)
+    adviser = Adviser("mini14")
+    try:
+        adviser.loader.result()
+        for mode in MODES:
+            report = {
+                name: measure(mode, adviser, name, rows, args.repeats)
+                for name, rows in tests.items()
+            }
+            for name, d in report.items():
+                print(mode, name, d["stats"], flush=True)
+            (args.output / f"{mode}.json").write_text(
+                json.dumps(report, ensure_ascii=False, indent=2) + "\n"
+            )
+    finally:
+        adviser.pool.shutdown()
+
+
+if __name__ == "__main__":
+    main()

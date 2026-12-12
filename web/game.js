@@ -185,6 +185,14 @@ function instruction() {
     );
     for (const cmd of ["到下楼梯怎么走", "到刚才那格怎么走"]) example(cmd, true);
   }
+  if (data?.meal_review) {
+    box.append(
+      el("h3", "从背包里吃一份"),
+      el("p", "说「我饿了」可查状态和背包食物。只有一组时可接着说「吃它」。确认前先核对背包字母。"),
+      el("small", "确认只针对背包，地上的食物会跳过。清单不保证食物安全。遇到原版追问请自行决定。"),
+    );
+    for (const cmd of ["看看能吃什么", "吃一份口粮"]) example(cmd, true);
+  }
   if (data?.ground_pickups) {
     box.append(
       el("h3", "只捡指定物品"),
@@ -632,11 +640,16 @@ function renderChoices(f) {
   const option = (s, cls) => button(box, s, () => send(s), cls);
   if (raw || f.mode === "ended") return;
   if (reviewPending()) return;
+  if (data.meal_question) {
+    option("取消");
+    button(box, "用原版按键", toggleRaw);
+    return;
+  }
   if (data.pending === "confirm" || data.pending === "clause" || f.mode === "yesno") {
-    if (data.followup?.transfer) {
+    if (data.followup?.transfer || data.meal_pending) {
       button(box, "确定", () => {
         if (composing || (say.value.trim() && !["确定", "确认"].includes(say.value.trim()))) {
-          notify("输入框里还有改动。按回车发送，或清空后确认当前数量。");
+          notify("输入框里还有改动。按回车发送，或清空后确认当前选择。");
           say.focus();
           return;
         }

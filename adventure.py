@@ -18,6 +18,7 @@ import ground_words
 import intents
 import inventory
 import locate
+import meals
 import menu_page
 import portions as transfers
 import predictors
@@ -237,6 +238,9 @@ class Adventure:
     ground_followups = False
     ground_snapshot = None
     ground_edit_filter = None
+    meal_review = False
+    meal_blocked = None
+    meal_receipt = None
     ground_roles = False
     ground_slot_filter = None
     ground_pickups = False
@@ -286,9 +290,11 @@ class Adventure:
         ground_followups=False,
         reuse_floor=False,
         ground_edit_filter=None,
+        meal_review=False,
         ground_roles=False,
         ground_slot_filter=None,
     ):
+        self.meal_review = meal_review
         self.ground_roles = ground_roles
         self.ground_slot_filter = ground_slot_filter
         self.reuse_floor = reuse_floor
@@ -333,6 +339,8 @@ class Adventure:
         self.start()
 
     def start(self):
+        self.meal_blocked = None
+        self.meal_receipt = None
         self.walk_plan = None
         self.map_focus = None
         self.path_info = None
@@ -383,6 +391,8 @@ class Adventure:
         )
 
     def press(self, key, *, cursor=False):
+        self.meal_blocked = None
+        self.meal_receipt = None
         self.walk_plan = None
         self.map_focus = None
         before = self.frame
@@ -423,6 +433,8 @@ class Adventure:
         return True
 
     def hint(self):
+        if self.meal_review and meals.meal_question(self):
+            return meals.BUSY
         if self.frame.dead:
             return "已存档，可以继续冒险。" if self.tty.has_save() else "本局已结束，可开启新的一局。"
         if "Really save?" in self.frame.prompt:
@@ -521,6 +533,9 @@ class Adventure:
             "reserves": self.reserves,
             "revisions": self.revisions,
             "glances": self.glances,
+            "meal_review": self.meal_review,
+            "meal_question": self.meal_review and meals.meal_question(self),
+            "meal_pending": self.meal_review and panel.get("intent", {}).get("op") == "eat",
             "ground_roles": self.ground_roles,
             "reuse_floor": self.reuse_floor,
             "ground_followups": self.ground_followups,
@@ -683,6 +698,8 @@ class Adventure:
 
     def understand(self, text, clock):
         """Only the live game can bind a reference. Practice uses recognize directly."""
+        if self.meal_review and (plan := clock.measure("parse_ms", meals.parse, text)):
+            return plan, "中文"
         if self.ground_followups and (proposal := clock.measure(
             "parse_ms", ground_dialogue.selection, text, self.ground_snapshot, self.frame
         )):
@@ -732,6 +749,8 @@ class Adventure:
         return self._recognize(text, clock)
 
     def recognize(self, text, clock):
+        if self.meal_review and (plan := clock.measure("parse_ms", meals.parse, text)):
+            return plan, "中文"
         if self.route_steps and (plan := self._step(text, clock)):
             return plan
         if self.routes and (plan := self._path(text, clock)):
@@ -1054,6 +1073,8 @@ class Adventure:
                 if updated:
                     self.intent = dict(updated, followup=True)
                     self.source = "模型" if updated.get("learned") else "改口"
+                    if self.meal_review and self.intent["op"] == "eat":
+                        return self.execute(self.intent, model=self.source == "模型")
                     self.ask("confirm", self.intent)
                     prefix = "模型建议改为" if updated.get("learned") else "改为"
                     return f"{prefix}「{dialogue.describe(updated)}」。请重新确认或取消，尚未执行。"
@@ -1118,6 +1139,8 @@ class Adventure:
             self.native_menu = False
         if self.frame.mode != "play":
             return self.answer(text, op, intent)
+        if intent.get("meal_error"):
+            return meals.HELP
         if intent.get("list_error"):
             return intent["list_error"]
         if intent.get("ground_error"):
@@ -1141,6 +1164,8 @@ class Adventure:
         if intent.get("followup"):
             if not intent.get("bound"):
                 return "没有执行。请先查看一件物品的详情，再明确说要对它做什么。"
+            if op == "eat" and self.meal_review:
+                return self.execute(intent, model=self.source == "模型")
             self.ask("confirm", intent)
             if intent.get("learned"):
                 return f"模型建议「{dialogue.describe(intent)}」。请确认或取消，尚未执行。"
@@ -1191,7 +1216,11 @@ class Adventure:
     def answer(self, text, op, intent):
         frame = self.frame
         key = None
-        if op == "cancel":
+        if self.meal_review and meals.meal_question(self):
+            if op not in ("cancel", "no"):
+                return meals.BUSY + "可取消或切换到原版按键。"
+            key = "q" if meals.floor(frame) else "\x1b"
+        elif op == "cancel":
             key = "n" if frame.mode == "yesno" else "\x1b"
         elif frame.mode == "yesno" and op in ("yes", "no"):
             key = "y" if op == "yes" else "n"
@@ -1214,7 +1243,10 @@ class Adventure:
         # check through explicit page advances, never replay the action.
         pickup_page = frame.mode == "more" and key == " " and frame.fingerprint == self.pickup_page
         receipt = self.ground_receipt
+        meal = self.meal_receipt
         self.press(key)
+        if meal and frame.mode == "more" and key == " " and meal[0] == frame.fingerprint:
+            return meals.feedback(self, *meal[1:])
         if receipt and frame.mode == "more" and key == " " and receipt[0] == frame.fingerprint:
             return ground_pickup.feedback(self, *receipt[1:])
         return self.feedback(frame, pickup_page=pickup_page)
@@ -1224,6 +1256,11 @@ class Adventure:
         direction = intent.get("direction", "")
         target = intent.get("target", "")
         count = intent.get("count", 1)
+        if self.meal_review:
+            if intent.get("meal_query"):
+                return meals.food_list(self)
+            if op == "eat" and (count != 1 or not meals.ready(self.frame)):
+                return (meals.hunger(self.frame) or "无法核对进食条件") + "，没有进食。"
         if self.ground_pickups and op == "look":
             return ground_pickup.describe(self)
         if self.ground_pickups and op in ("pickup", "pickup_some"):
@@ -1262,7 +1299,8 @@ class Adventure:
                 " 等。" if len(self.items) > 6 else "。"
             )
         if op == "status":
-            return short_status(self.frame)
+            status = meals.hunger(self.frame) if self.meal_review else ""
+            return short_status(self.frame) + (status + "。" if status else "")
         if op in actions.RESERVES:
             if not self.reserves:
                 return "请在余量试玩中使用保留数量。"
@@ -1318,6 +1356,12 @@ class Adventure:
                 return f"只有 {item['name']} × {item['count']}，不足 {count}。没有放下物品。"
             intent["expected"] = item
         desc = NAMES[op] + (" " + item_label(item) if item else "")
+        if op == "eat" and self.meal_review:
+            if not meals.ready(self.frame) or item["category"] != "food" or meals.CAUTION.search(item["raw"]):
+                return "无法核对背包食物或角色状态。请用原版按键自行选择。"
+            if approved:
+                return meals.consume(self, item)
+            desc = f"只吃背包 {item_label(item)} × 1，跳过地上的食物"
         if direction in DIR_CN:
             desc += " · 向" + DIR_CN[direction]
         if op == "drop_some":

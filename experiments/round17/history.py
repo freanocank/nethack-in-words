@@ -12,17 +12,20 @@ from experiments.round16.history import audit
 from experiments.round17 import head
 
 
-def run():
-    editing = head.load_light()
-    stepping = step_head()
+def run(*, toggle=None):
+    if toggle is None:
+        editing = head.load_light()
+        stepping = step_head()
 
-    def toggle(game, enabled):
-        game.route_steps = game.ground_pickups = True
-        game.step_filter = stepping
-        game.pickup_filter = None
-        game.pending = game.ground_snapshot = game.ground_info = None
-        game.ground_followups = enabled
-        game.ground_edit_filter = editing if enabled else None
+        def configure(game, enabled):
+            game.route_steps = game.ground_pickups = True
+            game.step_filter = stepping
+            game.pickup_filter = None
+            game.pending = game.ground_snapshot = game.ground_info = None
+            game.ground_followups = enabled
+            game.ground_edit_filter = editing if enabled else None
+
+        toggle = configure
 
     # R16's shared audit covers 4,711 rows. Replay the R15 route sets separately
     # as in R16, leaving named pickups enabled in both arms this time.

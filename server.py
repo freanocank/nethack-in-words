@@ -184,6 +184,7 @@ def main():
     p.add_argument("--dialogue", action="store_true", help="Allow reviewed edits and inventory references")
     p.add_argument("--reserves", action="store_true", help="Keep an explicit amount and move the rest")
     p.add_argument("--ground-pickups", action="store_true", help="Review one named stack on the current tile")
+    p.add_argument("--meal-review", action="store_true", help="Review carried food separately from floor food")
     p.add_argument("--ground-roles", action="store_true", help="Check paired amounts in a pending pickup edit")
     p.add_argument("--light-ground-roles", action="store_true", help="Locally classify quantity roles after explicit checks")
     p.add_argument("--reuse-floor", action="store_true", help="Reuse a displayed floor list once, before confirmation only")
@@ -280,6 +281,7 @@ def main():
         pickup_filter=pickup_filter,
         ground_followups=args.ground_followups,
         reuse_floor=args.reuse_floor,
+        meal_review=args.meal_review,
         ground_roles=args.ground_roles,
         ground_slot_filter=ground_slot_filter,
         ground_edit_filter=ground_edit_filter,

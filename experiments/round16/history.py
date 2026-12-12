@@ -8,8 +8,8 @@ from experiments.round15.history import audit
 from experiments.round16.head import load_light
 
 
-def run():
-    head = load_light()
+def run(*, experimental=False):
+    head = load_light() if experimental else None
 
     def toggle(game, enabled):
         game.route_steps = True
@@ -54,4 +54,14 @@ def run():
 
 
 if __name__ == "__main__":
-    print(json.dumps(run(), ensure_ascii=False, indent=2))
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--experimental", action="store_true")
+    print(
+        json.dumps(
+            run(experimental=parser.parse_args().experimental),
+            ensure_ascii=False,
+            indent=2,
+        )
+    )

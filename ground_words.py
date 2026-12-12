@@ -31,6 +31,14 @@ LIMITS = re.compile(
     r"|背包中|背包内|包中|包内|袋中|袋内|袋里|手里|穿着|戴着|物品栏|行囊里|储物|旁的|各|凑|至少|多拿|少拿|大半|大致|每|大约|差不多|随意"
     r"|[颜色红蓝绿黑白橙黄紫褐粉青铜银金]|另一个|那头|远方|隔壁|角落|前方|走廊|周围|身边|脚外|以外|之外|条件|除去|回头|留|换|给他|给她|送|卖|提醒"
 )
+# A supplement may only reorder known fillers around the one verified action.
+# Unknown material can be a location, a condition, or a quoted instruction.
+EXTRA = re.compile(
+    rf"{PREFIX}|{TAIL}|{VERB}|{TAKE}|[#@,]|"
+    r"现在|咱们|这会儿|你|手边|这边|这里|掉|踩着的|脚踩的|踩到的|"
+    r"放着的|落在|这个|那个|这|那|下|着|好|包里|背包|装包|回去|回|"
+    r"给我|快点|帮忙|有劳|麻烦了|顺手|顺道|取|挑出|挑|抽|出|里|起来|归我|收下|随身|携带"
+)
 GENERIC = re.compile(
     rf"(?:请|帮我|请帮我|先)?(?:{VERB}|拿起来)(?:{WHERE}的?)?(?:东西|物品|道具)?(?:吧|一下)?"
 )
@@ -235,6 +243,6 @@ def parse(text):
         rf"{PREFIX}{{0,5}}(?:{TAKE}(?:#?@|@#?)|#?@{PREFIX}{{0,5}}{TAKE}#?){TAIL}*", rest
     ):
         return intent
-    if not re.fullmatch(r"[\u3400-\u9fff@#,]{2,36}", rest):
+    if len(rest) > 36 or EXTRA.sub("", rest):
         return reject()
     return dict(intent, uncertain=True)

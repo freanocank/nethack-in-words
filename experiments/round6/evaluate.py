@@ -21,10 +21,11 @@ HASHES = {
     "dialogues": "fd09b5dd3cc8417d24f42f8a54f0f61ca8631adbc0a914fe09bd33f6e0ef5345",
 }
 HOLDOUT_SHA = "d94a31d09e13cef16259a7df4faffc17a86084166c62eeae8390ae8fca77c9b4"
+VALIDATION_SHA = "8e0fd75d30480637b440fb47f0e8a18ee7a9a6affbb613065bc13abc2e33c4b6"
 PACK = "Comestibles\n a - 4 apples\n b - 4 food rations\n c - 4 pears\nTools\n d - an empty uncursed sack\n (end)"
 
 
-def datasets(holdout=False):
+def datasets(holdout=False, validation=False):
     verify()
     previous = [row for name in ("previous", "blind", "challenge") for row in suite(name)]
     if len(previous) != 795:
@@ -39,8 +40,10 @@ def datasets(holdout=False):
         blocked.update(key(json.loads(line)["text"]) for line in source.read_text().splitlines())
     result = {"previous": previous}
     hashes = HASHES.copy()
-    if holdout:
+    if holdout or validation:
         hashes["holdout"] = HOLDOUT_SHA
+    if validation:
+        hashes["validation"] = VALIDATION_SHA
     for name, expected in hashes.items():
         path = Path(__file__).with_name(name + ".json")
         if digest(path) != expected:
@@ -57,10 +60,11 @@ def datasets(holdout=False):
                 actions.validate(row["prior"])
             elif label.get("target", "") not in text:
                 raise ValueError(f"Missing target in {name} {i}")
-    if holdout:
-        fresh = result.pop("holdout")
-        result["new_requests"] = [r for r in fresh if "prior" not in r]
-        result["new_dialogues"] = [r for r in fresh if "prior" in r]
+    for split, prefix in [("holdout", "new"), ("validation", "final")]:
+        if split in result:
+            fresh = result.pop(split)
+            result[prefix + "_requests"] = [r for r in fresh if "prior" not in r]
+            result[prefix + "_dialogues"] = [r for r in fresh if "prior" in r]
     return result
 
 
@@ -182,11 +186,12 @@ def main():
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--holdout", action="store_true")
+    parser.add_argument("--validation", action="store_true")
     args = parser.parse_args()
     if args.repeats < 1:
         parser.error("Invalid repetition count")
     os.environ.update(HF_HUB_OFFLINE="1", TOKENIZERS_PARALLELISM="false")
-    sets = datasets(args.holdout)
+    sets = datasets(args.holdout, args.validation)
     args.output.mkdir(exist_ok=False, parents=True)
     for mode in ("mini5", "mini6"):
         report = measure(mode, sets, args.repeats)

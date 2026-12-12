@@ -19,8 +19,9 @@ HERE = Path(__file__).resolve().parent
 HASHES = {
     "voices": "5bb5eca9babd7c9cab9e035fe92058a6fa05a0029fdc98430d3cc45051c3887a",
     "street": "5a9c5a4429042280fab330441faef1b31d412c4f4f1e4363c73a2523173d6880",
+    "pressure": "10cca792dc2a761240da4354ecfd8021d1c34eb78281eb5d020e459bd9117e5d",
 }
-SIZES = dict(voices=160, street=160)
+SIZES = dict(voices=160, street=160, pressure=120)
 MODES = ("round23", "offline", "unscored", "char", "light", "only_light", "mini")
 SHUT = ("+", "closed door")
 OPEN = ("|", "open door")
@@ -36,7 +37,7 @@ MULTI = {
     (10, 3): SHUT,
 }
 STREET = {(6, 4): SHUT, (8, 3): OPEN, (7, 3): BOOK, (8, 4): WALL, (10, 3): SHUT}
-SCENES = {"voices": MULTI, "street": STREET}
+SCENES = {"voices": MULTI, "street": STREET, "pressure": STREET}
 ACTIONS = {
     "nw": "open",
     "se": "open",
@@ -85,6 +86,8 @@ def suites():
             if name == "voices"
             else Counter({None: 80, "w": 40, "ne": 40})
         )
+        if name == "pressure":
+            expected = Counter({None: 120})
         if len(rows) != SIZES[name] or counts != expected:
             raise ValueError((name, counts))
         result[name] = rows

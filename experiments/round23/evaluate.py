@@ -23,6 +23,7 @@ from nhtty import DIRECTIONS, OFFSET, Frame
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "hall": "39a23e20ecc6a434596c9f894c500a3614d69863b2a9d614101cfa34ace67808",
     "blind": "c5bbf7d648a354bd154d0612b45fd0212587ff69ff4167d712f5581ab252d264",
 }
 SIZES = dict.fromkeys(HASHES, 120)

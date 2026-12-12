@@ -242,6 +242,7 @@ class Adventure:
     ground_edit_filter = None
     door_review = False
     door_focus = None
+    door_blocked = False
     meal_review = False
     meal_list = False
     meal_snapshot = None
@@ -360,6 +361,7 @@ class Adventure:
 
     def start(self):
         self.door_focus = None
+        self.door_blocked = False
         self.meal_blocked = None
         self.meal_snapshot = None
         self.meal_receipt = None
@@ -414,6 +416,7 @@ class Adventure:
 
     def press(self, key, *, cursor=False):
         self.door_focus = None
+        self.door_blocked = False
         self.meal_blocked = None
         self.meal_snapshot = None
         self.meal_receipt = None
@@ -457,6 +460,8 @@ class Adventure:
         return True
 
     def hint(self):
+        if self.door_blocked and self.frame.mode == "direction":
+            return doors.CANCEL
         if self.meal_review and meals.meal_question(self):
             return meals.BUSY
         if self.frame.dead:
@@ -567,6 +572,7 @@ class Adventure:
             "revisions": self.revisions,
             "glances": self.glances,
             "door_review": self.door_review,
+            "door_blocked": self.door_blocked and frame.mode == "direction",
             "door_summary": panel.get("summary", "") if panel.get("type") == "door" else "",
             "door_action": doors.action(self) if self.door_review else "",
             "meal_review": self.meal_review,
@@ -764,8 +770,8 @@ class Adventure:
 
     def understand(self, text, clock):
         """Only the live game can bind a reference. Practice uses recognize directly."""
-        if self.door_review and ("门" in text or self.door_focus) and (
-            plan := clock.measure("parse_ms", doors.parse, text)
+        if self.door_review and ("门" in text or "扇" in text or self.door_focus) and (
+            plan := clock.measure("parse_ms", doors.parse, text, bool(self.door_focus))
         ):
             return plan, "指代" if plan.get("door_reference") else "中文"
         if self.meal_list and (result := clock.measure("parse_ms", meal_choice.resolve, self, text)):
@@ -968,6 +974,7 @@ class Adventure:
         return dict(
             revision=self.revision,
             preview_id=preview_id,
+            door=bool(intent.get("door")),
             followup=any(intent.get(k) for k in ("followup", "floor_reference", "door_reference", "door_implicit")),
             prediction=actions.normalize(intent),
             timing=timing,
@@ -1342,6 +1349,11 @@ class Adventure:
     def answer(self, text, op, intent):
         frame = self.frame
         key = None
+        if self.door_blocked and frame.mode == "direction":
+            if op != "cancel":
+                return doors.CANCEL
+            self.press("\x1b")
+            return self.hint() or "已取消，没有选择方向。"
         if self.meal_review and meals.meal_question(self):
             if op not in ("cancel", "no"):
                 return meals.BUSY + "可取消或切换到原版按键。"

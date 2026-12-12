@@ -4,13 +4,16 @@ import re
 import unicodedata
 from dataclasses import dataclass
 
+import contextual
 import farlook
+import intents
 from nhtty import DIR_CN, DIRECTIONS, OFFSET
 from route_words import stamp
 
 HINT = "没有操作门。请指定相邻的一扇门，例如「打开左边的门」。"
 LOST = "请先点击相邻的门，核对后再说「打开这扇门」或「关上这扇门」。"
 CHANGED = "门的位置、状态或画面有变化。请重新查看。"
+CANCEL = "方向提示与预期不符。请取消，或切换到原版按键。"
 BUSY = "原版提示有变化，没有继续输入。请查看游戏画面。"
 DETAIL = {"open": "closed door", "close": "open door"}
 GLYPH = {"open": ("+",), "close": ("-", "|")}
@@ -26,45 +29,63 @@ COMPASS = dict(
     )
 )
 COMPASS.update({v: k for k, v in DIR_CN.items()})
-SIDE = r"(?:(?:向|往|朝着?|在)?(?:我|角色)?(?:正)?(左上|左下|右上|右下|东南|东北|西北|西南|[上下左右东西南北])(?:手边|边|面|侧|方|头|角|方向)?(?:[1一]格)?的?)"
-PREFIX = r"(?:请你?|帮我|替我|给我|麻烦你?|我想|我要|我来|咱们|先|现在|直接|试着|就|只|赶紧|试试){0,4}"
-SUFFIX = r"(?:吧|呀|啊|呗|就行了?|试试|试一下|一下|看看|好了){0,2}"
+COMPASS["头顶"] = "n"
+SIDE = r"(?:(?:向|往|朝着?|在|靠)?(?:我|角色)?正?(左上|左下|右上|右下|东南|东北|西北|西南|头顶|[上下左右东西南北])(?:手边?|边|面|侧|方|头|角|方向)?(?:[1一]格)?的?)"
+PREFIX = r"(?:请你?|帮忙|帮我|替我|给我|麻烦你?|我想|我要|我来|咱们|先|现在|直接|试着|就|只|赶紧|试试|随手|顺手|快点?|劳驾|赶快){0,4}"
+SUFFIX = r"(?:吧|呀|啊|呗|哈|啦|就(?:行了?|好|成)|试试|试一下|一下|看看|好了){0,2}(?:,?谢谢)?"
 VERBS = {
-    "open": r"(?:打开|推开|拉开|开启|开|开开)",
-    "close": r"(?:关上|关掉|关闭|合上|关严|关|带上|掩上)",
+    "open": r"(?:打开|推开|拉开|开启|开开|开)",
+    "close": r"(?:关上|关掉|关闭|合上|关严(?:实了?)?|关好|关起来|关|带上|掩上)",
 }
-DOOR = r"(?:(?:这|那)?(?:[一1]?[扇道个])?)?(?:房门|大门|门)"
-OBJECT = rf"(?:{SIDE})?(?:(?:旁边|身边|附近|相邻|紧挨着我)的?)?{DOOR}"
-FORMS = {
-    op: (
-        re.compile(rf"{PREFIX}{verb}(?:一下|下)?{OBJECT}{SUFFIX}"),
-        re.compile(rf"{PREFIX}(?:把|将)?{OBJECT},?{PREFIX}{verb}{SUFFIX}"),
-        re.compile(rf"{PREFIX}{SIDE}{verb}(?:一下)?{DOOR}{SUFFIX}"),
+NEAR = r"(?:旁边|身边|附近|相邻|跟前|紧?挨着(?:我|咱们))的?"
+COUNT = r"(?:这|那)?(?:[一1]?[扇道个])?"
+NOUN = r"(?:房门|大门|门)"
+NAME = {"open": r"(?:关着|没开|闭着|关上)的", "close": r"(?:开着|敞开|敞着|打开)的"}
+REFERENCE = (
+    r"(?:它|这扇|那扇|[这那]个|"
+    r"刚(?:刚|才)?(?:我)?(?:看|点|选)(?:过|中|到|了)?的(?:[这那]?(?:[一1]?[扇道个])?)门?)"
+)
+TRIGGER = re.compile(r"开|关|合上|带上|掩上")
+SCENE = re.compile(r"追|在外|在里|进来|动静|声音|挡路|挡着|商店|出口|还关着|还开着")
+QUERY = re.compile(
+    r"怎么走|走法|路线|路径|画路|标出|标记|查看|远看|哪里|在哪|看得见|加号|是书|地图上"
+)
+
+
+def patterns(op):
+    # Require a complete verb and noun. An omitted 门 needs a classifier or
+    # a genuine reference, and a state adjective must agree with the action.
+    verb = VERBS[op]
+    state = NAME[op]
+    noun = rf"{COUNT}(?:{state})?{NOUN}"
+    obj = rf"(?:{SIDE})?(?:{NEAR})?(?:{noun}|[这那]一?扇(?:{state})?)"
+    return tuple(
+        re.compile(rf"{PREFIX}{expr}{SUFFIX}")
+        for expr in (
+            rf"{verb}(?:一下|了)?{obj}",
+            rf"(?:把|将)?{obj},?{PREFIX}(?:给它?)?{verb}(?:了|它|了它)?",
+            rf"{SIDE}{verb}(?:一下)?{noun}",
+            rf"{verb}门吧?[,!](?:就|方向是?|选)?{SIDE}(?:[这那][个扇])?",
+        )
     )
-    for op, verb in VERBS.items()
-}
-REFERENCE = r"(?:这扇门|那扇门|刚才(?:看|点|选)(?:过|中)?的(?:那扇)?门|它)"
+
+
+FORMS = {op: patterns(op) for op in VERBS}
 REFERENCES = {
     op: re.compile(
-        rf"{PREFIX}(?:{verb}(?:一下)?{REFERENCE}|(?:把|将)?{REFERENCE}{verb}){SUFFIX}"
+        rf"{PREFIX}(?:{verb}(?:一下)?{REFERENCE}|(?:把|将)?{REFERENCE},?{PREFIX}{verb}){SUFFIX}"
     )
     for op, verb in VERBS.items()
 }
-TRIGGER = re.compile(r"开|关|合上|带上|掩上")
 
 
 def rejected(reason=HINT):
     return dict(op="unsafe", door_error=reason)
 
 
-def parse(text):
-    if not TRIGGER.search(text) or not ("门" in text or "它" in text):
+def simple(s):
+    if re.search(r"(?:开|关)下(?:这|那|[扇道个一1左右]|门|房门|大门)", s):
         return None
-    if not text.isprintable() or len(text) > 90:
-        return rejected()
-    s = unicodedata.normalize("NFKC", text).replace(" ", "").strip("。!~")
-    if re.search(r"(?:开|关)下(?:这|那|[扇道个一1]|门|房门|大门)", s):
-        return rejected()
     for op, pattern in REFERENCES.items():
         if pattern.fullmatch(s):
             return dict(op=op, door=True, door_reference=True)
@@ -79,12 +100,28 @@ def parse(text):
                 else:
                     intent["door_implicit"] = True
                 return intent
-    if "门" not in s or re.search(r"钥匙|开锁|解锁|麻袋|容器|口袋|箱子", s):
+
+
+def parse(text, focused=False):
+    if not TRIGGER.search(text) or not ("门" in text or "扇" in text or focused):
         return None
-    if re.search(
-        r"怎么走|走法|路线|路径|标出|查看|远看|哪里|在哪", s
-    ) and not re.search(r"开门|关门|打开|关上", s):
+    if not text.isprintable() or len(text) > 90:
+        return rejected()
+    s = unicodedata.normalize("NFKC", text).replace(" ", "").strip("。!~")
+    if request := simple(s):
+        return request
+    if "门" not in s and "扇" not in s:
         return None
+    if re.search(r"钥匙|开锁|解锁|麻袋|容器|口袋|箱子", s) or QUERY.search(s):
+        return None
+    # Restore prior contextual requests without trusting a guessed direction
+    # or stripping arbitrary material before a comma.
+    if "," in s:
+        tail = intents.request_after_background(s)
+        if not tail and SCENE.search(s.partition(",")[0]):
+            tail = contextual.split(s)
+        if tail and (plan := simple(tail)) and plan.get("direction"):
+            return dict(plan, background=True)
     return rejected()
 
 
@@ -224,7 +261,8 @@ def confirm(game, question, text):
         or prompt.pets != before.pets
     ):
         game.native = prompt.message
-        return BUSY
+        game.door_blocked = prompt.mode == "direction"
+        return CANCEL if game.door_blocked else BUSY
     result = game.press(DIRECTIONS[intent["direction"]])
     game.native = result.message
     if result.mode != "play":

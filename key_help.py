@@ -9,7 +9,7 @@ from nhtty import DIR_CN, DIRECTIONS
 HINT = "请一次问一个动作的键位，例如「开右边的门按什么键」。没有发送按键。"
 BUSY = "请先处理当前提示，回到地图再查键位。没有发送按键。"
 KEY = re.compile(
-    r"(?<!关)键|快捷方式|按法|哪个?字母|什么字母|哪个?按钮|什么按钮|按(?:哪|啥|什么|几)|"
+    r"(?<!关)键|快捷方式|按法|哪个?字母|什么字母|哪个?按钮|什么按钮|按(?:哪|啥|什么|几|[大小]于号)|"
     r"怎么按|如何按|怎样按|咋按|敲(?:哪|啥|什么)|[按敲].{0,4}(?:字母|符号|组合)"
 )
 QUESTION = re.compile(
@@ -17,26 +17,29 @@ QUESTION = re.compile(
     r"快捷键|键位|按法|按键|对应|原版键|热键|键是|键叫"
 )
 OTHER = re.compile(
-    r"然后|接着|顺便|同时|并且|还是|或者|先.+再|如果|假如|要是|的话|"
+    r"然后|接着(?!玩)|顺便|同时|并且|或者|先.+再|又.+又|再(?!说一遍)|"
+    r"朋友|别人|有人|队友|日志|文章|教程|写一|题目|字幕|通知|问过|问我|这句话|几个字|比如|举个例|"
+    r"不对|取消|算了|先不|不用解释|没问|记起|记住|不用查|别再|别显示|已经知道|"
+    r"(?:帮我|替我|麻烦|请你?|直接|现在|给我)按(?:下|一下)?(?!哪|什么|啥)|"
     r"转述|翻译|写着|喊|他问|她问|举例|示例|复述|不要告诉|别告诉|不用告诉|"
-    r"改键|按错|按过|已经按|刚才按|按了|按住|没反应|失灵|坏了|[「」『』“”]"
+    r"改键|按错|按过|已经按|刚才按|按了|按住|没反应|失灵|坏了|[「」『』“”《》]"
 )
 SIDE = re.compile(r"左上|左下|右上|右下|东北|东南|西北|西南|[左右上下东西南北]")
 TOPICS = {
-    "inventory": r"背包|物品栏|道具栏|行囊|包裹|随身物品|身上带",
-    "look": r"脚下|脚底|脚边|所在格|当前格|地面|地上",
-    "glance": r"远看|远处|远眺|光标|地图上|别的格|其他格|那一格|那个格",
+    "inventory": r"背包|物品栏|道具栏|行囊|包裹|随身物品|身上带|带了(?:啥|什么)|带着什么",
+    "look": r"脚下|脚底|脚边|所在格|当前格|站的这格|我站的|自己这格|地面|地上",
+    "glance": r"远看|远处|远眺|离得.{0,2}远|另一格|光标|地图上|别的格|其他格|那一格|那个格",
     "search": r"搜|查找|找.{0,4}(?:暗门|密门|陷阱|隐藏)",
-    "wait": r"等|原地不动|待机|休息|跳过|空过|过一回合",
+    "wait": r"等待|等一|等几|原地不动|不动弹|留在原地|让时间|混一轮|待机|休息|跳过|空过|过一回合",
     "pickup": r"捡|拾|拿起|拿走|收起",
-    "drop": r"丢|扔下|放下|放到地|放在地|放地上|弃掉",
+    "drop": r"丢|扔下|放下|放[到在回]?(?:地|脚下)|地上放|弃掉",
     "eat": r"吃|进食|食用|啃|充饥",
-    "ascend": r"上楼|上一层|上层|上台阶|往上爬|上行楼梯|爬上",
-    "descend": r"下楼|下一层|下层|下台阶|往下爬|下行楼梯|爬下",
-    "save": r"存档|存盘|保存|存个档|存一下档",
+    "ascend": r"上楼|楼上|上去|上一层|上层|上台阶|往上爬|上行楼梯|爬上",
+    "descend": r"下楼|楼下|下去|下一层|下层|下台阶|往下爬|下行楼梯|爬下",
+    "save": r"存档|存盘|保存|存进度|存个档|存一下档",
     "open": r"开|推门",
     "close": r"关|合上|带上|掩上",
-    "move": r"移动|走|挪|迈|行进|方向|前进",
+    "move": r"移动|平移|走|挪|迈|行进|方向|前进",
 }
 TOPICS = {name: re.compile(pattern) for name, pattern in TOPICS.items()}
 
@@ -68,6 +71,7 @@ GUIDE = {
 
 
 def subject(s):
+    s = re.sub(r"(?:开着|关着|敞开)的?", "", s)
     matches = {op for op, p in TOPICS.items() if p.search(s)}
     if "门" not in s:
         matches -= {"open", "close"}
@@ -75,7 +79,7 @@ def subject(s):
         matches -= {"open", "close"}
     if matches & {"pickup", "drop", "eat"}:
         matches -= {"look", "inventory"}
-    if matches & {"ascend", "descend", "open", "close", "pickup", "glance"}:
+    if matches & {"ascend", "descend", "open", "close", "pickup", "glance", "wait"}:
         matches.discard("move")
     if len(matches) != 1:
         return None
@@ -84,7 +88,9 @@ def subject(s):
 
 def direction(s):
     s = re.sub(
-        r"关上(?![面方边侧头])|一下|上下文|键盘上|东西|按下|手上|身上|地图上", "", s
+        r"关上(?![面方边侧头])|(?:合|带|掩)上|一下|(?:教|说|问|我|查|讲|看|告知|提醒)下|上下文|键盘上|东西|按下|手上|身上|地图上",
+        "",
+        s,
     )
     s = re.sub(r"([左右])斜([上下])", r"\1\2", s)
     sides = {COMPASS[w] for w in SIDE.findall(s)}
@@ -97,9 +103,15 @@ def parse(text):
     if not KEY.search(text):
         return None
     s = unicodedata.normalize("NFKC", text).replace(" ", "").strip()
-    if not QUESTION.search(s) and not KEY.search(s.replace("键", "")):
-        return None
     result = dict(op="help", key_query=True)
+    if (
+        not QUESTION.search(s)
+        and not KEY.search(s.replace("键", ""))
+        and not s.endswith("键")
+    ):
+        return result
+    if "还是" in s and not re.search(r"大写|小写|大于号|小于号", s):
+        return result
     if not text.isprintable() or len(s) > 100 or OTHER.search(s):
         return result
     topic = subject(s)
@@ -135,7 +147,12 @@ def describe(intent, bindings):
                 example = f"往{name}走一步"
                 reply = "按一次移动一格，前方有目标时请先核对。"
             else:
-                title = ("打开" if topic == "open" else "关闭") + name + "方的门"
+                title = (
+                    ("打开" if topic == "open" else "关闭")
+                    + name
+                    + ("边" if side in ("w", "e") else "方")
+                    + "的门"
+                )
                 example = title
     elif topic == "glance":
         keys += ["移动光标", bindings["glance"]]

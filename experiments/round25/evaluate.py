@@ -16,7 +16,10 @@ from experiments.round23.evaluate import Attempt, Trial
 from experiments.round24.head import load_light
 
 HERE = Path(__file__).resolve().parent
-HASHES = {"blind": "256f09bfd6655e3685f64969d384e19fe14f180b473b7a46bf0dbc6035e4962d"}
+HASHES = {
+    "desk": "e0be6aef64c6590f2684b1cc1f1045cf686f9171021b2374fb88b2cfe69f8a53",
+    "blind": "256f09bfd6655e3685f64969d384e19fe14f180b473b7a46bf0dbc6035e4962d",
+}
 SIZES = dict.fromkeys(HASHES, 160)
 MODES = ("round24", "offline", "current")
 FIRST_KEY = dict(

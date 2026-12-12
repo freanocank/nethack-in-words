@@ -237,6 +237,8 @@ class Adventure:
     ground_followups = False
     ground_snapshot = None
     ground_edit_filter = None
+    ground_roles = False
+    ground_slot_filter = None
     ground_pickups = False
     pickup_filter = None
     route_steps = False
@@ -284,9 +286,13 @@ class Adventure:
         ground_followups=False,
         reuse_floor=False,
         ground_edit_filter=None,
+        ground_roles=False,
+        ground_slot_filter=None,
     ):
+        self.ground_roles = ground_roles
+        self.ground_slot_filter = ground_slot_filter
         self.reuse_floor = reuse_floor
-        self.ground_followups = ground_followups or reuse_floor
+        self.ground_followups = ground_followups or reuse_floor or ground_roles
         self.ground_edit_filter = ground_edit_filter
         self.ground_pickups = ground_pickups or self.ground_followups
         self.pickup_filter = pickup_filter
@@ -448,7 +454,8 @@ class Adventure:
             label=None,
             timing=self.clock.snapshot(),
             model=(
-                "本地拾取改量分类器" if intent.get("ground_edit_model") and self.clock.ms["model_ms"]
+                "本地数量角色分类器" if intent.get("slot_model") and self.clock.ms["model_ms"]
+                else "本地拾取改量分类器" if intent.get("ground_edit_model") and self.clock.ms["model_ms"]
                 else "本地拾取分类器" if intent.get("pickup_filter_used") and self.clock.ms["model_ms"]
                 else "本地单步分类器" if intent.get("light_step") and self.clock.ms["model_ms"]
                 else "本地改口分类器" if intent.get("edit_filter_used") and self.clock.ms["model_ms"]

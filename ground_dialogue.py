@@ -407,6 +407,10 @@ def change(game, question, text):
     ):
         return NO_EDIT
     edit = game.clock.measure("parse_ms", _edit, text, question)
+    if not edit and game.ground_roles:
+        import ground_roles
+
+        edit = ground_roles.propose(game, text, question)
     if not edit:
         return NO_EDIT
     kind, n = edit
@@ -450,6 +454,9 @@ def change(game, question, text):
     )
     if kind != "all":
         plan.update(op="pickup_some", count=moved)
+    if game.intent.get("slot_model"):
+        plan["slot_model"] = True
+        learned = True
     game.intent = plan
     game.source = "模型" if learned else "改口"
     return pile.ask(game, plan, question["rows"], item)

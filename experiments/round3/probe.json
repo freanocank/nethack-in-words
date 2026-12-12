@@ -1,0 +1,448 @@
+[
+  {
+    "group": "core",
+    "text": "我身上都穿着啥？",
+    "label": {
+      "op": "gear"
+    }
+  },
+  {
+    "group": "core",
+    "text": "翻下背包",
+    "label": {
+      "op": "inventory"
+    }
+  },
+  {
+    "group": "core",
+    "text": "瞅瞅脚底下有啥",
+    "label": {
+      "op": "look"
+    }
+  },
+  {
+    "group": "core",
+    "text": "看看四周的情况",
+    "label": {
+      "op": "around"
+    }
+  },
+  {
+    "group": "core",
+    "text": "我现在还剩多少血",
+    "label": {
+      "op": "status"
+    }
+  },
+  {
+    "group": "core",
+    "text": "查一下钱包和账单",
+    "label": {
+      "op": "balance"
+    }
+  },
+  {
+    "group": "core",
+    "text": "我都鉴定出哪些东西了？",
+    "label": {
+      "op": "discoveries"
+    }
+  },
+  {
+    "group": "core",
+    "text": "麻烦在这儿连着搜三遍",
+    "label": {
+      "op": "search",
+      "count": 3
+    }
+  },
+  {
+    "group": "core",
+    "text": "等两回合吧",
+    "label": {
+      "op": "wait",
+      "count": 2
+    }
+  },
+  {
+    "group": "core",
+    "text": "往左上挪一格",
+    "label": {
+      "op": "move",
+      "direction": "nw",
+      "count": 1
+    }
+  },
+  {
+    "group": "core",
+    "text": "东边那扇门打开",
+    "label": {
+      "op": "open",
+      "direction": "e"
+    }
+  },
+  {
+    "group": "core",
+    "text": "把下面的门关上",
+    "label": {
+      "op": "close",
+      "direction": "s"
+    }
+  },
+  {
+    "group": "core",
+    "text": "丢下四块石头",
+    "label": {
+      "op": "drop_some",
+      "target": "石头",
+      "count": 4
+    }
+  },
+  {
+    "group": "core",
+    "text": "胡萝卜塞进随身麻袋",
+    "label": {
+      "op": "stash",
+      "target": "胡萝卜"
+    }
+  },
+  {
+    "group": "core",
+    "text": "从麻袋里取出魔法哨子",
+    "label": {
+      "op": "retrieve",
+      "target": "魔法哨子"
+    }
+  },
+  {
+    "group": "core",
+    "text": "帮我把那个苹果吃了吧",
+    "label": {
+      "op": "eat",
+      "target": "苹果"
+    }
+  },
+  {
+    "group": "core",
+    "text": "穿上皮甲",
+    "label": {
+      "op": "wear",
+      "target": "皮甲"
+    }
+  },
+  {
+    "group": "core",
+    "text": "把铁鞋脱了",
+    "label": {
+      "op": "takeoff",
+      "target": "铁鞋"
+    }
+  },
+  {
+    "group": "core",
+    "text": "咱们顺着楼梯往上走吧",
+    "label": {
+      "op": "ascend"
+    }
+  },
+  {
+    "group": "core",
+    "text": "下楼吧",
+    "label": {
+      "op": "descend"
+    }
+  },
+  {
+    "group": "context",
+    "text": "狗还在走廊那头，等它三个回合",
+    "label": {
+      "op": "wait",
+      "count": 3
+    }
+  },
+  {
+    "group": "context",
+    "text": "这墙后面多半有暗门，连搜五次",
+    "label": {
+      "op": "search",
+      "count": 5
+    }
+  },
+  {
+    "group": "context",
+    "text": "左边是死路，往右走两步",
+    "label": {
+      "op": "move",
+      "direction": "e",
+      "count": 2
+    }
+  },
+  {
+    "group": "context",
+    "text": "这屋子怎么这么黑啊，帮我看看周围",
+    "label": {
+      "op": "around"
+    }
+  },
+  {
+    "group": "context",
+    "text": "脚下这堆东西叠一块了，看看我站的这格有啥",
+    "label": {
+      "op": "look"
+    }
+  },
+  {
+    "group": "context",
+    "text": "身上有点沉，放下六枚金币",
+    "label": {
+      "op": "drop_some",
+      "target": "金币",
+      "count": 6
+    }
+  },
+  {
+    "group": "context",
+    "text": "这里有个水池，把卷轴放进随身麻袋",
+    "label": {
+      "op": "stash",
+      "target": "卷轴"
+    }
+  },
+  {
+    "group": "context",
+    "text": "灯油快没了，从麻袋里掏出蜡烛",
+    "label": {
+      "op": "retrieve",
+      "target": "蜡烛"
+    }
+  },
+  {
+    "group": "context",
+    "text": "肚子都叫了，吃掉那份口粮",
+    "label": {
+      "op": "eat",
+      "target": "口粮"
+    }
+  },
+  {
+    "group": "context",
+    "text": "这层水怪真多，穿上水上行走靴",
+    "label": {
+      "op": "wear",
+      "target": "水上行走靴"
+    }
+  },
+  {
+    "group": "context",
+    "text": "手上黏糊糊的，脱掉皮手套",
+    "label": {
+      "op": "takeoff",
+      "target": "皮手套"
+    }
+  },
+  {
+    "group": "context",
+    "text": "北面好像是商店，开一下北边的门",
+    "label": {
+      "op": "open",
+      "direction": "n"
+    }
+  },
+  {
+    "group": "context",
+    "text": "那群豺狼人还在外头，把左边的门带上",
+    "label": {
+      "op": "close",
+      "direction": "w"
+    }
+  },
+  {
+    "group": "context",
+    "text": "这层没啥油水了，下楼去",
+    "label": {
+      "op": "descend"
+    }
+  },
+  {
+    "group": "context",
+    "text": "楼上有祭坛，咱们上楼",
+    "label": {
+      "op": "ascend"
+    }
+  },
+  {
+    "group": "context",
+    "text": "这下挨得够狠的，看看我的状态",
+    "label": {
+      "op": "status"
+    }
+  },
+  {
+    "group": "context",
+    "text": "这家店东西真贵，我手头还有多少钱？",
+    "label": {
+      "op": "balance"
+    }
+  },
+  {
+    "group": "context",
+    "text": "药水颜色我记混了，调出发现列表",
+    "label": {
+      "op": "discoveries"
+    }
+  },
+  {
+    "group": "context",
+    "text": "负重又红了，打开背包看看",
+    "label": {
+      "op": "inventory"
+    }
+  },
+  {
+    "group": "context",
+    "text": "防御等级有点怪，给我看下当前装备",
+    "label": {
+      "op": "gear"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "要是猫也进来了，关上右边的门",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "等怪物都散了再说吧，下楼这事先放放",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "除非前面没陷阱，否则别往东走",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "血量低于一半的话，原地等五回合",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "只在还有两份口粮的情况下，吃一份口粮",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "攻略上写着，往东北走三格",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "刚才队友跟我说，把皮甲脱下来",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "我上局最后打的指令是，打开背包",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "有人在地上刻了句话，往南走一步",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "我只是举个例子，从麻袋里拿出钥匙",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "看看脚下，再搜两遍",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "吃个梨，穿上斗篷",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "往北挪一格，打开左边的门",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "把苹果装进麻袋，顺手查一下账单",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "我还没拿定主意，要不咱们上楼？",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "走哪边好呢，往西走两步试试？还是算了",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "我想知道这么做会怎样，丢下十枚金币会惊动店主吗？",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "别照后面这句做，关上南边的门",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "先别吃那块奶酪",
+    "label": {
+      "op": "unknown"
+    }
+  },
+  {
+    "group": "stop",
+    "text": "开门还是继续搜呢？",
+    "label": {
+      "op": "unknown"
+    }
+  }
+]

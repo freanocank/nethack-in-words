@@ -21,7 +21,7 @@ _DEMONSTRATIVE = re.compile(r"^[这那][件本把张枚条根瓶卷块颗个双�
 _CARRIED = r"(?:(?:我)?(?:身上|背包里|包里|随身携带)的?|我的)?"
 _TOGETHER = r"(?:统统|全都|全部|全|都)?(?:给我)?(?:直接|先)?"
 _PUT = r"(?:放|装|收|塞|存)(?:进|入|到|回|在)"
-_TAKE = r"(?:拿|取)(?:出来|回来|出|回)"
+_TAKE = r"(?:(?:拿|取)(?:出来|回来|出|回)|掏出来?)"
 _BAG = rf"{_SACK}{_INSIDE}"
 _TRANSFERS = (
     (
@@ -61,7 +61,9 @@ def parse(compact):
             if (
                 not target
                 or _UNSAFE_TARGET.search(target)
-                or re.fullmatch(r"(?:(?:我|身上|背包里|包里|左手|右手)的?)+|东西|物品|整|全|的|来|出来|去|回去", target)
+                or re.fullmatch(
+                    r"(?:(?:我|身上|背包里|包里|左手|右手)的?)+|东西|物品|整|全|的|来|出来|去|回去", target
+                )
             ):
                 return {"op": "unsafe"}
             return {"op": op, "target": target}

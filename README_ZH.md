@@ -92,7 +92,9 @@ python3 -m venv ~/venvs/mlx-vlm
 
 安装好 [MiniLM 依赖并完成任务头训练](experiments/encoder/README.md) 后，双击 **低延迟实验.command** 打开 [实验局](http://127.0.0.1:18768/)。使用单独的 `.local/低延迟实验/` 存档和标注。常规启动器维持原来的模型选择和目录。
 
-体验本轮改进可双击[优化试玩.command](experiments/round2/优化试玩.command)，进入[独立存档的考古学家试玩局](http://127.0.0.1:18770/)。优先加载第二轮 MiniLM 权重，缺失时依次尝试第一轮权重和本地规则。试试「包太重了，放下一份口粮」。详见[训练步骤、首次测试与修正后结果](experiments/round2/README.md)。
+体验背包与麻袋操作可双击[优化试玩.command](experiments/round2/优化试玩.command)，进入[独立存档的考古学家试玩局](http://127.0.0.1:18770/)。优先加载第二轮 MiniLM 权重，缺失时依次尝试第一轮权重和本地规则。试试「包太重了，放下一份口粮」。详见[训练步骤、首次测试与修正后结果](experiments/round2/README.md)。
+
+双击[语境试玩.command](experiments/round3/语境试玩.command)，在[语境试玩局](http://127.0.0.1:18771/)输入「背囊勒得肩膀疼，放下一份口粮」。先核对提取出的请求，再确认物品和数量。这局独立存档。即使没有 MiniLM，也可以用规则体验新的两段式请求。详见[分类模型对照与原版游戏测试](experiments/round3/README.md)。
 
 在「实验」中可启用预览、查看各阶段耗时和导出人工标注。在「记录」中选择「识别正确」或「纠错」。也可以在预览中直接点「纠错，不执行」。详见[动作协议和标注说明](docs/actions.md)及[小模型实测与已知问题](experiments/README.md)。
 

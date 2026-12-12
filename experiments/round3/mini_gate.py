@@ -52,6 +52,11 @@ def build_gate(model, path=WEIGHTS):
 
     @torch.inference_mode()
     def score(text):
+        if not isinstance(text, str) or len(text) > 160 or not text.isprintable():
+            return 0.0
+        parts = re.split("[,，]", text)
+        if len(parts) != 2 or not all(p.strip() for p in parts):
+            return 0.0
         return float(scorer(features(model, [text])).sigmoid().item())
 
     return score

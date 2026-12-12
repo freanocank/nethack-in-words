@@ -87,7 +87,9 @@ On 74 Chinese development examples, Qwen3.5-4B matched 51 before validation and 
 
 After [preparing MiniLM and training the task heads](experiments/encoder/README.md), double-click **低延迟实验.command** to open a [separate session](http://127.0.0.1:18768/). Its saves and labels live in `.local/低延迟实验/`. The standard launcher keeps its own model and profile.
 
-For the latest trial, double-click [优化试玩.command](experiments/round2/优化试玩.command) to open the [Archeologist session](http://127.0.0.1:18770/). It uses a separate save and prefers the second MiniLM checkpoint, falling back to the first checkpoint or local rules. Try `包太重了，放下一份口粮`. See the [training instructions, first attempts and regression results](experiments/round2/README.md).
+For inventory and sack transfers, double-click [优化试玩.command](experiments/round2/优化试玩.command) to open the [Archeologist session](http://127.0.0.1:18770/). It uses a separate save and prefers the second MiniLM checkpoint, falling back to the first checkpoint or local rules. Try `包太重了，放下一份口粮`. See the [training instructions, first attempts and regression results](experiments/round2/README.md).
+
+To try a request with background information, open [语境试玩.command](experiments/round3/语境试玩.command) and enter `背囊勒得肩膀疼，放下一份口粮` in the [context trial](http://127.0.0.1:18771/). Review the extracted request first, then check the item and quantity. This session has its own save. Rules handle the new two-clause requests even without MiniLM. See the [classifier comparison and live game checks](experiments/round3/README.md).
 
 Use **实验** to preview predictions, see timings and export reviewed JSONL examples. In **记录**, mark a prediction as correct or correct the label. Preview mode also lets you label without executing. See the [action schema](docs/actions.md) and [model evaluation](experiments/README.md).
 

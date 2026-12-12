@@ -355,8 +355,7 @@ function renderChoices(f) {
         updateSendButton();
         say.focus();
       }
-      const parts = event.text.split(/[，,]/).map((s) => s.trim());
-      const tail = parts.length === 2 && parts[0] ? parts[1] : "";
+      const tail = event.edit_clause || "";
       button(box, "修改原句", () => edit(event.text));
       if (
         tail.length >= 2 &&

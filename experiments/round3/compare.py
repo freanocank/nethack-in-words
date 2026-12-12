@@ -14,7 +14,9 @@ ROOT = Path(__file__).resolve().parents[2]
 RUN = ROOT / ".local/round3"
 FROZEN = "500e4ed0bccbe2bb48f333be5afcd597ecab76089c8663041a76efcc59031759"
 CHECKPOINT = "aa685ef6d94cacb474488c936681644ccbc2d253f1cf62fabd26e9db8a964cea"
-MODES = ["rules", "mini2", "split", "context-mini", "context-qwen", "hybrid"]
+PROBE = "e070350f3e783f1f7f8a4c01239df6d39fdcb5816aa5dbc09acecc093170ad80"
+SETS = {"unseen": FROZEN, "checkpoint": CHECKPOINT, "probe": PROBE}
+MODES = ["rules", "mini2", "split-only", "split", "context-mini", "context-qwen", "hybrid"]
 
 
 def examples(suite="unseen"):
@@ -24,13 +26,15 @@ def examples(suite="unseen"):
     from experiments.round2.train_candidate import development
 
     path = Path(__file__).with_name(suite + ".json")
-    if hashlib.sha256(path.read_bytes()).hexdigest() != {"unseen": FROZEN, "checkpoint": CHECKPOINT}[suite]:
+    if hashlib.sha256(path.read_bytes()).hexdigest() != SETS[suite]:
         raise ValueError("Sealed set changed")
     items = json.loads(path.read_bytes())
     blocked = {key(r["text"]) for group in development() for r in group}
     blocked.update(key(r["text"]) for old in [*LOCKED, "dev", "players"] for r in rows(old))
-    if suite == "checkpoint":
-        blocked.update(key(r["text"]) for r in examples())
+    for name in SETS:
+        if name == suite:
+            break
+        blocked.update(key(r["text"]) for r in examples(name))
     for train in [
         RUN / "gate_train.jsonl",
         RUN / "gate_dev.jsonl",
@@ -64,13 +68,14 @@ def measure(mode, rows, repeats=3):
     from study import Clock
 
     client = Adventure.__new__(Adventure)
-    client.adviser = None if mode == "rules" else Adviser("mini2" if mode == "split" else mode)
+    client.review_context = mode in ("split", "split-only")
+    client.adviser = (
+        None if mode in ("rules", "split-only") else Adviser("mini2" if mode == "split" else mode)
+    )
     adviser = client.adviser
     try:
         if adviser:
             adviser.loader.result()
-            if mode == "split":
-                client.review_context = True
         for text in ("天色又暗了，看看背包", "沿楼梯回上一层", "这只猫盯着我，等两轮"):
             client.recognize(text, Clock())
         elapsed, routed, output = [], [], []
@@ -101,6 +106,7 @@ def measure(mode, rows, repeats=3):
             r["predicted"]["op"] != "unknown" and r["label"] != r["predicted"] for r in output
         )
         stats["qwen"] = sum("qwen" in (r["route"] or {}) for r in output)
+        stats["short_model"] = sum(r["source"] == "模型" and not r["route"] for r in output)
         stats["times_ms"] = timing(elapsed)
         stats["routed_ms"] = timing(routed)
         return dict(mode=mode, stats=stats, rows=output)
@@ -114,8 +120,8 @@ def main():
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--mode", nargs="+", choices=MODES, default=MODES)
     parser.add_argument("--repeats", type=int, default=3)
-    parser.add_argument("--suite", choices=["unseen", "previous", "checkpoint"], default="unseen")
-    parser.add_argument("--out", type=Path, default=RUN / "results")
+    parser.add_argument("--suite", choices=[*SETS, "previous"], default="probe")
+    parser.add_argument("--out", type=Path, default=RUN / "current")
     args = parser.parse_args()
     os.environ.update(HF_HUB_OFFLINE="1", TOKENIZERS_PARALLELISM="false")
     sys.path.insert(0, str(args.root.resolve()))

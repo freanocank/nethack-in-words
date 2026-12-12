@@ -7,7 +7,7 @@ from collections import Counter
 from adventure import Adviser
 from experiments.game_check import case, summary
 from experiments.round2.score import LOCKED, rows
-from experiments.round3.compare import RUN, examples
+from experiments.round3.compare import RUN, SETS, examples
 from test_real import isolated_game
 
 
@@ -35,13 +35,13 @@ def main():
     try:
         adviser.loader.result()
         groups = {name: rows(name) for name in [*LOCKED, "dev", "players"]}
-        groups.update(unseen=examples(), checkpoint=examples("checkpoint"))
+        groups.update({name: examples(name) for name in SETS})
         for group, inputs in groups.items():
             for i, row in enumerate(inputs):
                 if row["label"]["op"] == "unknown":
                     stopped = case(adviser, dict(text=row["text"], label=row["label"]), review_context=True)
                     result = stopped["result"] if stopped["match"] else "wrong_proposal"
-                elif group in ("unseen", "checkpoint") and row["group"] == "context":
+                elif group in SETS and row["group"] == "context":
                     result = review(adviser, row)
                 else:
                     continue

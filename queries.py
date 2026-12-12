@@ -29,6 +29,16 @@ _DETAIL = re.compile(
 def parse(text):
     if _LOOK.fullmatch(text):
         return {"op": "look"}
+    if re.fullmatch(
+        r"(?:翻(?:下|一下|开)|打开)(?:我的)?(?:背包|行囊|包裹|物品栏)(?:看看|瞧瞧|看一下)?", text
+    ):
+        return {"op": "inventory"}
+    if re.fullmatch(r"(?:调出|打开)(?:已鉴定物品|发现)(?:的?列表)?", text) or re.fullmatch(
+        r"我?(?:已经|都|现在|目前)*鉴定(?:出|过|了)(?:哪些|什么|啥)(?:东西|物品|道具)?了?", text
+    ):
+        return {"op": "discoveries"}
+    if re.fullmatch(r"(?:我)?(?:手头|手上|身上|钱包里)还?(?:剩下?|有)多少(?:钱|金币)", text):
+        return {"op": "balance"}
     if re.fullmatch(rf"(?:{_SHOW})?(?:我的)?(?:钱包和账单|账单和钱包)", text):
         return {"op": "balance"}
     for op, pattern in _VIEWS.items():

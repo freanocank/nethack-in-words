@@ -161,8 +161,10 @@ def short_status(frame):
 class Adventure:
     review_context = False
 
-    def __init__(self, home=PROFILE, ai=True, player=None, model="qwen", fast_tty=False, role="valkyrie",
-                 review_context=False):
+    def __init__(
+        self, home=PROFILE, ai=True, player=None, model="qwen", fast_tty=False, role="valkyrie",
+        review_context=False,
+    ):
         self.review_context = review_context
         self.tty = Tty(home, player, persistent=fast_tty, role=role)
         self.logs = self.tty.home / "记录"
@@ -280,6 +282,10 @@ class Adventure:
             reply=reply,
             message=self.native,
         )
+        if event["reviewable"] and event["prediction"]["op"] == "unknown" and not intent.get("route"):
+            # An edit shortcut must not silently remove a condition or attribution.
+            if proposal := contextual.candidate(text):
+                event["edit_clause"] = proposal["clause"]
         self.events = (self.events + [event])[-100:]
         entry = {
             **event,
@@ -547,9 +553,9 @@ class Adventure:
         if intent.get("clause"):
             self.ask("clause", intent)
             parts = [NAMES[op], DIR_CN.get(intent.get("direction")), intent.get("target")]
-            if "count" in intent:
-                parts.append(f"× {intent['count']}")
             desc = " · ".join(p for p in parts if p)
+            if "count" in intent:
+                desc += f" × {intent['count']}"
             return f"只处理「{intent['clause']}」吗？预计动作是{desc}。尚未发送按键。"
         if op == "around" or (not cache and surroundings.match(text)):
             self.intent = {"op": "around"}

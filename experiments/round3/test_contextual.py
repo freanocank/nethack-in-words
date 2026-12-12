@@ -6,7 +6,7 @@ from unittest.mock import Mock
 
 import actions
 import contextual
-from adventure import Adventure
+from adventure import Adventure, Adviser
 from experiments.game_check import summary
 from study import Clock
 from test_real import finish_messages, isolated_game
@@ -45,6 +45,12 @@ class ContextTests(unittest.TestCase):
             "走三步，看看背包",
             "队友刚回复我，看看装备",
             "附近有人喊道，快关上西门",
+            "这面墙上刻了两行字，放下一份口粮",
+            "有人在石头上写下了留言，往南走一步",
+            "仅在晴天，往北走两步",
+            "只在门已经开的情况下，进门",
+            "在我同意的前提下，打开西边的门",
+            "不满足条件，查看钱包",
             "墙上写着这句话，往左走",
             "我想问，能直接扔掉苹果吗？",
             "这条路很长，拿出那个",
@@ -96,6 +102,37 @@ class ContextTests(unittest.TestCase):
 
 @unittest.skipUnless(os.getenv("NH_REAL") == "1", "needs local game")
 class ReviewTests(unittest.TestCase):
+    def test_edit_only_after_valid_split(self):
+        with isolated_game() as g:
+            for text in ("只在还有两份口粮的情况下，吃一份口粮", "有人在地上刻了句话，往南走一步"):
+                g.act(text, typed=True)
+                self.assertNotIn("edit_clause", g.events[-1])
+                self.assertFalse(g.pending or g.steps)
+            g.act(LOOK, typed=True)
+            self.assertEqual(g.events[-1].get("edit_clause"), "看看脚下")
+            self.assertFalse(g.pending or g.steps)
+
+    @unittest.skipUnless(os.getenv("NH_QWEN_GATE") == "1", "requires all local checkpoints")
+    def test_local_models_before_any_input(self):
+        for mode in ("context-mini", "context-qwen", "hybrid"):
+            with self.subTest(mode=mode):
+                adviser = Adviser(mode)
+                try:
+                    adviser.loader.result()
+                    with isolated_game() as g:
+                        g.adviser = adviser
+                        before = summary(g)
+                        text = "脚下这堆东西叠一块了，看看我站的这格有啥"
+                        g.act(text, typed=True)
+                        self.assertEqual(g.pending["type"], "clause")
+                        self.assertEqual(g.pending["intent"]["op"], "look")
+                        self.assertFalse(g.steps)
+                        g.act("确定")
+                        self.assertEqual(g.steps[0]["key"], ":")
+                        self.assertEqual(before, summary(g))
+                finally:
+                    adviser.pool.shutdown()
+
     def test_reject_cancel_or_stale(self):
         with isolated_game("archeologist") as g:
             g.review_context = True

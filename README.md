@@ -97,6 +97,8 @@ After [training the 36-action head](experiments/round5/README.md), double-click 
 
 Open [对话试玩.command](experiments/round6/对话试玩.command) for the [dialogue trial](http://127.0.0.1:18775/). Enter `查看口粮的详情`, then `把它放进麻袋`. Check the named stack and cancel with `取消`. You can also say `放下一份口粮` and change it to `改成两份` before confirming. A follow-up always needs a fresh confirmation. This trial reuses the 36-action model, keeps a separate profile in `.local/对话试玩/` and excludes follow-ups from standalone training examples. See [dialogue tests and limitations](experiments/round6/README.md).
 
+For less scripted phrasing, open [口语试玩.command](experiments/round7/口语试玩.command) and check that the [spoken Chinese trial](http://127.0.0.1:18776/) shows `口语`. Try `放下一份口粮` followed by `总共放两份吧`. The proposal should change from one ration to two. Use `取消` to keep the whole stack. This trial adds a small classifier to the local MiniLM model and uses its own profile in `.local/口语试玩/`. On 60 new synthetic requests it matched 32, up from 14 in the dialogue trial. See [setup, comparisons and limitations](experiments/round7/README.md).
+
 Use **实验** to preview predictions, see timings and export reviewed JSONL examples. In **记录**, mark a prediction as correct or correct the label. Preview mode also lets you label without executing. See the [action schema](docs/actions.md) and [model evaluation](experiments/README.md).
 
 ## Development

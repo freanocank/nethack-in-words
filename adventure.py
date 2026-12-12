@@ -922,7 +922,7 @@ class Adventure:
         if self.frame.mode != "play":
             return self.answer(text, op, intent)
         if intent.get("locate_error"):
-            return locate.HINT
+            return locate.UNSUPPORTED if intent.get("unsupported") else locate.HINT
         if intent.get("glance_error"):
             return glance.HINT
         if intent.get("inventory_error"):

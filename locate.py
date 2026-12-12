@@ -17,6 +17,7 @@ TARGETS = {
     "trap": ("^", "陷阱或传送门"),
 }
 HINT = "请只问一个地图目标的位置，例如「下楼梯在哪」。没有移动角色。"
+UNSUPPORTED = "我还不能确定这个目标的位置。可以点地图上的符号远看，或问「宠物在哪」。"
 _NOUNS = {
     "down": r">|大于号|下楼|下行|下层|下一层|楼下|更深一层|[往朝向]下(?:走|去|爬|通)?的?(?:那道|那条|那座|那段)?(?:楼?梯|台阶)|下去的|通往下",
     "up": r"<|小于号|上楼|上行|上层|上一层|楼上|[往朝向]上(?:走|去|爬|通)?的?(?:那道|那条|那座|那段)?(?:楼?梯|台阶)|上去的|通往上|回楼上",
@@ -104,13 +105,15 @@ def parse(text, broad=True):
         if re.search(r"(?:地图|图里|图上|地上|符号|标记)(?:的)?!$", line):
             line = line[:-1] + "感叹号"
     targets = [name for name, pattern in _PATTERNS.items() if pattern.search(line)]
-    if not targets and stair_query:
-        return rejected()
+    if not targets and (stair_query or re.search(r"水池|河流|湖泊|水域|熔岩", line)):
+        return dict(rejected(), unsupported=True)
     if not targets:
         # Limit experimental semantic recovery to an explicit location request.
-        if not (visible and (where or point)) or _STOP.search(line) or not broad:
-            return None
-        return dict(rejected(), recover_location=True)
+        if visible and (where or point) and not _STOP.search(line) and broad:
+            return dict(rejected(), recover_location=True, unsupported=True)
+        if where and (point or visible or re.search("离我|角色|最近的", line)):
+            return dict(rejected(), unsupported=True)
+        return None
     # A question about lootable objects is separate from an order to pick them up.
     order = re.sub(r"有(?:金币|钱|药水)捡(?:啊|呀|吗|呢)?$", "有", line)
     order = order.replace("看过去有", "看见有")

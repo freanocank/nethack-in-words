@@ -118,6 +118,24 @@ class MapLocation(unittest.TestCase):
         g.adviser.suggest.assert_not_called()
         g.press.assert_not_called()
 
+    def test_unhandled_object_never_turns_into_a_search(self):
+        g = self.game()
+        g.adviser = SimpleNamespace(
+            locates=True,
+            locate=Mock(side_effect=AssertionError),
+            suggest=Mock(side_effect=AssertionError),
+        )
+        for text in (
+            "帮我找找离角色最近的那件护甲在哪。",
+            "刚才路过一小片水池，在图上什么位置啊？",
+        ):
+            intent, _ = g.recognize(text, Clock())
+            self.assertTrue(intent["unsupported"])
+            self.assertEqual(intent["op"], "unsafe")
+        g.adviser.locate.assert_not_called()
+        g.adviser.suggest.assert_not_called()
+        g.press.assert_not_called()
+
     def test_classifier_cannot_choose_coordinates_or_override_a_clear_target(self):
         g = self.game()
         g.adviser = SimpleNamespace(locates=True, locate=Mock(return_value="food"))

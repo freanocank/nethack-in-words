@@ -1,0 +1,627 @@
+"""Human-directed interpreter for a single, local vanilla NetHack session."""
+
+import json
+import re
+import secrets
+from datetime import datetime
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+
+import intents
+import inventory
+import local_ai
+import surroundings
+from nhtty import Tty, OFFSET, DIRECTIONS, DIR_CN
+
+KEYS = dict(
+    look=":",
+    search="s",
+    wait=".",
+    open="o",
+    close="c",
+    kick="\x04",
+    pickup=",",
+    drop="d",
+    takeoff="T",
+    wear="W",
+    puton="P",
+    remove="R",
+    wield="w",
+    apply="a",
+    eat="e",
+    drink="q",
+    read="r",
+    zap="z",
+    throw="t",
+    ascend="<",
+    descend=">",
+    engrave="E",
+    pay="p",
+    save="S",
+    discoveries="\\",
+    name="C",
+    cast="Z",
+    swap="x",
+    travel="_",
+    talk="#chat\r",
+    status="\x18",
+    history="\x10",
+)
+for _op in "jump sit wipe ride offer rub tip turn dip loot untrap pray".split():
+    KEYS[_op] = "#" + _op + "\r"
+NAMES = dict(
+    inventory="查看背包",
+    look="查看脚下",
+    move="移动",
+    search="搜索",
+    wait="等待",
+    open="开门",
+    close="关门",
+    kick="踢门",
+    pickup="拾取",
+    drop="放下",
+    takeoff="脱下",
+    wear="穿上",
+    puton="戴上",
+    remove="摘下",
+    wield="手持",
+    apply="使用",
+    eat="吃",
+    drink="喝",
+    read="阅读",
+    zap="使用魔杖",
+    throw="投掷",
+    ascend="上楼",
+    descend="下楼",
+    loot="打开容器",
+    untrap="检查陷阱",
+    engrave="刻字",
+    pray="祈祷",
+    pay="付款",
+    talk="交谈",
+    save="存档并退出",
+    help="帮助",
+    status="状态",
+    history="记录",
+    discoveries="发现",
+    name="命名",
+    cast="施法",
+    dip="浸泡",
+    swap="交换主副手",
+    jump="跳跃",
+    sit="坐下",
+    ride="骑乘",
+    offer="献祭",
+    rub="摩擦",
+    wipe="擦脸",
+    tip="倒空",
+    turn="驱逐亡灵",
+    travel="旅行",
+)
+ITEMS = set("drop takeoff wear puton remove wield apply eat drink read zap throw dip offer rub tip".split())
+CONFIRM = set("drop eat drink read throw zap pray offer tip dip".split())
+# Never answer an unrelated prompt (e.g. eating off the floor) with a bag letter.
+QUESTIONS = {
+    "wear": "wear",
+    "takeoff": "take off",
+    "puton": "put on",
+    "remove": "remove",
+    "wield": "wield",
+    "apply": "use|apply",
+    "eat": "eat",
+    "drink": "drink|quaff",
+    "read": "read",
+    "zap": "zap",
+    "throw": "throw",
+    "drop": "drop",
+    "dip": "dip",
+    "offer": "sacrifice|offer",
+    "rub": "rub",
+    "tip": "tip",
+}
+PROMPTS = {
+    "direction": "请选择方向。",
+    "item": "请按游戏提示选物品，可以输入背包字母。",
+    "menu": "请在菜单中选一项或翻页。",
+    "more": "还有下一页，按回车继续。",
+    "yesno": "请确认游戏里的提问。",
+    "prompt": "请按上面的游戏提示选择，可用原版按键。",
+}
+MESSAGES = {
+    "There is a staircase up out of the dungeon here.": "脚下是通往地城外的上行楼梯。",
+    "You see no door there.": "那里没有门。",
+    "That door is already open.": "门已经开了。",
+    "The door opens.": "门打开了。",
+    "The door closes.": "门关上了。",
+    "This door is locked.": "门锁着。",
+    "Never mind.": "已取消。",
+    "There is nothing here to pick up.": "脚下没有可捡的物品。",
+    "There is nothing here to loot.": "脚下没有可以打开的容器。",
+    "You can't go down here.": "这里不能下楼。",
+    "You can't go up here.": "这里不能上楼。",
+    "You see no objects here.": "脚下没有物品。",
+}
+PROFILE = Path(__file__).resolve().parent / ".local" / "中文游玩"
+
+
+class Adviser:
+    # Keep all MLX calls on one thread. The game and its item letters never enter the prompt.
+    def __init__(self):
+        self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="nl")
+        self.loader = self.pool.submit(local_ai.build_parser)
+
+    def status(self):
+        if not self.loader.done():
+            return "加载中"
+        if self.loader.exception():
+            return "仅规则"
+        return "就绪"
+
+    def suggest(self, text):
+        return self.pool.submit(lambda: self.loader.result()(text)).result(timeout=35)
+
+
+def item_label(i):
+    return f"{i['letter']} · {i['name']}"
+
+
+def question_matches(op, frame):
+    return frame.mode == "item" and bool(
+        re.search(r"(?:want to|like to|wish to) (?:" + QUESTIONS[op] + r")\b", frame.prompt, re.I)
+    )
+
+
+def short_status(frame):
+    s = frame.stats
+    return (
+        (
+            f"生命 {s['hp']}/{s['maxhp']}，魔力 {s['pw']}/{s['maxpw']}，防御 AC {s['ac']}，"
+            f"经验等级 {s['xl']}，第 {s['turn']} 回合。"
+        )
+        if s
+        else "当前没有显示人物状态。"
+    )
+
+
+class Adventure:
+    def __init__(self, home=PROFILE, ai=True, player=None):
+        self.tty = Tty(home, player)
+        self.logs = self.tty.home / "记录"
+        self.logs.mkdir(exist_ok=True, mode=0o700)
+        self.path = self.logs / (
+            datetime.now().strftime("%Y%m%d-%H%M%S-") + secrets.token_hex(2) + ".jsonl"
+        )
+        self.adviser = Adviser() if ai else None
+        self.revision = secrets.token_hex(8)
+        self.pending = None
+        self.events = []
+        self.items = []
+        self.map_frame = None
+        self.frame = None
+        self.native = ""
+        self.start()
+
+    def start(self):
+        self.pending = None
+        self.native_menu = False
+        self.items = []
+        self.map_frame = None
+        self.steps = []
+        resumed = self.tty.has_save() or self.tty.connected()
+        self.frame = self.tty.start()
+        before = self.frame
+        self.native = self.frame.message
+        if self.frame.mode == "play":
+            self.refresh()
+        welcome = (
+            "冒险继续。背包和地图已更新。" if resumed else "已进入地城。试试「包里有啥」或「看看脚下」。"
+        )
+        self.record(
+            "进入地城",
+            before,
+            {"op": "start"},
+            "系统",
+            welcome if self.frame.mode == "play" else self.hint(),
+        )
+
+    def press(self, key):
+        before = self.frame
+        self.frame = self.tty.send(before, key)
+        if self.frame.mode != "menu":
+            self.native_menu = False
+        self.steps.append({"key": key, "after": self.frame.snapshot()})
+        return self.frame
+
+    def refresh(self):
+        """Read an inventory through its own non-turn-taking pages, then return to play."""
+        if self.frame.mode != "play":
+            return False
+        found = []
+        view = self.press("i")
+        for _ in range(10):
+            found.extend(inventory.parse_inventory(view.view))
+            if view.mode == "more" and found:
+                view = self.press(" ")
+                break
+            if view.mode != "menu":
+                break
+            view = self.press(" " if "of" in view.prompt else "\x1b")
+        if view.mode != "play":
+            return False
+        self.items = list({it["letter"]: it for it in found}.values())
+        return True
+
+    def hint(self):
+        if self.frame.dead:
+            return "已存档，可以继续冒险。" if self.tty.has_save() else "本局已结束，可开启新的一局。"
+        if "Really save?" in self.frame.prompt:
+            return "要保存当前进度并退出吗？"
+        return PROMPTS.get(self.frame.mode, "")
+
+    def record(self, text, before, intent, source, reply):
+        now = datetime.now().astimezone().isoformat(timespec="milliseconds")
+        self.revision = secrets.token_hex(8)
+        frame = self.frame
+        if frame.mode == "play":
+            self.map_frame = frame
+        event = dict(
+            time=now,
+            text=text,
+            source=source,
+            op=intent.get("op"),
+            turn=frame.stats.get("turn", before.stats.get("turn")),
+            reply=reply,
+            message=self.native,
+        )
+        self.events = (self.events + [event])[-100:]
+        entry = {
+            **event,
+            "id": self.revision,
+            "intent": intent,
+            "before": before.snapshot(),
+            "steps": self.steps,
+            "after": frame.snapshot(),
+            "inventory": self.items,
+        }
+        with self.path.open("a", encoding="utf-8") as log:
+            log.write(json.dumps(entry, ensure_ascii=False, separators=(",", ":")) + "\n")
+
+    def state(self):
+        frame = self.frame
+        panel = self.pending or {}
+        symbols = set("".join(self.map_frame.rows[1:22])) if self.map_frame else set()
+        return {
+            "revision": self.revision,
+            "frame": frame.snapshot(),
+            "legend": {s: surroundings.legend(s) for s in symbols},
+            "map": self.map_frame.snapshot() if self.map_frame else None,
+            "items": self.items,
+            "events": self.events,
+            "hint": self.hint(),
+            "choices": panel.get("choices", []),
+            "pending": panel.get("type"),
+            "saved": frame.dead and self.tty.has_save(),
+            "model": local_ai.MODEL_NAME if self.adviser else "离线规则",
+            "availability": self.adviser.status() if self.adviser else "仅规则",
+            "log": self.path.name,
+        }
+
+    def ask(self, kind, intent, choices=None):
+        self.pending = dict(type=kind, intent=intent, choices=choices or [], at=self.frame.fingerprint)
+
+    def act(self, text, kind="say"):
+        before = self.frame
+        if kind == "resume" and before.dead:
+            self.start()
+            return self.state()
+        if before.dead:
+            return self.state()
+        self.steps = []
+        self.native = ""
+        self.source = "中文"
+        self.intent = {}
+        if self.tty.read().fingerprint != before.fingerprint:
+            self.frame = self.tty.read()
+            self.pending = None
+            reply = "游戏画面已改变，请重新确认。"
+        elif kind == "key":
+            self.pending = None
+            self.source = "原版"
+            self.intent = {"op": "key"}
+            special = {
+                "Space": " ",
+                "Escape": "\x1b",
+                "Enter": "\r",
+                "Backspace": "\x7f",
+                "Ctrl-D": "\x04",
+                "Ctrl-X": "\x18",
+                "Ctrl-P": "\x10",
+                "Ctrl-R": "\x12",
+            }
+            key = special.get(text, text)
+            if (
+                len(key) != 1
+                or not key.isascii()
+                or (key not in special.values() and not key.isprintable())
+            ):
+                reply = "请选择一个原版按键。"
+            else:
+                # No inventory probes while a human types raw NetHack commands.
+                self.press(key)
+                self.native_menu = (
+                    key == "i" and before.mode == "play" or self.native_menu
+                ) and self.frame.mode == "menu"
+                self.native = self.frame.message
+                reply = self.hint()
+        elif kind == "sync":
+            self.intent = {"op": "sync"}
+            if self.frame.mode == "play":
+                self.refresh()
+            reply = self.hint() or "已返回中文输入。"
+        elif kind == "say":
+            reply = self.interpret(text.strip())
+        else:
+            reply = "无效输入。"
+        self.record(text, before, self.intent, self.source, reply)
+        return self.state()
+
+    def interpret(self, text):
+        intent = intents.parse(text)
+        self.intent = intent
+        op = intent["op"]
+        if not text and self.frame.mode in ("menu", "more"):
+            op = "more"
+        if self.pending:
+            question = self.pending
+            self.pending = None
+            if self.frame.fingerprint != question["at"]:
+                return "画面有变化，请重新选择。"
+            if op in ("no", "cancel"):
+                return "已取消，没有执行。"
+            chosen = question["intent"].copy()
+            if question["type"] == "confirm" and op == "yes":
+                self.source = "确认"
+                self.intent = chosen
+                return self.execute(chosen, approved=True)
+            if question["type"] == "choose":
+                if op in ("unsafe", "info") or "?" in text or "？" in text:
+                    self.pending = question
+                    return "尚未选择物品。请点击物品或输入「取消」。"
+                target = re.sub(r"^(?:我选|选择|选)\s*", "", text)
+                picked = inventory.candidates(question["choices"], chosen["op"], target)
+                if len(picked) == 1 and target:
+                    chosen.update(target=picked[0]["letter"])
+                    self.intent = chosen
+                    return self.execute(chosen, model="raw" in chosen)
+                if op == "yes" or len(text) == 1:
+                    self.pending = question
+                    return "请点选具体物品，或输入「取消」。"
+            if not text:
+                self.pending = question
+                return "请明确选择或取消。"
+        if self.frame.mode == "menu" and self.native_menu and op not in ("yes", "no", "cancel", "more"):
+            self.press("\x1b")
+            self.native_menu = False
+        if self.frame.mode != "play":
+            return self.answer(text, op, intent)
+        if surroundings.match(text):
+            self.intent = {"op": "around"}
+            return surroundings.describe(self.frame)
+        if op == "history":
+            return "展开「记录」可查看本次输入和游戏回显。"
+        if op == "help" or op == "info":
+            return self.help(text)
+        if op in ("yes", "no", "cancel", "more"):
+            return "当前没有需要处理的提示。"
+        if op == "unsafe":
+            return "没有执行。请每次只说一个明确动作。例如「往东走三步」。"
+        if op == "unknown":
+            if not self.adviser or not text:
+                return self.help(text)
+            try:
+                ai = self.adviser.suggest(text)
+            except Exception as error:
+                self.intent = {"op": "unknown", "error": type(error).__name__}
+                return "本地模型暂时不可用。常用中文指令仍可使用。"
+            self.source = "模型"
+            self.intent = intent = ai
+            if ai["op"] == "unknown":
+                return "没有识别出单一动作。试试「帮助」，或切换到原版按键。"
+        return self.execute(intent, model=self.source == "模型")
+
+    def help(self, text):
+        if re.search("穿|脱|装备|盔甲|盾", text):
+            return "输入「脱下盾牌」或「穿上盾牌」。有多件时，可以直接选背包里的字母。"
+        if re.search("门", text):
+            return "靠近门后说「开右边的门」，也可以先说「开门」，再指方向。"
+        if re.search("吃|食物", text):
+            return (
+                "背包食物有 " + "、".join(i["name"] for i in self.items if i["category"] == "food")
+                if any(i["category"] == "food" for i in self.items)
+                else "背包里没有认出的食物。"
+            )
+        return (
+            "试试「查看背包」「往左走两步」「搜索三次」「脱下盾牌」「捡起来」。更多说法可点右上角「指令」。"
+        )
+
+    def answer(self, text, op, intent):
+        frame = self.frame
+        key = None
+        if op == "cancel":
+            key = "n" if frame.mode == "yesno" else "\x1b"
+        elif frame.mode == "yesno" and op in ("yes", "no"):
+            key = "y" if op == "yes" else "n"
+        elif frame.mode in ("more", "menu") and op == "more":
+            key = " "
+        elif frame.mode == "direction":
+            if op == "move" and intent.get("count", 1) == 1:
+                key = DIRECTIONS.get(intent.get("direction"))
+            if text in ("自己", "脚下", "原地"):
+                key = "."
+        elif frame.mode in ("item", "menu"):
+            m = re.fullmatch(r"(?:选|选择)?\s*([a-zA-Z$?*])", text)
+            if m:
+                key = m[1]
+            elif op == "yes" and frame.mode == "menu":
+                key = "\r"
+        if not key:
+            return self.hint() + " 输入「取消」可尝试返回。"
+        self.press(key)
+        return self.feedback(frame)
+
+    def execute(self, intent, model=False, approved=False):
+        op = intent["op"]
+        direction = intent.get("direction", "")
+        target = intent.get("target", "")
+        count = intent.get("count", 1)
+        if op == "help":
+            return self.help("")
+        if op in ("inventory", "gear"):
+            if not self.refresh():
+                return self.hint()
+            if not self.items:
+                return "没有读到背包物品。"
+            if op == "gear":
+                worn = [item_label(i) + "（" + i["slot"] + "）" for i in self.items if i["equipped"]]
+                return "当前装备有" + "、".join(worn) + "。" if worn else "没有装备在身的物品。"
+            names = "、".join(i["name"] for i in self.items[:6])
+            return f"背包里有 {len(self.items)} 种物品。{names}" + (
+                " 等。" if len(self.items) > 6 else "。"
+            )
+        if op == "status":
+            return short_status(self.frame)
+        if op not in KEYS and op != "move":
+            return "暂不支持这个动作。"
+        if op == "move" and direction not in DIRECTIONS:
+            return "请指定移动方向。"
+        if not isinstance(count, int) or not 1 <= count <= 20:
+            return "每次最多 20 步。"
+        if op == "pickup" and target:
+            floor = self.press(":")
+            self.native = floor.message
+            if floor.mode != "play":
+                return self.hint()
+            desc = re.search(r"(?:^|  )You (?:see|feel) here (.+?)\.$", floor.message)
+            if not desc or not inventory.candidates(
+                inventory.parse_inventory("a - " + desc[1]), "pickup", target
+            ):
+                return "无法确认脚下只有指定物品。可以输入「捡起来」进入原版拾取流程。"
+        if op in ("cast", "name") and target:
+            return "请先输入「施法」或「命名」，再在游戏里选择目标。"
+        item = None
+        if op in ITEMS:
+            if not self.refresh():
+                return self.hint()
+            options = inventory.candidates(self.items, op, target)
+            if not options:
+                return f"背包里没有可{NAMES[op]}的「{target or '物品'}」。没有执行。"
+            if len(options) > 1 or (not target and op in CONFIRM):
+                self.ask("choose", intent, options)
+                return f"要{NAMES[op]}哪一件？请点选物品或输入背包字母。"
+            item = options[0]
+            if approved and intent.get("expected") != item:
+                return "物品信息已变化，请重新选择。"
+            intent["expected"] = item
+        desc = NAMES[op] + (" " + item_label(item) if item else "")
+        if direction in DIR_CN:
+            desc += " · 向" + DIR_CN[direction]
+        if count > 1:
+            desc += f" × {count}"
+        if not approved and (
+            model or op in CONFIRM or op == "ascend" and self.frame.stats["depth"] == "Dlvl:1"
+        ):
+            self.ask("confirm", intent)
+            why = "离开第一层可能结束本局。" if op == "ascend" else ""
+            return ("模型建议 " if model else "") + desc + "。" + why + "确定执行吗？"
+        before = self.frame
+        if op in ("move", "wait", "search"):
+            return self.repeat(op, direction, count)
+        self.press(KEYS[op])
+        if item and question_matches(op, self.frame):
+            self.press(item["letter"])
+        if direction in DIRECTIONS and self.frame.mode == "direction":
+            self.press(DIRECTIONS[direction])
+        return self.feedback(before, item)
+
+    def repeat(self, op, direction, count):
+        start = self.frame
+        steps = 0
+        reason = ""
+        for n in range(count):
+            prev = self.frame
+            if op == "move":
+                dx, dy = OFFSET[direction]
+                tile = prev.cell(prev.x + dx, prev.y + dy)
+                if count > 1 and tile not in (".", "#", " ", "", "|", "-", "+"):
+                    reason = "前方有目标，已在接触前停下。"
+                    break
+                self.press(DIRECTIONS[direction])
+                if self.frame.mode == "play" and (prev.x, prev.y) == (self.frame.x, self.frame.y):
+                    if self.frame.stats["turn"] == prev.stats["turn"]:
+                        reason = {
+                            "-": "前方是墙或门框，没走动。",
+                            "|": "前方是墙或门框，没走动。",
+                            "+": "门还关着，试试「开门」。",
+                        }.get(tile, "前方无法通过，没走动。")
+                    else:
+                        reason = "位置未变，游戏回合已推进。"
+                    break
+            else:
+                self.press(KEYS[op])
+            if self.frame.mode != "play":
+                break
+            steps += 1
+            if self.frame.message or self.frame.stats["hp"] != prev.stats["hp"]:
+                break
+            if count > 1 and any(
+                self.frame.cell(self.frame.x + dx, self.frame.y + dy).isalpha()
+                and [self.frame.x + dx, self.frame.y + dy] not in self.frame.pets
+                for dx, dy in OFFSET.values()
+            ):
+                reason = "身旁出现生物，已停下。"
+                break
+        self.native = self.frame.message
+        if self.frame.mode != "play":
+            return self.hint()
+        if op == "move":
+            msg = f"向{DIR_CN[direction]}走了 {steps} 步。" if steps else ""
+        else:
+            elapsed = self.frame.stats["turn"] - start.stats["turn"]
+            msg = f"{NAMES[op]}了 {elapsed} 回合。"
+        return msg + reason + MESSAGES.get(self.native, "")
+
+    def feedback(self, before, item=None):
+        result = self.frame
+        self.native = result.message
+        if result.mode != "play":
+            return self.hint()
+        op = self.intent["op"]
+        line = MESSAGES.get(result.message, "")
+        old_inventory = self.items
+        if op not in ("look", "search", "wait", "open", "close", "kick"):
+            if not self.refresh():
+                return self.hint()
+        if op == "pickup":
+            counts = {i["letter"]: i["count"] for i in old_inventory}
+            picked = [i["name"] for i in self.items if i["count"] > counts.get(i["letter"], 0)]
+            if picked:
+                return "已捡起" + "、".join(picked) + "。"
+        if item and op in ("takeoff", "wear", "puton", "remove", "wield"):
+            after = next((i for i in self.items if i["letter"] == item["letter"]), None)
+            if after and after["equipped"] == (op in ("wear", "puton", "wield")):
+                change = ""
+                if (ac := before.stats.get("ac")) != result.stats["ac"]:
+                    change = f" 防御 AC {ac} → {result.stats['ac']}。"
+                return f"已{NAMES[op]}{item['name']}。" + change
+            return line or "未确认装备发生变化，请查看游戏消息。"
+        if op in ("drop", "pickup", "eat", "drink", "read", "throw"):
+            after = {i["letter"]: i for i in self.items}
+            if item and (item["letter"] not in after or after[item["letter"]]["count"] < item["count"]):
+                return f"已{NAMES[op]}{item['name']}。"
+        if line:
+            return line
+        if self.native:
+            return ""
+        if before.stats and result.stats.get("turn") == before.stats["turn"]:
+            return "游戏回合未变。"
+        return short_status(result)

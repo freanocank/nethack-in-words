@@ -1,0 +1,16 @@
+.local/
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.jsonl
+*.log
+*.safetensors
+*.gguf
+*.pem
+*.key
+
+output/
+.playwright-cli/

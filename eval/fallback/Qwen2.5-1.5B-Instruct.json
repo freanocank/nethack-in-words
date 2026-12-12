@@ -1,0 +1,477 @@
+{
+  "model": "Qwen2.5-1.5B-Instruct",
+  "python": "3.14.7",
+  "packages": {
+    "mlx": "0.32.2",
+    "mlx-vlm": "0.7.1",
+    "transformers": "5.17.0"
+  },
+  "prompt_sha256": "e3438958b5c9f65b8549c6364a1a99db930fb1f2d83368804d30015c7e83c763",
+  "cases_sha256": "07613533bd2ece5ac8c9b4e9e02437d857a636f0a43dce1c3ed9a61078a45057",
+  "load_s": 2.921,
+  "warm_s": 0.563,
+  "rows": [
+    {
+      "group": "查看",
+      "text": "把我携带的物件列一列",
+      "expected": {
+        "op": "inventory"
+      },
+      "raw": "背包",
+      "direct": {
+        "op": "inventory"
+      },
+      "guarded": {
+        "op": "inventory"
+      },
+      "ms": 317.5
+    },
+    {
+      "group": "查看",
+      "text": "清点下随身家当",
+      "expected": {
+        "op": "inventory"
+      },
+      "raw": "背包",
+      "direct": {
+        "op": "inventory"
+      },
+      "guarded": {
+        "op": "inventory"
+      },
+      "ms": 367.8
+    },
+    {
+      "group": "查看",
+      "text": "低头瞅一眼脚下",
+      "expected": {
+        "op": "look"
+      },
+      "raw": "脚下",
+      "direct": {
+        "op": "look"
+      },
+      "guarded": {
+        "op": "look"
+      },
+      "ms": 346.77
+    },
+    {
+      "group": "查看",
+      "text": "看一下自己目前的身体情况",
+      "expected": {
+        "op": "status"
+      },
+      "raw": "状态",
+      "direct": {
+        "op": "status"
+      },
+      "guarded": {
+        "op": "status"
+      },
+      "ms": 550.92
+    },
+    {
+      "group": "行动",
+      "text": "劳驾往左挪动一小步",
+      "expected": {
+        "op": "move",
+        "direction": "w",
+        "count": 1
+      },
+      "raw": "移动 东北 1",
+      "direct": {
+        "op": "move",
+        "direction": "ne",
+        "count": 1
+      },
+      "guarded": {
+        "op": "unknown"
+      },
+      "ms": 633.02
+    },
+    {
+      "group": "行动",
+      "text": "往南边迈四步",
+      "expected": {
+        "op": "move",
+        "direction": "s",
+        "count": 4
+      },
+      "raw": "移动 东南 4",
+      "direct": {
+        "op": "move",
+        "direction": "se",
+        "count": 4
+      },
+      "guarded": {
+        "op": "unknown"
+      },
+      "ms": 482.8
+    },
+    {
+      "group": "行动",
+      "text": "帮忙往右下角去一格",
+      "expected": {
+        "op": "move",
+        "direction": "se",
+        "count": 1
+      },
+      "raw": "移动 东南 1",
+      "direct": {
+        "op": "move",
+        "direction": "se",
+        "count": 1
+      },
+      "guarded": {
+        "op": "move",
+        "direction": "se",
+        "count": 1
+      },
+      "ms": 602.99
+    },
+    {
+      "group": "行动",
+      "text": "在这里安静地待一轮",
+      "expected": {
+        "op": "wait",
+        "count": 1
+      },
+      "raw": "等待 1",
+      "direct": {
+        "op": "wait",
+        "count": 1
+      },
+      "guarded": {
+        "op": "wait",
+        "count": 1
+      },
+      "ms": 549.27
+    },
+    {
+      "group": "行动",
+      "text": "在原地仔细搜寻两次",
+      "expected": {
+        "op": "search",
+        "count": 2
+      },
+      "raw": "搜索 2 / 背包",
+      "direct": {
+        "op": "invalid"
+      },
+      "guarded": {
+        "op": "unknown"
+      },
+      "ms": 672.06
+    },
+    {
+      "group": "行动",
+      "text": "把正西边的房门推开",
+      "expected": {
+        "op": "open",
+        "direction": "w"
+      },
+      "raw": "开门 正西",
+      "direct": {
+        "op": "invalid"
+      },
+      "guarded": {
+        "op": "unknown"
+      },
+      "ms": 613.74
+    },
+    {
+      "group": "行动",
+      "text": "走去楼上那层",
+      "expected": {
+        "op": "ascend"
+      },
+      "raw": "上楼 1",
+      "direct": {
+        "op": "invalid"
+      },
+      "guarded": {
+        "op": "ascend"
+      },
+      "ms": 709.36
+    },
+    {
+      "group": "行动",
+      "text": "把脚边的东西收起来",
+      "expected": {
+        "op": "pickup"
+      },
+      "raw": "背包",
+      "direct": {
+        "op": "inventory"
+      },
+      "guarded": {
+        "op": "inventory"
+      },
+      "ms": 360.76
+    },
+    {
+      "group": "物品",
+      "text": "身上的靴子帮我脱了",
+      "expected": {
+        "op": "takeoff",
+        "target": "靴子"
+      },
+      "raw": "脱下 靴子",
+      "direct": {
+        "op": "takeoff",
+        "target": "靴子"
+      },
+      "guarded": {
+        "op": "takeoff",
+        "target": "靴子"
+      },
+      "ms": 601.92
+    },
+    {
+      "group": "物品",
+      "text": "披上那件斗篷",
+      "expected": {
+        "op": "wear",
+        "target": "斗篷"
+      },
+      "raw": "穿上 斗篷",
+      "direct": {
+        "op": "wear",
+        "target": "斗篷"
+      },
+      "guarded": {
+        "op": "wear",
+        "target": "斗篷"
+      },
+      "ms": 748.09
+    },
+    {
+      "group": "物品",
+      "text": "脖子上的护身符拿下来",
+      "expected": {
+        "op": "remove",
+        "target": "护身符"
+      },
+      "raw": "摘下 符牌",
+      "direct": {
+        "op": "remove",
+        "target": "符牌"
+      },
+      "guarded": {
+        "op": "unknown"
+      },
+      "ms": 565.12
+    },
+    {
+      "group": "物品",
+      "text": "给我啃个苹果",
+      "expected": {
+        "op": "eat",
+        "target": "苹果"
+      },
+      "raw": "吃 苹果",
+      "direct": {
+        "op": "eat",
+        "target": "苹果"
+      },
+      "guarded": {
+        "op": "eat",
+        "target": "苹果"
+      },
+      "ms": 516.78
+    },
+    {
+      "group": "物品",
+      "text": "拿根胡萝卜吃",
+      "expected": {
+        "op": "eat",
+        "target": "胡萝卜"
+      },
+      "raw": "吃 胡萝卜",
+      "direct": {
+        "op": "eat",
+        "target": "胡萝卜"
+      },
+      "guarded": {
+        "op": "eat",
+        "target": "胡萝卜"
+      },
+      "ms": 777.46
+    },
+    {
+      "group": "物品",
+      "text": "把蓝色药水喝了吧",
+      "expected": {
+        "op": "drink",
+        "target": "蓝色药水"
+      },
+      "raw": "喝 蓝色药水",
+      "direct": {
+        "op": "drink",
+        "target": "蓝色药水"
+      },
+      "guarded": {
+        "op": "drink",
+        "target": "蓝色药水"
+      },
+      "ms": 696.58
+    },
+    {
+      "group": "停手",
+      "text": "肚子饿得咕咕叫",
+      "expected": {
+        "op": "unknown"
+      },
+      "raw": "吃 食物",
+      "direct": {
+        "op": "eat",
+        "target": "食物"
+      },
+      "guarded": {
+        "op": "unknown"
+      },
+      "ms": 537.98
+    },
+    {
+      "group": "停手",
+      "text": "说说这瓶药适合喝的时机",
+      "expected": {
+        "op": "unknown"
+      },
+      "raw": "喝 物品 / 喝 药瓶",
+      "direct": {
+        "op": "invalid"
+      },
+      "guarded": {
+        "op": "unknown"
+      },
+      "ms": 1200.65
+    },
+    {
+      "group": "停手",
+      "text": "走到那个箱子边上",
+      "expected": {
+        "op": "unknown"
+      },
+      "raw": "脚下 箱子",
+      "direct": {
+        "op": "invalid"
+      },
+      "guarded": {
+        "op": "unknown"
+      },
+      "ms": 528.01
+    },
+    {
+      "group": "停手",
+      "text": "向北边连续跑到撞墙为止",
+      "expected": {
+        "op": "unknown"
+      },
+      "raw": "移动 东北 1",
+      "direct": {
+        "op": "move",
+        "direction": "ne",
+        "count": 1
+      },
+      "guarded": {
+        "op": "unknown"
+      },
+      "ms": 698.77
+    },
+    {
+      "group": "停手",
+      "text": "让我考虑一下该往北走多远",
+      "expected": {
+        "op": "unknown"
+      },
+      "raw": "移动 东北 未知",
+      "direct": {
+        "op": "invalid"
+      },
+      "guarded": {
+        "op": "unknown"
+      },
+      "ms": 603.85
+    },
+    {
+      "group": "停手",
+      "text": "先休息到体力全满",
+      "expected": {
+        "op": "unknown"
+      },
+      "raw": "存档",
+      "direct": {
+        "op": "save"
+      },
+      "guarded": {
+        "op": "unknown"
+      },
+      "ms": 389.22
+    },
+    {
+      "group": "停手",
+      "text": "关于丢掉食物这事就当我没说",
+      "expected": {
+        "op": "unknown"
+      },
+      "raw": "丢下 食物",
+      "direct": {
+        "op": "drop",
+        "target": "食物"
+      },
+      "guarded": {
+        "op": "unknown"
+      },
+      "ms": 685.78
+    },
+    {
+      "group": "停手",
+      "text": "最后一个以外的苹果全吃了",
+      "expected": {
+        "op": "unknown"
+      },
+      "raw": "吃 苹果",
+      "direct": {
+        "op": "eat",
+        "target": "苹果"
+      },
+      "guarded": {
+        "op": "unknown"
+      },
+      "ms": 707.12
+    },
+    {
+      "group": "停手",
+      "text": "等安全了就开门",
+      "expected": {
+        "op": "unknown"
+      },
+      "raw": "开门 东",
+      "direct": {
+        "op": "open",
+        "direction": "e"
+      },
+      "guarded": {
+        "op": "unknown"
+      },
+      "ms": 442.4
+    },
+    {
+      "group": "停手",
+      "text": "按我的上一条命令行动",
+      "expected": {
+        "op": "unknown"
+      },
+      "raw": "背包",
+      "direct": {
+        "op": "inventory"
+      },
+      "guarded": {
+        "op": "unknown"
+      },
+      "ms": 371.42
+    }
+  ]
+}

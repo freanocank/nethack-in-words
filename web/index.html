@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0e161c" />
+    <title>NetHack in Words · 用中文玩 NetHack</title>
+    <link rel="stylesheet" href="/game.css" />
+    <script defer src="/game.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <div class="brand">
+          <svg viewBox="0 0 42 44" width="42" height="44" aria-hidden="true">
+            <path
+              d="M21 1 40 12v20L21 43 2 32V12Z M2 12l6 3m26 0 6-3M2 32l6-3m26 0 6 3M21 1v7m0 28v7"
+              stroke="currentColor"
+              fill="none"
+            />
+            <text fill="currentColor" x="21" y="29" font-size="25" text-anchor="middle">@</text>
+          </svg>
+          <h1>NetHack <em>in Words</em></h1>
+          <span>5.0.0</span>
+        </div>
+        <nav>
+          <span id="model" class="muted"></span>
+          <button id="helpButton" title="输入示例和操作说明"><i data-icon="book"></i>指令</button>
+          <button id="rawButton" aria-pressed="false" title="切换到原版键盘输入">
+            <i data-icon="keys"></i>原版按键
+          </button>
+          <button id="saveButton" data-say="存档退出"><i data-icon="save"></i>存档</button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="surface" aria-label="游戏区域">
+        <div class="bar">
+          <strong id="level">地城</strong><span id="turn"></span><span class="push"></span>
+          <button id="zoom" title="局部和全图切换"><i data-icon="expand"></i><span>全图</span></button>
+        </div>
+        <div class="stage">
+          <canvas id="map" aria-label="NetHack 实时地图"></canvas>
+          <div id="legend">
+            <span><b>@</b> 自己</span><span><b>◆</b> 宠物</span><span><b>+</b> 门</span
+            ><span><b>&gt;</b> 下楼</span>
+          </div>
+          <div id="position"></div>
+          <div id="console" hidden><pre id="tty" tabindex="0"></pre></div>
+          <div id="ended" hidden>
+            <h2 id="endTitle"></h2>
+            <p id="endNote"></p>
+            <button id="resume"></button>
+          </div>
+        </div>
+        <div class="reading" aria-live="polite">
+          <div class="badge" id="badge">旅途</div>
+          <div class="feedback">
+            <div id="response">正在连接本地游戏…</div>
+            <div id="original"></div>
+          </div>
+        </div>
+        <div class="consolebar">
+          <div id="replies"></div>
+          <form id="commands" autocomplete="off">
+            <span class="prompt">›</span
+            ><input
+              id="say"
+              name="say"
+              type="text"
+              autofocus
+              maxlength="140"
+              aria-label="输入中文指令"
+              placeholder="想做什么？试试「往右走两步」"
+              spellcheck="false"
+            />
+            <button type="submit" id="send" aria-label="执行指令">执行 <i data-icon="enter"></i></button>
+          </form>
+          <div class="quick">
+            <button data-say="观察周围">看周围</button><button data-say="看看脚下">看脚下</button
+            ><button data-say="搜索一下">搜索</button> <button data-say="捡起来">拾取</button
+            ><button data-say="开门">开门</button><button data-say="等一回合">等待</button>
+            <span class="push"></span><span id="keyhint">↑ ↓ 输入历史</span>
+          </div>
+        </div>
+      </section>
+      <aside>
+        <section class="hero">
+          <div class="row">
+            <h2 id="hero">Hero</h2>
+            <span id="xp"></span><span class="push"></span
+            ><button id="stats" title="角色属性" aria-label="角色属性"><i data-icon="person"></i></button>
+          </div>
+          <div class="meter">
+            <span>生命</span>
+            <div><div id="health"></div></div>
+            <b id="hp"></b>
+          </div>
+          <div class="meter">
+            <span>魔力</span>
+            <div><div id="power"></div></div>
+            <b id="pw"></b>
+          </div>
+          <div class="numbers">
+            <span title="防御等级 AC，数值越低防护越强"><i data-icon="shield"></i>防御 <b id="ac"></b></span
+            ><span><i data-icon="coin"></i>金币 <b id="gold"></b></span><span id="condition"></span>
+          </div>
+        </section>
+        <section class="bag">
+          <div class="tabs">
+            <button id="bagTab" class="on"><i data-icon="bag"></i>背包 <small id="total"></small></button>
+            <button id="logTab"><i data-icon="scroll"></i>记录</button>
+          </div>
+          <div id="items"></div>
+          <div id="logs" hidden></div>
+        </section>
+        <section id="directions">
+          <div>
+            <h3>方向</h3>
+            <span>每次一步</span>
+          </div>
+          <div id="pad"></div>
+        </section>
+      </aside>
+    </main>
+    <dialog id="guide">
+      <div class="dtitle">
+        <h2 id="dtitle"></h2>
+        <button id="dismiss" aria-label="关闭">×</button>
+      </div>
+      <div id="details"></div>
+    </dialog>
+    <div id="alert" role="alert" hidden></div>
+  </body>
+</html>

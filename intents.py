@@ -1,0 +1,226 @@
+"""Conservative, context-free Chinese commands. Never resolve items or send keys."""
+
+import re
+
+_DIRECTIONS = {
+    "左上": "nw",
+    "右上": "ne",
+    "左下": "sw",
+    "右下": "se",
+    "西北": "nw",
+    "东北": "ne",
+    "西南": "sw",
+    "东南": "se",
+    "上": "n",
+    "下": "s",
+    "左": "w",
+    "右": "e",
+    "北": "n",
+    "南": "s",
+    "西": "w",
+    "东": "e",
+}
+_DIR = r"(?:朝着|朝|往|向|去)?(" + "|".join(_DIRECTIONS) + r")(?:方向|方|边|面|角|侧)?"
+_NUM = r"([0-9零〇一二两三四五六七八九十百千万几半]+)"
+_NUMBERS = ("零 一 二 三 四 五 六 七 八 九 十 十一 十二 十三 十四 十五 十六 十七 十八 十九 二十").split()
+_VIEW = r"(?:打开|检查|查看|看看|看|瞧瞧|瞅瞅|显示|列出|翻翻|查查|查)?(?:一下)?(?:我的|身上的|当前的?)?"
+_WHAT = r"(?:都?有(?:些|点|哪)?(?:什么|啥|哪些)(?:东西|物品|道具)?|装了什么|有哪些(?:东西|物品|道具)?)?"
+_SIMPLE = {
+    "inventory": _VIEW
+    + r"(?:自己|我)?(?:贝?背包|包裹|物品栏?|道具栏?|行囊|背囊|包|库存|身上|装备栏)(?:里(?:面)?|中)?(?:都?带了些?(?:什么|啥)(?:东西)?|"
+    + _WHAT
+    + ")",
+    "gear": _VIEW + r"(?:身上|我)?(?:现在|目前)?(?:都?有些?什么|穿着什么|穿着的?|佩戴的?|身上的)?装备",
+    "look": _VIEW + r"(?:脚下|地上|地面|这里|当前位置|所在位置|当前格子)(?:的东西|的物品)?" + _WHAT,
+    "status": _VIEW + r"(?:角色|人物|状态|属性|血量|生命值|面板|角色状态|角色属性|人物属性)",
+    "history": _VIEW + r"(?:历史|消息|消息记录|游戏记录|历史消息|输入历史|指令历史|上条消息)",
+    "discoveries": _VIEW + r"(?:发现|已发现物品|已鉴定物品|发现列表)",
+    "help": r"帮助|指令|命令|操作说明|怎么操作|怎么玩|help|\?",
+    "ascend": r"(?:往上|向上)?(?:上楼梯?|上台阶|上去一层|爬上楼梯|走上楼梯|上层|上一层|上楼去)",
+    "descend": r"(?:往下|向下)?(?:下楼梯?|下台阶|下去一层|爬下楼梯|走下楼梯|下层|下一层|下楼去)",
+    "save": r"(?:存档|保存|存盘)(?:游戏|进度|当前游戏)?(?:并且?退出(?:游戏)?|退出(?:游戏)?)?|存一下档",
+    "cancel": r"取消|返回|关闭|关闭菜单|返回游戏|退出菜单|算了|esc",
+    "more": r"继续|下页|下一页|翻页|继续阅读|空格|回车",
+    "yes": r"是的?|好(?:的)?|确认|确定|同意|可以|yes",
+    "no": r"否|不是|不要|不|不用了?|拒绝|no",
+    "pickup": r"拾取|捡起|捡|拾|捡东西|捡起来|拿起来|(?:捡起?|拾取|拿起)(?:脚下|地上)(?:的)?(?:物品|东西|道具)?",
+    "loot": r"(?:打开|开|搜刮|搜查|翻找|翻|查看)(?:脚下的?|地上的?)?(?:箱子?|宝箱|盒子|容器)|搜刮",
+    "engrave": r"刻字|刻写|写字|在地上写字|在地上刻字",
+    "pray": r"祈祷|祷告|向神祈祷",
+    "pay": r"支付|付款|付钱|买单|结账|交钱",
+    "swap": r"切换武器|交换武器|换武器|切换主副手|交换主副手",
+    "jump": r"跳|跳跃",
+    "sit": r"坐|坐下|坐下来",
+    "wipe": r"擦脸|擦擦脸|擦拭脸部",
+    "turn": r"超度|驱散亡灵|驱逐亡灵",
+    "travel": r"旅行|自动寻路|寻路",
+}
+_DIRECTED = {
+    "open": (r"打开|开", r"门|房门|大门"),
+    "close": (r"关上|关闭|关", r"门|房门|大门"),
+    "kick": (r"踢开|踹开|踢一脚|踹一脚|踢|踹", r"门|房门|大门"),
+    "untrap": (r"解除|拆除|排除|检查|拆", r"陷阱"),
+    "talk": (r"交谈|对话|聊天|讲话|说话", r"人|商人|店主|怪物|宠物"),
+    "ride": (r"骑上|骑乘|骑", r"马|坐骑|宠物"),
+}
+# Longest verb first within an action. Keep the object for the inventory resolver.
+_ITEMS = {
+    "takeoff": r"脱下来|脱下|脱掉|脱|卸下|卸掉|取下|摘下|摘掉|摘",
+    "puton": r"佩戴上|佩戴|戴上|戴好|戴",
+    "wear": r"穿戴上|穿戴|穿上|穿好|装备上|装备|穿",
+    "wield": r"手持|握住|拿在手里|挥舞|持握|拿起|装备到主手",
+    "apply": r"使用|利用|用",
+    "eat": r"吃掉|吃下|吃点|进食|吃|食用",
+    "drink": r"喝掉|喝下|喝点|喝|饮用|饮",
+    "read": r"阅读|读一下|读|念",
+    "zap": r"挥动|释放魔杖|使用魔杖施法|激发|发射",
+    "throw": r"投掷|扔出|抛出|投出|扔",
+    "drop": r"扔掉|丢弃|丢掉|丢下|放下|放到地上|丢",
+    "name": r"命名|起名|取名",
+    "cast": r"施放|施展|施法|释放",
+    "dip": r"浸泡|浸入|蘸取|蘸",
+    "offer": r"献祭|献上|供奉",
+    "rub": r"摩擦|擦拭|擦擦|揉搓",
+    "tip": r"倒空|倒出|倾倒",
+    "pickup": r"捡起|拾取|捡|拾",
+}
+_VERBS = sorted(
+    ((v, op) for op, expr in _ITEMS.items() for v in expr.split("|")),
+    key=lambda pair: len(pair[0]),
+    reverse=True,
+)
+_JEWEL = re.compile(
+    r"戒指|指环|项链|护身符|吊坠|首饰|饰品|眼罩|眼镜|毛巾|\b(?:ring|amulet|blindfold|lenses|towel)\b", re.I
+)
+_ARMOR = re.compile(
+    r"头盔|帽|手套|靴|盾|盔甲|护甲|衣服|披风|斗篷|\b(?:helmet|helm|gloves|shield|boots)\b", re.I
+)
+
+
+def _repeat(op, value, **kwargs):
+    value = (value or "一").replace("两", "二")
+    count = int(value) if value.isdecimal() else (_NUMBERS.index(value) if value in _NUMBERS else 0)
+    if not 1 <= count <= 20:
+        return {"op": "unsafe"}
+    return {"op": op, "count": count, **kwargs}
+
+
+def _item(op, target, verb, direction=None):
+    target = target.strip()
+    if (
+        re.fullmatch(r"(?:刚才|之前|上次|刚刚)?(?:那个|这个|它|那件|这件|这些|那些|那一个|这一个)", target)
+        or re.search(
+            r"或者|还是|以及|还有|和|或|并|再|然后|接着|顺便|所有|全部|随便|任意|\bor\b|\band\b",
+            target,
+            re.I,
+        )
+        or re.search(
+            r"存档|保存退出|吃掉|喝掉|扔掉|穿上|脱下|开门|关门|搜索|往[上下左右]|向[上下左右]", target
+        )
+        or re.search(r"[^\w +\-\'().]", target)
+    ):
+        return {"op": "unsafe"}
+    if op == "takeoff" and (
+        _JEWEL.search(target) or (verb.startswith(("摘", "取")) and not _ARMOR.search(target))
+    ):
+        op = "remove"
+    if op in ("puton", "wear"):
+        if _JEWEL.search(target):
+            op = "puton"
+        elif _ARMOR.search(target):
+            op = "wear"
+        elif verb.startswith("装备") and re.search(
+            r"剑|刀|斧|锤|弓|矛|匕首|武器|\b(?:sword|dagger|axe|bow|spear)\b", target, re.I
+        ):
+            op = "wield"
+    if op == "apply" and re.search(r"魔杖|法杖|\bwand\b", target, re.I):
+        op = "zap"
+    result = {"op": op, "target": target}
+    if direction:
+        if op not in ("throw", "zap", "apply", "cast"):
+            return {"op": "unsafe"}
+        result["direction"] = direction
+    return result
+
+
+def parse(text: str) -> dict:
+    """Parse a single request. The caller checks game prompts and item matches."""
+    if not isinstance(text, str) or not text.strip():
+        return {"op": "unknown"}
+    if len(text) > 160 or re.search(r"[\x00-\x1f\x7f]", text):
+        return {"op": "unsafe"}
+    text = text.strip().rstrip("。！!").strip()
+    if text in ("?", "？"):
+        return {"op": "help"}
+    question = text.endswith(("?", "？"))
+    text = text.rstrip("?？").strip()
+    text = re.sub(r"^(?:麻烦你?|请你?|帮我|给我|我想要?|我要|我来|让我|先|再)+", "", text).strip()
+    text = re.sub(r"(?:一下)?(?:吧|啊|呀|啦)$|一下$", "", text).strip()
+    compact = re.sub(r"\s+", "", text)
+    for op, pattern in _SIMPLE.items():
+        if re.fullmatch(pattern, compact, re.I):
+            if question and op not in {"help", "inventory", "look", "status", "history", "discoveries"}:
+                return {"op": "info"}
+            return {"op": op}
+    if compact == "原地不动" and not question:
+        return _repeat("wait", None)
+    if re.search(
+        r"不|别|勿|禁止|取消|如果|假如|假设|的话|要是|可能|似乎|也许|试想|或许|万一|然后|接着|再|并且|同时|顺便|或者|还是|算了|反悔|说错|改成|改为|等等看|[，,；;。！!、&|/]",
+        compact,
+    ):
+        return {"op": "unsafe"}
+    if question or re.search(
+        r"[?？]|怎么|怎样|咋|如何|为什么|什么|啥|哪[个里些]|能否|可以吗|会怎样|吗|么$|呢$|是否|攻略|建议",
+        compact,
+    ):
+        return {"op": "info"}
+    match = re.fullmatch(
+        r"(?:走|移动|前进)?" + _DIR + r"(?:走|移动|移|前进|挪)?(?:" + _NUM + r"(?:步|格|个格子|格子)?)?",
+        compact,
+    )
+    if match:
+        return _repeat("move", match[2], direction=_DIRECTIONS[match[1]])
+    for op, action in [
+        ("wait", r"等待|等|休息|原地等待|原地等|原地休息|发呆|跳过"),
+        ("search", r"搜寻|搜索|搜|寻找|找"),
+    ]:
+        extra = r"(?:周围|附近|四周)?(?:的?(?:暗门|隐藏门|密门|陷阱))?" if op == "search" else ""
+        match = re.fullmatch(
+            "(?:" + action + ")" + extra + "(?:" + _NUM + r"(?:次|回合|个回合|轮|下)?)?", compact
+        )
+        if match:
+            return _repeat(op, match[1])
+    for op, (verbs, objects) in _DIRECTED.items():
+        if compact in ("开", "关") or (op == "untrap" and "陷阱" not in compact):
+            continue
+        verb = f"(?:{verbs})"
+        obj = f"(?:{objects})?"
+        location = f"(?:{_DIR}的?)?"
+        for form in (
+            verb + r"(?:一下)?" + location + obj,
+            r"(?:跟|和|对|把|将)?" + location + obj + verb,
+            _DIR + verb + obj,
+        ):
+            match = re.fullmatch(form, compact)
+            if match:
+                if match[1]:
+                    return {"op": op, "direction": _DIRECTIONS[match[1]]}
+                return {"op": op}
+    if re.search(r"[上下左右东南西北](?:走|移动).*?[上下左右东南西北]", compact):
+        return {"op": "unsafe"}
+    direction = None
+    match = re.match(r"(?:向|往|朝)" + _DIR, text)
+    if match:
+        direction = _DIRECTIONS[match[1]]
+        text = text[match.end() :].strip()
+    if re.match(r"(?:扔|投|抛)向", text):
+        return {"op": "unsafe"}
+    if text.startswith("拿起") and text.endswith("用"):
+        return _item("apply", text[2:-1], "用", direction)
+    for verb, op in _VERBS:
+        if text.startswith(verb):
+            target = re.sub(r"^\s*(?:一下)?", "", text[len(verb) :])
+            return _item(op, target, verb, direction)
+        if text.startswith(("把", "将")) and text.endswith(verb):
+            return _item(op, text[1 : -len(verb)], verb, direction)
+    return {"op": "unknown"}

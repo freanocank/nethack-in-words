@@ -14,7 +14,7 @@ LOST = "没有可用的路线。请先点选一格，再预览走法。"
 _DIRECTION = {offset: name for name, offset in OFFSET.items()}
 _REFERENCE = re.compile(
     r"路线|线路|路径|走法|虚线|标线|这条路|那条路|这条线|那条线|预览|规划|画的|标的|指的|刚才的路|刚刚的路|"
-    r"你(?:刚才)?给的|顺着|沿着|照着|按着|[沿按顺照跟]路|沿线|照这个|给的路|标.{0,3}线|画.{0,3}路|图上的线|目标那|刚才那条|第[一1][步格]|下[一1][步格]|头一[步格]"
+    r"你(?:刚才)?给的|顺着|沿着|照着|按着|[沿按顺照跟]路|沿线|照这个|给的路|标.{0,3}线|画.{0,3}路|图上的线|照图|按图|箭头|脚印|这条道|沿这个|沿标记|沿你|指示|跟着|目标那|刚才那条|第[一1][步格]|下[一1][步格]|头一[步格]"
 )
 _ONE = re.compile(r"(?:第|下|头|就|只)?[一1](?:小|个)?[步格]|首步")
 _MOTION = re.compile(r"走|挪|蹭|跨|前进|迈|移动|踏|照做|执行|行进|跟上|来一|动一|试一")
@@ -23,7 +23,7 @@ _EXACT = re.compile(
 )
 _VETO = re.compile(
     r"别|莫|不|没|无须|甭|禁止|算了|取消|停下|先停|放弃|撤|算啦|收回|作废|错了|改成|改为|换成|改主意|改口|重[新画]|又要|返回|撤回|退回"
-    r"|等|已经|刚走|走了|挪了|迈了|动了|踏了|走过|做过|走完了|之前走|刚刚走|过后|之后|原来|本来|假如|如果|假设|要是|除非|若|一旦|条件|的话|万一|再说|稍后|等我|等会|以后|待会|过一会|下次|明天|回头|等下|先看"
+    r"|除|最后|其余|好像|也许|大概|似乎|要不要|我再想|考虑|犹豫|好不好|等|已经|刚走|走了|挪了|迈了|动了|踏了|走过|做过|走完了|之前走|刚刚走|过后|之后|原来|本来|假如|如果|假设|要是|除非|若|一旦|条件|的话|万一|再说|稍后|等我|等会|以后|待会|过一会|下次|明天|回头|等下|先看"
     r"|听说|说过|问过|问我|[人他她]说|转述|复述|翻译|引用|例子|举例|输入|台词|[“”「」『』\"'《》‘’]"
     r"|[?吗么嘛哪什咋]|如何|方向|看看|查看|解释|显示|怎么|说说|指给|建议|告诉|问问|是什么|能否|预测|安全|危险|有怪|会怎样"
     r"|[二两三四五六七八九十百零半几多每全0-9]{1,3}(?:个)?[步格下次]|[2-9]|一次性|一直|走完|全程|自动|走到|直到|带我|到达|终点|尽头|跟到底|走过去"
@@ -49,6 +49,13 @@ def parse(text, active=False):
         ):
             return "reject"
         return None
+    # Let normal stair traversal and far look keep their existing grammar.
+    if re.search(r"楼梯|梯子|台阶", line) and not re.search(
+        r"虚线|路线|路径|预览|规划", line
+    ):
+        return None
+    if "第一格" in line and not _MOTION.search(line):
+        return None
     if not _MOTION.search(line) or not _ONE.search(line):
         # A reference to "the next turn" must not become a southward
         # movement just because 下 also means down.
@@ -59,6 +66,25 @@ def parse(text, active=False):
             return "reject"
         return None
     line = line.replace("路线没问题", "路线可以")
+    # Count references describe the preview, and a request to stop at one
+    # square is compatible with a single step. Keep all other negations.
+    line = re.sub(
+        r"(?<=[步格])(?:就|然后)?(?:停下|打住|刹住|就停|再说)(?:让我看看|让我瞅瞅)?$",
+        "",
+        line,
+    )
+    line = re.sub(
+        r",(?:原地)?等我(?:下一条指令)?$|,(?:剩下的|后头)(?:先留着|不用管|我再琢磨)$",
+        "",
+        line,
+    )
+    line = re.sub(
+        r",(?:别|不要|不用)(?:自动)?(?:走完(?:全程)?|接着跑|继续走|走第二步)$", "", line
+    )
+    line = re.sub(r"一格一格来,(?=先|就|只)", "", line)
+    line = re.sub(r"^(?:这)?[一二两三四五六七八九十0-9]+步不用都走,", "", line)
+    line = re.sub(r"走到(?:这条路的)?下一格", "走下一格", line)
+    line = re.sub(r"带我走(?=.{0,10}第[一1][步格])", "走", line)
     line = re.sub(r"^想看看.{1,8},(?=照|按|顺|沿)", "", line)
     line = re.sub(
         r"[一二两三四五六七八九十0-9]+步(?=的?(?:路线|路径|那条路|这条路))", "", line
@@ -75,7 +101,6 @@ def parse(text, active=False):
         line,
     )
     line = re.sub(r"一[小]?步,一格就好$", "一步", line)
-    line = line.replace("走到这条路的下一格", "沿这条路走一格")
     if (
         len(line) > 80
         or _PLAIN_MOVE.search(line)
@@ -84,7 +109,7 @@ def parse(text, active=False):
     ):
         return "reject"
     if re.search(
-        r"(?:路线|路径|虚线|这条路|那条路|这条线|那条线|刚才的路|沿路|沿线|第一[步格]|下一步|头一[步格])",
+        r"(?:路线|路径|虚线|这条路|那条路|这条线|那条线|刚才的路|沿路|照图|按图|这条道|顺着.{1,7}路|沿着.{1,7}路|沿线|第一[步格]|下一步|头一[步格])",
         line,
     ):
         return "broad"

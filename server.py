@@ -206,7 +206,7 @@ def main():
     p.add_argument("--micro-edits", action="store_true", help="Test the optional local edit classifier")
     p.add_argument("--portions", action="store_true", help="Counted sack transfers with confirmation")
     p.add_argument("--practice", action="store_true", help="Open the optional practice dialog")
-    p.add_argument("--model", choices=tuple(predictors.NAMES), default="qwen")
+    p.add_argument("--model", choices=(*predictors.NAMES, "light"), default="qwen")
     p.add_argument("--fast-tty", action="store_true")
     p.add_argument("--open", action="store_true")
     args = p.parse_args()
@@ -265,6 +265,8 @@ def main():
         from experiments.round10.micro import load
 
         edit_filter = load()
+    if args.model == "light" and not any((door_filter, meal_filter, ground_edit_filter, ground_slot_filter, pickup_filter, step_filter, edit_filter)):
+        p.error("--model light requires a local classifier such as --light-doors")
     os.umask(0o077)
     if not shutil.which("tmux"):
         sys.exit("找不到 tmux。请先安装 tmux。")
@@ -285,7 +287,7 @@ def main():
     s.token = secrets.token_hex(24)
     s.game = Adventure(
         args.profile,
-        ai=not args.no_ai,
+        ai=not args.no_ai and args.model != "light",
         model=args.model,
         fast_tty=args.fast_tty,
         role=args.role,

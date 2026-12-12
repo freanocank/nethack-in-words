@@ -552,6 +552,8 @@ class Adventure:
                 and panel["intent"].get("count", 1) == 1 and food in self.items
                 and meals.ready(frame) and meals.supported(food)):
             meal_summary = f"只吃背包 {item_label(food)} × 1，跳过地上的食物"
+        light = any((self.door_filter, self.meal_filter, self.ground_edit_filter, self.ground_slot_filter,
+                     self.pickup_filter, self.step_filter, self.edit_filter))
         symbols = set("".join(self.map_frame.rows[1:22])) if self.map_frame else set()
         return {
             "revision": self.revision,
@@ -570,7 +572,7 @@ class Adventure:
             "followup": dialogue.panel(self) if self.dialogue_mode else None,
             "select_page": frame.mode == "menu" and menu_page.supported(self),
             "saved": frame.dead and self.tty.has_save(),
-            "model": self.adviser.model if self.adviser else "离线规则",
+            "model": self.adviser.model if self.adviser else "本地分类器" if light else "离线规则",
             "portions": self.portions,
             "reserves": self.reserves,
             "revisions": self.revisions,
@@ -611,7 +613,7 @@ class Adventure:
                 and (self.glances or a["op"] != "glance")
                 and (self.portions or a["op"] not in actions.PORTIONS)
             ],
-            "availability": self.adviser.status() if self.adviser else "仅规则",
+            "availability": self.adviser.status() if self.adviser else "就绪" if light else "仅规则",
             "log": self.path.name,
         }
 

@@ -14,6 +14,7 @@ if [[ -x "$py" && -f .local/round2/candidate/fluent/frozen.safetensors ]]; then
                 [[ ! -f .local/round17/model/light.json ]] || args+=(--light-ground-edits)
                 [[ ! -f .local/round19/model/light.json ]] || args+=(--light-ground-roles)
                 [[ ! -f .local/round21/model/light.json ]] || args+=(--light-meals)
+                [[ ! -f .local/round24/model/light.json ]] || args+=(--light-doors)
                 exec "$py" -B "${args[@]}" --model mini14
             fi
             exec "$py" -B "${args[@]}" --model mini7
@@ -21,5 +22,8 @@ if [[ -x "$py" && -f .local/round2/candidate/fluent/frozen.safetensors ]]; then
         exec "$py" -B "${args[@]}" --model mini6
     fi
     exec "$py" -B "${args[@]}" --model mini2
+fi
+if [[ -f .local/round24/model/light.json ]]; then
+    exec python3 -B "${args[@]}" --model light --light-doors
 fi
 exec python3 -B "${args[@]}" --no-ai

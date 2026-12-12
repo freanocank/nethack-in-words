@@ -12,6 +12,7 @@ NAMES = {
     "mini": "MiniLM · 118M",
     "mini2": "MiniLM · 118M · 第二轮",
     "mini7fast": "MiniLM · 118M · 快速追问",
+    "mini15": "MiniLM · 118M · 路线单步",
     "mini14": "MiniLM · 118M · 路线预览",
     "mini13": "MiniLM · 118M · 地图定位",
     "mini11": "MiniLM · 118M · 远看",
@@ -30,7 +31,7 @@ def build(name, *, checkpoint=None):
     if name == "qwen":
         return local_ai.build_parser()
     context = name in ("context-mini", "context-qwen", "hybrid")
-    if name in ("mini", "mini2", "mini5", "mini6", "mini7", "mini7fast", "mini9", "mini11", "mini13", "mini14") or context:
+    if name in ("mini", "mini2", "mini5", "mini6", "mini7", "mini7fast", "mini9", "mini11", "mini13", "mini14", "mini15") or context:
         import torch
 
         from experiments.encoder.model import BASE, load_model
@@ -39,7 +40,7 @@ def build(name, *, checkpoint=None):
         weights = (
             "round2/candidate/fluent/frozen.safetensors" if name != "mini" else "encoder/frozen.safetensors"
         )
-        if name in ("mini5", "mini6", "mini7", "mini7fast", "mini9", "mini11", "mini13", "mini14"):
+        if name in ("mini5", "mini6", "mini7", "mini7fast", "mini9", "mini11", "mini13", "mini14", "mini15"):
             from experiments.round5.head import WEIGHTS
             from experiments.round5.head import build as build_wide
 
@@ -64,12 +65,17 @@ def build(name, *, checkpoint=None):
             return {"op": "unknown"}
         return candidate
 
-    if name in ("mini7", "mini9", "mini11", "mini13", "mini14"):
+    if name in ("mini7", "mini9", "mini11", "mini13", "mini14", "mini15"):
         from experiments.round7.head import build as build_reply
 
         suggest.reply = build_reply(encoder)
         suggest.reply("wait", "改成两回合")
-    if name == "mini14":
+    if name == "mini15":
+        from experiments.round15.head import load
+
+        suggest.step = load(encoder)
+        suggest.step("沿路线走一步")
+    if name in ("mini14", "mini15"):
         from experiments.round14.head import load
 
         suggest.path = load(encoder)

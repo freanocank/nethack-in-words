@@ -21,6 +21,7 @@ import predictors
 import quantity_edit
 import queries
 import reserve
+import route_steps as stepping
 import route_words
 import sacks
 import surroundings
@@ -127,9 +128,10 @@ class Adviser:
     # Keep all MLX calls on one thread. The game and its item letters never enter the prompt.
     def __init__(self, model, *, checkpoint=None):
         self.model = predictors.NAMES[model]
-        self.extended = model in ("mini5", "mini6", "mini7", "mini7fast", "mini9", "mini11", "mini13", "mini14")
-        self.replies = model in ("mini7", "mini7fast", "mini9", "mini11", "mini13", "mini14")
-        self.routes = model == "mini14"
+        self.extended = model in ("mini5", "mini6", "mini7", "mini7fast", "mini9", "mini11", "mini13", "mini14", "mini15")
+        self.replies = model in ("mini7", "mini7fast", "mini9", "mini11", "mini13", "mini14", "mini15")
+        self.route_steps = model == "mini15"
+        self.routes = model in ("mini14", "mini15")
         self.locates = model == "mini13"
         self.glances = model == "mini11"
         self.reserves = model == "mini9"
@@ -150,6 +152,13 @@ class Adviser:
 
     def reply(self, op, text):
         return self.pool.submit(lambda: self.loader.result().reply(op, text)).result(timeout=35)
+
+    def step(self, text):
+        def classify():
+            head = self.loader.result().step
+            return head(text) >= head.threshold
+
+        return self.pool.submit(classify).result(timeout=5)
 
     def path(self, text):
         def classify():
@@ -218,6 +227,10 @@ class Adventure:
     reserves = False
     broad_reserves = True
     quick_cursor = False
+    walk_plan = None
+    route_steps = False
+    step_filter = None
+    broad_steps = True
     routes = False
     broad_routes = True
     check_routes = False
@@ -253,7 +266,12 @@ class Adventure:
         check_locates=False,
         routes=False,
         check_routes=False,
+        route_steps=False,
+        step_filter=None,
     ):
+        self.route_steps = route_steps
+        self.step_filter = step_filter
+        routes = routes or route_steps
         self.routes = routes
         self.check_routes = check_routes
         locates = locates or routes
@@ -288,6 +306,7 @@ class Adventure:
         self.start()
 
     def start(self):
+        self.walk_plan = None
         self.map_focus = None
         self.path_info = None
         self.locate_info = None
@@ -334,6 +353,7 @@ class Adventure:
         )
 
     def press(self, key, *, cursor=False):
+        self.walk_plan = None
         self.map_focus = None
         before = self.frame
         self.pickup_page = None
@@ -402,7 +422,8 @@ class Adventure:
             label=None,
             timing=self.clock.snapshot(),
             model=(
-                "本地改口分类器" if intent.get("edit_filter_used") and self.clock.ms["model_ms"]
+                "本地单步分类器" if intent.get("light_step") and self.clock.ms["model_ms"]
+                else "本地改口分类器" if intent.get("edit_filter_used") and self.clock.ms["model_ms"]
                 else self.adviser.model if self.adviser and self.clock.ms["model_ms"] else None
             ),
             previewed=previewed,
@@ -463,12 +484,15 @@ class Adventure:
             "reserves": self.reserves,
             "revisions": self.revisions,
             "glances": self.glances,
+            "route_steps": self.route_steps,
+            "step_direction": stepping.direction(self),
             "routes": self.routes,
             "locates": self.locates,
             "edit_filter": self.edit_filter is not None,
             "actions": [
                 a for a in actions.ACTIONS
                 if (self.reserves or a["op"] not in actions.RESERVES)
+                and (self.route_steps or a["op"] != "route_step")
                 and (self.routes or a["op"] != "path")
                 and (self.locates or a["op"] != "locate")
                 and (self.glances or a["op"] != "glance")
@@ -514,6 +538,28 @@ class Adventure:
         finally:
             elapsed = 1000 * (monotonic() - started)
             clock.ms["parse_ms"] += max(0, elapsed - (clock.ms["model_ms"] - model_before))
+
+    def _step(self, text, clock, *, live=False):
+        kind = clock.measure("parse_ms", stepping.parse, text)
+        if not kind:
+            return None
+        if not live or not self.walk_plan:
+            return stepping.rejected(stepping.LOST), "中文"
+        if kind == "reject" or (not self.broad_steps and kind != "exact"):
+            return stepping.rejected(), "中文"
+        if kind == "uncertain":
+            if not self.step_filter and getattr(self.adviser, "route_steps", False) is not True:
+                return stepping.rejected(), "中文"
+            try:
+                if self.step_filter:
+                    ok = clock.measure("model_ms", self.step_filter, text) >= self.step_filter.threshold
+                else:
+                    ok = clock.measure("model_ms", self.adviser.step, text)
+            except Exception as error:
+                return dict(stepping.rejected(), error=type(error).__name__), "模型"
+            plan = {"op": "route_step"} if ok else stepping.rejected()
+            return dict(plan, light_step=bool(self.step_filter)), "模型"
+        return {"op": "route_step"}, "中文"
 
     def _path(self, text, clock, *, live=False):
         plan = clock.measure("parse_ms", route_words.parse, text, self.broad_routes)
@@ -579,6 +625,8 @@ class Adventure:
         """Only the live game can bind a reference. Practice uses recognize directly."""
         if not self.dialogue_mode:
             return self.recognize(text, clock)
+        if self.route_steps and (plan := self._step(text, clock, live=True)):
+            return plan
         if self.routes and (plan := self._path(text, clock, live=True)):
             return plan
         if self.locates and (plan := self._locate(text, clock)):
@@ -616,6 +664,8 @@ class Adventure:
         return self._recognize(text, clock)
 
     def recognize(self, text, clock):
+        if self.route_steps and (plan := self._step(text, clock)):
+            return plan
         if self.routes and (plan := self._path(text, clock)):
             return plan
         if self.locates and (plan := self._locate(text, clock)):
@@ -822,6 +872,10 @@ class Adventure:
         self.focus = self._next_focus
         if self.routes:
             self.map_focus = route_words.focus(self)
+        if self.route_steps:
+            self.walk_plan = stepping.remember(self)
+            if self.intent.get("op") == "route_step" or self.intent.get("step_error"):
+                context = None
         if self.intent.get("followup") or (self.intent.get("op") == "path" and self.intent.get("target") == "last"):
             context = None
         self.record(
@@ -853,6 +907,10 @@ class Adventure:
             self.pending = None
             if self.frame.fingerprint != question["at"]:
                 return "画面有变化，请重新选择。"
+            if question["type"] == "route_step":
+                if not self.route_steps:
+                    return "未开启路线单步。"
+                return stepping.confirm(self, question, text)
             prior = question["intent"]
             if self.reserves and question["type"] == "keep_destination":
                 return reserve.destination(self, text, prior)
@@ -973,6 +1031,8 @@ class Adventure:
             self.native_menu = False
         if self.frame.mode != "play":
             return self.answer(text, op, intent)
+        if intent.get("step_error"):
+            return intent["step_error"]
         if intent.get("path_error"):
             return route_words.LOST if intent.get("no_focus") else route_words.HINT
         if intent.get("locate_error"):
@@ -1070,6 +1130,8 @@ class Adventure:
         direction = intent.get("direction", "")
         target = intent.get("target", "")
         count = intent.get("count", 1)
+        if op == "route_step":
+            return stepping.propose(self) if self.route_steps else "未开启路线单步。"
         if op == "path":
             return route_words.describe(self, target) if self.routes else "未开启路线预览。"
         if op == "locate":

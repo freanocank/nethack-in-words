@@ -13,6 +13,7 @@ NAMES = dict(
     glance="查看地图格",
     locate="定位地图符号",
     path="预览路线",
+    route_step="沿路线走一步",
     around="观察周围",
     gear="查看装备",
     inventory="查看背包",

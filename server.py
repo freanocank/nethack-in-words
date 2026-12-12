@@ -183,6 +183,8 @@ def main():
     )
     p.add_argument("--dialogue", action="store_true", help="Allow reviewed edits and inventory references")
     p.add_argument("--reserves", action="store_true", help="Keep an explicit amount and move the rest")
+    p.add_argument("--route-steps", action="store_true", help="Offer one reviewed step on the last route")
+    p.add_argument("--light-steps", action="store_true", help="Use a local character classifier for step requests")
     p.add_argument("--routes", action="store_true", help="Preview a path on the current map without moving")
     p.add_argument("--check-routes", action="store_true", help="Screen broader path requests with mini14")
     p.add_argument("--locates", action="store_true", help="Show matching map symbols without sending keys")
@@ -196,6 +198,13 @@ def main():
     p.add_argument("--fast-tty", action="store_true")
     p.add_argument("--open", action="store_true")
     args = p.parse_args()
+    step_filter = None
+    if args.light_steps:
+        if args.no_ai or not args.route_steps or args.model == "mini15":
+            p.error("--light-steps needs --route-steps and cannot be combined with --no-ai or mini15")
+        from experiments.round15.head import load_light
+
+        step_filter = load_light()
     edit_filter = None
     if args.micro_edits:
         if not args.revisions or args.no_ai:
@@ -233,6 +242,8 @@ def main():
         reserves=args.reserves,
         revisions=args.revisions,
         glances=args.glances,
+        route_steps=args.route_steps,
+        step_filter=step_filter,
         routes=args.routes,
         check_routes=args.check_routes,
         locates=args.locates,

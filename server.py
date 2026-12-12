@@ -16,6 +16,7 @@ from pathlib import Path
 import predictors
 from adventure import PROFILE, Adventure
 from nhtty import ROLES
+from practice import Practice
 
 WEB = Path(__file__).resolve().parent / "web"
 HOST = "127.0.0.1"
@@ -23,6 +24,7 @@ DEFAULT_PORT = 18767
 STATIC = {
     "/": ("index.html", "text/html"),
     "/game.js": ("game.js", "application/javascript"),
+    "/practice.js": ("practice.js", "application/javascript"),
     "/game.css": ("game.css", "text/css"),
 }
 
@@ -70,7 +72,18 @@ class Handler(BaseHTTPRequestHandler):
         s = self.server
         if (
             not self.local()
-            or self.path not in {"/act", "/preview", "/review", "/timing", "/export"}
+            or self.path
+            not in {
+                "/act",
+                "/preview",
+                "/review",
+                "/timing",
+                "/export",
+                "/practice",
+                "/practice/try",
+                "/practice/save",
+                "/forget",
+            }
             or self.headers.get("Origin") != "http://" + s.address
             or self.headers.get("X-Game-Token") != s.token
             or self.headers.get("Content-Type") != "application/json"
@@ -90,10 +103,26 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 if self.path == "/export":
                     return self.reply(game.study.export(), mime="application/x-ndjson")
+                if self.path == "/practice":
+                    return self.reply(s.practice.directory())
+                if self.path == "/practice/try":
+                    model = game.adviser.model if game.adviser else None
+                    return self.reply(s.practice.attempt(data.get("card"), data.get("text"), model))
+                if self.path == "/practice/save":
+                    return self.reply(s.practice.save(data.get("id"), data.get("rewrite")))
+                if self.path == "/forget":
+                    event_id = data.get("id")
+                    game.study.forget(event_id)
+                    for event in game.events:
+                        if event["id"] == event_id:
+                            event.update(label=None, rewrite=None)
+                    return self.reply({"id": event_id})
                 if self.path == "/review":
                     if "label" not in data:
                         raise ValueError("需要提供标注。")
-                    return self.reply(game.study.review(game.sample(data.get("id")), data["label"]))
+                    return self.reply(
+                        game.study.review(game.sample(data.get("id")), data["label"], data.get("rewrite"))
+                    )
                 if self.path == "/timing":
                     return self.reply(
                         game.study.client_time(game.sample(data.get("id")), data.get("client_ms"))
@@ -149,7 +178,10 @@ def main():
     p.add_argument("--profile", type=Path, default=PROFILE)
     p.add_argument("--role", choices=tuple(ROLES), default="valkyrie", help="Starting role for a new game")
     p.add_argument("--no-ai", action="store_true")
-    p.add_argument("--review-context", action="store_true", help="Review single requests after a description")
+    p.add_argument(
+        "--review-context", action="store_true", help="Review single requests after a description"
+    )
+    p.add_argument("--practice", action="store_true", help="Open the optional practice dialog")
     p.add_argument("--model", choices=tuple(predictors.NAMES), default="qwen")
     p.add_argument("--fast-tty", action="store_true")
     p.add_argument("--open", action="store_true")
@@ -159,22 +191,28 @@ def main():
         sys.exit("找不到 tmux。请先安装 tmux。")
     address = f"{HOST}:{args.port}"
     url = f"http://{address}/"
+    entry = url + "#practice" if args.practice else url
     try:
         s = ThreadingHTTPServer((HOST, args.port), Handler)
     except OSError:
         if args.open:
             with urllib.request.urlopen(url + "health", timeout=3) as r:
                 if json.load(r).get("application") == "nh-cn-v1":
-                    show(url)
+                    show(entry)
                     return
         raise
     s.address = address
     s.lock = threading.Lock()
     s.token = secrets.token_hex(24)
     s.game = Adventure(
-        args.profile, ai=not args.no_ai, model=args.model, fast_tty=args.fast_tty,
-        role=args.role, review_context=args.review_context,
+        args.profile,
+        ai=not args.no_ai,
+        model=args.model,
+        fast_tty=args.fast_tty,
+        role=args.role,
+        review_context=args.review_context,
     )
+    s.practice = Practice(s.game.study, s.game.recognize)
     print(
         "NetHack in Words · NetHack 5.0.0  "
         + url
@@ -182,7 +220,7 @@ def main():
         flush=True,
     )
     if args.open:
-        show(url)
+        show(entry)
     try:
         s.serve_forever()
     except KeyboardInterrupt:

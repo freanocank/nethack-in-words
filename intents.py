@@ -134,6 +134,37 @@ _ARMOR = re.compile(
     r"头盔|帽|手套|靴|盾|盔甲|护甲|衣服|披风|斗篷|\b(?:helmet|helm|gloves|shield|boots)\b", re.I
 )
 
+# These modifiers can hide an unresolved reference. Only remove them from
+# a fully named object, retaining visible qualifiers for inventory matching.
+_CARRIED = r"我?(?:背包里|包里|身上)的?"
+_RECENT = r"我?刚(?:捡|拾)(?:到|起来?|取|回来|来)?的"
+_FOOD = r"(?:压缩|内脏)?口粮|干粮|苹果|橙子|梨|香蕉|胡萝卜|幸运饼干|煎饼|奶油派|精灵薄饼|甜瓜|罐头|糖果棒|蛋"
+_READABLE = r"(?:(?:旧|厚厚|空白|光明|治疗|鉴定|传送|魔法地图)的?)?(?:法术书|魔法书|书|卷轴)"
+_ACCESSORY = r"(?:(?:金|银|铜|玉|翡翠|黄铜|白金|钻石|象牙|红宝石|防护|隐身)的?)?(?:戒指|指环|项链|护身符)"
+_LAMP = r"魔灯|魔法灯|油灯|黄铜提灯|提灯|灯"
+_BLESSING = r"(?:(?:祝福|未诅咒|被诅咒)的?)?"
+
+
+def _named_request(text):
+    """Require a named item in either verb-first or 把/将 order. No bare references."""
+    if re.search(r"刚[捡拾]", text):
+        op, verb = "read", r"(?:阅读|读|念)(?:一下)?"
+        noun = rf"{_RECENT}(?:[这那][本张卷个])?({_BLESSING}(?:{_READABLE}))"
+    elif re.search(rf"{_CARRIED}(?:[这那]|{_NUM}{_UNIT})", text) and re.search(r"吃|食用", text):
+        op, verb = "eat", r"(?:吃掉|吃下|吃|食用)"
+        noun = rf"{_CARRIED}[这那一][个颗块份]({_BLESSING}(?:{_FOOD}))"
+    elif re.search(r"戴.*试试", text):
+        op, verb = "puton", r"(?:佩戴|戴)[上好]"
+        noun = rf"(?:{_CARRIED})?(?:[这那][个枚条])?({_BLESSING}(?:{_ACCESSORY}))"
+        text = re.sub(r"试试看?$", "", text)
+    elif text == "擦" or re.search(r"(?<![摩擦])擦(?:一下|一擦)", text):
+        op, verb = "rub", r"擦(?:一下|一擦)"
+        noun = rf"(?:{_CARRIED})?(?:[这那][盏个])?({_BLESSING}(?:{_LAMP}))"
+    else:
+        return None
+    match = re.fullmatch(verb + noun, text) or re.fullmatch(r"(?:把|将)" + noun + verb, text)
+    return {"op": op, "target": match[1]} if match else {"op": "unsafe"}
+
 
 def _repeat(op, value, **kwargs):
     value = (value or "一").replace("两", "二")
@@ -273,6 +304,10 @@ def parse(text: str) -> dict:
         return {"op": "help"}
     question = text.endswith(("?", "？"))
     text = text.rstrip("?？").strip()
+    if not question and re.fullmatch(
+        r"我(?:已经)?决定了[，,]\s*(?:现在就|马上|立刻)(?:向神)?(?:祈祷|祷告)(?:一次)?", text
+    ):
+        return {"op": "pray"}
     text = re.sub(r"^(?:麻烦你?|请你?|帮我|帮忙|给我|我想要?|我要|我来|让我|先|再|随手)+", "", text).strip()
     text = re.sub(r"(?:一下)?(?:吧|啊|呀|啦|呗)$|一下$", "", text).strip()
     if text.endswith("来着"):
@@ -365,6 +400,8 @@ def parse(text: str) -> dict:
         compact,
     ):
         return {"op": "unsafe"}
+    if named := _named_request(compact):
+        return named
     # A key starts NetHack's own lock/unlock prompt. Never infer a normal
     # door action from an incomplete request or answer that prompt here.
     if re.search(r"锁(?!子甲|器)", compact) or ("门" in compact and re.search(r"钥匙|开锁器", compact)):

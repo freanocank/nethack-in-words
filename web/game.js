@@ -463,11 +463,15 @@ $("lab").onclick = () => {
   box.append(
     el("small", "模型耗时只统计实际调用。提交到显示含预览与执行，不含等待确认的时间。"),
     el("h3", "本地标注"),
-    el("p", "在记录中核对或纠错。标注不会改动游戏。"),
+    el("p", "在记录中核对或纠错，也可以按情境练一句。标注不会改动游戏。"),
     el("small", "导出本角色目录全部已标注指令，含输入原文，不含原版按键、完整屏幕或角色名。"),
   );
   const status = el("p", undefined, "lab-status");
   status.setAttribute("role", "status");
+  if (typeof openPractice === "function") {
+    button(box, "练一句", () => openPractice());
+    button(box, "本地样本", () => openPractice(true));
+  }
   button(box, "查看记录", () => {
     guide.close();
     tab(true);
@@ -485,7 +489,7 @@ $("lab").onclick = () => {
   );
   box.append(status);
 };
-async function review(entry, label, dialogStatus = null) {
+async function review(entry, label, dialogStatus = null, rewrite = null) {
   if (reviewing.has(entry.id)) return;
   reviewing.add(entry.id);
   const setDisabled = (busy) => {
@@ -494,11 +498,11 @@ async function review(entry, label, dialogStatus = null) {
   };
   setDisabled(true);
   try {
-    const r = await post("/review", { id: entry.id, label });
+    const r = await post("/review", { id: entry.id, label, rewrite });
     const result = await r.json();
     if (!r.ok || result.id !== entry.id) throw new Error(result.error || "未能保存标注。");
     const current = data.events.find((e) => e.id === entry.id);
-    if (current) current.label = result.label;
+    if (current) Object.assign(current, { label: result.label, rewrite: result.rewrite });
     if (dialogStatus?.isConnected && guide.open) guide.close();
     if (current) document.getElementById("log-" + entry.id)?.replaceWith(logLine(current));
     notify(result.label ? "已保存标注，游戏没有变化。" : "已撤销标注。");
@@ -545,6 +549,12 @@ function correct(entry) {
   target.maxLength = 160;
   target.value = label?.target || "";
   target.autocomplete = "off";
+  const rewrite = field("改写", "input");
+  rewrite.placeholder = "选填，换种说法表达同一个动作";
+  rewrite.maxLength = 160;
+  rewrite.autocomplete = "off";
+  rewrite.value = entry.rewrite || "";
+  rewrite.parentElement.hidden = typeof openPractice !== "function";
   op.onchange = () => {
     const a = data.actions.find((item) => item.op === op.value);
     for (const [field, enabled] of [
@@ -564,7 +574,7 @@ function correct(entry) {
     if (!dir.disabled && dir.value) corrected.direction = dir.value;
     if (!count.disabled) corrected.count = count.valueAsNumber;
     if (!target.disabled && target.value.trim()) corrected.target = target.value.trim();
-    void review(entry, corrected, status);
+    void review(entry, corrected, status, rewrite.value.trim());
   };
   op.focus();
 }
@@ -594,6 +604,7 @@ function logLine(entry) {
   }
   line.append(details);
   if (entry.label) line.append(el("p", "已标注 · " + describe(entry.label), "marked"));
+  if (entry.rewrite) line.append(el("p", "另一种说法 · " + entry.rewrite));
   const edit = el("div", undefined, "review");
   if (!entry.label) button(edit, "识别正确", () => review(entry, entry.prediction));
   button(edit, "纠错", () => correct(entry)).disabled = waiting;
@@ -637,6 +648,7 @@ function render() {
   }
   if (!items.length) $("items").append(el("p", "没有显示的物品。", "log"));
   $("lab").hidden = !data.actions?.length;
+  $("practice").hidden = !data.actions?.length || typeof openPractice !== "function";
   if (ev.op === "inventory" || ev.op === "gear") tab(false);
   else if (ev.op === "history" || !$("logs").hidden) tab(true);
   $("badge").textContent = raw ? "键盘" : data.pending ? "请确认" : f.mode === "play" ? "回显" : "提示";
@@ -713,7 +725,7 @@ function lockControls() {
   $("rawButton").disabled = waiting || dead;
   say.disabled = raw || dead;
   say.readOnly = waiting;
-  for (const b of document.querySelectorAll("#lab,#helpButton,#stats,#items button,.review button"))
+  for (const b of document.querySelectorAll("#lab,#practice,#helpButton,#stats,#items button,.review button"))
     b.disabled = waiting;
   updateSendButton();
 }
@@ -925,4 +937,7 @@ document.addEventListener("keydown", (e) => {
     }
   }
 });
-load().catch(() => notify("无法连接本地游戏。请重新打开启动器。"));
+$("practice").onclick = () => openPractice();
+load().then(() => {
+  if (location.hash === "#practice" && typeof openPractice === "function") openPractice();
+}).catch(() => notify("无法连接本地游戏。请重新打开启动器。"));

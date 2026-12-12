@@ -63,7 +63,7 @@ KEYS = dict(
 )
 for _op in "jump sit wipe ride offer rub tip turn dip loot untrap pray".split():
     KEYS[_op] = "#" + _op + "\r"
-CONFIRM = set("drop drop_some eat drink read throw zap pray offer tip dip".split())
+CONFIRM = set("drop drop_some eat drink read throw zap pray offer tip dip rub".split())
 # Never answer an unrelated prompt (e.g. eating off the floor) with a bag letter.
 QUESTIONS = {
     "wear": "wear",

@@ -6,6 +6,7 @@ __pycache__/
 .env
 .env.*
 *.jsonl
+labels.sqlite3*
 *.log
 *.safetensors
 *.gguf

@@ -1,0 +1,128 @@
+[
+  {
+    "url": "https://www.taptap.cn/moment/372610547302008205?group_id=51167",
+    "language": "zh",
+    "excerpt": "中间那个大房子区域怎么进去啊",
+    "question": "地图正中间有栋大房子，入口到底在哪儿？",
+    "command": "我在大房子外边，帮我看看周围。",
+    "label": {
+      "op": "around"
+    }
+  },
+  {
+    "url": "https://www.taptap.cn/moment/367991795956581870?group_id=51167",
+    "language": "zh",
+    "excerpt": "问一下大佬，次元袋有哪些东西不能装？",
+    "question": "往次元袋里放东西有什么忌讳吗？",
+    "command": "打开我身上那个次元袋，停在菜单就好。",
+    "label": {
+      "op": "apply",
+      "target": "次元袋"
+    }
+  },
+  {
+    "url": "https://www.taptap.cn/moment/367995603050827494?group_id=51167",
+    "language": "zh",
+    "excerpt": "祝福对物品到底有什么实质性的提高？",
+    "question": "物品多了个「受祝福」的前缀，用起来能强在哪儿？",
+    "command": "我想看背包里那张鉴定卷轴的详细信息。",
+    "label": {
+      "op": "inspect",
+      "target": "鉴定卷轴"
+    }
+  },
+  {
+    "url": "https://www.taptap.cn/moment/367997065218752647?group_id=51167",
+    "language": "zh",
+    "excerpt": "怎么挖坟？",
+    "question": "人已经站在墓碑上了，要用什么才能把坟挖开？",
+    "command": "先看一眼脚下这格。",
+    "label": {
+      "op": "look"
+    }
+  },
+  {
+    "url": "https://gaming.stackexchange.com/questions/5089/how-do-you-safely-pray-to-your-god",
+    "language": "en",
+    "excerpt": "How do you safely pray to your god?",
+    "question": "上回刚祈祷过，现在再祈祷会惹怒神吗？",
+    "command": "我决定了，现在就祈祷一次。",
+    "label": {
+      "op": "pray"
+    }
+  },
+  {
+    "url": "https://gaming.stackexchange.com/questions/10956/how-can-i-tell-if-food-is-rotten",
+    "language": "en",
+    "excerpt": "How can I tell if food is rotten?",
+    "question": "背包里的口粮有没有坏，吃之前看得出来吗？",
+    "command": "饿得不行了，吃掉包里那份口粮吧。",
+    "label": {
+      "op": "eat",
+      "target": "口粮"
+    }
+  },
+  {
+    "url": "https://gaming.stackexchange.com/questions/259766/can-i-identify-rings-similar-to-the-way-i-can-identify-wands",
+    "language": "en",
+    "excerpt": "Can I identify rings similar to the way I can identify wands?",
+    "question": "魔杖可以靠试效果来鉴定，戒指也有类似的办法吗？",
+    "command": "把那枚玉戒指戴上试试。",
+    "label": {
+      "op": "puton",
+      "target": "玉戒指"
+    }
+  },
+  {
+    "url": "https://gaming.stackexchange.com/questions/61681/what-do-i-do-with-my-gold",
+    "language": "en",
+    "excerpt": "What do I do with my gold?",
+    "question": "给祭司捐过钱了，还剩四万多金币，花在哪儿比较值？",
+    "command": "帮我数数手头还剩多少金币。",
+    "label": {
+      "op": "balance"
+    }
+  },
+  {
+    "url": "https://www.reddit.com/r/nethack/comments/utgwlu/djinni_in_a_lamp/",
+    "language": "en",
+    "excerpt": "Has anyone got a lamp rubbed it and got a Djinni?",
+    "question": "我擦了魔灯，出来的灯神怎么光跟着我也不让我许愿？",
+    "command": "擦一下这盏魔灯。",
+    "label": {
+      "op": "rub",
+      "target": "魔灯"
+    }
+  },
+  {
+    "url": "https://www.reddit.com/r/nethack/comments/g72b73/throne_strategy/",
+    "language": "en",
+    "excerpt": "Is there any strategy to when to sit on thrones?",
+    "question": "碰到王座就坐上去好，还是得挑个时机？",
+    "command": "就在脚下这张王座上坐一次。",
+    "label": {
+      "op": "sit"
+    }
+  },
+  {
+    "url": "https://gaming.stackexchange.com/questions/16781/are-spellbooks-of-any-practical-use-to-more-physical-characters",
+    "language": "en",
+    "excerpt": "Are spellbooks of any practical use to more \"physical\" characters?",
+    "question": "我玩的是女武神，捡到的法术书除了卖钱还有什么用？",
+    "command": "读一下刚捡到的那本法术书。",
+    "label": {
+      "op": "read",
+      "target": "法术书"
+    }
+  },
+  {
+    "url": "https://gaming.stackexchange.com/questions/194575/what-do-i-do-when-im-blind",
+    "language": "en",
+    "excerpt": "What do I do when I'm blind?",
+    "question": "我的巫师突然失明了，怎么才能恢复视力？",
+    "command": "先给我擦擦脸。",
+    "label": {
+      "op": "wipe"
+    }
+  }
+]

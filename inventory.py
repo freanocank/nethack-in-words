@@ -154,6 +154,7 @@ NAMES = {
     "chest": "宝箱",
     "bag": "袋子",
     "oil lamp": "油灯",
+    "magic lamp": "魔灯",
     "brass lantern": "黄铜提灯",
     "blindfold": "眼罩",
     "towel": "毛巾",
@@ -492,9 +493,12 @@ def _eligible(item, op):
     return cat in classes[op] if op in classes else True
 
 
-_CLASSIFIER = r"[这那一][个件把只瓶卷张块份枚条双根面顶颗本袋柄支套]"
+_CLASSIFIER = r"[这那一][个件把只瓶卷张块份枚条双根面顶颗本袋柄支套盏]"
 _CATEGORY_ALIAS = {s: k for k, names in CATEGORIES.items() for s in names}
 _ALIASES = {
+    "魔法灯": "魔灯",
+    "玉戒指": "翡翠戒指",
+    "玉指环": "翡翠指环",
     "盾": "盾牌",
     "小盾": "小盾牌",
     "矛": "长矛",

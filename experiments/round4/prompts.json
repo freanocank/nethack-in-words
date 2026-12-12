@@ -1,0 +1,107 @@
+[
+  {
+    "id": "crossroads",
+    "scene": "刚进一间石室，想先弄清四周能看见哪些东西，不花回合。",
+    "label": {"op": "around"}
+  },
+  {
+    "id": "brass-tile",
+    "scene": "沿走廊往北数，第三格有块黄铜地砖，想走到那一格。",
+    "label": {"op": "move", "direction": "n", "count": 3}
+  },
+  {
+    "id": "draft",
+    "scene": "右边相邻的那格有扇敞开的门，想把它关严，挡住冷风。",
+    "label": {"op": "close", "direction": "e"}
+  },
+  {
+    "id": "supplies",
+    "scene": "准备在地城过夜，想知道背包里所有物品的名称和数量。",
+    "label": {"op": "inventory"}
+  },
+  {
+    "id": "cold-floor",
+    "scene": "石板冰凉，脚上还光着。背包里的普通皮靴正好合脚，想穿着它保暖。",
+    "label": {"op": "wear", "target": "皮靴"}
+  },
+  {
+    "id": "cat",
+    "scene": "猫还在后面慢慢走，打算在原地等它两个回合。",
+    "label": {"op": "wait", "count": 2}
+  },
+  {
+    "id": "glint",
+    "scene": "脚底下有东西闪了一下，只想看清脚下这一格有什么。",
+    "label": {"op": "look"}
+  },
+  {
+    "id": "corner",
+    "scene": "左下方斜着一步远的地方有光，想挪到发光的那格。",
+    "label": {"op": "move", "direction": "sw", "count": 1}
+  },
+  {
+    "id": "loose-stone",
+    "scene": "墙缝里透出一线光，打算花三个回合在原地反复搜寻暗门。",
+    "label": {"op": "search", "count": 3}
+  },
+  {
+    "id": "wooden-door",
+    "scene": "正南相邻的一格有扇关着的木门，没上锁。只想把门推开，人留在原地。",
+    "label": {"op": "open", "direction": "s"}
+  },
+  {
+    "id": "wardrobe",
+    "scene": "刚换过衣服，想核对身上现在穿戴着哪些装备。",
+    "label": {"op": "gear"}
+  },
+  {
+    "id": "warm-room",
+    "scene": "炉火烤得人发热，想脱掉身上那件普通斗篷，仍旧随身带着。",
+    "label": {"op": "takeoff", "target": "斗篷"}
+  },
+  {
+    "id": "mosaic",
+    "scene": "东北方向沿斜线数过去，第二格是花砖。想走到那块花砖上。",
+    "label": {"op": "move", "direction": "ne", "count": 2}
+  },
+  {
+    "id": "finds",
+    "scene": "脚下散着几件无主的小东西，想把它们全捡起来带走。",
+    "label": {"op": "pickup"}
+  },
+  {
+    "id": "vitals",
+    "scene": "刚歇了一会儿，想知道现在的生命值和魔力各有多少。",
+    "label": {"op": "status"}
+  },
+  {
+    "id": "alcove",
+    "scene": "左边第四格是个安静的壁龛，想沿直线走到那里。",
+    "label": {"op": "move", "direction": "w", "count": 4}
+  },
+  {
+    "id": "marker",
+    "scene": "背包里只有一颗石头，想把它留在脚边的干地上做路标。",
+    "label": {"op": "drop", "target": "石头"}
+  },
+  {
+    "id": "sack-check",
+    "scene": "随身的麻袋鼓鼓囊囊，想弄清里面装了些什么，东西都留在袋里。",
+    "label": {"op": "sack_contents"}
+  },
+  {
+    "id": "pack-lunch",
+    "scene": "背包里有一组口粮，想把这一组全部收进随身的麻袋。",
+    "label": {"op": "stash", "target": "口粮"}
+  },
+  {
+    "id": "unpack-fruit",
+    "scene": "苹果全装在随身的麻袋里，想把它们全部取出来放回背包。",
+    "label": {"op": "retrieve", "target": "苹果"}
+  },
+  {
+    "id": "spare-rations",
+    "scene": "背包里有五份口粮，想在脚边的干地上只放两份，其余随身带着。",
+    "label": {"op": "drop_some", "target": "口粮", "count": 2}
+  }
+]

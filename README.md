@@ -91,6 +91,8 @@ For inventory and sack transfers, double-click [优化试玩.command](experiment
 
 To try a request with background information, open [语境试玩.command](experiments/round3/语境试玩.command) and enter `背囊勒得肩膀疼，放下一份口粮` in the [context trial](http://127.0.0.1:18771/). Review the extracted request first, then check the item and quantity. This session has its own save. Rules handle the new two-clause requests even without MiniLM. See the [classifier comparison and live game checks](experiments/round3/README.md).
 
+Open [表达练习.command](experiments/round4/表达练习.command) to try [21 short scenarios](http://127.0.0.1:18772/#practice) without spending a turn. Write a request in your own words before seeing the target. Save a label and an optional second phrasing only if the target matches your intent. You can undo labels in **本地样本**. [Practice and offline evaluation](experiments/round4/README.md) run locally. Nothing is uploaded or trained automatically.
+
 Use **实验** to preview predictions, see timings and export reviewed JSONL examples. In **记录**, mark a prediction as correct or correct the label. Preview mode also lets you label without executing. See the [action schema](docs/actions.md) and [model evaluation](experiments/README.md).
 
 ## Development
@@ -100,6 +102,7 @@ With `NH_REAL=1`, integration tests start temporary NetHack games and clean them
 ```sh
 NH_REAL=1 python3 -B -m unittest -v test_readme test_sacks test_client test_study test_real test_intents test_inventory test_surroundings test_conversation test_menu_page eval.test_model_contract
 node --check web/game.js
+node --check web/practice.js
 ```
 
 ## License

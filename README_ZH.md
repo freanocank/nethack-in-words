@@ -96,6 +96,8 @@ python3 -m venv ~/venvs/mlx-vlm
 
 双击[语境试玩.command](experiments/round3/语境试玩.command)，在[语境试玩局](http://127.0.0.1:18771/)输入「背囊勒得肩膀疼，放下一份口粮」。先核对提取出的请求，再确认物品和数量。这局独立存档。即使没有 MiniLM，也可以用规则体验新的两段式请求。详见[分类模型对照与原版游戏测试](experiments/round3/README.md)。
 
+双击[表达练习.command](experiments/round4/表达练习.command) 打开[练一句](http://127.0.0.1:18772/#practice)。21 个情境都不消耗回合。先按自己的习惯说一句，再看识别结果和目标。目标符合本意时，可以保存标注，也可以补一种说法。在「本地样本」里可撤销。[练习与离线评测](experiments/round4/README.md)都在本机进行，不会自动上传或训练。
+
 在「实验」中可启用预览、查看各阶段耗时和导出人工标注。在「记录」中选择「识别正确」或「纠错」。也可以在预览中直接点「纠错，不执行」。详见[动作协议和标注说明](docs/actions.md)及[小模型实测与已知问题](experiments/README.md)。
 
 ## 开发与测试
@@ -105,6 +107,7 @@ python3 -m venv ~/venvs/mlx-vlm
 ```sh
 NH_REAL=1 python3 -B -m unittest -v test_readme test_sacks test_client test_study test_real test_intents test_inventory test_surroundings test_conversation test_menu_page eval.test_model_contract
 node --check web/game.js
+node --check web/practice.js
 ```
 
 ## 许可证

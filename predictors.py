@@ -10,20 +10,26 @@ RUN = Path(__file__).resolve().parent / ".local"
 NAMES = {
     "qwen": local_ai.MODEL_NAME,
     "mini": "MiniLM · 118M",
+    "mini2": "MiniLM · 118M · 第二轮",
     "lora": "Qwen2.5 · 0.5B LoRA",
 }
 
 
-def build(name):
+def build(name, *, checkpoint=None):
     if name == "qwen":
         return local_ai.build_parser()
-    if name == "mini":
+    if name in ("mini", "mini2"):
         import torch
 
         from experiments.encoder.model import load_predictor
 
         torch.set_num_threads(1)
-        predictor = load_predictor(RUN / "encoder/frozen.safetensors", guarded=True)
+        weights = (
+            "round2/candidate/fluent/frozen.safetensors"
+            if name == "mini2"
+            else "encoder/frozen.safetensors"
+        )
+        predictor = load_predictor(checkpoint or RUN / weights, guarded=True)
     elif name == "lora":
         from experiments.lora.pilot import build_parser
 

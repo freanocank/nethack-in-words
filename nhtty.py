@@ -253,7 +253,10 @@ class Tty:
     def settle(self, previous, timeout=0.34):
         end = time.monotonic() + timeout
         last = None
-        delay = 0.006
+        # The persistent client can capture a menu without spawning tmux.
+        # Startup and saves still get their original settling window.
+        fast = self.persistent and previous is not None and timeout <= 0.34
+        delay = 0.0015 if fast else 0.006
         while True:
             # Require two identical changed frames. Poll more slowly on blocked
             # movement, where the terminal may never emit a changed frame.
@@ -264,7 +267,7 @@ class Tty:
             changed = bool(now.view) if previous is None else now.fingerprint != previous.fingerprint
             if changed and last == now.fingerprint:
                 return now
-            delay = 0.008 if changed else min(delay * 2, 0.030)
+            delay = (0.003 if fast else 0.008) if changed else min(delay * 2, 0.030)
             last = now.fingerprint
 
     def send(self, frame, key):

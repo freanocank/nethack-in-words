@@ -2,6 +2,7 @@
 
 import re
 
+import queries
 import sacks
 
 _DIRECTIONS = {
@@ -22,17 +23,30 @@ _DIRECTIONS = {
     "西": "w",
     "东": "e",
 }
-_DIR = r"(?:朝着|朝|往|向|去)?(" + "|".join(_DIRECTIONS) + r")(?:方向|方|边|面|角|侧)?"
+_DIR = r"(?:朝着|朝|往|向|去)?(?:我)?(" + "|".join(_DIRECTIONS) + r")(?:方向|手边|方|边|面|角|侧)?"
 _KEY = r"(?:用|使用|拿)(?:(?:背包|包)里的?)?((?:万能)?钥匙)"
 _DOOR = _DIR + r"的?(?:[这那]扇)?(?:房门|大门|门)"
 _UNLOCK = (
     _KEY + r"(?:给|把|将|对)?" + _DOOR + r"(?:解锁|开锁)",
     _KEY + r"解锁" + _DOOR,
-    _KEY + r"(?:解开|打开|开)" + _DOOR + r"的?锁",
+    _KEY + r"(?:解开|打开|开)(?:一下)?" + _DOOR + r"的?锁",
 )
-_ONLY_LOOK = re.compile(
-    r"(?:只想|只)?(?:看一看|看看|查看|看清|看|瞧瞧)(?:一下)?(?:我)?脚下(?:的物品|有(?:什么|啥)|(?:放着|是)什么)?"
-    r"[，,]?(?:别|不要)(?:捡起?|拾取|下楼梯?)"
+# These prefixes describe an existing situation. A second action, a
+# conditional, or a generic clause before a comma must never be discarded.
+_STAIRS = re.compile(
+    r"(?:(?:我)?(?:已经|现在|正|就)*(?:站在|站到|踩在)(?:上行|下行)?(?:楼梯|台阶)(?:上|口)?了?"
+    r"|(?:上行|下行)?(?:楼梯|台阶)(?:就)?在(?:我)?脚(?:底)?下)[，,]?"
+    r"(?:请|帮我|直接)?(?P<step>上楼梯?|下楼梯?|(?:去|到|回)[上下]一层)"
+)
+_STAIR_LOCATION = re.compile(
+    r"(?:我)?脚(?:底)?下(?:就?是|有)(?:一[段个道])?(?P<way>[上下])行(?:台阶|楼梯)[，,](?:直接|现在)?(?P=way)(?:去|楼梯?)"
+)
+_FLOOR_MENU = re.compile(
+    r"(?:打开|进入|调出)(?:(?:这家)?(?:商店|店铺|店)里)?(?:我)?(?:脚底?下|地上)的?(?:[这那][个只])?"
+    r"(?:箱子?|宝箱|盒子|容器|袋子|麻袋)的?菜单(?:[，,]?(?:接下来|剩下的)?(?:让)?我自己选)?"
+)
+_PREFIX = re.compile(
+    r"^(?:(?:我)?(?:身上|背包里|包里|手上)的|(?:目前|现在)?(?:穿着|戴着|佩戴着|装备着)的|[这那一][个件瓶卷张块份枚条双根面顶颗本柄支套])+(?=[\u3400-\u9fff])"
 )
 _NUM = r"([0-9零〇一二两三四五六七八九十百千万几半]+)"
 _NUMBERS = ("零 一 二 三 四 五 六 七 八 九 十 十一 十二 十三 十四 十五 十六 十七 十八 十九 二十").split()
@@ -49,16 +63,15 @@ _SIMPLE = {
     "history": _VIEW + r"(?:历史|消息|消息记录|游戏记录|历史消息|输入历史|指令历史|上条消息)",
     "discoveries": _VIEW + r"(?:发现|已发现物品|已鉴定物品|发现列表)",
     "help": r"帮助|指令|命令|操作说明|怎么操作|怎么玩|help|\?",
-    "ascend": r"(?:往上|向上)?(?:上楼梯?|上台阶|上去一层|爬上楼梯|走上楼梯|上层|上一层|上楼去)",
-    "descend": r"(?:往下|向下)?(?:下楼梯?|下台阶|下去一层|爬下楼梯|走下楼梯|下层|下一层|下楼去)",
+    "ascend": r"(?:往上|向上)?(?:去上一层|回上一层|上楼梯?|上台阶|上去一层|爬上楼梯|走上楼梯|上层|上一层|上楼去)",
+    "descend": r"(?:往下|向下)?(?:去下一层|到下一层|下楼梯?|下台阶|下去一层|爬下楼梯|走下楼梯|下层|下一层|下楼去)",
     "save": r"(?:存档|保存|存盘)(?:游戏|进度|当前游戏)?(?:并且?退出(?:游戏)?|退出(?:游戏)?)?|存一下档",
     "cancel": r"取消|返回|关闭|关闭菜单|返回游戏|退出菜单|算了|esc",
     "more": r"继续|下页|下一页|翻页|继续阅读|空格|回车",
     "yes": r"是的?|好(?:的)?|确认|确定|同意|可以|yes",
     "no": r"否|不是|不要|不|不用了?|拒绝|no",
     "pickup": r"拾取|捡起|捡|拾|捡东西|捡起来|拿起来|(?:捡起?|拾取|拿起)(?:脚下|地上)(?:的)?(?:物品|东西|道具)?",
-    "loot": r"(?:打开|开|搜刮|搜查|翻找|翻|查看)(?:脚下的?|地上的?)?(?:箱子?|宝箱|盒子|容器)|搜刮"
-    r"|打开(?:脚底?下|地上)(?:的|[这那]个)?(?:箱子?|宝箱|盒子|容器|袋子)的?菜单",
+    "loot": r"(?:打开|开|搜刮|搜查|翻找|翻|查看)(?:(?:脚底?下|地上)的?(?:[这那][个只])?)?(?:箱子?|宝箱|盒子|容器)|搜刮",
     "engrave": r"刻字|刻写|写字|在地上写字|在地上刻字",
     "pray": r"祈祷|祷告|向神祈祷",
     "pay": r"支付|付款|付钱|买单|结账|交钱",
@@ -70,8 +83,8 @@ _SIMPLE = {
     "travel": r"旅行|自动寻路|寻路",
 }
 _DIRECTED = {
-    "open": (r"打开|开", r"门|房门|大门"),
-    "close": (r"关上|关闭|关", r"门|房门|大门"),
+    "open": (r"打开|推开|开", r"门|房门|大门"),
+    "close": (r"关上|关闭|合上|关掉|关", r"门|房门|大门"),
     "kick": (r"踢开|踹开|踢一脚|踹一脚|踢|踹", r"门|房门|大门"),
     "untrap": (r"解除|拆除|排除|检查|拆", r"陷阱"),
     "talk": (r"交谈|对话|聊天|讲话|说话", r"人|商人|店主|怪物|宠物"),
@@ -79,17 +92,17 @@ _DIRECTED = {
 }
 # Longest verb first within an action. Keep the object for the inventory resolver.
 _ITEMS = {
-    "takeoff": r"脱下来|脱下|脱掉|脱|卸下|卸掉|取下|摘下|摘掉|摘",
+    "takeoff": r"脱下来|脱下|脱掉|脱|卸下|卸掉|取下|摘下来|摘下|摘掉|摘了|摘",
     "puton": r"佩戴上|佩戴|戴上|戴好|戴",
     "wear": r"穿戴上|穿戴|穿上|穿好|装备上|装备|穿",
     "wield": r"手持|握住|拿在手里|挥舞|持握|拿起|装备到主手",
     "apply": r"使用|利用|用",
-    "eat": r"吃掉|吃下|吃点|进食|吃|食用",
-    "drink": r"喝掉|喝下|喝点|喝|饮用|饮",
+    "eat": r"吃掉|吃下|吃点|吃个|进食|吃|食用",
+    "drink": r"喝掉|喝下|喝点|喝|饮用|饮|灌",
     "read": r"阅读|读一下|读|念",
     "zap": r"挥动|释放魔杖|使用魔杖施法|激发|发射",
     "throw": r"投掷|扔出|抛出|投出|扔",
-    "drop": r"扔掉|丢弃|丢掉|丢下|放下|放到地上|丢",
+    "drop": r"扔掉|丢弃|丢掉|丢下|放下|放到地上|放在地上|丢",
     "name": r"命名|起名|取名",
     "cast": r"施放|施展|施法|释放",
     "dip": r"浸泡|浸入|蘸取|蘸",
@@ -134,6 +147,10 @@ def _item(op, target, verb, direction=None):
         or re.search(r"[^\w +\-\'().]", target)
     ):
         return {"op": "unsafe"}
+    if op in ("takeoff", "wear", "puton", "eat", "drink", "read", "drop", "apply"):
+        target = _PREFIX.sub("", target)
+        if op == "takeoff":
+            target = re.sub(r"^(?:我)?(?:戴|套)在(?=[左右]手)", "", target)
     if op == "takeoff" and (
         _JEWEL.search(target) or (verb.startswith(("摘", "取")) and not _ARMOR.search(target))
     ):
@@ -168,13 +185,50 @@ def parse(text: str) -> dict:
         return {"op": "help"}
     question = text.endswith(("?", "？"))
     text = text.rstrip("?？").strip()
-    text = re.sub(r"^(?:麻烦你?|请你?|帮我|给我|我想要?|我要|我来|让我|先|再)+", "", text).strip()
+    text = re.sub(r"^(?:麻烦你?|请你?|帮我|帮忙|给我|我想要?|我要|我来|让我|先|再)+", "", text).strip()
     text = re.sub(r"(?:一下)?(?:吧|啊|呀|啦)$|一下$", "", text).strip()
     compact = re.sub(r"\s+", "", text)
+    # Only remove a complete description of an existing condition if the
+    # remaining clause explicitly asks for a compatible single action.
+    if not question and (
+        meal := re.fullmatch(
+            r"(?:我)?(?:有点|很|太)?(?:饿|渴)了?[，,]((?:吃|喝)(?:点|个|一[个份瓶口])?[\u3400-\u9fff]{1,12})",
+            compact,
+        )
+    ):
+        text = compact = meal[1]
+    if not question and re.fullmatch(
+        r"(?:(?:今天|这次|这局|先)(?:就)?到这(?:里|儿)|今天先玩到这)[，,](?:存档|保存|存盘)(?:并?退出)?",
+        compact,
+    ):
+        return {"op": "save"}
+    if not question and re.fullmatch(
+        r"(?:搜索|搜|找)(?:一下)?(?:周围|附近|四周)?有没有(?:暗门|密门|陷阱)", compact
+    ):
+        return _repeat("search", None)
     if bag := sacks.parse(compact):
         return {"op": "info"} if question and bag["op"] != "sack_contents" else bag
-    if not question and _ONLY_LOOK.fullmatch(compact):
-        return {"op": "look"}
+    if read_only := queries.parse(compact):
+        return read_only
+    if not question and (at_stairs := _STAIR_LOCATION.fullmatch(compact)):
+        return {"op": "ascend" if at_stairs["way"] == "上" else "descend"}
+    if _FLOOR_MENU.fullmatch(compact) or re.fullmatch(
+        r"(?:把|将)?(?:脚底?下|地上)的?(?:[这那][个只])?(?:箱子?|宝箱|盒子|容器|袋子|麻袋)的?菜单(?:调出|调出来|打开)",
+        compact,
+    ):
+        return {"op": "info" if question else "loot"}
+    if stairs := _STAIRS.fullmatch(compact):
+        if question:
+            return {"op": "info"}
+        return {"op": "ascend" if "上" in stairs["step"] else "descend"}
+    if not question and re.fullmatch(
+        r"(?:站着|原地)不动(?:等|等待|休息)" + _NUM + r"(?:个?回合|轮)", compact
+    ):
+        compact = compact[4:]
+    if not question and re.fullmatch(
+        r"(?:把|将)(?:脚下|地上)的(?:东西|物品)(?:放|收|装)进(?:背包|包)里", compact
+    ):
+        return {"op": "pickup"}
     for op, pattern in _SIMPLE.items():
         if re.fullmatch(pattern, compact, re.I):
             if question and op not in {"help", "inventory", "look", "status", "history", "discoveries"}:
@@ -183,15 +237,21 @@ def parse(text: str) -> dict:
     if compact == "原地不动" and not question:
         return _repeat("wait", None)
     if re.search(
-        r"不|别|勿|禁止|取消|如果|假如|假设|的话|要是|可能|似乎|也许|试想|或许|万一|然后|接着|后就|之后|完就|随即|再|并且|同时|顺便|或者|还是|算了|反悔|说错|改成|改为|等等看|[，,；;。！!、&|/]",
+        r"不|别|勿|禁止|只有|除非|才(?:去|吃|喝|下|上|穿|戴)|取消|先停|等等再|没(?:想|要|打算|说|让|准备)|暂缓|不用|不要|还未|假使|除非|假若|假设|如果|假如|假设|的话|要是|可能|似乎|也许|试想|或许|万一|然后|接着|后就|之后|完就|随即|再|并且|同时|顺便|或者|还是|算了|反悔|说错|改成|改为|等等看|[，,；;。！!、&|/]",
         compact,
     ):
         return {"op": "unsafe"}
     if question or re.search(
-        r"[?？]|怎么|怎样|咋|如何|为什么|什么|啥|哪[个里些]|能否|可以吗|会怎样|吗|么$|呢$|是否|攻略|建议",
+        r"[?？]|怎么|怎样|咋|如何|为什么|什么|啥|哪[个里些]|可否|要不要|该不该|是否应该|我该|会发生|有没有|打听|能否|可以吗|会怎样|吗|么$|呢$|是否|攻略|建议",
         compact,
     ):
         return {"op": "info"}
+    # Unresolved references and menu operations are outside the model's action set.
+    if re.search(
+        r"刚才|上次|上一个|同上|刚刚|那玩意|某个|任选|随便(?!聊)|任意|全选|翻页|提交|先前|前面那个|(?:^|把|将)它(?:$|给|吃|喝|弄|丢|扔)",
+        compact,
+    ):
+        return {"op": "unsafe"}
     # A key starts NetHack's own lock/unlock prompt. Never infer a normal
     # door action from an incomplete request or answer that prompt here.
     if re.search(r"锁(?!子甲|器)", compact) or ("门" in compact and re.search(r"钥匙|开锁器", compact)):
@@ -200,7 +260,11 @@ def parse(text: str) -> dict:
                 return {"op": "apply", "target": match[1], "direction": _DIRECTIONS[match[2]]}
         return {"op": "unsafe"}
     match = re.fullmatch(
-        r"(?:走|移动|前进)?" + _DIR + r"(?:走|移动|移|前进|挪)?(?:" + _NUM + r"(?:步|格|个格子|格子)?)?",
+        r"(?:走|移动|前进)?"
+        + _DIR
+        + r"(?:走上(?=[123456789一二三四五六七八九十两])|走|移动|移|前进|挪|迈)?(?:"
+        + _NUM
+        + r"(?:步|格|个格子|格子)?)?(?:就停|就好)?",
         compact,
     )
     if match:
@@ -211,13 +275,24 @@ def parse(text: str) -> dict:
     ]:
         extra = r"(?:周围|附近|四周)?(?:的?(?:暗门|隐藏门|密门|陷阱))?" if op == "search" else ""
         match = re.fullmatch(
-            "(?:" + action + ")" + extra + "(?:" + _NUM + r"(?:次|回合|个回合|轮|下)?)?", compact
+            "(?:" + action + ")" + extra + "(?:" + _NUM + r"(?:次|回合|个回合|轮|下|遍)?)?(?:就停|就好)?",
+            compact,
         )
         if match:
             return _repeat(op, match[1])
+    # Counts can precede the search target as well as follow it.
+    if found := re.fullmatch(
+        r"(?:在)?(?:原地|这里|附近|四周)?(?:搜寻|搜索|搜|找|找找)"
+        + _NUM
+        + r"(?:次|回合|轮|下|遍)(?:暗门|隐藏门|密门|陷阱)",
+        compact,
+    ):
+        return _repeat("search", found[1])
     for op, (verbs, objects) in _DIRECTED.items():
         if compact in ("开", "关") or (op == "untrap" and "陷阱" not in compact):
             continue
+        if op in ("open", "close"):
+            objects = rf"(?:[这那]?[扇道])?(?:{objects})"
         verb = f"(?:{verbs})"
         obj = f"(?:{objects})?"
         location = f"(?:{_DIR}的?)?"

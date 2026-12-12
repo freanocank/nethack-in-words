@@ -10,6 +10,8 @@ NAMES = dict(
     around="观察周围",
     gear="查看装备",
     inventory="查看背包",
+    inspect="查看背包物品",
+    balance="查看钱包和账单",
     look="查看脚下",
     move="移动",
     search="搜索",
@@ -74,7 +76,7 @@ DIRECTED = {
     "zap",
     "cast",
 }
-TARGETED = ITEMS | {"pickup", "name", "cast", "stash", "retrieve"}
+TARGETED = ITEMS | {"pickup", "name", "cast", "stash", "retrieve", "inspect"}
 REPEATED = {"move", "search", "wait"}
 
 ACTIONS = [
@@ -105,7 +107,7 @@ def validate(label):
         if type(count) is not int or not 1 <= count <= 20:
             raise ValueError("次数须为 1 至 20 的整数。")
         out["count"] = count
-    if op in TARGETED and ("target" in label or op in ("stash", "retrieve")):
+    if op in TARGETED and ("target" in label or op in ("stash", "retrieve", "inspect")):
         target = label.get("target")
         if not isinstance(target, str) or not target.isprintable() or not 1 <= len(target.strip()) <= 160:
             raise ValueError("请检查物品名称。")

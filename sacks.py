@@ -5,7 +5,7 @@ import re
 import inventory
 
 OPS = {"stash", "retrieve"}
-_SACK = r"(?:(?:我)?(?:带着|身上|随身携带|随身)的?)?麻袋"
+_SACK = r"(?:(?:我)?(?:带着|带在身上|身上|随身携带|随身|背包里|包里)的?)?(?:[这那][个只])?麻袋"
 _OBJECT = r"([\u3400-\u9fff]{1,18})"
 
 
@@ -15,22 +15,36 @@ def parse(compact):
         return None
     if re.fullmatch(rf"(?:打开{_SACK}|把{_SACK}打开)(?:的?菜单)?(?:[，,]?(?:让)?我自己选)?", compact):
         return {"op": "apply", "target": "麻袋"}
-    if re.fullmatch(rf"(?:看|看看|查看|瞧瞧){_SACK}(?:里|里面)(?:有什么|有啥|的东西|的物品)?", compact):
+    if re.fullmatch(
+        rf"(?:只)?(?:看|看看|查看|瞧瞧|检查|列出)?{_SACK}(?:里面?|中)(?:(?:都)?有(?:什么|啥|哪些)(?:东西|物品)?|装了(?:什么|啥)|的东西|的物品|的内容)?(?:[，,]?(?:先)?(?:不|别|不要)(?:取出|拿|取)(?:东西|物品)?)?",
+        compact,
+    ):
         return {"op": "sack_contents"}
     for op, pattern in (
-        ("stash", rf"(?:把|将)?{_OBJECT}(?:放进|放入|装进|装入|收进|塞进){_SACK}(?:里|里面)?"),
-        ("retrieve", rf"从{_SACK}(?:里面?|中)(?:拿出|取出){_OBJECT}(?:[，,]别的留在里面)?"),
+        ("stash", rf"(?:把|将)?{_OBJECT}(?:放进|放入|放到|装进|装入|收进|塞进|存进){_SACK}(?:里面?|中)?"),
+        (
+            "retrieve",
+            rf"(?:从|在){_SACK}(?:里面?|中)(?:拿出|取出|取回|拿回){_OBJECT}(?:[，,]别的留在里面)?",
+        ),
+        ("retrieve", rf"(?:把|将)?{_SACK}(?:里面?|中)的{_OBJECT}(?:拿|取)(?:出|出来|回|回来)"),
+        ("retrieve", rf"(?:把|将)?{_OBJECT}从{_SACK}(?:里面?|中)(?:拿|取)(?:出|出来|回|回来)"),
     ):
         match = re.fullmatch(pattern, compact)
         if match:
-            target = match[1]
+            target = re.sub(r"^整[组叠]|整[组叠]$", "", match[1])
+            # A pronoun is not a visible name, even if only one stack exists.
+            if not target or re.search(
+                r"它|那个|这个|某个|随便|任意|选个|刚才|刚刚|之前|上次|只有|才|除非|部分|一些|一点|几份|少量|剩下",
+                target,
+            ):
+                return {"op": "unsafe"}
             if re.fullmatch(r"(?:(?:我|身上|背包里|包里)的?)+", target) or re.search(
-                r"不|别|勿|禁止|取消|如果|要是|假[如设]|的话|可能|也许|万一|能|可否|可以|想|先|再|后|接着|并|同时|顺便|或|和|吗|么|怎|哪|什么|所有|全部|[一二三四五六七八九十两几半这那]",
+                r"不|别|勿|禁止|取消|如果|要是|假[如设]|的话|可能|也许|万一|(?<!万)能|可否|可以|想|先|再|后|接着|并|同时|顺便|或|和|吗|么|怎|哪|什么|所有|全部|[一二三四五六七八九十两几半这那]",
                 target,
             ):
                 return {"op": "unsafe"}
             return {"op": op, "target": target}
-    if re.search(r"拿出|取出|放进|放入|装进|装入|收进|塞进", compact):
+    if re.search(r"拿出|取出|拿回|取回|放进|放入|放到|装进|装入|收进|塞进|存进", compact):
         return {"op": "unsafe"}
     return None
 

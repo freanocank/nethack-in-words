@@ -99,6 +99,8 @@ function instruction() {
     ["观察", ["包里有啥？", "看看装备", "看看脚下", "观察周围", "查看状态", "搜索三次", "已鉴定物品"]],
     ["走动", ["往右走两步", "左上", "等一回合", "开右边的门", "关门", "上楼", "下楼"]],
     ["物品", ["脱盔甲", "穿上盾牌", "捡起来", "放下匕首", "吃口粮", "阅读卷轴", "使用钥匙", "打开箱子"]],
+    ["核对物品和账单", ["看看背包里的口粮", "看看这瓶药，别喝", "我欠店主多少钱？"]],
+    ["随身麻袋", ["把口粮放进麻袋", "看看麻袋里有什么？", "从麻袋里拿出口粮"]],
     ["其他", ["交谈", "坐下", "祈祷", "刻字", "存档退出"]],
   ];
   for (const [name, options] of groups) {
@@ -327,8 +329,16 @@ function renderChoices(f) {
       if (expanded.includes(i.letter)) button(box, i.letter + " · " + i.name, () => send(i.letter));
     option("取消");
   } else if (f.mode === "menu") {
-    option("继续", "primary");
-    option("确定");
+    if (data.select_page) {
+      option("全选本页");
+      option("取消本页全选");
+      const page = f.prompt.match(/\((\d+) of (\d+)\)/);
+      if (page && Number(page[1]) < Number(page[2])) option("下一页");
+      button(box, "确认提交", () => send("确定"), "primary");
+    } else {
+      option("继续", "primary");
+      option("确定");
+    }
     option("取消");
   } else if (f.mode === "prompt") {
     option("取消");

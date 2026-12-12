@@ -11,7 +11,9 @@ from time import monotonic
 import actions
 import intents
 import inventory
+import menu_page
 import predictors
+import queries
 import sacks
 import surroundings
 from actions import ITEMS, NAMES
@@ -20,6 +22,8 @@ from study import Clock, Study, compact_context
 
 KEYS = dict(
     look=":",
+    inspect="i",
+    balance="$",
     search="s",
     wait=".",
     open="o",
@@ -104,10 +108,10 @@ PROFILE = Path(__file__).resolve().parent / ".local" / "中文游玩"
 
 class Adviser:
     # Keep all MLX calls on one thread. The game and its item letters never enter the prompt.
-    def __init__(self, model):
+    def __init__(self, model, *, checkpoint=None):
         self.model = predictors.NAMES[model]
         self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="nl")
-        self.loader = self.pool.submit(predictors.build, model)
+        self.loader = self.pool.submit(predictors.build, model, checkpoint=checkpoint)
 
     def status(self):
         if not self.loader.done():
@@ -167,6 +171,7 @@ class Adventure:
 
     def start(self):
         self.clock = Clock()
+        self.last_look = None
         self.preview_cache = None
         self.pending = None
         self.native_menu = False
@@ -194,7 +199,9 @@ class Adventure:
 
     def press(self, key):
         before = self.frame
+        self.last_look = None
         self.frame = self.clock.measure("game_ms", self.tty.send, before, key)
+        menu_page.observe(self, before, key, self.frame)
         if self.frame.mode != "menu":
             self.native_menu = False
         self.steps.append({"key": key, "after": self.frame.snapshot()})
@@ -287,6 +294,7 @@ class Adventure:
             "hint": self.hint(),
             "choices": panel.get("choices", []),
             "pending": panel.get("type"),
+            "select_page": frame.mode == "menu" and menu_page.supported(self),
             "saved": frame.dead and self.tty.has_save(),
             "model": self.adviser.model if self.adviser else "离线规则",
             "actions": actions.ACTIONS,
@@ -308,9 +316,13 @@ class Adventure:
             return {"op": "around"} if surroundings.match(text) else intents.parse(text)
 
         intent = clock.measure("parse_ms", parse)
-        if intent["op"] == "unknown" and self.adviser and text:
+        topic = queries.topic(text) if intent["op"] in ("info", "unknown") and text else None
+        if (intent["op"] == "unknown" or topic) and self.adviser and text:
             try:
-                return clock.measure("model_ms", self.adviser.suggest, text), "模型"
+                suggestion = clock.measure("model_ms", self.adviser.suggest, text)
+                if topic and suggestion != {"op": topic}:
+                    return {"op": "info"}, "模型"
+                return suggestion, "模型"
             except Exception as error:
                 return {"op": "unknown", "error": type(error).__name__}, "模型"
         return intent, "中文"
@@ -447,10 +459,10 @@ class Adventure:
             self.pending = None
             if self.frame.fingerprint != question["at"]:
                 return "画面有变化，请重新选择。"
-            if question["intent"]["op"] in sacks.OPS and op != "yes":
+            if question["type"] == "confirm" and op != "yes":
                 if op not in ("no", "cancel"):
                     self.pending = question
-                    return "请确认整组存取，或输入「取消」。"
+                    return "请确认上一个动作，或输入「取消」。"
                 if question["intent"]["op"] == "retrieve":
                     self.press("\x1b")
                     return "已取消，没有取出任何东西。"
@@ -471,12 +483,10 @@ class Adventure:
                     chosen.update(target=picked[0]["letter"])
                     self.intent = chosen
                     return self.execute(chosen, model=question.get("model", False))
-                if op == "yes" or len(text) == 1:
-                    self.pending = question
-                    return "请点选具体物品，或输入「取消」。"
-            if not text:
                 self.pending = question
-                return "请明确选择或取消。"
+                return "请点选具体物品，或输入「取消」。"
+        if self.frame.mode == "menu" and (reply := menu_page.handler(self, text)) is not None:
+            return reply
         if self.frame.mode == "menu" and self.native_menu and op not in ("yes", "no", "cancel", "more"):
             self.press("\x1b")
             self.native_menu = False
@@ -548,11 +558,17 @@ class Adventure:
         count = intent.get("count", 1)
         if op == "help":
             return self.help("")
-        if op in ("inventory", "gear"):
+        if op == "balance":
+            frame = self.press(KEYS[op])
+            self.native = frame.message
+            return queries.balance(self.native) + self.hint()
+        if op in ("inventory", "gear", "inspect"):
             if not self.refresh():
                 return self.hint()
             if not self.items:
                 return "没有读到背包物品。"
+            if op == "inspect":
+                return queries.describe(self.items, target)
             if op == "gear":
                 worn = [item_label(i) + "（" + i["slot"] + "）" for i in self.items if i["equipped"]]
                 return "当前装备有" + "、".join(worn) + "。" if worn else "没有装备在身的物品。"
@@ -611,7 +627,13 @@ class Adventure:
         before = self.frame
         if op in ("move", "wait", "search"):
             return self.repeat(op, direction, count)
+        # act() has already re-read the live screen. Only reuse a completed
+        # look on that exact frame object. Every game key invalidates it.
+        if op == "look" and self.last_look is before:
+            return self.feedback(before)
         self.press(KEYS[op])
+        if op == "look" and self.frame.mode == "play" and self.frame.message:
+            self.last_look = self.frame
         if item and question_matches(op, self.frame):
             self.press(item["letter"])
         if direction in DIRECTIONS and self.frame.mode == "direction":

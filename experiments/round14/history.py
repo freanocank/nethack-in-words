@@ -7,7 +7,8 @@ import route_words
 from experiments.round7.evaluate import build
 from experiments.round11 import evaluate as glances
 from experiments.round13 import evaluate as locations
-from experiments.round13.history import groups as previous, replay
+from experiments.round13.history import groups as previous
+from experiments.round13.history import replay
 
 
 def groups():

@@ -22,6 +22,37 @@ class ProfileTest(unittest.TestCase):
 
 
 class FrameTest(unittest.TestCase):
+    def test_pickup_feedback_after_message_pages(self):
+        from types import SimpleNamespace
+
+        def frame(mode, i):
+            return SimpleNamespace(
+                mode=mode, fingerprint=(mode, i), message="Extra message", dead=False, stats={"turn": 2}
+            )
+
+        g = Adventure.__new__(Adventure)
+        g.items = []
+        g.intent = {"op": "pickup"}
+        g.frame = frame("more", 1)
+        g.hint = lambda: "继续"
+        g.feedback(frame("play", 0))
+        sent = []
+
+        def press(key):
+            sent.append(key)
+            g.frame = frame("more" if len(sent) == 1 else "play", len(sent) + 1)
+            return g.frame
+
+        def refresh():
+            g.items = [{"letter": "a", "name": "苹果", "count": 1}]
+            return True
+
+        g.press, g.refresh = press, refresh
+        g.intent = {"op": "more"}
+        self.assertEqual(g.answer("继续", "more", g.intent), "继续")
+        self.assertEqual(g.answer("继续", "more", g.intent), "已捡起苹果。")
+        self.assertEqual(sent, [" ", " "])
+
     def test_slot_is_not_yes_no(self):
         for letter in "ynq":
             f = Frame(f"What do you want to eat? [{letter} or ?*]", 32, 0)

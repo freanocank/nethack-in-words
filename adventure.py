@@ -186,6 +186,7 @@ class Adventure:
 
     def start(self):
         self.clock = Clock()
+        self.pickup_page = None
         self.last_look = None
         self.preview_cache = None
         self.pending = None
@@ -214,6 +215,7 @@ class Adventure:
 
     def press(self, key):
         before = self.frame
+        self.pickup_page = None
         self.last_look = None
         self.frame = self.clock.measure("game_ms", self.tty.send, before, key)
         menu_page.observe(self, before, key, self.frame)
@@ -633,8 +635,11 @@ class Adventure:
                 key = "\r"
         if not key:
             return self.hint() + " 输入「取消」可尝试返回。"
+        # A pickup can span multiple message pages. Carry only the feedback
+        # check through explicit page advances, never replay the action.
+        pickup_page = frame.mode == "more" and key == " " and frame.fingerprint == self.pickup_page
         self.press(key)
-        return self.feedback(frame)
+        return self.feedback(frame, pickup_page=pickup_page)
 
     def execute(self, intent, model=False, approved=False):
         op = intent["op"]
@@ -791,12 +796,14 @@ class Adventure:
             msg = f"{NAMES[op]}了 {elapsed} 回合。"
         return msg + reason + MESSAGES.get(self.native, "")
 
-    def feedback(self, before, item=None):
+    def feedback(self, before, item=None, *, pickup_page=False):
         result = self.frame
         self.native = result.message
+        op = "pickup" if pickup_page else self.intent["op"]
         if result.mode != "play":
+            if result.mode == "more" and op == "pickup":
+                self.pickup_page = result.fingerprint
             return self.hint()
-        op = self.intent["op"]
         line = MESSAGES.get(result.message, "")
         old_inventory = self.items
         if op not in ("look", "search", "wait", "open", "close", "kick"):

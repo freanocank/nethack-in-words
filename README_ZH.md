@@ -54,7 +54,9 @@ cd nethack-in-words
 
 ### 试试随身麻袋
 
-双击[麻袋试玩.command](experiments/scenarios/麻袋试玩.command) 打开[考古学家试玩局](http://127.0.0.1:18769/)，独立存档在 `.local/麻袋试玩/`。依次输入「把口粮放进麻袋」「看看麻袋里有什么？」「从麻袋里拿出口粮」。每次转移都要确认数量。无需模型，当前限一只已辨认的普通麻袋、单页菜单和整组物品。详见[试玩结果与限制](experiments/scenarios/README.md)。
+双击[麻袋试玩.command](experiments/scenarios/麻袋试玩.command) 打开[考古学家试玩局](http://127.0.0.1:18769/)，独立存档在 `.local/麻袋试玩/`。依次输入「把口粮放进麻袋」「看看麻袋里有什么？」「从麻袋里拿出口粮」。每次转移都要确认数量。无需模型，这一版限一只已辨认的普通麻袋、单页菜单和整组物品。详见[试玩结果与限制](experiments/scenarios/README.md)。
+
+双击[分装试玩.command](experiments/round8/分装试玩.command)打开[独立试玩局](http://127.0.0.1:18777/)。先说「把一份口粮放进麻袋」，再说「改成两份」，核对后点「确定」。接着说「从麻袋里取出一份口粮」，客户端会打开原版菜单核对库存，确认前可以点「取消」。按数量存取无需模型权重，存档独立保存在 `.local/分装试玩/`。详见[测试结果和限制](experiments/round8/README.md)。
 
 ## 提示与限制
 
@@ -98,7 +100,7 @@ python3 -m venv ~/venvs/mlx-vlm
 
 双击[表达练习.command](experiments/round4/表达练习.command) 打开[练一句](http://127.0.0.1:18772/#practice)。21 个情境都不消耗回合。先按自己的习惯说一句，再看识别结果和目标。目标符合本意时，可以保存标注，也可以补一种说法。在「本地样本」里可撤销。[练习与离线评测](experiments/round4/README.md)都在本机进行，不会自动上传或训练。
 
-[训练 36 动作分类器](experiments/round5/README.md)后，双击[动作试玩.command](experiments/round5/动作试玩.command) 打开[独立试玩局](http://127.0.0.1:18774/)。输入「查一下我现在的钱数」，核对模型建议后再确认。新版复用现有的 MiniLM 编码器，独立存档在 `.local/动作试玩/`。暂不支持从麻袋中只取出一组物品的一部分。
+[训练 36 动作分类器](experiments/round5/README.md)后，双击[动作试玩.command](experiments/round5/动作试玩.command) 打开[独立试玩局](http://127.0.0.1:18774/)。输入「查一下我现在的钱数」，核对模型建议后再确认。新版复用现有的 MiniLM 编码器，独立存档在 `.local/动作试玩/`。这一版只支持整组存取。
 
 双击[对话试玩.command](experiments/round6/对话试玩.command) 打开[对话试玩局](http://127.0.0.1:18775/)。先说「查看口粮的详情」，再说「把它放进麻袋」，核对整组数量后可以点「取消」。也可以先说「放下一份口粮」，再说「改成两份」。每次改口或指代都要重新确认。这个版本复用 36 动作模型，独立存档在 `.local/对话试玩/`，追问不会混入单句训练样本。详见[对话实测与限制](experiments/round6/README.md)。
 

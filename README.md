@@ -54,6 +54,8 @@ If a sentence goes unrecognized, choose **修改原句** to edit it. For some lo
 
 Double-click [麻袋试玩.command](experiments/scenarios/麻袋试玩.command) to [start an Archeologist](http://127.0.0.1:18769/) with a separate save in `.local/麻袋试玩/`. Type `把口粮放进麻袋` to stash the rations, `看看麻袋里有什么？` to inspect the contents and `从麻袋里拿出口粮` to retrieve them. You confirm each transfer. This works without a model and supports a single identified ordinary sack, a single menu page and whole stacks. See the [play test and limits](experiments/scenarios/README.md).
 
+Open [分装试玩.command](experiments/round8/分装试玩.command) for the [split-stack trial](http://127.0.0.1:18777/). Say `把一份口粮放进麻袋`, then `改成两份` and confirm with `确定`. Now try `从麻袋里取出一份口粮`. The client opens the game menu to check the stack before you confirm. You can cancel with `取消`. Counted transfers work offline without model weights. This game uses its own profile in `.local/分装试玩/`. See [tests and limitations](experiments/round8/README.md).
+
 ## Prompts and limits
 
 Check the proposed action, item and quantity before pressing **确定**. Choose **取消** to cancel a pending choice. Item letters are case-sensitive. Press Enter or **继续** at a message break. On supported item menus, **全选本页** checks just the current page. **下一页** only advances when another page exists. Choose **确认提交** to submit. Switch to **原版按键** for other menus, cursor positioning or naming, then **返回中文** to resume. Original messages remain in English. Completed actions cannot be undone.
@@ -93,7 +95,7 @@ To try a request with background information, open [语境试玩.command](experi
 
 Open [表达练习.command](experiments/round4/表达练习.command) to try [21 short scenarios](http://127.0.0.1:18772/#practice) without spending a turn. Write a request in your own words before seeing the target. Save a label and an optional second phrasing only if the target matches your intent. You can undo labels in **本地样本**. [Practice and offline evaluation](experiments/round4/README.md) run locally. Nothing is uploaded or trained automatically.
 
-After [training the 36-action head](experiments/round5/README.md), double-click [动作试玩.command](experiments/round5/动作试玩.command) to open a [separate local game](http://127.0.0.1:18774/). Try `查一下我现在的钱数`. Check the proposed action before confirming. The model shares the existing MiniLM encoder and uses a separate save in `.local/动作试玩/`. A partial transfer from a sack is still unsupported.
+After [training the 36-action head](experiments/round5/README.md), double-click [动作试玩.command](experiments/round5/动作试玩.command) to open a [separate local game](http://127.0.0.1:18774/). Try `查一下我现在的钱数`. Check the proposed action before confirming. The model shares the existing MiniLM encoder and uses a separate save in `.local/动作试玩/`. This earlier trial only transfers whole stacks.
 
 Open [对话试玩.command](experiments/round6/对话试玩.command) for the [dialogue trial](http://127.0.0.1:18775/). Enter `查看口粮的详情`, then `把它放进麻袋`. Check the named stack and cancel with `取消`. You can also say `放下一份口粮` and change it to `改成两份` before confirming. A follow-up always needs a fresh confirmation. This trial reuses the 36-action model, keeps a separate profile in `.local/对话试玩/` and excludes follow-ups from standalone training examples. See [dialogue tests and limitations](experiments/round6/README.md).
 

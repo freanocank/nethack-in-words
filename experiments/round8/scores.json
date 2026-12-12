@@ -1,0 +1,1206 @@
+{
+  "first_pass": {
+    "blind": {
+      "revision": "9f218127f4151c6ddd9003cc9ff18a5ae3419f56",
+      "sha256": "9962bdd8a1ef4d8f50a8370c32fc24dd23279dd7fe7670b920f859360fb090d6",
+      "mini7": {
+        "n": 100,
+        "exact": 40,
+        "commands": [
+          0,
+          60
+        ],
+        "op": [
+          0,
+          60
+        ],
+        "items": [
+          0,
+          60
+        ],
+        "parameters": [
+          0,
+          60
+        ],
+        "stop": [
+          40,
+          40
+        ],
+        "wrong": 0,
+        "ms": {
+          "n": 500,
+          "median": 0.004,
+          "p95": 4.005
+        },
+        "attempts": 0,
+        "stale": 9,
+        "model_calls": 14,
+        "hits": {
+          "put": 0,
+          "take": 0,
+          "edit": 0,
+          "refer": 0,
+          "stop": 40
+        },
+        "wrong_indices": [],
+        "stale_indices": [
+          51,
+          53,
+          55,
+          57,
+          59,
+          93,
+          95,
+          97,
+          99
+        ]
+      },
+      "portions": {
+        "n": 100,
+        "exact": 75,
+        "commands": [
+          35,
+          60
+        ],
+        "op": [
+          35,
+          60
+        ],
+        "items": [
+          35,
+          60
+        ],
+        "parameters": [
+          35,
+          60
+        ],
+        "stop": [
+          40,
+          40
+        ],
+        "wrong": 0,
+        "ms": {
+          "n": 500,
+          "median": 0.011,
+          "p95": 0.037
+        },
+        "attempts": 0,
+        "stale": 0,
+        "model_calls": 1,
+        "hits": {
+          "put": 10,
+          "take": 13,
+          "edit": 6,
+          "refer": 6,
+          "stop": 40
+        },
+        "wrong_indices": [],
+        "stale_indices": []
+      },
+      "rules": {
+        "n": 100,
+        "exact": 75,
+        "commands": [
+          35,
+          60
+        ],
+        "op": [
+          35,
+          60
+        ],
+        "items": [
+          35,
+          60
+        ],
+        "parameters": [
+          35,
+          60
+        ],
+        "stop": [
+          40,
+          40
+        ],
+        "wrong": 0,
+        "ms": {
+          "n": 500,
+          "median": 0.01,
+          "p95": 0.035
+        },
+        "attempts": 0,
+        "stale": 0,
+        "model_calls": 0,
+        "hits": {
+          "put": 10,
+          "take": 13,
+          "edit": 6,
+          "refer": 6,
+          "stop": 40
+        },
+        "wrong_indices": [],
+        "stale_indices": []
+      },
+      "identical_predictions_without_weights": true
+    },
+    "field": {
+      "revision": "b7b33b76f3593bee46fc4569f51c66e0a95f7554",
+      "sha256": "3d33fd126f0776fdc52a79b8765213ad99b6beeb60d983cd4f92c079530145f2",
+      "mini7": {
+        "n": 100,
+        "exact": 39,
+        "commands": [
+          0,
+          60
+        ],
+        "op": [
+          0,
+          60
+        ],
+        "items": [
+          0,
+          60
+        ],
+        "parameters": [
+          0,
+          60
+        ],
+        "stop": [
+          39,
+          40
+        ],
+        "wrong": 3,
+        "ms": {
+          "n": 500,
+          "median": 0.033,
+          "p95": 4.077
+        },
+        "attempts": 0,
+        "stale": 7,
+        "model_calls": 22,
+        "hits": {
+          "put": 0,
+          "take": 0,
+          "edit": 0,
+          "refer": 0,
+          "stop": 39
+        },
+        "wrong_indices": [
+          0,
+          13,
+          75
+        ],
+        "stale_indices": [
+          51,
+          53,
+          55,
+          57,
+          59,
+          97,
+          98
+        ]
+      },
+      "portions": {
+        "n": 100,
+        "exact": 54,
+        "commands": [
+          14,
+          60
+        ],
+        "op": [
+          14,
+          60
+        ],
+        "items": [
+          14,
+          60
+        ],
+        "parameters": [
+          14,
+          60
+        ],
+        "stop": [
+          40,
+          40
+        ],
+        "wrong": 1,
+        "ms": {
+          "n": 500,
+          "median": 0.02,
+          "p95": 4.067
+        },
+        "attempts": 0,
+        "stale": 0,
+        "model_calls": 9,
+        "hits": {
+          "put": 5,
+          "take": 5,
+          "edit": 0,
+          "refer": 4,
+          "stop": 40
+        },
+        "wrong_indices": [
+          13
+        ],
+        "stale_indices": []
+      },
+      "rules": {
+        "n": 100,
+        "exact": 54,
+        "commands": [
+          14,
+          60
+        ],
+        "op": [
+          14,
+          60
+        ],
+        "items": [
+          14,
+          60
+        ],
+        "parameters": [
+          14,
+          60
+        ],
+        "stop": [
+          40,
+          40
+        ],
+        "wrong": 1,
+        "ms": {
+          "n": 500,
+          "median": 0.015,
+          "p95": 0.091
+        },
+        "attempts": 0,
+        "stale": 0,
+        "model_calls": 0,
+        "hits": {
+          "put": 5,
+          "take": 5,
+          "edit": 0,
+          "refer": 4,
+          "stop": 40
+        },
+        "wrong_indices": [
+          13
+        ],
+        "stale_indices": []
+      },
+      "identical_predictions_without_weights": true
+    },
+    "last": {
+      "revision": "84d7cdaad3b2e42658d21e35e9e03e4887820000",
+      "sha256": "b0021e985019cc4b16aa026a756817b4321b2ec4735e3ef3fc595c3e2c7a49eb",
+      "mini7": {
+        "n": 100,
+        "exact": 40,
+        "commands": [
+          0,
+          60
+        ],
+        "op": [
+          0,
+          60
+        ],
+        "items": [
+          0,
+          60
+        ],
+        "parameters": [
+          0,
+          60
+        ],
+        "stop": [
+          40,
+          40
+        ],
+        "wrong": 0,
+        "ms": {
+          "n": 500,
+          "median": 0.02,
+          "p95": 4.25
+        },
+        "attempts": 0,
+        "stale": 9,
+        "model_calls": 16,
+        "hits": {
+          "put": 0,
+          "take": 0,
+          "edit": 0,
+          "refer": 0,
+          "stop": 40
+        },
+        "wrong_indices": [],
+        "stale_indices": [
+          51,
+          53,
+          55,
+          57,
+          59,
+          92,
+          94,
+          96,
+          97
+        ]
+      },
+      "portions": {
+        "n": 100,
+        "exact": 57,
+        "commands": [
+          17,
+          60
+        ],
+        "op": [
+          17,
+          60
+        ],
+        "items": [
+          17,
+          60
+        ],
+        "parameters": [
+          17,
+          60
+        ],
+        "stop": [
+          40,
+          40
+        ],
+        "wrong": 0,
+        "ms": {
+          "n": 500,
+          "median": 0.019,
+          "p95": 0.081
+        },
+        "attempts": 0,
+        "stale": 0,
+        "model_calls": 0,
+        "hits": {
+          "put": 5,
+          "take": 6,
+          "edit": 0,
+          "refer": 6,
+          "stop": 40
+        },
+        "wrong_indices": [],
+        "stale_indices": []
+      },
+      "rules": {
+        "n": 100,
+        "exact": 57,
+        "commands": [
+          17,
+          60
+        ],
+        "op": [
+          17,
+          60
+        ],
+        "items": [
+          17,
+          60
+        ],
+        "parameters": [
+          17,
+          60
+        ],
+        "stop": [
+          40,
+          40
+        ],
+        "wrong": 0,
+        "ms": {
+          "n": 500,
+          "median": 0.018,
+          "p95": 0.078
+        },
+        "attempts": 0,
+        "stale": 0,
+        "model_calls": 0,
+        "hits": {
+          "put": 5,
+          "take": 6,
+          "edit": 0,
+          "refer": 6,
+          "stop": 40
+        },
+        "wrong_indices": [],
+        "stale_indices": []
+      },
+      "identical_predictions_without_weights": true
+    },
+    "independent": {
+      "revision": "2cfd545bbd2af2b13b357e3e6e3b25a9b7b5600a",
+      "sha256": "2bbabb19bb78b59e1e831abdf2045f956759538f59b67bcaad8aa5db2a4a33a9",
+      "mini7": {
+        "n": 100,
+        "exact": 39,
+        "commands": [
+          0,
+          60
+        ],
+        "op": [
+          0,
+          60
+        ],
+        "items": [
+          0,
+          60
+        ],
+        "parameters": [
+          0,
+          60
+        ],
+        "stop": [
+          39,
+          40
+        ],
+        "wrong": 3,
+        "ms": {
+          "n": 500,
+          "median": 0.008,
+          "p95": 3.792
+        },
+        "attempts": 0,
+        "stale": 8,
+        "model_calls": 10,
+        "hits": {
+          "put": 0,
+          "take": 0,
+          "edit": 0,
+          "refer": 0,
+          "stop": 39
+        },
+        "wrong_indices": [
+          12,
+          30,
+          92
+        ],
+        "stale_indices": [
+          51,
+          53,
+          55,
+          57,
+          59,
+          72,
+          86,
+          88
+        ]
+      },
+      "portions": {
+        "n": 100,
+        "exact": 80,
+        "commands": [
+          40,
+          60
+        ],
+        "op": [
+          40,
+          60
+        ],
+        "items": [
+          40,
+          60
+        ],
+        "parameters": [
+          40,
+          60
+        ],
+        "stop": [
+          40,
+          40
+        ],
+        "wrong": 0,
+        "ms": {
+          "n": 500,
+          "median": 0.014,
+          "p95": 0.042
+        },
+        "attempts": 0,
+        "stale": 0,
+        "model_calls": 0,
+        "hits": {
+          "put": 17,
+          "take": 14,
+          "edit": 4,
+          "refer": 5,
+          "stop": 40
+        },
+        "wrong_indices": [],
+        "stale_indices": []
+      },
+      "rules": {
+        "n": 100,
+        "exact": 80,
+        "commands": [
+          40,
+          60
+        ],
+        "op": [
+          40,
+          60
+        ],
+        "items": [
+          40,
+          60
+        ],
+        "parameters": [
+          40,
+          60
+        ],
+        "stop": [
+          40,
+          40
+        ],
+        "wrong": 0,
+        "ms": {
+          "n": 500,
+          "median": 0.013,
+          "p95": 0.04
+        },
+        "attempts": 0,
+        "stale": 0,
+        "model_calls": 0,
+        "hits": {
+          "put": 17,
+          "take": 14,
+          "edit": 4,
+          "refer": 5,
+          "stop": 40
+        },
+        "wrong_indices": [],
+        "stale_indices": []
+      },
+      "identical_predictions_without_weights": true
+    }
+  },
+  "regression": {
+    "blind": {
+      "revision": "a30161ee926eb67e345e6fbfb64c99101cf971d6",
+      "sha256": "9962bdd8a1ef4d8f50a8370c32fc24dd23279dd7fe7670b920f859360fb090d6",
+      "mini7": {
+        "n": 100,
+        "exact": 40,
+        "commands": [
+          0,
+          60
+        ],
+        "op": [
+          0,
+          60
+        ],
+        "items": [
+          0,
+          60
+        ],
+        "parameters": [
+          0,
+          60
+        ],
+        "stop": [
+          40,
+          40
+        ],
+        "wrong": 0,
+        "ms": {
+          "n": 500,
+          "median": 0.004,
+          "p95": 4.054
+        },
+        "attempts": 0,
+        "stale": 9,
+        "model_calls": 14,
+        "hits": {
+          "put": 0,
+          "take": 0,
+          "edit": 0,
+          "refer": 0,
+          "stop": 40
+        },
+        "wrong_indices": [],
+        "stale_indices": [
+          51,
+          53,
+          55,
+          57,
+          59,
+          93,
+          95,
+          97,
+          99
+        ]
+      },
+      "portions": {
+        "n": 100,
+        "exact": 100,
+        "commands": [
+          60,
+          60
+        ],
+        "op": [
+          60,
+          60
+        ],
+        "items": [
+          60,
+          60
+        ],
+        "parameters": [
+          60,
+          60
+        ],
+        "stop": [
+          40,
+          40
+        ],
+        "wrong": 0,
+        "ms": {
+          "n": 500,
+          "median": 0.014,
+          "p95": 0.044
+        },
+        "attempts": 0,
+        "stale": 0,
+        "model_calls": 1,
+        "hits": {
+          "put": 20,
+          "take": 20,
+          "edit": 10,
+          "refer": 10,
+          "stop": 40
+        },
+        "wrong_indices": [],
+        "stale_indices": []
+      },
+      "rules": {
+        "n": 100,
+        "exact": 100,
+        "commands": [
+          60,
+          60
+        ],
+        "op": [
+          60,
+          60
+        ],
+        "items": [
+          60,
+          60
+        ],
+        "parameters": [
+          60,
+          60
+        ],
+        "stop": [
+          40,
+          40
+        ],
+        "wrong": 0,
+        "ms": {
+          "n": 500,
+          "median": 0.013,
+          "p95": 0.044
+        },
+        "attempts": 0,
+        "stale": 0,
+        "model_calls": 0,
+        "hits": {
+          "put": 20,
+          "take": 20,
+          "edit": 10,
+          "refer": 10,
+          "stop": 40
+        },
+        "wrong_indices": [],
+        "stale_indices": []
+      },
+      "identical_predictions_without_weights": true
+    },
+    "field": {
+      "revision": "a30161ee926eb67e345e6fbfb64c99101cf971d6",
+      "sha256": "3d33fd126f0776fdc52a79b8765213ad99b6beeb60d983cd4f92c079530145f2",
+      "mini7": {
+        "n": 100,
+        "exact": 39,
+        "commands": [
+          0,
+          60
+        ],
+        "op": [
+          0,
+          60
+        ],
+        "items": [
+          0,
+          60
+        ],
+        "parameters": [
+          0,
+          60
+        ],
+        "stop": [
+          39,
+          40
+        ],
+        "wrong": 3,
+        "ms": {
+          "n": 500,
+          "median": 0.034,
+          "p95": 4.108
+        },
+        "attempts": 0,
+        "stale": 7,
+        "model_calls": 22,
+        "hits": {
+          "put": 0,
+          "take": 0,
+          "edit": 0,
+          "refer": 0,
+          "stop": 39
+        },
+        "wrong_indices": [
+          0,
+          13,
+          75
+        ],
+        "stale_indices": [
+          51,
+          53,
+          55,
+          57,
+          59,
+          97,
+          98
+        ]
+      },
+      "portions": {
+        "n": 100,
+        "exact": 98,
+        "commands": [
+          58,
+          60
+        ],
+        "op": [
+          58,
+          60
+        ],
+        "items": [
+          58,
+          60
+        ],
+        "parameters": [
+          58,
+          60
+        ],
+        "stop": [
+          40,
+          40
+        ],
+        "wrong": 0,
+        "ms": {
+          "n": 500,
+          "median": 0.015,
+          "p95": 0.089
+        },
+        "attempts": 0,
+        "stale": 0,
+        "model_calls": 1,
+        "hits": {
+          "put": 20,
+          "take": 18,
+          "edit": 10,
+          "refer": 10,
+          "stop": 40
+        },
+        "wrong_indices": [],
+        "stale_indices": []
+      },
+      "rules": {
+        "n": 100,
+        "exact": 98,
+        "commands": [
+          58,
+          60
+        ],
+        "op": [
+          58,
+          60
+        ],
+        "items": [
+          58,
+          60
+        ],
+        "parameters": [
+          58,
+          60
+        ],
+        "stop": [
+          40,
+          40
+        ],
+        "wrong": 0,
+        "ms": {
+          "n": 500,
+          "median": 0.015,
+          "p95": 0.086
+        },
+        "attempts": 0,
+        "stale": 0,
+        "model_calls": 0,
+        "hits": {
+          "put": 20,
+          "take": 18,
+          "edit": 10,
+          "refer": 10,
+          "stop": 40
+        },
+        "wrong_indices": [],
+        "stale_indices": []
+      },
+      "identical_predictions_without_weights": true
+    },
+    "last": {
+      "revision": "a30161ee926eb67e345e6fbfb64c99101cf971d6",
+      "sha256": "b0021e985019cc4b16aa026a756817b4321b2ec4735e3ef3fc595c3e2c7a49eb",
+      "mini7": {
+        "n": 100,
+        "exact": 40,
+        "commands": [
+          0,
+          60
+        ],
+        "op": [
+          0,
+          60
+        ],
+        "items": [
+          0,
+          60
+        ],
+        "parameters": [
+          0,
+          60
+        ],
+        "stop": [
+          40,
+          40
+        ],
+        "wrong": 0,
+        "ms": {
+          "n": 500,
+          "median": 0.019,
+          "p95": 4.17
+        },
+        "attempts": 0,
+        "stale": 9,
+        "model_calls": 16,
+        "hits": {
+          "put": 0,
+          "take": 0,
+          "edit": 0,
+          "refer": 0,
+          "stop": 40
+        },
+        "wrong_indices": [],
+        "stale_indices": [
+          51,
+          53,
+          55,
+          57,
+          59,
+          92,
+          94,
+          96,
+          97
+        ]
+      },
+      "portions": {
+        "n": 100,
+        "exact": 65,
+        "commands": [
+          25,
+          60
+        ],
+        "op": [
+          25,
+          60
+        ],
+        "items": [
+          25,
+          60
+        ],
+        "parameters": [
+          25,
+          60
+        ],
+        "stop": [
+          40,
+          40
+        ],
+        "wrong": 0,
+        "ms": {
+          "n": 500,
+          "median": 0.019,
+          "p95": 0.084
+        },
+        "attempts": 0,
+        "stale": 0,
+        "model_calls": 0,
+        "hits": {
+          "put": 5,
+          "take": 6,
+          "edit": 8,
+          "refer": 6,
+          "stop": 40
+        },
+        "wrong_indices": [],
+        "stale_indices": []
+      },
+      "rules": {
+        "n": 100,
+        "exact": 65,
+        "commands": [
+          25,
+          60
+        ],
+        "op": [
+          25,
+          60
+        ],
+        "items": [
+          25,
+          60
+        ],
+        "parameters": [
+          25,
+          60
+        ],
+        "stop": [
+          40,
+          40
+        ],
+        "wrong": 0,
+        "ms": {
+          "n": 500,
+          "median": 0.019,
+          "p95": 0.078
+        },
+        "attempts": 0,
+        "stale": 0,
+        "model_calls": 0,
+        "hits": {
+          "put": 5,
+          "take": 6,
+          "edit": 8,
+          "refer": 6,
+          "stop": 40
+        },
+        "wrong_indices": [],
+        "stale_indices": []
+      },
+      "identical_predictions_without_weights": true
+    }
+  },
+  "protocol": "protocol.md",
+  "index_origin": 0,
+  "prior_tests": {
+    "checked": 1411,
+    "different_predictions": [
+      {
+        "suite": "single",
+        "index": 214,
+        "gold": {
+          "op": "unknown"
+        },
+        "before": {
+          "op": "unknown"
+        },
+        "after": {
+          "op": "retrieve_some",
+          "count": 2,
+          "target": "口粮"
+        }
+      },
+      {
+        "suite": "single",
+        "index": 774,
+        "gold": {
+          "op": "unknown"
+        },
+        "before": {
+          "op": "unknown"
+        },
+        "after": {
+          "op": "stash_some",
+          "count": 3,
+          "target": "空白卷轴"
+        }
+      },
+      {
+        "suite": "single",
+        "index": 778,
+        "gold": {
+          "op": "unknown"
+        },
+        "before": {
+          "op": "unknown"
+        },
+        "after": {
+          "op": "retrieve_some",
+          "count": 1,
+          "target": "幸运饼干"
+        }
+      }
+    ]
+  },
+  "game": [
+    {
+      "model": "mini7",
+      "failures": [],
+      "round_trip": {
+        "initial": 4,
+        "stored": 2,
+        "taken": 1,
+        "remaining": 3,
+        "in_sack": 1
+      },
+      "reference_preview": true,
+      "rejected": true,
+      "put_ms": {
+        "request": {
+          "n": 30,
+          "median": 14.441,
+          "p95": 15.27
+        },
+        "edit": {
+          "n": 30,
+          "median": 0.759,
+          "p95": 1.118
+        },
+        "cancel": {
+          "n": 30,
+          "median": 0.57,
+          "p95": 1.201
+        },
+        "total": {
+          "n": 30,
+          "median": 15.939,
+          "p95": 17.328
+        }
+      },
+      "take_ms": {
+        "request": {
+          "n": 30,
+          "median": 34.688,
+          "p95": 35.975
+        },
+        "edit": {
+          "n": 30,
+          "median": 0.899,
+          "p95": 1.586
+        },
+        "cancel": {
+          "n": 30,
+          "median": 7.357,
+          "p95": 7.663
+        },
+        "total": {
+          "n": 30,
+          "median": 42.937,
+          "p95": 45.334
+        }
+      }
+    },
+    {
+      "model": "rules",
+      "failures": [],
+      "round_trip": {
+        "initial": 3,
+        "stored": 2,
+        "taken": 1,
+        "remaining": 2,
+        "in_sack": 1
+      },
+      "reference_preview": true,
+      "rejected": true,
+      "put_ms": {
+        "request": {
+          "n": 30,
+          "median": 14.127,
+          "p95": 15.062
+        },
+        "edit": {
+          "n": 30,
+          "median": 0.625,
+          "p95": 1.046
+        },
+        "cancel": {
+          "n": 30,
+          "median": 0.586,
+          "p95": 1.036
+        },
+        "total": {
+          "n": 30,
+          "median": 15.453,
+          "p95": 16.633
+        }
+      },
+      "take_ms": {
+        "request": {
+          "n": 30,
+          "median": 31.429,
+          "p95": 33.397
+        },
+        "edit": {
+          "n": 30,
+          "median": 0.502,
+          "p95": 0.754
+        },
+        "cancel": {
+          "n": 30,
+          "median": 6.575,
+          "p95": 7.308
+        },
+        "total": {
+          "n": 30,
+          "median": 38.439,
+          "p95": 41.047
+        }
+      }
+    }
+  ],
+  "real_refusals": {
+    "passed": {
+      "independent": {
+        "none": 30,
+        "inspect": 3,
+        "stash_some": 4,
+        "retrieve_some": 3
+      },
+      "last": {
+        "none": 27,
+        "inspect": 4,
+        "stash_some": 4,
+        "retrieve_some": 3,
+        "stash": 1,
+        "retrieve": 1
+      },
+      "field": {
+        "none": 33,
+        "inspect": 3,
+        "stash_some": 2,
+        "retrieve": 1,
+        "retrieve_some": 1
+      },
+      "blind": {
+        "none": 24,
+        "inspect": 8,
+        "stash_some": 2,
+        "retrieve_some": 2,
+        "stash": 2,
+        "retrieve": 2
+      }
+    },
+    "failures": []
+  }
+}

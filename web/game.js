@@ -116,6 +116,9 @@ function stepPending() {
 function pickupPending() {
   return data?.ground_pickups === true && data.pending === "ground_pickup";
 }
+function mealPending() {
+  return data?.meal_pending === true && data.pending === "confirm";
+}
 const pickupEdits = [
   ["groundLess", "少拿一个", (count) => count > 1 && count <= 20],
   ["groundMore", "多拿一个", (count, total) => count < Math.min(total, 20)],
@@ -134,10 +137,38 @@ function canEditPickup(allowed) {
   );
 }
 function reviewPending() {
-  return pickupPending() || stepPending();
+  return pickupPending() || stepPending() || mealPending();
+}
+// Choosing a meal or checking a clause can lead to a new proposal. Keep the
+// same input guards, but never expose the fixed approval button in those states.
+function guardedReply() {
+  return reviewPending() || data?.meal_pending === true;
+}
+function reviewEvent() {
+  const current = data?.events.at(-1);
+  return data?.revision && current?.id === data.revision ? current : undefined;
+}
+function isApproval(text) {
+  return text === "确定" || text === "确认";
 }
 function canApprove() {
+  if (data?.meal_pending)
+    return (
+      mealPending() &&
+      data.frame.mode === "play" &&
+      !!data.map &&
+      typeof data.meal_summary === "string" &&
+      !!data.meal_summary.trim() &&
+      !!reviewEvent()
+    );
   return pickupPending() ? !!data.ground_summary : !!stepDirection();
+}
+function reviewSummary(step) {
+  if (hasDraftInHistory()) return "按 ↓ 取回草稿";
+  if (say.value || composing) return "回车发送，Esc 清空";
+  if (mealPending()) return canApprove() ? data.meal_summary : "无法核对食物，请取消";
+  if (pickupPending()) return "只捡" + data.ground_summary;
+  return step ? "只向" + step + "走一步" : "路线已变化，请取消";
 }
 function stepDirection() {
   if (data?.route_steps !== true || !data.step_direction || !data.map || raw || data.frame.mode !== "play")
@@ -645,8 +676,22 @@ function renderChoices(f) {
     button(box, "用原版按键", toggleRaw);
     return;
   }
+  if (data.meal_pending) {
+    const proposal = reviewEvent();
+    const reply = (label, text) => {
+      const control = button(box, label);
+      onReviewClick(control, (current) => {
+        if (current === proposal) void send(text, "say", { approvalEvent: current });
+      });
+    };
+    if (data.pending === "choose") {
+      for (const i of data.choices) reply(i.letter + " · " + i.name, i.letter);
+    } else if (data.pending === "clause") reply("核对背包", "确定");
+    reply("取消", "取消");
+    return;
+  }
   if (data.pending === "confirm" || data.pending === "clause" || f.mode === "yesno") {
-    if (data.followup?.transfer || data.meal_pending) {
+    if (data.followup?.transfer) {
       button(box, "确定", () => {
         if (composing || (say.value.trim() && !["确定", "确认"].includes(say.value.trim()))) {
           notify("输入框里还有改动。按回车发送，或清空后确认当前选择。");
@@ -1153,6 +1198,8 @@ function render() {
   if (canEditPickup() && !raw)
     say.placeholder = data.ground_count === 1 ? "可说「多拿一个」，核对后确定" : "可说「只拿一个」，核对后确定";
   else if (pickupPending() && !raw) say.placeholder = "输入「确定」拾取，或「取消」";
+  else if (mealPending() && !raw)
+    say.placeholder = canApprove() ? "输入「确定」吃一份，或「取消」" : "无法核对食物，请取消后重选";
   else if (stepPending() && !raw) say.placeholder = "输入「确定」试走一步，或「取消」";
   else if (data.ground_pickups && ev.ground?.some((item) => item.request) && !raw)
     say.placeholder = data.ground_followups ? "试试「捡第一项」，或说出物品名" : "说出物品和数量，或点选上方物品";
@@ -1200,20 +1247,12 @@ function updateSendButton() {
   $("routeStep").disabled = !step || !mapReady();
   if (step) $("routeStep").textContent = "走一步 · " + step;
   for (const b of $("groundPicks").querySelectorAll("button")) b.disabled = !mapReady();
+  if (data?.meal_pending)
+    for (const b of $("replies").querySelectorAll("button")) b.disabled = !mapIdle();
   $("groundAdjust").hidden = !canEditPickup() || raw || data.frame.mode !== "play";
   for (const [id, , allowed] of pickupEdits) $(id).disabled = !mapIdle() || !canEditPickup(allowed);
   $("stepDecision").hidden = !reviewPending() || raw || data.frame.mode !== "play";
-  if (reviewPending()) {
-    $("stepSummary").textContent = hasDraftInHistory()
-      ? "按 ↓ 取回草稿"
-      : say.value || composing
-        ? "回车发送，Esc 清空"
-        : pickupPending()
-          ? "只捡" + data.ground_summary
-          : step
-            ? "只向" + step + "走一步"
-            : "路线已变化，请取消";
-  }
+  if (reviewPending()) $("stepSummary").textContent = reviewSummary(step);
   $("confirmStep").title = $("stepSummary").textContent;
   $("confirmStep").disabled = !reviewPending() || !canApprove() || !mapIdle();
   $("cancelStep").disabled = !reviewPending() || !mapIdle();
@@ -1341,15 +1380,17 @@ async function send(
   { typed = false, preview_id, priorMs = 0, review_only, approvalEvent } = {},
 ) {
   if (!data || waiting) return;
-  if (reviewPending() && kind === "say") {
+  if (guardedReply() && kind === "say") {
     if (!text || composing || raw || guide.open) return;
     if ((say.value && text !== say.value.trim()) || hasDraftInHistory()) {
       notify("还有未发的草稿。请先清空，或按下箭头取回草稿。");
       return;
     }
     // Only the current proposal can receive approval.
-    if (text.trim() === "确定") {
-      if (text !== "确定" || !canApprove() || approvalEvent !== data.events.at(-1)) return;
+    if (isApproval(text.trim())) {
+      const checkClause = data.meal_pending && data.pending === "clause";
+      if (text !== text.trim() || !approvalEvent || approvalEvent !== reviewEvent()) return;
+      if (!checkClause && !canApprove()) return;
     }
   }
   const start = performance.now();
@@ -1423,30 +1464,34 @@ $("previewRoute").onclick = () => {
   pressedRoute = undefined;
   if (event && sameTarget && !guide.open && mapReady()) void send("到刚才那格怎么走");
 };
-function bindReviewButton(id, text, pending, editAllowed) {
-  const control = $(id);
+function onReviewClick(control, action) {
   let pressed;
   control.onpointerdown = () => {
-    pressed = mapIdle() && !control.disabled ? data.events.at(-1) : null;
+    pressed = mapIdle() && !control.disabled ? reviewEvent() : null;
   };
   control.onkeydown = (e) => {
     if (e.key !== "Enter" && e.key !== " ") return;
     if (e.repeat || e.isComposing || !mapIdle()) return e.preventDefault();
-    pressed = data.events.at(-1);
+    pressed = reviewEvent();
   };
   control.onpointercancel = () => {
     pressed = null;
   };
   control.onclick = (e) => {
-    const current = data?.events.at(-1);
+    const current = reviewEvent();
     const fresh = (!e.detail && pressed === undefined) || (e.detail <= 1 && pressed === current);
     pressed = undefined;
     if (!fresh || !current || control.disabled || control.hidden || guide.open || !mapIdle()) return;
+    action(current);
+  };
+}
+function bindReviewButton(id, text, pending, editAllowed) {
+  onReviewClick($(id), (current) => {
     if (pending !== reviewPending() || (!pending && data.pending)) return;
     if (editAllowed && !canEditPickup(editAllowed)) return;
     if (text !== "取消" && !(pending ? canApprove() : stepDirection())) return;
     void send(text, "say", { approvalEvent: text === "确定" ? current : undefined });
-  };
+  });
 }
 bindReviewButton("routeStep", "沿路线走一步", false);
 bindReviewButton("confirmStep", "确定", true);
@@ -1463,21 +1508,22 @@ say.addEventListener("compositionstart", () => {
 say.addEventListener("compositionend", () => {
   composing = false;
   // Choosing an IME candidate with Enter is not a second Enter to submit it.
-  approvalComposition = reviewPending() ? data.events.at(-1) : undefined;
+  approvalComposition = guardedReply() ? reviewEvent() : undefined;
   updateSendButton();
 });
 say.oninput = () => {
   typedInput = true;
-  approvalInput = reviewPending() ? data.events.at(-1) : undefined;
-  if (previewEnabled || data?.glances || data?.routes || data?.route_steps || data?.ground_pickups) updateSendButton();
+  approvalInput = guardedReply() ? reviewEvent() : undefined;
+  if (previewEnabled || data?.glances || data?.routes || data?.route_steps || data?.ground_pickups || data?.meal_pending)
+    updateSendButton();
 };
 $("commands").onsubmit = (e) => {
   e.preventDefault();
   if (raw || waiting || composing) return;
-  if (reviewPending() && approvalComposition === data.events.at(-1)) return;
+  if (guardedReply() && approvalComposition && approvalComposition === reviewEvent()) return;
   const text = say.value.trim();
-  if (reviewPending() && text === "确定") {
-    if (approvalInput !== data.events.at(-1) || say.value !== text) {
+  if (guardedReply() && isApproval(text)) {
+    if (!approvalInput || approvalInput !== reviewEvent() || say.value !== text) {
       notify("请清空输入框，重新输入「确定」或点击本次的确定按钮。");
       return;
     }
@@ -1487,7 +1533,7 @@ $("commands").onsubmit = (e) => {
   else void send(text, "say", { typed: typedCommand() });
 };
 say.onkeydown = (e) => {
-  if (reviewPending() && e.key === "Enter" && e.repeat) return e.preventDefault();
+  if (guardedReply() && e.key === "Enter" && e.repeat) return e.preventDefault();
   if (waiting || composing || e.isComposing || e.keyCode === 229) return;
   if (e.key === "Enter") approvalComposition = undefined;
   if (e.key === "ArrowUp" || e.key === "ArrowDown") {

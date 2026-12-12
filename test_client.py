@@ -1,10 +1,14 @@
+import os
+import shutil
+import subprocess
 import unittest
+from pathlib import Path
 from tempfile import TemporaryDirectory
-from nhtty import Frame, Tty
+
 from adventure import Adventure, question_matches
 from inventory import parse_inventory
-from test_real import isolated_game, finish_messages
-import os
+from nhtty import Frame, Tty
+from test_real import finish_messages, isolated_game
 
 
 class ProfileTest(unittest.TestCase):
@@ -19,6 +23,100 @@ class ProfileTest(unittest.TestCase):
             path.write_text("../*", encoding="utf-8")
             with self.assertRaises(ValueError):
                 Tty(home)
+
+
+class WebReviewTest(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("node"), "needs Node.js")
+    def test_meal_approval_stays_with_the_displayed_proposal(self):
+        """Exercise the actual UI handlers offline. No browser, game or HTTP."""
+        script = Path(__file__).with_name("web") / "game.js"
+        harness = """
+        "use strict";
+        const assert = require("node:assert/strict"), calls = [], nodes = {};
+        function element() {
+          return {
+            value: "", style: {}, firstChild: {}, children: [], setAttribute() {},
+            addEventListener(name, fn) { this[name] = fn; },
+            append(child) { this.children.push(child); },
+            replaceChildren() { this.children = []; },
+            querySelectorAll() { return this.children; },
+          };
+        }
+        const document = { ...element(), createElement: element, getElementById: id => nodes[id] ??= element() };
+        class ResizeObserver { observe() {} }
+        const setTimeout = () => {}, fetch = (url, options) => {
+          if (url === "/act") calls.push(JSON.parse(options.body));
+          return new Promise(() => {});
+        };
+        """
+        checks = """
+        const confirm = $("confirmStep"), cancel = $("cancelStep"), choices = $("replies");
+        const submit = () => $("commands").onsubmit({ preventDefault() {} });
+        const click = (button, detail = 1) => { button.onpointerdown(); button.onclick({ detail }); };
+        const input = text => { say.value = text; say.oninput(); };
+        const key = key => say.onkeydown({ key, preventDefault() {} });
+        function display(id, pending = "confirm", meal_summary = "只吃背包 d 口粮 × 1") {
+          waiting = false;
+          data = { revision: id, events: [{ id }], frame: { mode: "play" }, map: {},
+                   meal_pending: true, pending, meal_summary, choices: [{ letter: "d", name: "口粮" }] };
+          renderChoices(data.frame);
+          lockControls();
+        }
+        display("a", "choose");
+        assert.equal(confirm.disabled, true);
+        assert.deepEqual(choices.children.map(b => b.textContent), ["d · 口粮", "取消"]);
+        const oldChoice = choices.children[0];
+        input("确认"); submit(); input("");
+        click(oldChoice);
+        assert.deepEqual(calls.map(c => c.text), ["d"]);
+        display("b");
+        assert.equal(choices.children.length, 0);
+        click(oldChoice);
+        click(confirm, 2);
+        confirm.onpointerdown();
+        display("c");
+        confirm.onclick({ detail: 1 });
+        input("改吃苹果"); click(confirm); click(cancel);
+        input("");
+        say.compositionstart(); input("确认"); say.compositionend(); submit();
+        input(" 确认 "); submit();
+        input("确定"); display("d"); submit();
+        input("");
+        for (const text of ["确定", "确认"]) {
+          index = historyList.push({ text });
+          key("ArrowUp"); submit(); key("ArrowDown");
+          void send(text);
+        }
+        input("改吃苹果"); key("ArrowUp"); key("Escape"); click(confirm);
+        key("ArrowDown"); assert.equal(say.value, "改吃苹果"); input("");
+        data.revision = "changed";
+        click(confirm);
+        display("e", "confirm", "   ");
+        assert.equal(confirm.disabled, true);
+        click(confirm); input("确认"); submit(); input("");
+        click(cancel);
+        display("f");
+        assert.equal(confirm.title, data.meal_summary);
+        click(confirm); click(confirm);
+        display("g");
+        input("确认"); key("Enter"); submit();
+        display("h", "clause", "");
+        input("");
+        assert.equal(confirm.disabled, true);
+        assert.equal(choices.children[0].textContent, "核对背包");
+        click(choices.children[0]);
+        display("i");
+        input("确定"); key("Enter"); submit();
+        assert.deepEqual(calls.map(c => [c.revision, c.text]),
+                         [["a", "d"], ["e", "取消"], ["f", "确定"], ["g", "确认"], ["h", "确定"], ["i", "确定"]]);
+        """
+        subprocess.run(
+            ["node", "-"],
+            input=harness + script.read_text(encoding="utf-8") + checks,
+            check=True,
+            text=True,
+            timeout=15,
+        )
 
 
 class FrameTest(unittest.TestCase):

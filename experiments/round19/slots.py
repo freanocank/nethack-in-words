@@ -207,7 +207,7 @@ def load(encoder, path=WEIGHTS):
         threshold = float(meta.pop("threshold", "nan"))
         if meta != metadata() or not 0.5 <= threshold <= 1:
             raise ValueError("Incompatible MiniLM slots")
-        state = {k: file.get_tensor(k) for k in file.keys()}
+        state = {k: file.get_tensor(k) for k in file.keys()}  # noqa: SIM118 - safe_open is not iterable
         if not all(torch.isfinite(v).all() for v in state.values()):
             raise ValueError("Invalid slot weights")
         layer.load_state_dict(state)

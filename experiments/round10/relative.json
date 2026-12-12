@@ -1,0 +1,1562 @@
+[
+  {
+    "text": "橙子在我身上再多留一个。",
+    "prior": {
+      "op": "stash_some",
+      "target": "橙子",
+      "count": 2
+    },
+    "label": {
+      "op": "stash_keep",
+      "target": "橙子",
+      "count": 6
+    },
+    "group": "keep"
+  },
+  {
+    "text": "那我身上就少留两个梨吧",
+    "prior": {
+      "op": "stash_some",
+      "target": "梨",
+      "count": 3
+    },
+    "label": {
+      "op": "stash_keep",
+      "target": "梨",
+      "count": 2
+    },
+    "group": "keep"
+  },
+  {
+    "text": "等会儿，香蕉给我多留三根，剩下的照样装袋。",
+    "prior": {
+      "op": "stash_some",
+      "target": "香蕉",
+      "count": 5
+    },
+    "label": {
+      "op": "stash_keep",
+      "target": "香蕉",
+      "count": 5
+    },
+    "group": "keep"
+  },
+  {
+    "text": "改一下，梨比刚刚少留一个在外面。",
+    "prior": {
+      "op": "stash_some",
+      "target": "梨",
+      "count": 1
+    },
+    "label": {
+      "op": "stash_keep",
+      "target": "梨",
+      "count": 5
+    },
+    "group": "keep"
+  },
+  {
+    "text": "还是多留俩橙子随身带着吧",
+    "prior": {
+      "op": "stash_some",
+      "target": "橙子",
+      "count": 4
+    },
+    "label": {
+      "op": "stash_keep",
+      "target": "橙子",
+      "count": 5
+    },
+    "group": "keep"
+  },
+  {
+    "text": "香蕉少留一根，余下的都塞进去",
+    "prior": {
+      "op": "stash_keep",
+      "target": "香蕉",
+      "count": 3
+    },
+    "label": {
+      "op": "stash_keep",
+      "target": "香蕉",
+      "count": 2
+    },
+    "group": "keep"
+  },
+  {
+    "text": "在外头替我多留3个就好。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "橙子",
+      "count": 2
+    },
+    "label": {
+      "op": "stash_keep",
+      "target": "橙子",
+      "count": 5
+    },
+    "group": "keep"
+  },
+  {
+    "text": "麻袋外面少留两个，别的照旧。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "梨",
+      "count": 5
+    },
+    "label": {
+      "op": "stash_keep",
+      "target": "梨",
+      "count": 3
+    },
+    "group": "keep"
+  },
+  {
+    "text": "我想多留两根香蕉在手里。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "香蕉",
+      "count": 1
+    },
+    "label": {
+      "op": "stash_keep",
+      "target": "香蕉",
+      "count": 3
+    },
+    "group": "keep"
+  },
+  {
+    "text": "橙子我身上少留仨吧，其他都收进麻袋。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "橙子",
+      "count": 6
+    },
+    "label": {
+      "op": "stash_keep",
+      "target": "橙子",
+      "count": 3
+    },
+    "group": "keep"
+  },
+  {
+    "text": "袋子里再多留一根香蕉",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "香蕉",
+      "count": 4
+    },
+    "label": {
+      "op": "retrieve_keep",
+      "target": "香蕉",
+      "count": 4
+    },
+    "group": "keep"
+  },
+  {
+    "text": "麻袋里头少留两个橙子好了。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "橙子",
+      "count": 3
+    },
+    "label": {
+      "op": "retrieve_keep",
+      "target": "橙子",
+      "count": 2
+    },
+    "group": "keep"
+  },
+  {
+    "text": "那袋里多留三个，余下再取出来。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "梨",
+      "count": 6
+    },
+    "label": {
+      "op": "retrieve_keep",
+      "target": "梨",
+      "count": 4
+    },
+    "group": "keep"
+  },
+  {
+    "text": "香蕉在里面少留1根就成。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "香蕉",
+      "count": 1
+    },
+    "label": {
+      "op": "retrieve_keep",
+      "target": "香蕉",
+      "count": 5
+    },
+    "group": "keep"
+  },
+  {
+    "text": "梨给我多留俩在麻袋里吧。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "梨",
+      "count": 5
+    },
+    "label": {
+      "op": "retrieve_keep",
+      "target": "梨",
+      "count": 4
+    },
+    "group": "keep"
+  },
+  {
+    "text": "我改主意了，袋里少留一个橙子。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "橙子",
+      "count": 2
+    },
+    "label": {
+      "op": "retrieve_keep",
+      "target": "橙子",
+      "count": 1
+    },
+    "group": "keep"
+  },
+  {
+    "text": "梨在麻袋里比原先多留两个。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "梨",
+      "count": 3
+    },
+    "label": {
+      "op": "retrieve_keep",
+      "target": "梨",
+      "count": 5
+    },
+    "group": "keep"
+  },
+  {
+    "text": "少留三根在袋底，其余拿出来吧",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "香蕉",
+      "count": 4
+    },
+    "label": {
+      "op": "retrieve_keep",
+      "target": "香蕉",
+      "count": 1
+    },
+    "group": "keep"
+  },
+  {
+    "text": "先等等，麻袋里多保留一个橙子",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "橙子",
+      "count": 5
+    },
+    "label": {
+      "op": "retrieve_keep",
+      "target": "橙子",
+      "count": 6
+    },
+    "group": "keep"
+  },
+  {
+    "text": "就刚说的那些香蕉，里面少留两根。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "香蕉",
+      "count": 6
+    },
+    "label": {
+      "op": "retrieve_keep",
+      "target": "香蕉",
+      "count": 4
+    },
+    "group": "keep"
+  },
+  {
+    "text": "梨给我多留一个在身上，余下的再丢。",
+    "prior": {
+      "op": "drop_some",
+      "target": "梨",
+      "count": 2
+    },
+    "label": {
+      "op": "drop_keep",
+      "target": "梨",
+      "count": 6
+    },
+    "group": "keep"
+  },
+  {
+    "text": "我身上少留一根香蕉，别的丢地上。",
+    "prior": {
+      "op": "drop_some",
+      "target": "香蕉",
+      "count": 3
+    },
+    "label": {
+      "op": "drop_keep",
+      "target": "香蕉",
+      "count": 3
+    },
+    "group": "keep"
+  },
+  {
+    "text": "那还是多留两个橙子带着吧。",
+    "prior": {
+      "op": "drop_some",
+      "target": "橙子",
+      "count": 4
+    },
+    "label": {
+      "op": "drop_keep",
+      "target": "橙子",
+      "count": 5
+    },
+    "group": "keep"
+  },
+  {
+    "text": "梨少留仨在背包里就行。",
+    "prior": {
+      "op": "drop_some",
+      "target": "梨",
+      "count": 1
+    },
+    "label": {
+      "op": "drop_keep",
+      "target": "梨",
+      "count": 3
+    },
+    "group": "keep"
+  },
+  {
+    "text": "丢地上之前，身上再多留三根。",
+    "prior": {
+      "op": "drop_some",
+      "target": "香蕉",
+      "count": 6
+    },
+    "label": {
+      "op": "drop_keep",
+      "target": "香蕉",
+      "count": 4
+    },
+    "group": "keep"
+  },
+  {
+    "text": "橙子在身上比刚才少留一个",
+    "prior": {
+      "op": "drop_keep",
+      "target": "橙子",
+      "count": 2
+    },
+    "label": {
+      "op": "drop_keep",
+      "target": "橙子",
+      "count": 1
+    },
+    "group": "keep"
+  },
+  {
+    "text": "给自己再多留2个梨，其他的放下。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "梨",
+      "count": 4
+    },
+    "label": {
+      "op": "drop_keep",
+      "target": "梨",
+      "count": 6
+    },
+    "group": "keep"
+  },
+  {
+    "text": "嗯，随身少留两根香蕉吧。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "香蕉",
+      "count": 6
+    },
+    "label": {
+      "op": "drop_keep",
+      "target": "香蕉",
+      "count": 4
+    },
+    "group": "keep"
+  },
+  {
+    "text": "我得多留三个橙子，剩的才放地上。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "橙子",
+      "count": 1
+    },
+    "label": {
+      "op": "drop_keep",
+      "target": "橙子",
+      "count": 4
+    },
+    "group": "keep"
+  },
+  {
+    "text": "改口，手头的梨少留两个。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "梨",
+      "count": 5
+    },
+    "label": {
+      "op": "drop_keep",
+      "target": "梨",
+      "count": 3
+    },
+    "group": "keep"
+  },
+  {
+    "text": "那就多装一根香蕉进麻袋吧。",
+    "prior": {
+      "op": "stash_some",
+      "target": "香蕉",
+      "count": 2
+    },
+    "label": {
+      "op": "stash_some",
+      "target": "香蕉",
+      "count": 3
+    },
+    "group": "move"
+  },
+  {
+    "text": "往麻袋里少搁两个梨。",
+    "prior": {
+      "op": "stash_some",
+      "target": "梨",
+      "count": 5
+    },
+    "label": {
+      "op": "stash_some",
+      "target": "梨",
+      "count": 3
+    },
+    "group": "move"
+  },
+  {
+    "text": "橙子比我刚才说的多存仨。",
+    "prior": {
+      "op": "stash_some",
+      "target": "橙子",
+      "count": 1
+    },
+    "label": {
+      "op": "stash_some",
+      "target": "橙子",
+      "count": 4
+    },
+    "group": "move"
+  },
+  {
+    "text": "等等，少塞1根进去就行",
+    "prior": {
+      "op": "stash_some",
+      "target": "香蕉",
+      "count": 6
+    },
+    "label": {
+      "op": "stash_some",
+      "target": "香蕉",
+      "count": 5
+    },
+    "group": "move"
+  },
+  {
+    "text": "梨再多放两个进袋子里。",
+    "prior": {
+      "op": "stash_some",
+      "target": "梨",
+      "count": 3
+    },
+    "label": {
+      "op": "stash_some",
+      "target": "梨",
+      "count": 5
+    },
+    "group": "move"
+  },
+  {
+    "text": "还是少存一个橙子吧。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "橙子",
+      "count": 5
+    },
+    "label": {
+      "op": "stash_some",
+      "target": "橙子",
+      "count": 1
+    },
+    "group": "move"
+  },
+  {
+    "text": "往里再多装三个梨",
+    "prior": {
+      "op": "stash_keep",
+      "target": "梨",
+      "count": 4
+    },
+    "label": {
+      "op": "stash_some",
+      "target": "梨",
+      "count": 6
+    },
+    "group": "move"
+  },
+  {
+    "text": "我想了想，香蕉往麻袋里少放两根。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "香蕉",
+      "count": 2
+    },
+    "label": {
+      "op": "stash_some",
+      "target": "香蕉",
+      "count": 3
+    },
+    "group": "move"
+  },
+  {
+    "text": "给我多塞俩橙子进去。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "橙子",
+      "count": 3
+    },
+    "label": {
+      "op": "stash_some",
+      "target": "橙子",
+      "count": 6
+    },
+    "group": "move"
+  },
+  {
+    "text": "这次往袋里少收三根香蕉。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "香蕉",
+      "count": 1
+    },
+    "label": {
+      "op": "stash_some",
+      "target": "香蕉",
+      "count": 3
+    },
+    "group": "move"
+  },
+  {
+    "text": "从袋子里再多取一个梨。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "梨",
+      "count": 3
+    },
+    "label": {
+      "op": "retrieve_some",
+      "target": "梨",
+      "count": 4
+    },
+    "group": "move"
+  },
+  {
+    "text": "拿出来的香蕉少拿两根吧",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "香蕉",
+      "count": 5
+    },
+    "label": {
+      "op": "retrieve_some",
+      "target": "香蕉",
+      "count": 3
+    },
+    "group": "move"
+  },
+  {
+    "text": "不对，橙子多拿三个出来。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "橙子",
+      "count": 1
+    },
+    "label": {
+      "op": "retrieve_some",
+      "target": "橙子",
+      "count": 4
+    },
+    "group": "move"
+  },
+  {
+    "text": "少掏出来一个梨就好。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "梨",
+      "count": 6
+    },
+    "label": {
+      "op": "retrieve_some",
+      "target": "梨",
+      "count": 5
+    },
+    "group": "move"
+  },
+  {
+    "text": "麻袋里的香蕉再多取两根",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "香蕉",
+      "count": 2
+    },
+    "label": {
+      "op": "retrieve_some",
+      "target": "香蕉",
+      "count": 4
+    },
+    "group": "move"
+  },
+  {
+    "text": "我只想从里面少拿俩梨。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "梨",
+      "count": 3
+    },
+    "label": {
+      "op": "retrieve_some",
+      "target": "梨",
+      "count": 2
+    },
+    "group": "move"
+  },
+  {
+    "text": "再多掏三个橙子出来吧。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "橙子",
+      "count": 6
+    },
+    "label": {
+      "op": "retrieve_some",
+      "target": "橙子",
+      "count": 4
+    },
+    "group": "move"
+  },
+  {
+    "text": "从麻袋里少取3根香蕉，其他不变。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "香蕉",
+      "count": 1
+    },
+    "label": {
+      "op": "retrieve_some",
+      "target": "香蕉",
+      "count": 3
+    },
+    "group": "move"
+  },
+  {
+    "text": "取梨的时候，比刚才多取一个。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "梨",
+      "count": 5
+    },
+    "label": {
+      "op": "retrieve_some",
+      "target": "梨",
+      "count": 3
+    },
+    "group": "move"
+  },
+  {
+    "text": "等下，橙子少拿出来一个。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "橙子",
+      "count": 2
+    },
+    "label": {
+      "op": "retrieve_some",
+      "target": "橙子",
+      "count": 4
+    },
+    "group": "move"
+  },
+  {
+    "text": "再多丢一个橙子在地上",
+    "prior": {
+      "op": "drop_some",
+      "target": "橙子",
+      "count": 4
+    },
+    "label": {
+      "op": "drop_some",
+      "target": "橙子",
+      "count": 5
+    },
+    "group": "move"
+  },
+  {
+    "text": "地上少放两个梨吧。",
+    "prior": {
+      "op": "drop_some",
+      "target": "梨",
+      "count": 5
+    },
+    "label": {
+      "op": "drop_some",
+      "target": "梨",
+      "count": 3
+    },
+    "group": "move"
+  },
+  {
+    "text": "香蕉就多扔三根好了。",
+    "prior": {
+      "op": "drop_some",
+      "target": "香蕉",
+      "count": 2
+    },
+    "label": {
+      "op": "drop_some",
+      "target": "香蕉",
+      "count": 5
+    },
+    "group": "move"
+  },
+  {
+    "text": "还是少放下三个橙子，其他的照办。",
+    "prior": {
+      "op": "drop_some",
+      "target": "橙子",
+      "count": 6
+    },
+    "label": {
+      "op": "drop_some",
+      "target": "橙子",
+      "count": 3
+    },
+    "group": "move"
+  },
+  {
+    "text": "在脚边多搁俩梨吧。",
+    "prior": {
+      "op": "drop_some",
+      "target": "梨",
+      "count": 3
+    },
+    "label": {
+      "op": "drop_some",
+      "target": "梨",
+      "count": 5
+    },
+    "group": "move"
+  },
+  {
+    "text": "少丢一根香蕉，别的照旧",
+    "prior": {
+      "op": "drop_keep",
+      "target": "香蕉",
+      "count": 4
+    },
+    "label": {
+      "op": "drop_some",
+      "target": "香蕉",
+      "count": 2
+    },
+    "group": "move"
+  },
+  {
+    "text": "多扔两个到地上。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "梨",
+      "count": 5
+    },
+    "label": {
+      "op": "drop_some",
+      "target": "梨",
+      "count": 4
+    },
+    "group": "move"
+  },
+  {
+    "text": "橙子在这里少放下两个就行。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "橙子",
+      "count": 1
+    },
+    "label": {
+      "op": "drop_some",
+      "target": "橙子",
+      "count": 4
+    },
+    "group": "move"
+  },
+  {
+    "text": "我改一下，再往地上多放1根香蕉。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "香蕉",
+      "count": 6
+    },
+    "label": {
+      "op": "drop_some",
+      "target": "香蕉",
+      "count": 2
+    },
+    "group": "move"
+  },
+  {
+    "text": "梨少扔仨吧。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "梨",
+      "count": 2
+    },
+    "label": {
+      "op": "drop_some",
+      "target": "梨",
+      "count": 2
+    },
+    "group": "move"
+  },
+  {
+    "text": "比刚才多两个。",
+    "prior": {
+      "op": "stash_some",
+      "target": "梨",
+      "count": 3
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "香蕉别再多装一根了。",
+    "prior": {
+      "op": "stash_some",
+      "target": "香蕉",
+      "count": 4
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "我是说多留一个橙子还是少留一个来着？",
+    "prior": {
+      "op": "stash_some",
+      "target": "橙子",
+      "count": 5
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "梨比刚才再多留两个在身上吧。",
+    "prior": {
+      "op": "stash_some",
+      "target": "梨",
+      "count": 1
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "要是还嫌重就往袋里多放两根香蕉。",
+    "prior": {
+      "op": "stash_some",
+      "target": "香蕉",
+      "count": 2
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "朋友说“橙子少装两个”，你听见了吗？",
+    "prior": {
+      "op": "stash_some",
+      "target": "橙子",
+      "count": 6
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "麻袋里再多取一个梨。",
+    "prior": {
+      "op": "stash_some",
+      "target": "梨",
+      "count": 3
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "香蕉少塞一根，顺便给我看看地图。",
+    "prior": {
+      "op": "stash_some",
+      "target": "香蕉",
+      "count": 2
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "改成多装两个梨进麻袋。",
+    "prior": {
+      "op": "stash_some",
+      "target": "橙子",
+      "count": 4
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "袋里多装三个梨，就这么办。",
+    "prior": {
+      "op": "stash_some",
+      "target": "梨",
+      "count": 5
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "多的那根怎么办？",
+    "prior": {
+      "op": "stash_keep",
+      "target": "香蕉",
+      "count": 2
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "我没说身上少留两个橙子啊",
+    "prior": {
+      "op": "stash_keep",
+      "target": "橙子",
+      "count": 3
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "梨往里多塞俩，算了取消。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "梨",
+      "count": 5
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "那就身上少留一根，不，还是少留两根，等我想想。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "香蕉",
+      "count": 4
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "你能不能算算多存一个橙子后身上还剩几个？",
+    "prior": {
+      "op": "stash_keep",
+      "target": "橙子",
+      "count": 1
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "手边再多留两个梨。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "梨",
+      "count": 6
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "少留一根香蕉，然后往北走。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "香蕉",
+      "count": 3
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "多放两个橙子在脚下。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "橙子",
+      "count": 4
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "如果我说“少装两个梨”，你会改成几个？",
+    "prior": {
+      "op": "stash_keep",
+      "target": "梨",
+      "count": 2
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "袋子里比刚才少存两根香蕉。",
+    "prior": {
+      "op": "stash_keep",
+      "target": "香蕉",
+      "count": 6
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "减两个就行",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "橙子",
+      "count": 3
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "不要少取两个梨。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "梨",
+      "count": 5
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "麻袋里多留两根就够了。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "香蕉",
+      "count": 1
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "多拿一个橙子的话，袋里还能剩下几个？",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "橙子",
+      "count": 2
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "你刚才说的是多拿一个梨吗？",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "梨",
+      "count": 6
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "假如外面没吃的，就多取两根香蕉。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "香蕉",
+      "count": 4
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "现在往麻袋里多放一个橙子。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "橙子",
+      "count": 3
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "再拿一个梨出来，再捡脚下的东西。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "梨",
+      "count": 2
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "少掏两个橙子出来吧。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "香蕉",
+      "count": 4
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "橙子给我多取三个出来。",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "橙子",
+      "count": 5
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "是多留俩梨，还是多拿俩梨呢？",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "梨",
+      "count": 4
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "别多拿一根，我还没想好。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "香蕉",
+      "count": 1
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "袋子里少留两个橙子那个说法是举个例子。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "橙子",
+      "count": 3
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "里面再多留两个梨，其他的掏出来。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "梨",
+      "count": 6
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "还缺水果的话从麻袋里多取一根香蕉。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "香蕉",
+      "count": 5
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "身上多留一个橙子，余下塞回麻袋。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "橙子",
+      "count": 4
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "多掏一个梨，马上吃掉。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "梨",
+      "count": 2
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "少取两根香蕉就好了。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "香蕉",
+      "count": 6
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "等我同意再多取一个橙子。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "橙子",
+      "count": 4
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "取梨这事先算了，多留几个都别管了。",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "梨",
+      "count": 5
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "少一根就对了。",
+    "prior": {
+      "op": "drop_some",
+      "target": "香蕉",
+      "count": 3
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "千万别多扔一个橙子。",
+    "prior": {
+      "op": "drop_some",
+      "target": "橙子",
+      "count": 5
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "我想知道少丢一个梨能省多少力气。",
+    "prior": {
+      "op": "drop_some",
+      "target": "梨",
+      "count": 2
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "这么着，身上多留两根香蕉。",
+    "prior": {
+      "op": "drop_some",
+      "target": "香蕉",
+      "count": 1
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "再多扔一个橙子，等等，先什么都别扔。",
+    "prior": {
+      "op": "drop_some",
+      "target": "橙子",
+      "count": 4
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "往麻袋里少放两个梨。",
+    "prior": {
+      "op": "drop_some",
+      "target": "梨",
+      "count": 6
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "多丢一个橙子吧。",
+    "prior": {
+      "op": "drop_some",
+      "target": "香蕉",
+      "count": 2
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "橙子少扔一个，丢完开门。",
+    "prior": {
+      "op": "drop_some",
+      "target": "橙子",
+      "count": 3
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "地上再多放三个梨。",
+    "prior": {
+      "op": "drop_some",
+      "target": "梨",
+      "count": 5
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "只有走不动了才多扔一根香蕉。",
+    "prior": {
+      "op": "drop_some",
+      "target": "香蕉",
+      "count": 4
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "多留一个梨这话不是我说的。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "梨",
+      "count": 3
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "比刚才多留两根香蕉在身上吧。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "香蕉",
+      "count": 6
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "多丢一个橙子还是少丢一个好？",
+    "prior": {
+      "op": "drop_keep",
+      "target": "橙子",
+      "count": 2
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "再多放两个梨到脚边。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "梨",
+      "count": 1
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "先说说少丢一根香蕉会咋样。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "香蕉",
+      "count": 4
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "等我点头了才少丢一个橙子。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "橙子",
+      "count": 5
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "我只是打个比方，手上多留两个梨。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "梨",
+      "count": 2
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "多留两根香蕉再把其他的捡起来。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "香蕉",
+      "count": 1
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "多扔一个半橙子。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "橙子",
+      "count": 4
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  },
+  {
+    "text": "先取消再少扔一个梨。",
+    "prior": {
+      "op": "drop_keep",
+      "target": "梨",
+      "count": 6
+    },
+    "label": {
+      "op": "unknown"
+    },
+    "group": "stop"
+  }
+]

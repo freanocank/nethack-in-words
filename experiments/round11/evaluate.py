@@ -17,7 +17,10 @@ from test_surroundings import scene
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parents[1] / ".local/round11/model"
-HASHES = {"blind": "ff19605dfc036d97613c0d822f17e1ad84401a1ad87b6237b7cb927c1c10cd9c"}
+HASHES = {
+    "second": "f9d929f77a12a38d6c0f95c9f57eb2fa925ca391782c4500e2fcd1eb3b450e87",
+    "blind": "ff19605dfc036d97613c0d822f17e1ad84401a1ad87b6237b7cb927c1c10cd9c",
+}
 MODES = ("round10", "strict", "wide", "model", "offline")
 EXPECTED = {**dict.fromkeys(OFFSET, 4), "pet": 12, "+": 12, "$": 12, "": 52}
 
@@ -37,7 +40,12 @@ def suites():
             raise ValueError(f"Unexpected target counts in {name}")
         for i, row in enumerate(rows):
             text = row["text"]
-            if not isinstance(text, str) or not text.isprintable() or not text.strip() or len(text) > 160:
+            if (
+                not isinstance(text, str)
+                or not text.isprintable()
+                or not text.strip()
+                or len(text) > 160
+            ):
                 raise ValueError(f"Invalid input in {name} at {i}")
             canonical = key(text)
             if canonical in seen:
@@ -79,7 +87,9 @@ def client(mode):
     g.broad_glances = mode != "strict"
     g.focus = g.pending = None
     g.press = g.execute = forbidden
-    g.adviser = None if mode == "offline" else Adviser("mini11" if mode == "model" else "mini7")
+    g.adviser = (
+        None if mode == "offline" else Adviser("mini11" if mode == "model" else "mini7")
+    )
     if g.adviser:
         try:
             g.adviser.loader.result()
@@ -106,13 +116,17 @@ def predict(game, text):
     glance = intent["op"] == "glance"
     if glance and (not isinstance(intent.get("target"), str) or not intent["target"]):
         raise ValueError("Missing inspection target")
-    return dict(
-        predicted=intent,
-        source=source,
-        glance_target=intent["target"] if glance else "",
-        model=game.clock.calls > 0,
-        calls=game.clock.calls,
-    ), ms, game.clock.ms["model_ms"]
+    return (
+        dict(
+            predicted=intent,
+            source=source,
+            glance_target=intent["target"] if glance else "",
+            model=game.clock.calls > 0,
+            calls=game.clock.calls,
+        ),
+        ms,
+        game.clock.ms["model_ms"],
+    )
 
 
 def measure(game, rows, repeats):
@@ -131,7 +145,11 @@ def measure(game, rows, repeats):
             elif record != records[i]:
                 raise ValueError(f"Inconsistent routing at {i}")
     hits = Counter(r["target"] for r in records if r["glance_target"] == r["target"])
-    wrong = [r["index"] for r in records if r["glance_target"] and r["glance_target"] != r["target"]]
+    wrong = [
+        r["index"]
+        for r in records
+        if r["glance_target"] and r["glance_target"] != r["target"]
+    ]
     n = len(records)
     negatives = sum(not r["target"] for r in records)
     false_accept = negatives - hits[""]
@@ -164,7 +182,14 @@ def standalone(classify, rows, repeats):
             times.append(1000 * (perf_counter() - start))
             guess = score >= classify.threshold
             if not rep:
-                records.append(dict(index=i, expected=bool(row["target"]), predicted=guess, score=score))
+                records.append(
+                    dict(
+                        index=i,
+                        expected=bool(row["target"]),
+                        predicted=guess,
+                        score=score,
+                    )
+                )
             elif guess != records[i]["predicted"]:
                 raise ValueError(f"Inconsistent binary classification at {i}")
     tp = sum(r["expected"] and r["predicted"] for r in records)
@@ -187,7 +212,9 @@ def standalone(classify, rows, repeats):
 def save(out, mode, data):
     for name, result in data.items():
         print(mode, name, result["stats"], flush=True)
-    (out / f"{mode}.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    (out / f"{mode}.json").write_text(
+        json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+    )
 
 
 def main():
@@ -207,7 +234,10 @@ def main():
             save(args.output, mode, data)
             if mode == "model":
                 classify = game.adviser.loader.result().glance
-                results = {n: standalone(classify, rows, args.repeats) for n, rows in groups.items()}
+                results = {
+                    n: standalone(classify, rows, args.repeats)
+                    for n, rows in groups.items()
+                }
                 save(args.output, "classifier", results)
         finally:
             if game.adviser:

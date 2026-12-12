@@ -26,7 +26,7 @@ REQUESTS = {
     "fountain": ("{", "到喷泉怎么走"),
 }
 LAST = "到刚才那格怎么走"
-PROBE = "请给我画条通往金币的路线"
+PROBE = "到金币怎么过去呀"
 
 
 def legal_step(start, end, floor):
@@ -161,7 +161,7 @@ def paired_game(game, advisers, order):
     try:
         for mode in order:
             game.adviser = advisers[mode]
-            game.check_routes = mode == "mini14"
+            game.check_routes = False
             for name, (text, goal, adjacent) in cases.items():
                 if name == "last":
                     inspect_floor(game, original, selected)
@@ -177,8 +177,13 @@ def paired_game(game, advisers, order):
                 path = event.get("path")
                 check(paths.setdefault(name, path) == path, "different_paths_by_mode")
                 samples.append((mode, name, ms))
-            event, ms = read_only(game, original, PROBE, "path")
-            check(event.get("path") == paths["gold"], "different_gold_probe")
+            if mode == "mini14":
+                event, ms = read_only(game, original, PROBE, "path")
+                check(event.get("path") == paths["gold"], "different_gold_probe")
+                check(event["model"] is not None, "missing_rescue")
+            else:
+                event, ms = read_only(game, original, PROBE, "unsafe")
+                check("path" not in event, "unexpected_rescue")
             probes[mode] = (ms, event["model"] is not None)
             check(game.items == pack, "cached_inventory_changed")
         game.adviser = None

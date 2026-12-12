@@ -12,6 +12,8 @@ import actions
 import contextual
 import dialogue
 import glance
+import ground_pickup
+import ground_words
 import intents
 import inventory
 import locate
@@ -228,6 +230,9 @@ class Adventure:
     broad_reserves = True
     quick_cursor = False
     walk_plan = None
+    ground_receipt = None
+    ground_pickups = False
+    pickup_filter = None
     route_steps = False
     step_filter = None
     broad_steps = True
@@ -268,7 +273,11 @@ class Adventure:
         check_routes=False,
         route_steps=False,
         step_filter=None,
+        ground_pickups=False,
+        pickup_filter=None,
     ):
+        self.ground_pickups = ground_pickups
+        self.pickup_filter = pickup_filter
         self.route_steps = route_steps
         self.step_filter = step_filter
         routes = routes or route_steps
@@ -314,6 +323,7 @@ class Adventure:
         self.focus = None
         self.clock = Clock()
         self.pickup_page = None
+        self.ground_receipt = None
         self.last_look = None
         self.preview_cache = None
         self.pending = None
@@ -357,6 +367,7 @@ class Adventure:
         self.map_focus = None
         before = self.frame
         self.pickup_page = None
+        self.ground_receipt = None
         self.last_look = None
         sender = self.tty.move_cursor if cursor else self.tty.send
         try:
@@ -422,7 +433,8 @@ class Adventure:
             label=None,
             timing=self.clock.snapshot(),
             model=(
-                "本地单步分类器" if intent.get("light_step") and self.clock.ms["model_ms"]
+                "本地拾取分类器" if intent.get("pickup_filter_used") and self.clock.ms["model_ms"]
+                else "本地单步分类器" if intent.get("light_step") and self.clock.ms["model_ms"]
                 else "本地改口分类器" if intent.get("edit_filter_used") and self.clock.ms["model_ms"]
                 else self.adviser.model if self.adviser and self.clock.ms["model_ms"] else None
             ),
@@ -484,6 +496,7 @@ class Adventure:
             "reserves": self.reserves,
             "revisions": self.revisions,
             "glances": self.glances,
+            "ground_pickups": self.ground_pickups,
             "route_steps": self.route_steps,
             "light_steps": self.step_filter is not None,
             "step_direction": stepping.direction(self),
@@ -493,6 +506,7 @@ class Adventure:
             "actions": [
                 a for a in actions.ACTIONS
                 if (self.reserves or a["op"] not in actions.RESERVES)
+                and (self.ground_pickups or a["op"] != "pickup_some")
                 and (self.route_steps or a["op"] != "route_step")
                 and (self.routes or a["op"] != "path")
                 and (self.locates or a["op"] != "locate")
@@ -622,10 +636,26 @@ class Adventure:
             return dict(plan, learned=True), "模型"
         return plan, "中文"
 
+    def _ground(self, text, clock):
+        plan = clock.measure("parse_ms", ground_words.parse, text)
+        if not plan or not plan.get("uncertain"):
+            return (plan, "中文") if plan else None
+        head = self.pickup_filter
+        if not head:
+            return ground_words.reject(), "中文"
+        try:
+            if clock.measure("model_ms", head, text) >= head.threshold:
+                return dict(plan, pickup_filter_used=True), "模型"
+            return dict(ground_words.reject(), pickup_filter_used=True), "模型"
+        except Exception as error:
+            return dict(ground_words.reject(), error=type(error).__name__), "模型"
+
     def understand(self, text, clock):
         """Only the live game can bind a reference. Practice uses recognize directly."""
         if not self.dialogue_mode:
             return self.recognize(text, clock)
+        if self.ground_pickups and (plan := self._ground(text, clock)):
+            return plan
         if self.route_steps and (plan := self._step(text, clock, live=True)):
             return plan
         if self.routes and (plan := self._path(text, clock, live=True)):
@@ -665,6 +695,8 @@ class Adventure:
         return self._recognize(text, clock)
 
     def recognize(self, text, clock):
+        if self.ground_pickups and (plan := self._ground(text, clock)):
+            return plan
         if self.route_steps and (plan := self._step(text, clock)):
             return plan
         if self.routes and (plan := self._path(text, clock)):
@@ -744,6 +776,8 @@ class Adventure:
         if (intent["op"] == "unknown" or topic) and self.adviser and text:
             try:
                 suggestion = clock.measure("model_ms", self.adviser.suggest, text)
+                if self.ground_pickups and suggestion.get("op") in ("pickup", "pickup_some"):
+                    return ground_words.reject(), "模型"
                 if suggestion.get("op") in ("drop", "pickup") and intents.has_amount(text):
                     return {"op": "unsafe"}, "模型"
                 if topic and suggestion.get("op") != topic:
@@ -912,6 +946,8 @@ class Adventure:
             self.pending = None
             if self.frame.fingerprint != question["at"]:
                 return "画面有变化，请重新选择。"
+            if question["type"] == "ground_pickup":
+                return ground_pickup.confirm(self, question, text) if self.ground_pickups else "没有拾取。"
             if question["type"] == "route_step":
                 if not self.route_steps:
                     return "未开启路线单步。"
@@ -1036,6 +1072,8 @@ class Adventure:
             self.native_menu = False
         if self.frame.mode != "play":
             return self.answer(text, op, intent)
+        if intent.get("ground_error"):
+            return ground_words.HINT
         if intent.get("step_error"):
             return intent["step_error"]
         if intent.get("path_error"):
@@ -1127,7 +1165,10 @@ class Adventure:
         # A pickup can span multiple message pages. Carry only the feedback
         # check through explicit page advances, never replay the action.
         pickup_page = frame.mode == "more" and key == " " and frame.fingerprint == self.pickup_page
+        receipt = self.ground_receipt
         self.press(key)
+        if receipt and frame.mode == "more" and key == " " and receipt[0] == frame.fingerprint:
+            return ground_pickup.feedback(self, *receipt[1:])
         return self.feedback(frame, pickup_page=pickup_page)
 
     def execute(self, intent, model=False, approved=False):
@@ -1135,6 +1176,11 @@ class Adventure:
         direction = intent.get("direction", "")
         target = intent.get("target", "")
         count = intent.get("count", 1)
+        if self.ground_pickups and op in ("pickup", "pickup_some"):
+            if target and intent.get("ground"):
+                return ground_pickup.offer(self, intent)
+            if not intent.get("plain_pickup") or target or op != "pickup":
+                return ground_words.HINT
         if op == "route_step":
             return stepping.propose(self) if self.route_steps else "未开启路线单步。"
         if op == "path":

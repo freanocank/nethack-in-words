@@ -15,7 +15,11 @@ HERO = re.compile(
     rf"{_PLAYER}?(?:现在)?(?:就|正|已经)?(?:(?:站|停)?在|位于){_DOOR}的?{_SIDE}"
 )
 TARGET = re.compile(rf"{_DOOR}(?:就)?在(?:{_PLAYER}的?)?{_SIDE}")
-EXISTS = re.compile(rf"(?:{_PLAYER}的?)?{_SIDE}有{_DOOR}")
+EXISTS = re.compile(
+    rf"(?:(?:我)?(?:能)?看(?:到|见)|{_PLAYER}的?)?{_SIDE}(?:紧?挨着我)?有"
+    rf"{doors.COUNT}(?:(?P<before>开着|关着)的)?{doors.NOUN}(?P<after>开着|关着)?"
+)
+_AIM = re.compile(rf"(?:朝着?|向|往){_SIDE}")
 # Even an unrecognized player-relative statement must not fall back to
 # interpreting the player's position as the direction to the door.
 _RELATION = re.compile(
@@ -23,7 +27,7 @@ _RELATION = re.compile(
     r"门(?:就)?在.{0,4}[东西南北左右上下]|[东西南北左右上下].{0,4}有.{0,5}门"
 )
 _BLOCK = re.compile(
-    r"刚|点|选|指的|看过|之前|那边|另一|另外|门口|门外|门后|门前|门边|那一边|"
+    r"刚|点过|点击|选|指的|看过|之前|那边|另一|另外|门口|门外|门后|门前|门边|那一边|"
     r"前面|后面|对面|两|几|多|[2-9]|[二三四五六七八九十]|门上$"
 )
 # Looser, object-free imperatives are sent to the existing local scorer.
@@ -68,12 +72,23 @@ def read(text):
         dx, dy = doors.OFFSET[side]
         side = doors.DIRECTION[-dx, -dy]
 
+    expected = None
+    if pattern is EXISTS:
+        if match["before"] and match["after"]:
+            return doors.rejected(), None
+        state = match["before"] or match["after"]
+        if state:
+            expected = "open" if state == "关着" else "close"
+    if aim := _AIM.match(tail):
+        if doors.COMPASS[aim[1]] != side:
+            return doors.rejected(CONFLICT), None
+        tail = tail[aim.end() :]
     plan = doors.simple(tail)
     if plan:
-        if plan.get("direction", side) != side:
+        if plan.get("direction", side) != side or (expected and expected != plan["op"]):
             return doors.rejected(CONFLICT), None
         return dict(op=plan["op"], direction=side, door=True), None
     for op, pattern in _CASUAL.items():
-        if pattern.fullmatch(tail):
+        if (not expected or expected == op) and pattern.fullmatch(tail):
             return doors.rejected(), dict(op=op, direction=side, door=True)
     return doors.rejected(), None

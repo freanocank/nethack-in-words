@@ -11,12 +11,21 @@ from experiments.round24 import evaluate as prev
 
 HERE = Path(__file__).parent.resolve()
 HASHES = {
-    "opposite": "e2f063b075d5a8c2c62385cc3d45c2f252ee329a7cd01e89855f2806681f5e30"
+    "corners": "da74307b568fa7e0f69587685c12a89679fb0d8d1cd310c71e48cc2611a5ab21",
+    "opposite": "e2f063b075d5a8c2c62385cc3d45c2f252ee329a7cd01e89855f2806681f5e30",
 }
-SIZES = {"opposite": 64}
+SIZES = {"opposite": 64, "corners": 64}
 MODES = ("legacy", "legacy_off", "rules", "all", "light", "only_light", "mini")
 AXES = {(7, 3): prev.SHUT, (7, 5): prev.SHUT, (6, 4): prev.OPEN, (8, 4): prev.OPEN}
-SCENES = {"opposite": AXES}
+SCENES = {
+    "opposite": AXES,
+    "corners": {
+        (6, 3): prev.OPEN,
+        (8, 5): prev.OPEN,
+        (8, 3): prev.SHUT,
+        (6, 5): prev.SHUT,
+    },
+}
 POINTS = dict(
     n=(7, 3), s=(7, 5), w=(6, 4), e=(8, 4), nw=(6, 3), ne=(8, 3), sw=(6, 5), se=(8, 5)
 )

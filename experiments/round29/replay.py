@@ -5,7 +5,7 @@ import json
 import os
 
 from experiments.round27 import history, replay
-from experiments.round29 import evaluate, model
+from experiments.round29 import evaluate, positions
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
@@ -15,7 +15,7 @@ if __name__ == "__main__":
     os.environ.update(
         NH_FAST_TTY="1", HF_HUB_OFFLINE="1", TOKENIZERS_PARALLELISM="false"
     )
-    guide = model.single()
+    guide = positions.load()
     report = (
         history.run(guide=guide)
         if args.history

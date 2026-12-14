@@ -35,7 +35,17 @@ def relative(scene):
 
 
 def parts(text):
-    split = model._BOUNDARY.split(model.old.normalize(text))
+    clean = model.old.normalize(text).rstrip("。")
+    split = model._BOUNDARY.split(clean)
+    if len(split) == 1:
+        for pattern in (_HERO, _TARGET, _NEXT):
+            match = pattern.match(clean)
+            if match and re.match(
+                r"(?:该|要|请问|教|如何|怎样|怎么|咋|向|往|朝|开|打开|关|合上)",
+                clean[match.end() :],
+            ):
+                split = [match[0], clean[match.end() :]]
+                break
     if len(split) != 2:
         return "", text, None
     scene, q = split
@@ -51,6 +61,11 @@ def corrected(text, request):
         return request
     scene, q, side = parts(text)
     if not scene:
+        # Unparsed relative clauses must never silently become absolute directions.
+        if request.get("key_topic") in ("open", "close") and _HERO.match(
+            model.old.normalize(text)
+        ):
+            return _HELP.copy()
         return request
     if "门" in scene and _UNCLEAR.search(scene):
         return _HELP.copy()
@@ -81,6 +96,8 @@ def bind(guide):
 
     def classify(text):
         scene, q, side = parts(text)
+        if not scene and _HERO.match(model.old.normalize(text)):
+            return "none", 0.0
         if "门" in scene and _UNCLEAR.search(scene):
             return "none", 0.0
         if side and howto.rules(q)[0] in ("open", "close"):

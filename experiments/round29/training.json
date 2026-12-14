@@ -1,0 +1,21 @@
+{
+  "train": 36989,
+  "dev": 2024,
+  "dev_positive": 1397,
+  "epoch": 80,
+  "cutoffs": {
+    "scope": 0.9,
+    "topic": 0.95,
+    "novel": 0.97
+  },
+  "features": 6829,
+  "hits": 823,
+  "wrong": 2,
+  "bytes": 360180,
+  "sha256": "666ac86d315fbfd85efd2466a98a6a372fbd570a65db8a3552ac9cd9b3df849e",
+  "policy": {
+    "scope": 0.7,
+    "topic": 0.9,
+    "novel": 0.95
+  }
+}

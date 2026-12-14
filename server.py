@@ -226,9 +226,9 @@ def main():
             p.error("The local guide needs a classifier. Use --model light to run it alone.")
         try:
             if args.context_guide:
-                from experiments.round29.model import single
+                from experiments.round29.positions import load as load_context_guide
 
-                guide = single()
+                guide = load_context_guide()
             else:
                 from experiments.round28.model import load as load_guide
 

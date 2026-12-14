@@ -11,6 +11,7 @@ from time import monotonic
 import actions
 import contextual
 import dialogue
+import door_position
 import doors
 import glance
 import ground_dialogue
@@ -813,22 +814,28 @@ class Adventure:
         if self.guide and clock.measure("parse_ms", howto.live_candidate, text):
             request = howto.resolve(text, self.guide, clock)
             return request, "模型" if self.guide is not howto.rules else "中文"
-        if self.door_review and ("门" in text or "扇" in text or self.door_focus) and (
-            plan := clock.measure("parse_ms", doors.parse, text, bool(self.door_focus))
-        ):
-            if self.door_filter and plan.get("door_error"):
-                import door_words
+        if self.door_review and ("门" in text or "扇" in text or self.door_focus):
+            relative = clock.measure("parse_ms", door_position.read, text)
+            if relative is not None:
+                plan, extra = relative
+            else:
+                plan = clock.measure("parse_ms", doors.parse, text, bool(self.door_focus))
+                extra = None
+                if self.door_filter and plan and plan.get("door_error"):
+                    import door_words
 
-                if extra := clock.measure("parse_ms", door_words.candidate, text):
-                    try:
-                        score = clock.measure("model_ms", self.door_filter, text)
-                        clock.door_score = score
-                        plan = dict(plan, door_model=True)
-                        if self.door_filter.threshold <= score <= 1.0:
-                            return dict(extra, door_model=True), "模型"
-                    except Exception as error:
-                        return dict(plan, error=type(error).__name__), "模型"
-            return plan, "指代" if plan.get("door_reference") else "中文"
+                    extra = clock.measure("parse_ms", door_words.candidate, text)
+            if self.door_filter and extra:
+                try:
+                    score = clock.measure("model_ms", self.door_filter, text)
+                    clock.door_score = score
+                    plan = dict(plan, door_model=True)
+                    if self.door_filter.threshold <= score <= 1.0:
+                        return dict(extra, door_model=True), "模型"
+                except Exception as error:
+                    return dict(plan, error=type(error).__name__), "模型"
+            if plan:
+                return plan, "指代" if plan.get("door_reference") else "中文"
         if self.meal_list and (result := clock.measure("parse_ms", meal_choice.resolve, self, text)):
             return result, "指代"
         if (self.dialogue_mode or self.meal_list) and self.meal_review and (plan := self._meal(text, clock)):

@@ -48,12 +48,17 @@ def candidate(text):
 UNSUPPORTED = re.compile(
     r"没让|没叫|不保留|丢给|交给|送给|递给|目录|文件|备份|加载|读出|"
     r"怎么.{0,10}没|怎么.{0,12}又|一直|连续|直到|满血|"
-    r"修改|改成|改变|切换|关闭自动|退出.{0,5}不存"
+    r"修改|改成|改变|切换|关闭自动|退出.{0,5}不存|"
+    r"重量|价值|价格|属性|安全|踢|箱|麻袋|锁|"
+    r"是不是|能不能吃|如何知道|怎么有|咋看着|怎么变|怎么绕|"
+    r"一起|同时|再(?:上|下|吃|捡|用|去|走|开|关|拿)"
 )
 
 
 def live_candidate(text):
-    return candidate(text) and not UNSUPPORTED.search(text)
+    return candidate(text) and not UNSUPPORTED.search(
+        unicodedata.normalize("NFKC", text).replace(" ", "")
+    )
 
 
 def combine(model):
@@ -70,10 +75,26 @@ def combine(model):
     return predict
 
 
+def consensus(model):
+    """A model can veto a rule, never replace its object with another one."""
+
+    def predict(text):
+        proposed = rules(text)[0]
+        if proposed == "none":
+            return "none", 1.0
+        topic, p = model(text)
+        return (topic if topic == proposed else "none"), p
+
+    predict.kind = "consensus"
+    predict.threshold = 0.8
+    return predict
+
+
 def rules(text):
-    return key_help.subject(
-        unicodedata.normalize("NFKC", text).replace(" ", "")
-    ) or "none", 1.0
+    clean = unicodedata.normalize("NFKC", text).replace(" ", "")
+    if re.search(r"盖住|压住", clean) and "格" in clean:
+        return "look", 1.0
+    return key_help.subject(clean) or "none", 1.0
 
 
 rules.threshold = 1.0

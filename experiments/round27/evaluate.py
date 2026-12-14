@@ -17,8 +17,9 @@ HERE = Path(__file__).resolve().parent
 HASHES = {
     "newcomer": "c8e9035cadf0e3a25ebf323f5971983ad22dca2f262c22733a5bd992459beba2",
     "chat": "b4376be1c2c978aae062a1736f073cdefa71824db8c48a38300f36b29b366cdd",
+    "lounge": "74be3114a110be1269aa71f8ae86eaf4dc73482ea84bdc676c8eb159665b9ea1",
 }
-SIZES = {"newcomer": 112, "chat": 84}
+SIZES = {"newcomer": 112, "chat": 84, "lounge": 56}
 MODES = (
     "round26",
     "offline26",
@@ -30,6 +31,8 @@ MODES = (
     "only_topic",
     "combined",
     "only_combined",
+    "consensus",
+    "only_consensus",
 )
 
 
@@ -86,6 +89,8 @@ def classifiers():
         only_topic=topic,
         combined=howto.combine(topic),
         only_combined=howto.combine(topic),
+        consensus=howto.consensus(topic),
+        only_consensus=howto.consensus(topic),
     )
 
 
@@ -99,7 +104,8 @@ def measure(rows, mode, adviser, repeats, name, guides):
 
     config = (
         "offline"
-        if mode in ("offline26", "offline", "only_topic", "only_combined")
+        if mode
+        in ("offline26", "offline", "only_topic", "only_combined", "only_consensus")
         else "current"
     )
     with patch.object(base, "Trial", trial):

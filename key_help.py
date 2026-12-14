@@ -27,7 +27,7 @@ OTHER = re.compile(
     r"(?:帮我|替我|麻烦|请你?|直接|现在|给我)按(?:下|一下)?(?!哪|什么|啥)|"
     r"转述|翻译|写着|喊(?!饿)|他问|她问|举例|示例|复述|不要告诉|别告诉|不用告诉|"
     r"改键|(?<!怕)按错|按过|已经按|刚才按|按了|按完|按住|没反应|失灵|坏了|[「」『』“”《》]|"
-    r"(?:帮我|替我|给我|直接)(?:发|敲|执行)|别(?:理|给|说|光)|不想(?:看|问|查|听)|(?<!要)不要|不关心|除非|下次|"
+    r"(?:帮我|替我|给我|直接)(?:发|敲|执行)|别(?:理|给|说|光|提示|教|解释|讲)|不想(?:看|问|查|听)|(?<!要)不要|不关心|除非|下次|"
     r"(?:才|现在|已经)知道|学会|试了一下|后来|问的|不是问|教他|教她|读档|面板|攻略|都列|和查看|"
     r"(?:背包|物品栏|包里).*(?:哪个|什么)字母|不想知道|(?:改|重设|自定义).{0,12}键|(?:照|按[这那]).{0,5}方向键.{0,6}走到"
 )
@@ -42,9 +42,16 @@ _ARRIVED = re.compile(
 
 def route_question(s):
     """Only pass a destination question to the read-only path parser."""
-    if not _ROUTE.search(s) or _ARRIVED.search(s) or "到了" in s:
+    if not _ROUTE.search(s) or "光标" in s:
         return None
-    if not route_words.has_destination_cue(s):
+    # A named route or order of directions can start on the current square.
+    # Otherwise an arrival clause usually describes where a command is used.
+    explicit = re.search(r"路线|路径|走法|每一步|依次|顺序", s)
+    if not explicit and (
+        _ARRIVED.search(s) or re.search(r"到了|刚(?:才)?走到|远看|远眺", s)
+    ):
+        return None
+    if not explicit and not route_words.has_destination_cue(s):
         return None
     if re.search(r"回去|回楼上|回上一层|去下一层|下去|上去", s) and not re.search(
         r"方向键|路线|走到|去.+梯", s

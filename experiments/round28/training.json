@@ -1,0 +1,34 @@
+{
+  "model": {
+    "train": 14017,
+    "dev": 1225,
+    "dev_positive": 868,
+    "epoch": 20,
+    "cutoffs": {
+      "scope": 0.9,
+      "topic": 0.5,
+      "novel": 0.99
+    },
+    "features": 8379,
+    "hits": 583,
+    "wrong": 1,
+    "bytes": 524136,
+    "sha256": "1e61dd952e4d02c2d7d2985c9e0ca6bff09c194db663ecec35554e38fe10b54f"
+  },
+  "plain": {
+    "train": 14017,
+    "dev": 1225,
+    "dev_positive": 868,
+    "epoch": 10,
+    "cutoffs": {
+      "scope": 0.9,
+      "topic": 0.5,
+      "novel": 0.97
+    },
+    "features": 8368,
+    "hits": 429,
+    "wrong": 2,
+    "bytes": 539313,
+    "sha256": "32f925db32dc6d71abe439491af03d5626f81e6bbf06c6186e1db6dd8f441e9c"
+  }
+}

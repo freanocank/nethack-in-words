@@ -17,11 +17,13 @@ from experiments.round27 import evaluate, head
 from test_real import isolated_game
 
 
-def run(games):
+def run(games, *, guide=None, groups=None):
     if games < 2:
         raise ValueError("Use both roles")
-    questions = [r for rows in evaluate.suites().values() for r in rows if r["topic"]]
-    guide = howto.consensus(head.load("contrast"))
+    groups = evaluate.suites() if groups is None else groups
+    questions = [r for rows in groups.values() for r in rows if r["topic"]]
+    if guide is None:
+        guide = howto.consensus(head.load("contrast"))
     factory = partial(Adventure, guide=guide, routes=True)
     counts, times = Counter(), []
     adviser = Adviser("mini14")

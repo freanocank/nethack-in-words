@@ -14,8 +14,9 @@ from experiments.round25.evaluate import edit, load_light, meal, role, step
 from experiments.round27 import head
 
 
-def run():
-    guide = howto.consensus(head.load("contrast"))
+def run(*, guide=None):
+    if guide is None:
+        guide = howto.consensus(head.load("contrast"))
     heads = (step(), edit(), role(), meal(), load_light())
 
     def toggle(game, enabled):

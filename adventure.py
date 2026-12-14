@@ -793,8 +793,11 @@ class Adventure:
     def understand(self, text, clock):
         """Only the live game can bind a reference. Practice uses recognize directly."""
         if self.key_help and (request := clock.measure("parse_ms", key_help.parse, text)):
-            reject = getattr(self.guide, 'reject_key', None)
-            if self.guide and (howto.SETTINGS.search(text) or (reject and reject(text, request.get('key_topic')) is True)):
+            reject = getattr(self.guide, "reject_key", None)
+            if self.guide and (
+                howto.SETTINGS.search(text)
+                or (reject and reject(text, request.get("key_topic")) is True)
+            ):
                 return dict(op="help", key_query=True), "中文"
             path = request.pop("key_path", None)
             if path and self.routes:

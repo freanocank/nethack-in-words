@@ -187,7 +187,9 @@ def main():
     p.add_argument("--light-meals", action="store_true", help="Classify requests for one carried food locally")
     p.add_argument("--light-doors", action="store_true", help="Score single door requests with the local character classifier")
     p.add_argument("--key-help", action="store_true", help="Explain stock tty bindings without sending game keys")
-    p.add_argument("--light-guide", action="store_true", help="Try local how-to guidance (includes --key-help)")
+    guides = p.add_mutually_exclusive_group()
+    guides.add_argument("--dual-guide", action="store_true", help="Try the two-score local how-to classifier (includes --key-help)")
+    guides.add_argument("--light-guide", action="store_true", help="Try local how-to guidance (includes --key-help)")
     p.add_argument("--door-review", action="store_true", help="Verify a single adjacent door before asking for consent")
     p.add_argument("--meal-list", action="store_true", help="Choose a numbered food and recheck the list on approval")
     p.add_argument("--meal-review", action="store_true", help="Review carried food separately from floor food")
@@ -217,7 +219,16 @@ def main():
     meal_filter = None
     door_filter = None
     guide = None
-    if args.light_guide:
+    if args.dual_guide:
+        if args.no_ai:
+            p.error("--dual-guide needs a classifier. Use --model light to run it alone.")
+        from experiments.round28.model import load as load_guide
+
+        try:
+            guide = load_guide(mode="checked")
+        except (FileNotFoundError, ValueError, KeyError, TypeError) as exc:
+            p.error(f"Invalid or missing guide model ({exc}). See experiments/round28/README.md")
+    elif args.light_guide:
         if args.no_ai:
             p.error("--light-guide needs a classifier. Use --model light to run it alone.")
         import howto

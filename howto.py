@@ -35,6 +35,7 @@ def question(text):
 
 
 def candidate(text):
+    """Fixed gate used to generate the smaller training split."""
     if not question(text) or key_help.KEY.search(text):
         return False
     s = unicodedata.normalize("NFKC", text).replace(" ", "")
@@ -42,6 +43,31 @@ def candidate(text):
         return False
     route = route_words.parse(s)
     return not (route and (route["op"] == "path" or route.get("recover_path")))
+
+
+UNSUPPORTED = re.compile(
+    r"没让|没叫|不保留|丢给|交给|送给|递给|目录|文件|备份|加载|读出|"
+    r"怎么.{0,10}没|怎么.{0,12}又|一直|连续|直到|满血|"
+    r"修改|改成|改变|切换|关闭自动|退出.{0,5}不存"
+)
+
+
+def live_candidate(text):
+    return candidate(text) and not UNSUPPORTED.search(text)
+
+
+def combine(model):
+    """A lexical match permits the lower, development-calibrated threshold."""
+
+    def predict(text):
+        topic, p = model(text)
+        if topic == rules(text)[0] or p >= model.threshold:
+            return topic, p
+        return "none", p
+
+    predict.kind = "combined"
+    predict.threshold = 0.8
+    return predict
 
 
 def rules(text):

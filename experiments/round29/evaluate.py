@@ -11,8 +11,11 @@ from experiments.round28 import evaluate as prev
 from experiments.round29 import data, model
 
 HERE = Path(__file__).resolve().parent
-HASHES = {"field": "5c4eaf21d528535df436881c2fbd02e0025b7199746fffe7369724fec75196d2"}
-SIZES = {"field": 84}
+HASHES = {
+    "camp": "83593a88451eb2cf0a9c92bf42f42bc7a386d97851de8116d6a153b1266ac147",
+    "field": "5c4eaf21d528535df436881c2fbd02e0025b7199746fffe7369724fec75196d2",
+}
+SIZES = {"field": 84, "camp": 56}
 MODES = (
     "round28",
     "offline28",
@@ -23,6 +26,10 @@ MODES = (
     "full",
     "context",
     "only_context",
+    "reviewed",
+    "only_reviewed",
+    "backup",
+    "only_backup",
 )
 base = prev.base
 
@@ -53,11 +60,20 @@ def classifiers():
         full=model.load(use_focus=False),
         context=context,
         only_context=context,
+        reviewed=model.reviewed(),
+        only_reviewed=model.reviewed(),
+        backup=model.reviewed(fallback=True),
+        only_backup=model.reviewed(fallback=True),
     )
 
 
 def measure(rows, mode, adviser, repeats, name, guides):
-    arm = "offline26" if mode in ("offline28", "rules", "only_context") else "round26"
+    arm = (
+        "offline26"
+        if mode
+        in ("offline28", "rules", "only_context", "only_reviewed", "only_backup")
+        else "round26"
+    )
     return prev.prev.measure(rows, arm, adviser, repeats, name, {arm: guides[mode]})
 
 

@@ -68,3 +68,40 @@ def load(path=WEIGHTS, *, limits=None, use_focus=True):
     if use_focus:
         classify.direction_text = focus
     return classify
+
+
+# Apply these guards on the full sentence, including its background, before
+# trying a shorter question. Preserve the original policy fit for comparison.
+_UNSUPPORTED = re.compile(
+    r"放大|缩小|缩放|负重|载重|承重|效果|失灵|没发现|没有发现|无效|没想|不打算|不是要|不想学|"
+    r"找回|找不回|找不到了|丢失|不见|存(?:盘|档)前|还原|重来|之前的进度|上次的进度|"
+    r"(?:开|关|消除|去掉|关闭|取消).{0,12}(?:提示|显示|声音|设置|选项)|"
+    r"(?:还|始终|一直|根本|反复|多次|总是|好几次).{0,6}(?:没有|没|不行)|"
+    r"查.{0,8}(?:剩余|多少|数量)|只(?:拿|捡|放下|取)|不存(?:盘|档|储)?(?:就)?退出"
+)
+
+
+def reviewed(*, fallback=False):
+    primary = load()
+    second = old.load(mode="checked") if fallback else None
+
+    def answer(text):
+        if not old.valid(text) or _UNSUPPORTED.search(old.normalize(text)):
+            return "none", 0.0
+        label, p = primary(text)
+        if label != "none" or second is None or blocked(text):
+            return label, p
+        # A rejected prediction cannot license guessing another object. Only
+        # consult the older classifier for a named, unambiguous lexical topic.
+        query = focus(text)
+        topic = howto.rules(query)[0]
+        if topic == "none":
+            return "none", 0.0
+        label, p = second(text)
+        return (label, p) if label == topic else ("none", 0.0)
+
+    answer.kind = "context-backup" if fallback else "context-reviewed"
+    answer.threshold = 0.0
+    answer.direction_text = focus
+    answer.reject_key = old.reject_key
+    return answer

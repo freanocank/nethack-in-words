@@ -793,6 +793,9 @@ class Adventure:
     def understand(self, text, clock):
         """Only the live game can bind a reference. Practice uses recognize directly."""
         if self.key_help and (request := clock.measure("parse_ms", key_help.parse, text)):
+            correct = getattr(self.guide, "correct_key", None)
+            if correct:
+                request = clock.measure("parse_ms", correct, text, request)
             reject = getattr(self.guide, "reject_key", None)
             if self.guide and (
                 howto.SETTINGS.search(text)

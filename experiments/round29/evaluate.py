@@ -8,15 +8,16 @@ from unittest.mock import patch
 
 import howto
 from experiments.round28 import evaluate as prev
-from experiments.round29 import data, model
+from experiments.round29 import data, model, positions
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "bearings": "80b4c382763d9128854e5c6b711f55d9c71eb586cdb856e9b951fd6e9ba340eb",
     "shift": "292d8360e587caaf4442e6875e8e377d8e345776cae0937f3047fe772db70711",
     "camp": "83593a88451eb2cf0a9c92bf42f42bc7a386d97851de8116d6a153b1266ac147",
     "field": "5c4eaf21d528535df436881c2fbd02e0025b7199746fffe7369724fec75196d2",
 }
-SIZES = {"field": 84, "camp": 56, "shift": 56}
+SIZES = {"field": 84, "camp": 56, "shift": 56, "bearings": 48}
 MODES = (
     "round28",
     "offline28",
@@ -33,6 +34,8 @@ MODES = (
     "only_backup",
     "single",
     "only_single",
+    "positions",
+    "only_positions",
 )
 base = prev.base
 
@@ -69,6 +72,8 @@ def classifiers():
         only_backup=model.reviewed(fallback=True),
         single=model.single(),
         only_single=model.single(),
+        positions=positions.load(),
+        only_positions=positions.load(),
     )
 
 
@@ -83,6 +88,7 @@ def measure(rows, mode, adviser, repeats, name, guides):
             "only_reviewed",
             "only_backup",
             "only_single",
+            "only_positions",
         )
         else "round26"
     )

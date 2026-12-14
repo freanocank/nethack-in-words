@@ -1,0 +1,155 @@
+{
+  "counts": {
+    "checked": 5771,
+    "unlabeled": 1618,
+    "changed": 21,
+    "regressed": 3,
+    "improved": 0,
+    "steps": 145
+  },
+  "screened": 3020,
+  "changed_labels": [
+    {
+      "suite": "prior/single",
+      "index": 98,
+      "text": "踢门是按哪个键来着？",
+      "label": {
+        "op": "unknown"
+      },
+      "before": {
+        "op": "unknown"
+      },
+      "after": {
+        "op": "help"
+      }
+    },
+    {
+      "suite": "prior/single",
+      "index": 99,
+      "text": "我用的是笔记本，没小键盘怎么往左下走？",
+      "label": {
+        "op": "unknown"
+      },
+      "before": {
+        "op": "unknown"
+      },
+      "after": {
+        "op": "help"
+      }
+    },
+    {
+      "suite": "prior/single",
+      "index": 356,
+      "text": "搜索要用哪个按键",
+      "label": {
+        "op": "unknown"
+      },
+      "before": {
+        "op": "unknown"
+      },
+      "after": {
+        "op": "help"
+      }
+    }
+  ],
+  "interceptions": 12,
+  "native": {
+    "games": 12,
+    "modes": [
+      "offline",
+      "mini14"
+    ],
+    "counts": {
+      "tip": 48,
+      "gold_unavailable": 14,
+      "last_drawn": 24,
+      "segments": 82,
+      "expired": 24,
+      "gold_drawn": 10
+    },
+    "ms": {
+      "n": 120,
+      "median": 0.418,
+      "p95": 0.66
+    }
+  },
+  "round25": {
+    "field": {
+      "hits": 79,
+      "wrong": 0,
+      "false_accept": 0,
+      "query_writes": 0,
+      "query_pending": 0,
+      "query_calls": 0,
+      "key_ms": {
+        "n": 240,
+        "median": 0.018,
+        "p95": 0.032
+      },
+      "ms": {
+        "n": 480,
+        "median": 0.018,
+        "p95": 0.144
+      }
+    },
+    "desk": {
+      "hits": 78,
+      "wrong": 0,
+      "false_accept": 0,
+      "query_writes": 0,
+      "query_pending": 0,
+      "query_calls": 0,
+      "key_ms": {
+        "n": 240,
+        "median": 0.019,
+        "p95": 0.029
+      },
+      "ms": {
+        "n": 480,
+        "median": 0.018,
+        "p95": 0.132
+      }
+    },
+    "blind": {
+      "hits": 80,
+      "wrong": 0,
+      "false_accept": 0,
+      "query_writes": 0,
+      "query_pending": 0,
+      "query_calls": 0,
+      "key_ms": {
+        "n": 240,
+        "median": 0.017,
+        "p95": 0.029
+      },
+      "ms": {
+        "n": 480,
+        "median": 0.017,
+        "p95": 0.105
+      }
+    }
+  },
+  "browser": [
+    {
+      "text": "回到我刚才看的那格得按哪些键呀？",
+      "turn": 1,
+      "op": "path",
+      "reply": "到目标预计 1 步。左（h） 1 步。按已显示的地形估算，可能受阻。没有移动。",
+      "keys": 0
+    },
+    {
+      "text": "回到我刚才看的那格得按哪些键呀？",
+      "turn": 1,
+      "op": "unsafe",
+      "reply": "请先点选地图上的目的地，再问「到那里怎么走」。没有移动。",
+      "keys": 0
+    },
+    {
+      "text": "用字母键怎么走左上那一格",
+      "turn": 1,
+      "op": "help",
+      "reply": "按一次移动一格，前方有目标时请先核对。",
+      "keys": 0
+    }
+  ]
+}

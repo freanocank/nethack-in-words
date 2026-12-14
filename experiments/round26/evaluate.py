@@ -16,6 +16,7 @@ HERE = Path(__file__).resolve().parent
 SUITES = {
     "crossing": (24, "54087d253decc9e53dc744527bbba8bb9514ababef236c4bcb4cf1d55e5fe1a2"),
     "turn": (12, "85a58e2ae56f6310654cfa67749ce93bb7ff66dd4dd0bdcf7a36a01a35883ede"),
+    "exit": (8, "7ae1a7c094e0d2b7b3fd9b838ac8d729321def5a5f6a8899cad57d1576aa837a"),
 }
 MODES = ("current", "offline")
 GOALS = dict(

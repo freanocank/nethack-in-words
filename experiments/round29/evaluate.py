@@ -12,10 +12,11 @@ from experiments.round29 import data, model
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "shift": "292d8360e587caaf4442e6875e8e377d8e345776cae0937f3047fe772db70711",
     "camp": "83593a88451eb2cf0a9c92bf42f42bc7a386d97851de8116d6a153b1266ac147",
     "field": "5c4eaf21d528535df436881c2fbd02e0025b7199746fffe7369724fec75196d2",
 }
-SIZES = {"field": 84, "camp": 56}
+SIZES = {"field": 84, "camp": 56, "shift": 56}
 MODES = (
     "round28",
     "offline28",
@@ -30,6 +31,8 @@ MODES = (
     "only_reviewed",
     "backup",
     "only_backup",
+    "single",
+    "only_single",
 )
 base = prev.base
 
@@ -64,6 +67,8 @@ def classifiers():
         only_reviewed=model.reviewed(),
         backup=model.reviewed(fallback=True),
         only_backup=model.reviewed(fallback=True),
+        single=model.single(),
+        only_single=model.single(),
     )
 
 
@@ -71,7 +76,14 @@ def measure(rows, mode, adviser, repeats, name, guides):
     arm = (
         "offline26"
         if mode
-        in ("offline28", "rules", "only_context", "only_reviewed", "only_backup")
+        in (
+            "offline28",
+            "rules",
+            "only_context",
+            "only_reviewed",
+            "only_backup",
+            "only_single",
+        )
         else "round26"
     )
     return prev.prev.measure(rows, arm, adviser, repeats, name, {arm: guides[mode]})

@@ -105,3 +105,40 @@ def reviewed(*, fallback=False):
     answer.direction_text = focus
     answer.reject_key = old.reject_key
     return answer
+
+
+# The wait binding covers one turn. The look card explains how to enter
+# cursor mode, not how to control an existing selection.
+_WHILE_LOOKING = re.compile(
+    r"光标.{0,12}(?:跳|回|复位|返回|重置|退出|停住|固定|加速|速度|取消|恢复)|"
+    r"(?:正在|已经)?远看(?:中|时|的时候|状态|模式|界面)|(?:回到|返回|重置|加速|退出|取消).{0,6}光标"
+)
+_MULTIPLE = re.compile(
+    r"[0-9]{2,}|[02-9两二三四五六七八九十百千多几数半]+(?:个)?(?:回合|步|格|轮|次)|"
+    r"(?:等|休息|等待).{0,5}(?:到|为止|多久|多长)|一口气|连着|连续|重复|不停|快进"
+)
+
+
+def single():
+    classify = reviewed()
+
+    def answer(text):
+        if not old.valid(text):
+            return "none", 0.0
+        clean = old.normalize(text)
+        if _WHILE_LOOKING.search(clean):
+            return "none", 0.0
+        topic, p = classify(text)
+        if topic in ("move", "wait", "search", "open", "close") and _MULTIPLE.search(
+            focus(clean)
+        ):
+            return "none", 0.0
+        if topic in ("open", "close") and re.search("密门|暗门|隐藏|隐形|机关", clean):
+            return "none", 0.0
+        return topic, p
+
+    answer.kind = "context-single"
+    answer.threshold = 0.0
+    answer.direction_text = focus
+    answer.reject_key = old.reject_key
+    return answer

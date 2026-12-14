@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 
 import howto
+import key_help
 from experiments.round15.head import ngrams, normalize, valid
 
 OUT = Path(__file__).resolve().parents[2] / ".local/round28/model"
@@ -98,9 +99,27 @@ def read(path=WEIGHTS):
     return scores, doc["cutoffs"]
 
 
+# A nearby landmark is a destination, not a direction through a staircase.
+# A container is not necessarily the object of a question.
+_INVENTORY_EDIT = re.compile(
+    r"排[列序]|整理|归类|按类|分类|分组|更?换|调换|调整|重[排命]|改|拆[开分]|合并|指定|编号"
+)
+_CONTENT = re.compile(
+    r"(?:背包|行囊|物品栏|包裹|包)(?:里|内|中|里面)(?:的)?(?:这|那|一[本封份个]|信|卷|书|武器|食物|苹果|药|钱|口粮)"
+)
+
+
+def unsupported(text, topic):
+    if topic == "inventory":
+        return bool(_INVENTORY_EDIT.search(text) or _CONTENT.search(text))
+    if topic in ("ascend", "descend"):
+        return not key_help.TOPICS[topic].search(text)
+    return False
+
+
 def load(path=WEIGHTS, *, mode="dual"):
     scores, cuts = read(path)
-    if mode not in ("dual", "agree", "raw"):
+    if mode not in ("dual", "agree", "raw", "safe"):
         raise ValueError(mode)
     if any(not 0 <= cuts[k] <= 1 for k in ("scope", "topic", "novel")):
         raise ValueError("Invalid thresholds")
@@ -109,15 +128,19 @@ def load(path=WEIGHTS, *, mode="dual"):
         label, confidence, scope = scores(text)
         if mode == "raw":
             return label, min(confidence, scope)
+        if mode == "safe" and unsupported(normalize(text), label):
+            return "none", 0.0
         proposed = howto.rules(text)[0]
         # Only an absent rule may be recovered. Conflicting answers are refused.
-        novel = proposed == "none" and mode == "dual" and cuts["novel"] < 1
+        novel = proposed == "none" and mode in ("dual", "safe") and cuts["novel"] < 1
         if proposed != label and not novel:
             return "none", 0.0
         if scope < cuts["scope"] or confidence < cuts["novel" if novel else "topic"]:
             return "none", 0.0
         return label, min(confidence, scope)
 
+    if mode == "safe":
+        predict.reject_key = unsupported
     predict.kind = "dual-" + mode
     predict.threshold = 0.8 if mode == "raw" else 0.0
     return predict

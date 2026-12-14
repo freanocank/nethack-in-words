@@ -12,9 +12,23 @@ from experiments.round27 import head
 from experiments.round28 import data, model
 
 HERE = Path(__file__).resolve().parent
-HASHES = {"lost": "8f3539a6486ec4a8fb41cd5068f04b5b874ec3dd516a7054b246b2aacc8e3b64"}
-SIZES = {"lost": 84}
-MODES = ("round27", "offline27", "rules", "plain", "raw", "agree", "dual", "only_dual")
+HASHES = {
+    "lost": "8f3539a6486ec4a8fb41cd5068f04b5b874ec3dd516a7054b246b2aacc8e3b64",
+    "tickets": "feb8c6a2cddc0c40570c50e76f58dd469a3e5dc69a5e6c98edafbc27b7eed4d4",
+}
+SIZES = {"lost": 84, "tickets": 56}
+MODES = (
+    "round27",
+    "offline27",
+    "rules",
+    "plain",
+    "raw",
+    "agree",
+    "dual",
+    "only_dual",
+    "safe",
+    "only_safe",
+)
 base = prev.base
 
 
@@ -43,11 +57,17 @@ def classifiers():
         agree=model.load(mode="agree"),
         dual=dual,
         only_dual=dual,
+        safe=model.load(mode="safe"),
+        only_safe=model.load(mode="safe"),
     )
 
 
 def measure(rows, mode, adviser, repeats, name, guides):
-    arm = "offline26" if mode in ("offline27", "rules", "only_dual") else "round26"
+    arm = (
+        "offline26"
+        if mode in ("offline27", "rules", "only_dual", "only_safe")
+        else "round26"
+    )
     return prev.measure(rows, arm, adviser, repeats, name, {arm: guides[mode]})
 
 

@@ -14,7 +14,33 @@ def links(text):
     return re.findall(r"\]\(([^)\s]+)\)", text)
 
 
+def paired_links(text):
+    """Compare local fragments by the translated section they target."""
+    headings = re.findall(r"^## (.+)$", text, re.M)
+    anchors = [re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings]
+    destinations = set()
+    for url in links(text):
+        if not url.startswith("#"):
+            destinations.add(url)
+            continue
+        fragment = unquote(url[1:])
+        if anchors.count(fragment) != 1:
+            raise ValueError(f"Missing or ambiguous section link {url}")
+        destinations.add(("section", anchors.index(fragment)))
+    return destinations
+
+
 class ReadmeTests(unittest.TestCase):
+    def test_translated_fragments(self):
+        en = "## Quick start\n## Playing in Chinese\n[Go](#playing-in-chinese)"
+        zh = "## 快速开始\n## 用中文玩\n[前往](#用中文玩)"
+        self.assertEqual(paired_links(en), paired_links(zh))
+        self.assertNotEqual(paired_links(en), paired_links(zh.replace("#用中文玩", "#快速开始")))
+        with self.assertRaises(ValueError):
+            paired_links(zh.replace("#用中文玩", "#不存在"))
+        with self.assertRaises(ValueError):
+            paired_links(en + "\n## Playing in Chinese!")
+
     def test_bilingual_entry_points(self):
         self.check_guides(
             lambda name: (ROOT / name).read_text(encoding="utf-8"),
@@ -32,7 +58,7 @@ class ReadmeTests(unittest.TestCase):
         self.assertIn("NetHack 5.0.0", intro.split("\n")[0])
         self.assertIn("NetHack 5.0.0", zh.split("| 中文\n\n", 1)[1].split("\n")[0])
         self.assertEqual(re.findall(r"```sh\n(.*?)```", en, re.S), re.findall(r"```sh\n(.*?)```", zh, re.S))
-        self.assertEqual(set(links(en)) - {"README_ZH.md"}, set(links(zh)) - {"README.md"})
+        self.assertEqual(paired_links(en) - {"README_ZH.md"}, paired_links(zh) - {"README.md"})
         for text in (en, zh):
             headers = re.findall("^## (.+)$", text, re.M)
             self.assertEqual(len(headers), len(set(headers)))

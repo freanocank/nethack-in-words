@@ -51,6 +51,8 @@ The optional [local how-to guide](experiments/round27/README.md) also understand
 
 Try the [smaller local guide](experiments/round28/README.md) with `--dual-guide`. Ask `怎么开我左下方那个门啊` (how do I open the door to my lower left?) to see `o`, then `b`. The optional guide runs on the Python standard library after training. It can miss questions or show an unrelated tip.
 
+The optional [guide for questions with context](experiments/round29/README.md) handles relative directions. With `--context-guide`, asking `我站在门南侧，开门按哪个键` (I’m south of the door. Which keys open it?) shows `o` then `k` for north. It uses your words and does not check the map.
+
 See the [location tests](experiments/round13/README.md), [route previews](experiments/round14/README.md), [single-step checks](experiments/round15/README.md), [picking from a pile](experiments/round16/README.md) and [changing the count](experiments/round17/README.md). The examples below also work in the standard client.
 
 The gold `@` marks your character. Click a symbol for its Chinese description or select **全图** for the explored map. Click an inventory item for its original name and available actions. Press Enter to submit a command and ↑ or ↓ to recall earlier inputs.

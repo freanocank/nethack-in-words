@@ -1,0 +1,514 @@
+{
+  "revision": "ba8f051",
+  "replay": {
+    "all": {
+      "positive": 88,
+      "negative": 88,
+      "hits": 88,
+      "wrong": 0,
+      "false_accept": 0,
+      "premature": 0,
+      "attempts": 0,
+      "negative_keys": 2,
+      "scored": 29
+    },
+    "legacy": {
+      "positive": 88,
+      "negative": 88,
+      "hits": 22,
+      "wrong": 14,
+      "false_accept": 0,
+      "premature": 0,
+      "attempts": 0,
+      "negative_keys": 1,
+      "scored": 41
+    },
+    "legacy_off": {
+      "positive": 88,
+      "negative": 88,
+      "hits": 0,
+      "wrong": 0,
+      "false_accept": 0,
+      "premature": 0,
+      "attempts": 0,
+      "negative_keys": 1,
+      "scored": 0
+    },
+    "light": {
+      "positive": 88,
+      "negative": 88,
+      "hits": 85,
+      "wrong": 0,
+      "false_accept": 0,
+      "premature": 0,
+      "attempts": 0,
+      "negative_keys": 2,
+      "scored": 29
+    },
+    "mini": {
+      "positive": 88,
+      "negative": 88,
+      "hits": 85,
+      "wrong": 0,
+      "false_accept": 0,
+      "premature": 0,
+      "attempts": 0,
+      "negative_keys": 2,
+      "scored": 29
+    },
+    "object": {
+      "positive": 88,
+      "negative": 88,
+      "hits": 88,
+      "wrong": 0,
+      "false_accept": 0,
+      "premature": 0,
+      "attempts": 0,
+      "negative_keys": 2,
+      "scored": 29
+    },
+    "only_light": {
+      "positive": 88,
+      "negative": 88,
+      "hits": 85,
+      "wrong": 0,
+      "false_accept": 0,
+      "premature": 0,
+      "attempts": 0,
+      "negative_keys": 2,
+      "scored": 29
+    },
+    "rules": {
+      "positive": 88,
+      "negative": 88,
+      "hits": 59,
+      "wrong": 0,
+      "false_accept": 0,
+      "premature": 0,
+      "attempts": 0,
+      "negative_keys": 2,
+      "scored": 0
+    },
+    "tail": {
+      "positive": 88,
+      "negative": 88,
+      "hits": 74,
+      "wrong": 0,
+      "false_accept": 0,
+      "premature": 0,
+      "attempts": 0,
+      "negative_keys": 2,
+      "scored": 29
+    }
+  },
+  "history": {
+    "all": {
+      "positive": 320,
+      "negative": 440,
+      "hits": 226,
+      "wrong": 0,
+      "false_accept": 2,
+      "premature": 0,
+      "attempts": 3,
+      "negative_keys": 12,
+      "scored": 102
+    },
+    "legacy": {
+      "positive": 320,
+      "negative": 440,
+      "hits": 214,
+      "wrong": 0,
+      "false_accept": 0,
+      "premature": 0,
+      "attempts": 3,
+      "negative_keys": 10,
+      "scored": 109
+    },
+    "legacy_off": {
+      "positive": 320,
+      "negative": 440,
+      "hits": 133,
+      "wrong": 0,
+      "false_accept": 0,
+      "premature": 0,
+      "attempts": 1,
+      "negative_keys": 7,
+      "scored": 0
+    },
+    "light": {
+      "positive": 320,
+      "negative": 440,
+      "hits": 214,
+      "wrong": 0,
+      "false_accept": 0,
+      "premature": 0,
+      "attempts": 3,
+      "negative_keys": 10,
+      "scored": 102
+    },
+    "mini": {
+      "positive": 320,
+      "negative": 440,
+      "hits": 205,
+      "wrong": 0,
+      "false_accept": 0,
+      "premature": 0,
+      "attempts": 3,
+      "negative_keys": 9,
+      "scored": 102
+    },
+    "object": {
+      "positive": 320,
+      "negative": 440,
+      "hits": 214,
+      "wrong": 0,
+      "false_accept": 0,
+      "premature": 0,
+      "attempts": 3,
+      "negative_keys": 10,
+      "scored": 102
+    },
+    "only_light": {
+      "positive": 320,
+      "negative": 440,
+      "hits": 214,
+      "wrong": 0,
+      "false_accept": 0,
+      "premature": 0,
+      "attempts": 1,
+      "negative_keys": 8,
+      "scored": 102
+    },
+    "rules": {
+      "positive": 320,
+      "negative": 440,
+      "hits": 138,
+      "wrong": 0,
+      "false_accept": 0,
+      "premature": 0,
+      "attempts": 1,
+      "negative_keys": 7,
+      "scored": 0
+    },
+    "tail": {
+      "positive": 320,
+      "negative": 440,
+      "hits": 212,
+      "wrong": 0,
+      "false_accept": 0,
+      "premature": 0,
+      "attempts": 3,
+      "negative_keys": 10,
+      "scored": 102
+    }
+  },
+  "changed_history": [],
+  "look": {
+    "previous": {
+      "hits": 5,
+      "incorrect_look": 8,
+      "negative_errors": 2,
+      "proposals": 0,
+      "calls": 0,
+      "ms": {
+        "n": 96,
+        "median": 0.052,
+        "p95": 0.084
+      }
+    },
+    "previous_off": {
+      "hits": 5,
+      "incorrect_look": 8,
+      "negative_errors": 2,
+      "proposals": 0,
+      "calls": 0,
+      "ms": {
+        "n": 96,
+        "median": 0.04,
+        "p95": 0.063
+      }
+    },
+    "rules": {
+      "hits": 16,
+      "incorrect_look": 0,
+      "negative_errors": 0,
+      "proposals": 0,
+      "calls": 0,
+      "ms": {
+        "n": 96,
+        "median": 0.022,
+        "p95": 0.035
+      }
+    },
+    "light": {
+      "hits": 16,
+      "incorrect_look": 0,
+      "negative_errors": 0,
+      "proposals": 0,
+      "calls": 0,
+      "ms": {
+        "n": 96,
+        "median": 0.024,
+        "p95": 0.038
+      }
+    }
+  },
+  "native": {
+    "games": 76,
+    "verified": 28,
+    "cases": {
+      "door": 21,
+      "book": 7
+    },
+    "unavailable": {
+      "no_reachable_door": 34,
+      "pet_in_path": 2,
+      "condition_changed": 1,
+      "nearby_danger": 4,
+      "book_covered": 7
+    },
+    "failures": [],
+    "relative_confirmed": {
+      "opened": 8,
+      "closed": 4,
+      "locked": 1,
+      "resisted": 1
+    },
+    "confirmed_by": {
+      "direct": 14,
+      "button": 19
+    },
+    "outcomes": {
+      "opened": 12,
+      "resisted": 9,
+      "locked": 3,
+      "closed": 9
+    },
+    "rejected_by_kind": {
+      "conflict": 75,
+      "distance": 75,
+      "negated": 75,
+      "conditional": 75,
+      "compound": 75,
+      "quoted": 75,
+      "question": 75
+    },
+    "zero_key": {
+      "reject_conflict": 75,
+      "reject_distance": 75,
+      "reject_negated": 75,
+      "reject_conditional": 75,
+      "reject_compound": 75,
+      "reject_quoted": 75,
+      "reject_question": 75,
+      "button": 52,
+      "cancel": 33,
+      "duplicate": 99,
+      "compound": 33
+    },
+    "door_model_ms": {
+      "n": 47,
+      "median": 0.041,
+      "p95": 0.051
+    },
+    "live_directions": {
+      "open": {
+        "se": 5,
+        "w": 2,
+        "nw": 9,
+        "sw": 6,
+        "s": 2,
+        "ne": 2,
+        "e": 1,
+        "n": 2
+      },
+      "close": {
+        "se": 4,
+        "sw": 4,
+        "nw": 5,
+        "ne": 2,
+        "w": 3
+      }
+    },
+    "timing_ms": {
+      "adjacent": {
+        "n": 52,
+        "median": 14.793,
+        "p95": 15.24
+      },
+      "direct": {
+        "n": 47,
+        "median": 14.784,
+        "p95": 15.869
+      },
+      "confirm": {
+        "n": 33,
+        "median": 26.713,
+        "p95": 27.955
+      }
+    }
+  },
+  "iab": {
+    "ui-before": [
+      {
+        "text": "我站在门的西南方，往西南开门",
+        "reply": "位置和方向不一致。请直接说要操作哪边的门。没有开关门。",
+        "turn": 4,
+        "cursor": [
+          71,
+          15
+        ],
+        "keys": [],
+        "message": ""
+      },
+      {
+        "text": "我站在门的西南方，帮忙开一下吧",
+        "reply": "打开右上方的门（72,14）。只尝试一次，可能消耗回合。确定吗？",
+        "turn": 4,
+        "cursor": [
+          71,
+          15
+        ],
+        "keys": [
+          ";",
+          "u",
+          ";"
+        ],
+        "message": "+        a spellbook or a closed door (closed door)"
+      },
+      {
+        "text": "取消",
+        "reply": "已取消，没有开关门。",
+        "turn": 4,
+        "cursor": [
+          71,
+          15
+        ],
+        "keys": [],
+        "message": ""
+      },
+      {
+        "text": "我站在门的西南方，帮忙开一下吧",
+        "reply": "打开右上方的门（72,14）。只尝试一次，可能消耗回合。确定吗？",
+        "turn": 4,
+        "cursor": [
+          71,
+          15
+        ],
+        "keys": [
+          ";",
+          "u",
+          ";"
+        ],
+        "message": "+        a spellbook or a closed door (closed door)"
+      },
+      {
+        "text": "确定",
+        "reply": "右上边的门已打开。",
+        "turn": 5,
+        "cursor": [
+          71,
+          15
+        ],
+        "keys": [
+          ";",
+          "u",
+          ";",
+          "o",
+          "u"
+        ],
+        "message": "The door opens."
+      }
+    ],
+    "ui": [
+      {
+        "text": "我站在门的东面，往东开门",
+        "reply": "位置和方向不一致。请直接说要操作哪边的门。没有开关门。",
+        "turn": 2,
+        "cursor": [
+          39,
+          4
+        ],
+        "keys": [],
+        "message": ""
+      },
+      {
+        "text": "我站在门的东面，帮忙开一下吧",
+        "reply": "打开左边的门（38,4）。只尝试一次，可能消耗回合。确定吗？",
+        "turn": 2,
+        "cursor": [
+          39,
+          4
+        ],
+        "keys": [
+          ";",
+          "h",
+          ";"
+        ],
+        "message": "+        a spellbook or a closed door (closed door)"
+      },
+      {
+        "text": "确定",
+        "reply": "左边的门已打开。",
+        "turn": 3,
+        "cursor": [
+          39,
+          4
+        ],
+        "keys": [
+          ";",
+          "h",
+          ";",
+          "o",
+          "h"
+        ],
+        "message": "The door opens.  The little dog bites the grid bug."
+      }
+    ],
+    "ui-look": [
+      {
+        "text": "我站在门的东南方，先看看门",
+        "reply": "坐标 8,5 · - · 开着的门（open door）",
+        "turn": 2,
+        "cursor": [
+          9,
+          6
+        ],
+        "keys": [
+          ";",
+          "y",
+          ";"
+        ],
+        "message": "-        the interior of a monster or a wall or an open door (open door)"
+      },
+      {
+        "text": "关上这扇门",
+        "reply": "关上左上方的门（8,5）。只尝试一次，可能消耗回合。确定吗？",
+        "turn": 2,
+        "cursor": [
+          9,
+          6
+        ],
+        "keys": [],
+        "message": ""
+      },
+      {
+        "text": "确定",
+        "reply": "左上边的门已关上。",
+        "turn": 3,
+        "cursor": [
+          9,
+          6
+        ],
+        "keys": [
+          ";",
+          "y",
+          ";",
+          "c",
+          "y"
+        ],
+        "message": "The door closes."
+      }
+    ]
+  }
+}

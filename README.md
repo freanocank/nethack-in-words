@@ -53,6 +53,8 @@ Try the [smaller local guide](experiments/round28/README.md) with `--dual-guide`
 
 The optional [guide for questions with context](experiments/round29/README.md) handles relative directions. With `--context-guide`, asking `我站在门南侧，开门按哪个键` (I’m south of the door. Which keys open it?) shows `o` then `k` for north. It uses your words and does not check the map.
 
+With [relative door commands](experiments/round30/README.md) enabled by `--door-review`, `我在门左边，先看看门` (I’m left of the door. Look at it first.) inspects the square to your right. Opening or closing the door requires confirmation of the target.
+
 See the [location tests](experiments/round13/README.md), [route previews](experiments/round14/README.md), [single-step checks](experiments/round15/README.md), [picking from a pile](experiments/round16/README.md) and [changing the count](experiments/round17/README.md). The examples below also work in the standard client.
 
 The gold `@` marks your character. Click a symbol for its Chinese description or select **全图** for the explored map. Click an inventory item for its original name and available actions. Press Enter to submit a command and ↑ or ↓ to recall earlier inputs.

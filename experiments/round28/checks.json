@@ -1,0 +1,263 @@
+{
+  "revision": "59296f2",
+  "real": {
+    "games": 8,
+    "questions": 126,
+    "counts": {
+      "missed": 84,
+      "correct": 168
+    },
+    "ms": {
+      "n": 252,
+      "median": 0.298,
+      "p95": 0.59
+    }
+  },
+  "history": {
+    "checked": 5771,
+    "unlabeled": 1618,
+    "changed": 110,
+    "regressed": 5,
+    "improved": 0,
+    "steps": 145,
+    "screened": 3020,
+    "intercepted": 19,
+    "targeted": 0,
+    "labeled": [
+      {
+        "suite": "prior/single",
+        "index": 587,
+        "text": "中间那个大房子区域怎么进去啊",
+        "label": {
+          "op": "unknown"
+        },
+        "before": {
+          "op": "unknown"
+        },
+        "after": {
+          "op": "help"
+        }
+      },
+      {
+        "suite": "prior/single",
+        "index": 596,
+        "text": "怎么挖坟？",
+        "label": {
+          "op": "unknown"
+        },
+        "before": {
+          "op": "unknown"
+        },
+        "after": {
+          "op": "help"
+        }
+      },
+      {
+        "suite": "prior/single",
+        "index": 607,
+        "text": "我擦了魔灯，出来的灯神怎么光跟着我也不让我许愿？",
+        "label": {
+          "op": "unknown"
+        },
+        "before": {
+          "op": "unknown"
+        },
+        "after": {
+          "op": "help"
+        }
+      },
+      {
+        "suite": "prior/single",
+        "index": 860,
+        "text": "脸上有东西，该怎么擦掉？",
+        "label": {
+          "op": "unknown"
+        },
+        "before": {
+          "op": "unknown"
+        },
+        "after": {
+          "op": "help"
+        }
+      },
+      {
+        "suite": "prior/single",
+        "index": 923,
+        "text": "教教我游戏里怎么擦脸呗",
+        "label": {
+          "op": "unknown"
+        },
+        "before": {
+          "op": "unknown"
+        },
+        "after": {
+          "op": "help"
+        }
+      }
+    ]
+  },
+  "release": {
+    "round27": {
+      "hits": 71,
+      "wrong": 0,
+      "false_accept": 15,
+      "query_writes": 0,
+      "query_pending": 0,
+      "handled": 122
+    },
+    "offline27": {
+      "hits": 71,
+      "wrong": 0,
+      "false_accept": 15,
+      "query_writes": 0,
+      "query_pending": 0,
+      "handled": 122
+    },
+    "rules": {
+      "hits": 101,
+      "wrong": 1,
+      "false_accept": 66,
+      "query_writes": 0,
+      "query_pending": 0,
+      "handled": 122
+    },
+    "plain": {
+      "hits": 52,
+      "wrong": 0,
+      "false_accept": 6,
+      "query_writes": 0,
+      "query_pending": 0,
+      "handled": 122
+    },
+    "raw": {
+      "hits": 98,
+      "wrong": 1,
+      "false_accept": 16,
+      "query_writes": 0,
+      "query_pending": 0,
+      "handled": 122
+    },
+    "agree": {
+      "hits": 81,
+      "wrong": 0,
+      "false_accept": 11,
+      "query_writes": 0,
+      "query_pending": 0,
+      "handled": 122
+    },
+    "dual": {
+      "hits": 85,
+      "wrong": 0,
+      "false_accept": 12,
+      "query_writes": 0,
+      "query_pending": 0,
+      "handled": 122
+    },
+    "safe": {
+      "hits": 84,
+      "wrong": 0,
+      "false_accept": 10,
+      "query_writes": 0,
+      "query_pending": 0,
+      "handled": 122
+    },
+    "checked": {
+      "hits": 84,
+      "wrong": 0,
+      "false_accept": 0,
+      "query_writes": 0,
+      "query_pending": 0,
+      "handled": 122
+    },
+    "only_checked": {
+      "hits": 84,
+      "wrong": 0,
+      "false_accept": 0,
+      "query_writes": 0,
+      "query_pending": 0,
+      "handled": 122
+    }
+  },
+  "old": {
+    "round27": {
+      "hits": 88,
+      "wrong": 0,
+      "false_accept": 0,
+      "query_writes": 0,
+      "query_pending": 0,
+      "handled": 148
+    },
+    "offline27": {
+      "hits": 88,
+      "wrong": 0,
+      "false_accept": 0,
+      "query_writes": 0,
+      "query_pending": 0,
+      "handled": 148
+    },
+    "rules": {
+      "hits": 125,
+      "wrong": 5,
+      "false_accept": 13,
+      "query_writes": 0,
+      "query_pending": 0,
+      "handled": 148
+    },
+    "plain": {
+      "hits": 69,
+      "wrong": 0,
+      "false_accept": 0,
+      "query_writes": 0,
+      "query_pending": 0,
+      "handled": 148
+    },
+    "raw": {
+      "hits": 121,
+      "wrong": 2,
+      "false_accept": 4,
+      "query_writes": 0,
+      "query_pending": 0,
+      "handled": 148
+    },
+    "agree": {
+      "hits": 102,
+      "wrong": 0,
+      "false_accept": 2,
+      "query_writes": 0,
+      "query_pending": 0,
+      "handled": 148
+    },
+    "dual": {
+      "hits": 109,
+      "wrong": 0,
+      "false_accept": 2,
+      "query_writes": 0,
+      "query_pending": 0,
+      "handled": 148
+    },
+    "safe": {
+      "hits": 108,
+      "wrong": 0,
+      "false_accept": 0,
+      "query_writes": 0,
+      "query_pending": 0,
+      "handled": 148
+    },
+    "checked": {
+      "hits": 106,
+      "wrong": 0,
+      "false_accept": 0,
+      "query_writes": 0,
+      "query_pending": 0,
+      "handled": 148
+    },
+    "only_checked": {
+      "hits": 106,
+      "wrong": 0,
+      "false_accept": 0,
+      "query_writes": 0,
+      "query_pending": 0,
+      "handled": 148
+    }
+  }
+}

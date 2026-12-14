@@ -187,6 +187,7 @@ def main():
     p.add_argument("--light-meals", action="store_true", help="Classify requests for one carried food locally")
     p.add_argument("--light-doors", action="store_true", help="Score single door requests with the local character classifier")
     p.add_argument("--key-help", action="store_true", help="Explain stock tty bindings without sending game keys")
+    p.add_argument("--light-guide", action="store_true", help="Try local how-to guidance (includes --key-help)")
     p.add_argument("--door-review", action="store_true", help="Verify a single adjacent door before asking for consent")
     p.add_argument("--meal-list", action="store_true", help="Choose a numbered food and recheck the list on approval")
     p.add_argument("--meal-review", action="store_true", help="Review carried food separately from floor food")
@@ -215,6 +216,17 @@ def main():
         args.meal_review = True
     meal_filter = None
     door_filter = None
+    guide = None
+    if args.light_guide:
+        if args.no_ai:
+            p.error("--light-guide needs a classifier. Use --model light to run it alone.")
+        import howto
+        from experiments.round27.head import load
+
+        try:
+            guide = howto.consensus(load("contrast"))
+        except FileNotFoundError:
+            p.error("Missing local guide model. See experiments/round27/README.md")
     if args.light_doors:
         if args.no_ai or not args.door_review:
             p.error("--light-doors requires --door-review and cannot be used with --no-ai")
@@ -266,7 +278,7 @@ def main():
         from experiments.round10.micro import load
 
         edit_filter = load()
-    if args.model == "light" and not any((door_filter, meal_filter, ground_edit_filter, ground_slot_filter, pickup_filter, step_filter, edit_filter)):
+    if args.model == "light" and not any((guide, door_filter, meal_filter, ground_edit_filter, ground_slot_filter, pickup_filter, step_filter, edit_filter)):
         p.error("--model light requires a local classifier such as --light-doors")
     os.umask(0o077)
     if not shutil.which("tmux"):
@@ -307,6 +319,7 @@ def main():
         meal_review=args.meal_review,
         meal_list=args.meal_list,
         key_help=args.key_help,
+        guide=guide,
         door_review=args.door_review,
         door_filter=door_filter,
         meal_filter=meal_filter,

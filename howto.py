@@ -49,7 +49,8 @@ UNSUPPORTED = re.compile(
     r"没让|没叫|不保留|丢给|交给|送给|递给|目录|文件|备份|加载|读出|"
     r"怎么.{0,10}没|怎么.{0,12}又|一直|连续|直到|满血|"
     r"修改|改成|改变|切换|关闭自动|退出.{0,5}不存|"
-    r"重量|价值|价格|属性|安全|踢|箱|麻袋|锁|"
+    r"重量|价值|价格|属性|安全|踢|箱|麻袋|锁|容量|上限|物品描述|"
+    r"(?:别人|室友|同学|同事)问|谁告诉你|告诉过你|你说过|明白了|"
     r"是不是|能不能吃|如何知道|怎么有|咋看着|怎么变|怎么绕|"
     r"一起|同时|再(?:上|下|吃|捡|用|去|走|开|关|拿)"
 )
@@ -85,7 +86,7 @@ def consensus(model):
         topic, p = model(text)
         return (topic if topic == proposed else "none"), p
 
-    predict.kind = "consensus"
+    predict.kind = "consensus-" + model.kind
     predict.threshold = 0.8
     return predict
 

@@ -787,6 +787,13 @@ class Adventure:
     def understand(self, text, clock):
         """Only the live game can bind a reference. Practice uses recognize directly."""
         if self.key_help and (request := clock.measure("parse_ms", key_help.parse, text)):
+            path = request.pop("key_path", None)
+            if path and self.routes:
+                if plan := self._path(path, clock, live=True):
+                    intent, source = plan
+                    if intent["op"] == "path":
+                        intent = dict(intent, show_keys=True)
+                    return intent, source
             return request, "中文"
         if self.door_review and ("门" in text or "扇" in text or self.door_focus) and (
             plan := clock.measure("parse_ms", doors.parse, text, bool(self.door_focus))
@@ -1448,7 +1455,9 @@ class Adventure:
         if op == "route_step":
             return stepping.propose(self) if self.route_steps else "未开启路线单步。"
         if op == "path":
-            return route_words.describe(self, target) if self.routes else "未开启路线预览。"
+            if not self.routes:
+                return "未开启路线预览。"
+            return route_words.describe(self, target, show_keys=intent.get("show_keys", False))
         if op == "locate":
             return locate.describe(self, target) if self.locates else "未开启地图定位。"
         if op == "glance":

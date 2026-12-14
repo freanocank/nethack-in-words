@@ -6,7 +6,7 @@ from itertools import groupby
 
 import locate
 import route_preview
-from nhtty import DIR_CN, OFFSET
+from nhtty import DIR_CN, DIRECTIONS, OFFSET
 
 TARGETS = (set(locate.TARGETS) - {"pet", "trap"}) | {"last"}
 HINT = "我只能预览到一个明确目标的路线。试试「到下楼梯怎么走」，或点选一格再问「到那里怎么走」。没有移动。"
@@ -165,9 +165,12 @@ def last(game):
     return None
 
 
-def directions(origin, points):
-    """Readable step counts, never a string of game commands."""
-    names = {v: DIR_CN[k] for k, v in OFFSET.items()}
+def directions(origin, points, *, show_keys=False):
+    """Label each run, never build a stream of game commands."""
+    names = {
+        v: f"{DIR_CN[k]}（{DIRECTIONS[k]}）" if show_keys else DIR_CN[k]
+        for k, v in OFFSET.items()
+    }
     offsets = ((u - x, v - y) for (x, y), (u, v) in zip([origin, *points], points))
     runs = [
         f"{names[step]} {sum(1 for _ in group)} 步" for step, group in groupby(offsets)
@@ -175,7 +178,7 @@ def directions(origin, points):
     return " → ".join(runs[:6]) + (" → …" if len(runs) > 6 else "")
 
 
-def describe(game, target):
+def describe(game, target, *, show_keys=False):
     game.path_info = None
     frame = game.frame
     if (
@@ -207,5 +210,5 @@ def describe(game, target):
     if not route.points:
         return "已经在目标旁，不需要移动。"
     where = "目标旁" if route.adjacent else "目标"
-    guide = directions((frame.x, frame.y), route.points)
+    guide = directions((frame.x, frame.y), route.points, show_keys=show_keys)
     return f"到{where}预计 {len(route.points)} 步。{guide}。按已显示的地形估算，可能受阻。没有移动。"

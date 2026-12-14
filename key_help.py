@@ -3,6 +3,7 @@
 import re
 import unicodedata
 
+import locate
 from doors import COMPASS
 from nhtty import DIR_CN, DIRECTIONS
 
@@ -25,23 +26,54 @@ OTHER = re.compile(
     r"不对|取消|算了|先不|不用解释|没问|(?<!没)记起|(?<!没)记住|不用查|别再|别显示|已经知道|"
     r"(?:帮我|替我|麻烦|请你?|直接|现在|给我)按(?:下|一下)?(?!哪|什么|啥)|"
     r"转述|翻译|写着|喊(?!饿)|他问|她问|举例|示例|复述|不要告诉|别告诉|不用告诉|"
-    r"改键|(?<!怕)按错|按过|已经按|刚才按|按了|按住|没反应|失灵|坏了|[「」『』“”《》]"
+    r"改键|(?<!怕)按错|按过|已经按|刚才按|按了|按完|按住|没反应|失灵|坏了|[「」『』“”《》]|"
+    r"(?:帮我|替我|给我|直接)(?:发|敲|执行)|别(?:理|给|说|光)|不想(?:看|问|查|听)|(?<!要)不要|不关心|除非|下次|"
+    r"(?:才|现在|已经)知道|学会|试了一下|后来|问的|不是问|我记得|教他|教她|读档|面板|攻略|都列|和查看|"
+    r"(?:背包|物品栏|包里).*(?:哪个|什么)字母"
 )
+_ROUTE = re.compile(
+    r"路线|路径|走法|的路|指路|每一步|走到|走过去|怎么走|往哪走|"
+    r"(?:去|回|到|前往|抵达).{0,20}方向键|(?:去|到).{0,16}(?:怎么按|按哪|按什么|按啥|敲哪)"
+)
+_ARRIVED = re.compile(
+    r"站在|站到|站上|脚下|脚底|(?:走|挪|来|站)?到[^,。]{1,12}(?:了|以后|之后|时)"
+)
+_LOCATION = re.compile(r"楼梯|台阶|那里|那儿|位置|选中|点过|刚才点|刚才那格")
+
+
+def route_question(s):
+    """Only pass a destination question to the read-only path parser."""
+    if not _ROUTE.search(s) or _ARRIVED.search(s):
+        return None
+    if not (_LOCATION.search(s) or set(locate.mentions(s)) - {"pet", "trap"}):
+        return None
+    if re.search(r"回去|回楼上|回上一层|去下一层|下去|上去", s) and not re.search(
+        r"方向键|路线|走到|去.+梯", s
+    ):
+        return None
+    # Preserve the existing destination, ambiguity and action checks. A player
+    # offering to do the typing isn't asking for a new keyboard binding.
+    s = re.sub(r"(?:我?自己按键|按键我(?:自己)?来|键我自己按)[,。]?", "", s)
+    s = re.sub(r"(?<=怎么)按键(?=走)", "按", s)
+    s = re.sub(r"按键顺序", "方向键顺序", s)
+    return s
+
+
 SIDE = re.compile(r"左上|左下|右上|右下|东北|东南|西北|西南|[左右上下东西南北]")
 TOPICS = {
     "inventory": r"背包|物品栏|道具栏|行囊|包裹|随身物品|身上带|身上所有|包里|库存|带了(?:啥|什么)|带着什么",
     "look": r"脚下|脚底|脚边|所在格|当前格|站的这格|站的地方|底下|我站的|自己这格|地面|地上",
-    "glance": r"远看|隔.{0,4}格看|远处|远眺|离得.{0,2}远|另一格|光标|地图上|别的格|其他格|那一格|那个格",
+    "glance": r"远看|隔.{0,4}格查?看|远处|远眺|离得.{0,2}远|另一格|光标|地图上|别的格|其他格|那一格|那个格",
     "search": r"搜|查找|找.{0,4}(?:暗门|密门|陷阱|隐藏)",
-    "wait": r"站定|原地等|耗一回合|这一轮.{0,2}过去|等待|等一|等几|原地不动|不动弹|留在原地|让时间|混一轮|待机|休息|跳过|空过|过一回合",
+    "wait": r"站定|原地等|耗(?:掉)?这?一(?:回合|轮)|这一轮.{0,2}过去|等待|等一|等几|原地不动|不动弹|留在原地|让时间|混一轮|待机|休息|跳过|空过|过一回合",
     "pickup": r"捡|拾|拿起|拿地上|拿走|收起",
-    "drop": r"丢|扔下|扔掉|脚底搁|放下|放[到在回]?(?:地|脚下)|地上放|弃掉",
+    "drop": r"丢|扔下|扔掉|脚底搁|放下|(?:放|卸)[到在回]?(?:地|脚下)|地上放|弃掉",
     "eat": r"吃|进食|食用|啃|充饥|消耗.{0,3}食物",
-    "ascend": r"上楼|楼上|上去|上一层|上层|上台阶|往上爬|上行楼梯|向上的?楼梯|爬上",
-    "descend": r"下楼|楼下|下去|下一层|下层|下台阶|往下爬|下行楼梯|向下的?楼梯|爬下",
-    "save": r"存档|存盘|存游戏|存了|保存|存进度|存个档|存一下档",
+    "ascend": r"上楼|楼上|上去|上一层|上层|上台阶|往上爬|上行楼梯|向上的?楼梯|爬上|楼梯.*往上回",
+    "descend": r"下楼|楼下|下去|下一层|下到[二三四五六七八九十\d]+层|下层|下台阶|往下爬|下行楼梯|向下的?楼梯|爬下",
+    "save": r"存档|存盘|存游戏|存了|保存|存下?进度|存起来|存个档|存一下档",
     "open": r"开|推门",
-    "close": r"关|合上|带上|掩上",
+    "close": r"关|合上|合起来|带上|掩上",
     "move": r"移动|平移|踩过去|[左右上下东西南北]一格|走|挪|迈|行进|方向|前进",
 }
 TOPICS = {name: re.compile(pattern) for name, pattern in TOPICS.items()}
@@ -75,18 +107,22 @@ GUIDE = {
 
 def subject(s):
     s = re.sub(r"(?:开着|关着|敞开)的?|刚[上下]楼", "", s)
+    s = re.sub(r"^刚(?:刚|才)?(?:走|捡|拿|挪)[^,。]*[,。]", "", s)
+    s = re.sub(r"^(?:我)?(?:已经)?(?:走到|挪到)[^,。]+了[,。]", "", s)
     if "。" in s:
         sentences = [p for p in s.split("。") if KEY.search(p)]
         if len(sentences) != 1:
             return None
         s = sentences[0]
     matches = {op for op, p in TOPICS.items() if p.search(s)}
-    if "门" not in s:
+    if "门" not in s and "这扇" not in s:
         matches -= {"open", "close"}
     if "search" in matches and re.search("暗门|隐藏|密门", s):
         matches -= {"open", "close"}
     if matches & {"pickup", "drop", "eat"}:
         matches -= {"look", "inventory"}
+    if "look" in matches and _ARRIVED.search(s):
+        matches.discard("move")
     if "move" in matches and "wait" in matches and "移动" in s:
         return None
     if matches & {"ascend", "descend"}:
@@ -117,6 +153,8 @@ def parse(text):
     s = unicodedata.normalize("NFKC", text).replace(" ", "").strip()
     result = dict(op="help", key_query=True)
     s = re.sub(r"(?:不要|别|不用)(?:帮我|替我|给我|直接)?按(?:键)?[。!]?$", "", s)
+    s = re.sub(r"^(?:我)?不想移动[,。]", "", s)
+    s = re.sub(r"^(?:我)?记不住", "忘了", s)
     if (
         not QUESTION.search(s)
         and not KEY.search(s.replace("键", ""))
@@ -129,6 +167,8 @@ def parse(text):
         s = s[3:]
     if not text.isprintable() or len(s) > 100 or OTHER.search(s):
         return result
+    if path := route_question(s):
+        return dict(result, key_path=path)
     topic = subject(s)
     if topic:
         if topic in ("open", "close", "move"):

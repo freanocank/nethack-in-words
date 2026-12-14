@@ -13,7 +13,10 @@ from adventure import Adviser
 from experiments.round25 import evaluate as prior
 
 HERE = Path(__file__).resolve().parent
-SHA = "54087d253decc9e53dc744527bbba8bb9514ababef236c4bcb4cf1d55e5fe1a2"
+SUITES = {
+    "crossing": (24, "54087d253decc9e53dc744527bbba8bb9514ababef236c4bcb4cf1d55e5fe1a2"),
+    "turn": (12, "85a58e2ae56f6310654cfa67749ce93bb7ff66dd4dd0bdcf7a36a01a35883ede"),
+}
 MODES = ("current", "offline")
 GOALS = dict(
     up=(5, 2),
@@ -31,10 +34,14 @@ BOARD = {
 
 
 def suites():
-    path = HERE / "crossing.tsv"
-    if prior.digest(path) != SHA:
-        raise ValueError("Changed crossing suite")
     seen = {r["text"] for rows in prior.suites().values() for r in rows}
+    return {name: load(name, size, sha, seen) for name, (size, sha) in SUITES.items()}
+
+
+def load(name, size, sha, seen):
+    path = HERE / f"{name}.tsv"
+    if prior.digest(path) != sha:
+        raise ValueError(f"Changed {name} suite")
     cases = []
     for i, line in enumerate(path.read_text().splitlines()):
         label, text = line.split("\t")
@@ -51,9 +58,9 @@ def suites():
         cases.append(
             dict(index=i, text=text, label=label, kind=kind, expected=expected)
         )
-    if Counter(c["kind"] for c in cases) != dict(key=24, path=24, none=24):
+    if Counter(c["kind"] for c in cases) != dict(key=size, path=size, none=size):
         raise ValueError("Unbalanced suite")
-    return {"crossing": cases}
+    return cases
 
 
 def run(row, heads, adviser):

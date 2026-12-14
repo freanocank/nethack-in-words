@@ -31,5 +31,15 @@
     "dev": 672,
     "bytes": 120870,
     "sha256": "7846dac0eef36a6e1ba2bacca8ac038a2e477a03995f76b64cb31b8bd939edd0"
+  },
+  "contrast": {
+    "epoch": 25,
+    "threshold": 0.999,
+    "hits": 14,
+    "wrong": 0,
+    "train": 4023,
+    "dev": 515,
+    "bytes": 1455047,
+    "sha256": "36905ce409a0225bc9db854bdb48554688fa44f5779d6fbad81655fa4ed74bd4"
   }
 }

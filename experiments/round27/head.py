@@ -13,7 +13,7 @@ VERSION = "guide-topic-v1"
 
 
 def load(name="char", path=None, encoder=None):
-    if name not in ("char", "mini", "topic"):
+    if name not in ("char", "mini", "topic", "contrast"):
         raise ValueError(name)
     doc = json.loads((path or OUT / f"{name}.json").read_text())
     if (

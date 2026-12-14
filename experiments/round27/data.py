@@ -56,3 +56,61 @@ def split(development, seen):
 def splits():
     seen = set()
     return split(False, seen), split(True, seen)
+
+
+def contrasts():
+    """Keep the object and question frame, change the reason for asking."""
+    templates = (
+        ("怎么{}", "如何{}", "怎样{}", "能教我{}吗", "我想{}要怎么做", "{}用哪个指令"),
+        ("我应该如何{}", "请问怎么才能{}", "{}需要什么操作"),
+    )
+    intents = (
+        "查{obj}的重量 判断{obj}是否有毒 查看{obj}的价格 估计{obj}值多少钱 看{obj}是不是被诅咒了 给{obj}命名 给{obj}分类 鉴定{obj} 把{obj}递给小狗 让小猫吃{obj} 让宠物捡{obj} 把{obj}放进箱子 把{obj}装进袋里 把{obj}拿出来卖 把{obj}丢给猫",
+        "测量{obj}的价值 看{obj}的新鲜程度 告诉猫咪捡起{obj} 将{obj}放入容器",
+    )
+    objects = (
+        "口粮 苹果 背包里的东西 脚下的食物 地上的物品 随身的东西 干粮 钱",
+        "面包 背包里的苹果 这份口粮",
+    )
+    other = (
+        "让狗原地等 让小猫向东走 让宠物上楼 叫小狗开门 命令同伴捡东西 叫猫留在原地 排除陷阱 拆除暗门 撞开门 用工具开门 打开袋子 打开大箱子 关掉声音 清掉存档 查看存档文件 导出游戏记录 从上次保存的地方继续 取消拾取 停止休息 打断进食 回到刚才的楼层重新探索 改变背包显示顺序 修改按键",
+        "让小狗在原地等我 解除陷阱 推开石块 让猫跟我下楼 查看存档位置 取消搜索",
+    )
+    train, dev = splits()
+    seen = {key(t) for t, _ in train + dev}
+    output = []
+    for i, rows in enumerate((train, dev)):
+        actions = [
+            phrase.format(obj=obj)
+            for phrase in intents[i].split()
+            for obj in objects[i].split()
+        ]
+        actions.extend(other[i].split())
+        for pattern in templates[i]:
+            for action in actions:
+                text = pattern.format(action)
+                if key(text) in seen:
+                    raise ValueError(text)
+                seen.add(key(text))
+                rows.append((text, "none"))
+        statements = (
+            [
+                "我已经明白怎么{}了",
+                "我同学在问怎么{}",
+                "他说过要教我{}",
+                "我听懂怎么{}了",
+                "怎么看都不会{}",
+                "我没让你教我{}",
+            ],
+            ["同事问你怎样{}", "我清楚如何{}了"],
+        )[i]
+        for pattern in statements:
+            for phrase in PHRASES.values():
+                for action in phrase.split("|")[i].split()[:4]:
+                    text = pattern.format(action)
+                    if key(text) in seen:
+                        raise ValueError(text)
+                    seen.add(key(text))
+                    rows.append((text, "none"))
+        output.append(rows)
+    return output

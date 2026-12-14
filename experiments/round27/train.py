@@ -42,7 +42,7 @@ def encode(rows, encoder):
 
 
 def fit(name, train, dev):
-    if name == "topic":
+    if name in ("topic", "contrast"):
         train, dev = (
             [r for r in rows if howto.candidate(r[0])] for rows in (train, dev)
         )
@@ -115,6 +115,7 @@ def main():
     for name in ("topic", "char", "mini"):
         report[name] = fit(name, train, dev)
         print(name, report[name], flush=True)
+    report["contrast"] = fit("contrast", *data.contrasts())
     (head.OUT / "run.json").write_text(json.dumps(report, indent=2) + "\n")
 
 

@@ -53,11 +53,9 @@ def calibrate(x, bias, w, gold, proposed):
     return best
 
 
-def train(out, cues=True):
+def train(out, cues=True, *, splits=data.splits, min_count=3):
     torch.set_num_threads(1)
-    train, dev = (
-        [r for r in rows if howto.live_candidate(r[0])] for rows in data.splits()
-    )
+    train, dev = ([r for r in rows if howto.live_candidate(r[0])] for rows in splits())
     labels = model.LABELS
 
     def code(label):
@@ -66,7 +64,10 @@ def train(out, cues=True):
     y, yd = (torch.tensor([code(label) for _, label in rows]) for rows in (train, dev))
     proposed = torch.tensor([code(howto.rules(t)[0]) for t, _ in dev])
     counts = Counter(g for t, _ in train for g in model.features(t, cues))
-    vocab = {g: i for i, g in enumerate(sorted(g for g, c in counts.items() if c >= 3))}
+    vocab = {
+        g: i
+        for i, g in enumerate(sorted(g for g, c in counts.items() if c >= min_count))
+    }
     x, xd = matrix(train, vocab, cues), matrix(dev, vocab, cues)
     factor = torch.tensor([6.0 if g.startswith("hint") else 1.0 for g in vocab])[
         :, None

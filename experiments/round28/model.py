@@ -152,8 +152,10 @@ def reject_key(text, topic):
     return bool(topic and (outside(clean) or reject_topic(clean, topic)))
 
 
-def load(path=WEIGHTS, *, mode="dual"):
+def load(path=WEIGHTS, *, mode="dual", cutoffs=None):
     scores, cuts = read(path)
+    if cutoffs is not None:
+        cuts = {**cuts, **cutoffs}
     if mode not in ("dual", "agree", "raw", "safe", "checked"):
         raise ValueError(mode)
     if any(not 0 <= cuts[k] <= 1 for k in ("scope", "topic", "novel")):

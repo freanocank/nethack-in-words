@@ -1,0 +1,70 @@
+"""Distinguish a preceding observation from an explicit, self-contained question."""
+
+import re
+from pathlib import Path
+
+import howto
+from experiments.round28 import model as old
+
+OUT = Path(__file__).resolve().parents[2] / ".local/round29/model"
+WEIGHTS = OUT / "dual.json"
+LIMITS = OUT / "policy.json"
+
+# Keep the full utterance for corrections, reported speech, conditions and
+# references. Only drop a completed observation with a new explicit question.
+_OBSERVATION = re.compile(
+    r"了[啊呀啦呢]?$|^(?:我|角色|人|人物)?(?:就|正|现在|已经)?(?:站|停|靠|在|待|位于|走到|来到|挨着|看到|看见|走上|走进|刚刚|刚才|刚|已经)"
+)
+_DEPENDENT = re.compile(
+    r"[?？!！;；:“”「」\"']|的话|如果|假[如设]|要是|要不|除非|等到|想|希望|不要|还没|不[会要用行]|"
+    r"别|先|再|应该|还是|叫|喊|说|问|知道|清楚|明白|教|听|解释|记得|觉得|理解|懂|学|告诉|[他她]|"
+    r"刚好|似乎|好像|故障|失败|没法|可是|但是|比如|例如|能否|这时|原来|接下来"
+)
+_BOUNDARY = re.compile(r"[,，。]")
+_GUARD = re.compile(
+    r"半(?:数|堆|组|份|个|袋)|一半|部分|指定数量|几份|分成|分几|拆分|"
+    r"(?:我|你|[他她])(?:已经|很|都|大概)?(?:清楚|明白|记得|知道|学会了)(?:怎么|如何|怎样|咋)|"
+    r"状态|状况|身体|生命值|受伤|能否|会不会|工具|解锁|撬|砸|强行|怎么才能知道"
+)
+
+
+def focus(text):
+    parts = _BOUNDARY.split(text)
+    if len(parts) != 2:
+        return text
+    scene, query = (s.strip() for s in parts)
+    if (
+        not _OBSERVATION.search(scene)
+        or _DEPENDENT.search(scene)
+        or howto.question(scene)
+        or not howto.live_candidate(query)
+        or howto.rules(query)[0] == "none"
+        or re.search(r"它|那个|这(?:个|件|种)|这样|那里|接着|继续|该怎么办|刚才", query)
+    ):
+        return text
+    return query
+
+
+def blocked(text):
+    clean = old.normalize(text)
+    return old.outside(clean) or bool(_GUARD.search(clean))
+
+
+def load(path=WEIGHTS, *, limits=None, use_focus=True):
+    if limits is None:
+        import json
+
+        limits = json.loads(LIMITS.read_text())
+    predict = old.load(path, mode="checked", cutoffs=limits)
+
+    def classify(text):
+        if not old.valid(text) or blocked(text):
+            return "none", 0.0
+        return predict(focus(text) if use_focus else text)
+
+    classify.kind = "context" if use_focus else "context-full"
+    classify.threshold = 0.0
+    classify.reject_key = old.reject_key
+    if use_focus:
+        classify.direction_text = focus
+    return classify

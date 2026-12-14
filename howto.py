@@ -115,7 +115,8 @@ def resolve(text, guide, clock):
         if topic not in key_help.GUIDE or not guide.threshold <= score <= 1:
             return request
         if topic in ("open", "close", "move"):
-            side = key_help.direction(text)
+            focus = getattr(guide, "direction_text", None)
+            side = key_help.direction(focus(text) if focus else text)
             if side:
                 request["key_direction"] = side
     except ValueError:

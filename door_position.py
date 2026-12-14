@@ -8,7 +8,7 @@ import doors
 CONFLICT = "位置和方向不一致。请直接说要操作哪边的门。没有开关门。"
 # Here a direction describes a position. Do not consume a movement prefix
 # (向, 往, 朝) or treat standing on the threshold as north of the door.
-_SIDE = r"正?(左上|左下|右上|右下|东南|东北|西北|西南|头顶|[上下左右东西南北])(?:手边?|边|面|侧|方|头|角|方向)?(?:[1一]格)?"
+_SIDE = r"正?(左上|左下|右上|右下|东南|东北|西北|西南|头顶|[上下左右东西南北])(?:手边?|边|面|侧|方向|方|头|角)?(?:[1一]格)?"
 _DOOR = doors.COUNT + doors.NOUN
 _PLAYER = r"(?:我|角色|人物|人)"
 HERO = re.compile(

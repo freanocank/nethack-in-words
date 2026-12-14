@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import unicodedata
 from contextlib import nullcontext
 from pathlib import Path
 from unittest.mock import patch
@@ -11,13 +12,30 @@ from experiments.round24 import evaluate as prev
 
 HERE = Path(__file__).parent.resolve()
 HASHES = {
+    "landing": "72e5b219e9c6f824b693af1edefc6309c85e03cfde94da9608bc576938ad5120",
     "corners": "da74307b568fa7e0f69587685c12a89679fb0d8d1cd310c71e48cc2611a5ab21",
     "opposite": "e2f063b075d5a8c2c62385cc3d45c2f252ee329a7cd01e89855f2806681f5e30",
 }
-SIZES = {"opposite": 64, "corners": 64}
-MODES = ("legacy", "legacy_off", "rules", "all", "light", "only_light", "mini")
+SIZES = {"opposite": 64, "corners": 64, "landing": 48}
+MODES = (
+    "legacy",
+    "legacy_off",
+    "rules",
+    "all",
+    "light",
+    "only_light",
+    "mini",
+    "tail",
+    "object",
+)
 AXES = {(7, 3): prev.SHUT, (7, 5): prev.SHUT, (6, 4): prev.OPEN, (8, 4): prev.OPEN}
 SCENES = {
+    "landing": {
+        (7, 3): prev.OPEN,
+        (7, 5): prev.OPEN,
+        (6, 4): prev.SHUT,
+        (8, 4): prev.SHUT,
+    },
     "opposite": AXES,
     "corners": {
         (6, 3): prev.OPEN,
@@ -72,6 +90,25 @@ def suites():
     return result
 
 
+def normalized(scorer, prefix):
+    """Ablation only. Score the imperative after removing a valid relation."""
+
+    def predict(text):
+        pair = door_position.read(text)
+        if not pair or not pair[1]:
+            return scorer(text)
+        s = unicodedata.normalize("NFKC", text).replace(" ", "").rstrip("。!~")
+        match = next(
+            m
+            for pat in (door_position.HERO, door_position.TARGET, door_position.EXISTS)
+            if (m := pat.match(s))
+        )
+        return scorer(prefix + s[match.end() :].removeprefix(","))
+
+    predict.threshold = scorer.threshold
+    return predict
+
+
 def measure(rows, mode, adviser, repeats, name, models):
     offline = mode in ("legacy_off", "rules", "only_light")
     model = {"legacy": "light", "all": "unscored"}.get(mode, mode)
@@ -113,6 +150,10 @@ def main():
     try:
         adviser.loader.result()
         models = prev.classifiers()
+        models.update(
+            tail=normalized(models["light"], ""),
+            object=normalized(models["light"], "门，"),
+        )
         with patch("adventure.Clock", prev.Meter):
             for mode in MODES:
                 report = {

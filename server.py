@@ -188,6 +188,7 @@ def main():
     p.add_argument("--light-doors", action="store_true", help="Score single door requests with the local character classifier")
     p.add_argument("--key-help", action="store_true", help="Explain stock tty bindings without sending game keys")
     guides = p.add_mutually_exclusive_group()
+    guides.add_argument("--context-guide", action="store_true", help="Separate a scene from the question in local how-to help (includes --key-help)")
     guides.add_argument("--dual-guide", action="store_true", help="Try the two-score local how-to classifier (includes --key-help)")
     guides.add_argument("--light-guide", action="store_true", help="Try local how-to guidance (includes --key-help)")
     p.add_argument("--door-review", action="store_true", help="Verify a single adjacent door before asking for consent")
@@ -219,15 +220,21 @@ def main():
     meal_filter = None
     door_filter = None
     guide = None
-    if args.dual_guide:
+    if args.dual_guide or args.context_guide:
+        version = "round29" if args.context_guide else "round28"
         if args.no_ai:
-            p.error("--dual-guide needs a classifier. Use --model light to run it alone.")
-        from experiments.round28.model import load as load_guide
-
+            p.error("The local guide needs a classifier. Use --model light to run it alone.")
         try:
-            guide = load_guide(mode="checked")
+            if args.context_guide:
+                from experiments.round29.model import single
+
+                guide = single()
+            else:
+                from experiments.round28.model import load as load_guide
+
+                guide = load_guide(mode="checked")
         except (FileNotFoundError, ValueError, KeyError, TypeError) as exc:
-            p.error(f"Invalid or missing guide model ({exc}). See experiments/round28/README.md")
+            p.error(f"Invalid or missing guide model ({exc}). See experiments/{version}/README.md")
     elif args.light_guide:
         if args.no_ai:
             p.error("--light-guide needs a classifier. Use --model light to run it alone.")

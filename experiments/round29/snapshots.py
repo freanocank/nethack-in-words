@@ -7,7 +7,7 @@ from experiments.round24.snapshots import INPUTS
 from experiments.round29.evaluate import HERE, MODES, SIZES
 from experiments.verify_trials import Trials
 
-FIRST = {"field": ("0892ff9", 9), "camp": ("d0f8060", 13)}
+FIRST = {"field": ("0892ff9", 9), "camp": ("d0f8060", 13), "shift": ("bdb295b", 15)}
 WEIGHTS = (
     *INPUTS,
     "round28/model/dual.json",

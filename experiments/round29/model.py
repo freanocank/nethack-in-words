@@ -1,5 +1,6 @@
 """Distinguish a preceding observation from an explicit, self-contained question."""
 
+import json
 import re
 from pathlib import Path
 
@@ -52,9 +53,13 @@ def blocked(text):
 
 def load(path=WEIGHTS, *, limits=None, use_focus=True):
     if limits is None:
-        import json
-
         limits = json.loads(LIMITS.read_text())
+    if (
+        not isinstance(limits, dict)
+        or set(limits) != {"scope", "topic", "novel"}
+        or any(type(v) not in (int, float) or not 0 < v <= 1 for v in limits.values())
+    ):
+        raise ValueError("Invalid guide cutoffs")
     predict = old.load(path, mode="checked", cutoffs=limits)
 
     def classify(text):
@@ -114,9 +119,34 @@ _WHILE_LOOKING = re.compile(
     r"(?:正在|已经)?远看(?:中|时|的时候|状态|模式|界面)|(?:回到|返回|重置|加速|退出|取消).{0,6}光标"
 )
 _MULTIPLE = re.compile(
-    r"[0-9]{2,}|[02-9两二三四五六七八九十百千多几数半]+(?:个)?(?:回合|步|格|轮|次)|"
+    r"(?:[0-9]{2,}|[02-9两二三四五六七八九十百千多几数半]+)(?:个)?(?:回合|步|轮|次)|"
     r"(?:等|休息|等待).{0,5}(?:到|为止|多久|多长)|一口气|连着|连续|重复|不停|快进"
 )
+
+
+_DISTANCE = re.compile(
+    r"(?:[0-9]{2,}|[02-9两二三四五六七八九十百千多几数半]+)(?:个)?格"
+)
+
+
+def unavailable(clean, topic):
+    if topic == "glance":
+        return bool(_WHILE_LOOKING.search(clean))
+    if topic in ("open", "close") and re.search("密门|暗门|隐藏|隐形|机关", clean):
+        return True
+    if topic in ("move", "wait", "search", "open", "close"):
+        question = focus(clean)
+        # "two squares away" can describe a monster while waiting one turn.
+        return bool(
+            _MULTIPLE.search(question)
+            or (topic in ("move", "open", "close") and _DISTANCE.search(question))
+        )
+    return False
+
+
+def reject_key(text, topic):
+    clean = old.normalize(text)
+    return old.reject_key(text, topic) or unavailable(clean, topic)
 
 
 def single():
@@ -129,16 +159,12 @@ def single():
         if _WHILE_LOOKING.search(clean):
             return "none", 0.0
         topic, p = classify(text)
-        if topic in ("move", "wait", "search", "open", "close") and _MULTIPLE.search(
-            focus(clean)
-        ):
-            return "none", 0.0
-        if topic in ("open", "close") and re.search("密门|暗门|隐藏|隐形|机关", clean):
+        if unavailable(clean, topic):
             return "none", 0.0
         return topic, p
 
     answer.kind = "context-single"
     answer.threshold = 0.0
     answer.direction_text = focus
-    answer.reject_key = old.reject_key
+    answer.reject_key = reject_key
     return answer

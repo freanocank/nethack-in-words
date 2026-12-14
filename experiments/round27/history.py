@@ -47,7 +47,7 @@ def run():
                 report["screened"] += 1
                 text = row["text"]
                 if howto.live_candidate(text) or (
-                    key_help.parse(text) and howto.UNSUPPORTED.search(text)
+                    key_help.parse(text) and howto.SETTINGS.search(text)
                 ):
                     report["intercepted"].append(
                         dict(

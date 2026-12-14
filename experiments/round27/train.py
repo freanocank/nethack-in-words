@@ -1,5 +1,7 @@
 """Fit a 15-way topic classifier on character n-grams and frozen MiniLM."""
 
+import argparse
+import hashlib
 import json
 import os
 from collections import Counter
@@ -8,8 +10,6 @@ import torch
 from torch.nn.functional import cross_entropy
 
 import howto
-from experiments.encoder.model import BASE, load_model
-from experiments.round5.data import LEGACY, digest
 from experiments.round15.head import ngrams
 from experiments.round27 import data, head
 
@@ -55,6 +55,9 @@ def fit(name, train, dev):
         }
         x, val = matrix(train, vocab), matrix(dev, vocab)
     else:
+        from experiments.encoder.model import BASE, load_model
+        from experiments.round5.data import LEGACY, digest
+
         encoder = load_model(LEGACY, BASE).requires_grad_(False).eval()
         doc["encoder"] = digest(LEGACY)
         x, val = encode(train, encoder), encode(dev, encoder)
@@ -101,14 +104,31 @@ def fit(name, train, dev):
     if any(checks[k] != report[k] for k in ("hits", "wrong")):
         raise ValueError("Export changed predictions")
     report.update(
-        train=len(train), dev=len(dev), bytes=path.stat().st_size, sha256=digest(path)
+        train=len(train),
+        dev=len(dev),
+        bytes=path.stat().st_size,
+        sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
     )
     return report
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--guide-only",
+        action="store_true",
+        help="Train just the playable character model with CPU PyTorch",
+    )
+    args = parser.parse_args()
     os.environ.update(HF_HUB_OFFLINE="1", TOKENIZERS_PARALLELISM="false")
     torch.set_num_threads(1)
+    if args.guide_only:
+        target = head.OUT / "contrast.json"
+        if target.exists():
+            parser.error(f"Keeping existing model at {target}")
+        head.OUT.mkdir(parents=True, exist_ok=True)
+        print(fit("contrast", *data.contrasts()))
+        return
     head.OUT.mkdir(parents=True, exist_ok=False)
     train, dev = data.splits()
     report = dict(train=len(train), dev=len(dev), seed=SEED)

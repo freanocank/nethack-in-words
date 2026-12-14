@@ -70,6 +70,8 @@ class GuideTests(unittest.TestCase):
         self.assertIsNone(self.g.pending)
 
     def test_explicit_keys_and_routes_keep_precedence(self):
+        self.t.say("卸点重量，丢东西按啥")
+        self.assertEqual(self.g.key_tip["keys"], ["d", "物品字母"])
         self.t.say("开右边的门按什么键")
         self.assertEqual(self.g.key_tip["keys"], ["o", "l"])
         self.t.say("到金币怎么走")

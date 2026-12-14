@@ -45,6 +45,7 @@ def candidate(text):
     return not (route and (route["op"] == "path" or route.get("recover_path")))
 
 
+SETTINGS = re.compile(r"目录|文件|备份|修改|改成|改变|切换|关闭自动")
 UNSUPPORTED = re.compile(
     r"没让|没叫|不保留|丢给|交给|送给|递给|目录|文件|备份|加载|读出|"
     r"怎么.{0,10}没|怎么.{0,12}又|一直|连续|直到|满血|"

@@ -117,22 +117,46 @@ def unsupported(text, topic):
     return False
 
 
+# These operations, references and destinations can modify any noun.
+_OUTSIDE = re.compile(
+    r"问(?:了|过|向)?(?:我|你|[他她]|玩家|人家|新手|谁)|(?:[他她]|有人|大家).{0,4}(?:问|教|懂|会)|"
+    r"(?:我|你|[他她]).{0,6}(?:学过|学会|懂了|明白了|教过|记住了)|"
+    r"(?:找[到出]?|寻找|前往|走到|去|抵达).{0,8}(?:楼梯|台阶|入口|出口)(?!了)|"
+    r"存档.{0,8}(?:继续|接上)|选择|转移|命名|重设|重置|拆除|标记|鉴定|分配"
+)
+
+
+def outside(text):
+    return bool(_INVENTORY_EDIT.search(text) or _OUTSIDE.search(text))
+
+
+def reject_key(text, topic):
+    clean = normalize(text)
+    return bool(topic and (outside(clean) or unsupported(clean, topic)))
+
+
 def load(path=WEIGHTS, *, mode="dual"):
     scores, cuts = read(path)
-    if mode not in ("dual", "agree", "raw", "safe"):
+    if mode not in ("dual", "agree", "raw", "safe", "checked"):
         raise ValueError(mode)
     if any(not 0 <= cuts[k] <= 1 for k in ("scope", "topic", "novel")):
         raise ValueError("Invalid thresholds")
 
     def predict(text):
+        if not valid(text) or (mode == "checked" and outside(normalize(text))):
+            return "none", 0.0
         label, confidence, scope = scores(text)
         if mode == "raw":
             return label, min(confidence, scope)
-        if mode == "safe" and unsupported(normalize(text), label):
+        if mode in ("safe", "checked") and unsupported(normalize(text), label):
             return "none", 0.0
         proposed = howto.rules(text)[0]
         # Only an absent rule may be recovered. Conflicting answers are refused.
-        novel = proposed == "none" and mode in ("dual", "safe") and cuts["novel"] < 1
+        novel = (
+            proposed == "none"
+            and mode in ("dual", "safe", "checked")
+            and cuts["novel"] < 1
+        )
         if proposed != label and not novel:
             return "none", 0.0
         if scope < cuts["scope"] or confidence < cuts["novel" if novel else "topic"]:
@@ -141,6 +165,8 @@ def load(path=WEIGHTS, *, mode="dual"):
 
     if mode == "safe":
         predict.reject_key = unsupported
+    if mode == "checked":
+        predict.reject_key = reject_key
     predict.kind = "dual-" + mode
     predict.threshold = 0.8 if mode == "raw" else 0.0
     return predict

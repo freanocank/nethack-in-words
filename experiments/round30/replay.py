@@ -8,7 +8,6 @@ from unittest.mock import patch
 
 from experiments.round24 import replay as old
 
-native = old.native
 # Expected player position for a target direction. Independent of the parser.
 PLAYER = dict(
     w="东", e="西", n="南", s="北", nw="东南", ne="西南", sw="东北", se="西北"
@@ -16,7 +15,8 @@ PLAYER = dict(
 
 
 def request(direction, verb):
-    return f"我站在门的{PLAYER[direction]}方，帮忙{verb[-1] if verb == '打开' else '关'}一下吧"
+    action_word = {"打开": "开", "关上": "关"}[verb]
+    return f"我站在门的{PLAYER[direction]}方，帮忙{action_word}一下吧"
 
 
 def action(game, row, stage, text, target=None, detail=None):

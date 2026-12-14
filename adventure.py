@@ -539,8 +539,11 @@ class Adventure:
             event["locate"] = self.locate_info
         if self.glance_info:
             event["glance"] = self.glance_info
-        if event["reviewable"] and event["prediction"]["op"] == "unknown" and not intent.get("route"):
-            # An edit shortcut must not silently remove a condition or attribution.
+        if (
+            event["reviewable"] and event["prediction"]["op"] == "unknown"
+            and not intent.get("route") and not intent.get("door_error")
+        ):
+            # Never drop a condition, attribution, or disputed door position.
             if proposal := contextual.candidate(text):
                 event["edit_clause"] = proposal["clause"]
         self.events = (self.events + [event])[-100:]

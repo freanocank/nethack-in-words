@@ -10,7 +10,7 @@ CONFLICT = "位置和方向不一致。请直接说要操作哪边的门。没�
 # (向, 往, 朝) or treat standing on the threshold as north of the door.
 _SIDE = r"正?(左上|左下|右上|右下|东南|东北|西北|西南|头顶|[上下左右东西南北])(?:手边?|边|面|侧|方向|方|头|角)?(?:[1一]格)?"
 _DOOR = doors.COUNT + doors.NOUN
-_PLAYER = r"(?:我|角色|人物|人)"
+_PLAYER = r"(?:我人?|角色|人物|人)"
 HERO = re.compile(
     rf"{_PLAYER}?(?:现在)?(?:就|正|已经)?(?:(?:站|停)?在|位于){_DOOR}的?{_SIDE}"
 )
@@ -33,7 +33,7 @@ _BLOCK = re.compile(
 # Looser, object-free imperatives are sent to the existing local scorer.
 _END = {
     "open": r"(?:一开|一下|一下子|一把|开)?",
-    "close": r"(?:一关|一下|一下子|起来|严实点|严实些|严点|严实|住|紧一点)?",
+    "close": r"(?:一关|一下|一下子|起来|严实点|严实些|严点|严实|住|紧一?点)?",
 }
 _CASUAL = {
     op: re.compile(

@@ -3,7 +3,7 @@
 import re
 import unicodedata
 
-import locate
+import route_words
 from doors import COMPASS
 from nhtty import DIR_CN, DIRECTIONS
 
@@ -29,7 +29,7 @@ OTHER = re.compile(
     r"改键|(?<!怕)按错|按过|已经按|刚才按|按了|按完|按住|没反应|失灵|坏了|[「」『』“”《》]|"
     r"(?:帮我|替我|给我|直接)(?:发|敲|执行)|别(?:理|给|说|光)|不想(?:看|问|查|听)|(?<!要)不要|不关心|除非|下次|"
     r"(?:才|现在|已经)知道|学会|试了一下|后来|问的|不是问|教他|教她|读档|面板|攻略|都列|和查看|"
-    r"(?:背包|物品栏|包里).*(?:哪个|什么)字母"
+    r"(?:背包|物品栏|包里).*(?:哪个|什么)字母|不想知道|(?:改|重设|自定义).{0,12}键|(?:照|按[这那]).{0,5}方向键.{0,6}走到"
 )
 _ROUTE = re.compile(
     r"路线|路径|走法|的路|指路|每一步|走到|走过去|怎么走|往哪走|"
@@ -38,16 +38,13 @@ _ROUTE = re.compile(
 _ARRIVED = re.compile(
     r"站在|站到|站上|脚下|脚底|(?:走|挪|来|站)?到[^,。]{1,12}(?:了|以后|之后|时)"
 )
-_LOCATION = re.compile(
-    r"楼梯|台阶|那里|那儿|位置|选中|点过|刚才点|刚才那格|那堆钱|那堆金"
-)
 
 
 def route_question(s):
     """Only pass a destination question to the read-only path parser."""
     if not _ROUTE.search(s) or _ARRIVED.search(s) or "到了" in s:
         return None
-    if not (_LOCATION.search(s) or set(locate.mentions(s)) - {"pet", "trap"}):
+    if not route_words.has_destination_cue(s):
         return None
     if re.search(r"回去|回楼上|回上一层|去下一层|下去|上去", s) and not re.search(
         r"方向键|路线|走到|去.+梯", s
@@ -57,13 +54,9 @@ def route_question(s):
     # offering to do the typing isn't asking for a new keyboard binding.
     s = re.sub(r"(?:我?自己按键|按键我(?:自己)?来|键我自己按)[,。]?", "", s)
     s = s.replace("怎么按键走", "怎么走").replace("按键顺序", "方向键顺序")
-    if re.search(r"路线|路径|走法", s):
+    if re.search(r"路线|路径|走法|怎么走|每一步", s):
         s = s.replace("按键", "键")
-    # Inverted questions can end with the destination verb, without a noun
-    # after it. Give the route parser a cue, keeping the full question intact.
-    if "方向键" in s and re.search(r"走到[?。]?$", s):
-        s = "问路," + s
-    return s
+    return re.sub(r"的(?=边上|旁边)", "", s)
 
 
 SIDE = re.compile(r"左上|左下|右上|右下|东北|东南|西北|西南|[左右上下东西南北]")

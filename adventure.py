@@ -685,8 +685,8 @@ class Adventure:
             return dict(plan, light_step=bool(self.step_filter)), "模型"
         return {"op": "route_step"}, "中文"
 
-    def _path(self, text, clock, *, live=False):
-        plan = clock.measure("parse_ms", route_words.parse, text, self.broad_routes)
+    def _path(self, text, clock, *, live=False, keyboard=False):
+        plan = clock.measure("parse_ms", route_words.parse, text, self.broad_routes, keyboard)
         if not plan:
             return None
         recover = plan.get("recover_path")
@@ -789,7 +789,7 @@ class Adventure:
         if self.key_help and (request := clock.measure("parse_ms", key_help.parse, text)):
             path = request.pop("key_path", None)
             if path and self.routes:
-                if plan := self._path(path, clock, live=True):
+                if plan := self._path(path, clock, live=True, keyboard=True):
                     intent, source = plan
                     if intent["op"] == "path":
                         intent = dict(intent, show_keys=True)

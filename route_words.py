@@ -52,6 +52,16 @@ _NOUN_TAIL = re.compile(
 )
 
 
+def has_destination_cue(line):
+    """Include unresolved references so a route cannot turn into a single step."""
+    return bool(
+        _POINTED.search(line)
+        or _BARE.search(line)
+        or re.search(r"楼梯|台阶|位置|那堆钱|本书", line)
+        or TARGETS.intersection(locate.mentions(line))
+    )
+
+
 def destination(line):
     if _AMBIGUOUS.search(line):
         return None
@@ -81,9 +91,10 @@ def rejected():
     return {"op": "unsafe", "path_error": True}
 
 
-def parse(text, broad=True):
+def parse(text, broad=True, keyboard=False):
     line = unicodedata.normalize("NFKC", text).replace(" ", "").strip("。?~")
-    if not line or not line.isprintable() or not _CUE.search(line):
+    sequence = keyboard and ("方向键" in line or "每一步" in line)
+    if not line or not line.isprintable() or not (sequence or _CUE.search(line)):
         return None
     # Negative constraints on movement are compatible with a read-only preview.
     line = re.sub(
@@ -128,7 +139,7 @@ def parse(text, broad=True):
         return result
     if not broad:
         return rejected()
-    if re.search(
+    if sequence or re.search(
         r"路线|线路|路径|的路|条路|指路|问路|通路|走法|指[个下]路|经过哪.*格|怎么走|咋走|如何走|怎样走|往哪走|怎么绕|怎么拐|(?:怎么|咋)去$|往哪儿?拐|从哪儿?绕|路.{0,8}(?:标|画|描)|画路|标路|走哪边|方向键|按哪|怎么按|(?:报|步).{0,6}方向|(?:标|画|划).{0,4}线|走的格|踩的格",
         line,
     ):

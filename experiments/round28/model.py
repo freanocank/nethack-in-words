@@ -126,13 +126,29 @@ _OUTSIDE = re.compile(
 )
 
 
+_RETROSPECTIVE = re.compile(
+    r"(?:是|刚才|刚刚|刚|之前).{0,6}(?:怎么|如何|咋).{0,12}(?:的|了)(?:呢|啊|呀|吗|嘛|来着)?[?!。]*$"
+)
+_DOOR_LOCATION = re.compile(r"门(?:口|边|旁|前|后|外|内|附近)|(?:石头|石块|巨石|岩石)")
+
+
 def outside(text):
-    return bool(_INVENTORY_EDIT.search(text) or _OUTSIDE.search(text))
+    return bool(
+        _INVENTORY_EDIT.search(text)
+        or _OUTSIDE.search(text)
+        or _RETROSPECTIVE.search(text)
+    )
+
+
+def reject_topic(text, topic):
+    if topic in ("open", "close"):
+        return bool(_DOOR_LOCATION.search(text))
+    return unsupported(text, topic)
 
 
 def reject_key(text, topic):
     clean = normalize(text)
-    return bool(topic and (outside(clean) or unsupported(clean, topic)))
+    return bool(topic and (outside(clean) or reject_topic(clean, topic)))
 
 
 def load(path=WEIGHTS, *, mode="dual"):
@@ -148,7 +164,9 @@ def load(path=WEIGHTS, *, mode="dual"):
         label, confidence, scope = scores(text)
         if mode == "raw":
             return label, min(confidence, scope)
-        if mode in ("safe", "checked") and unsupported(normalize(text), label):
+        if mode == "checked" and reject_topic(normalize(text), label):
+            return "none", 0.0
+        if mode == "safe" and unsupported(normalize(text), label):
             return "none", 0.0
         proposed = howto.rules(text)[0]
         # Only an absent rule may be recovered. Conflicting answers are refused.

@@ -13,11 +13,12 @@ from experiments.round28 import data, model
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "returning": "10bda28b715eb1845924b427a127f5bb2d8f13214f897b0a38babd9f30d704bf",
     "short": "0c898c4fb34851f84ebbfff8a2fdc9035c822a8d47d0c3e466c558b5ce00061c",
     "lost": "8f3539a6486ec4a8fb41cd5068f04b5b874ec3dd516a7054b246b2aacc8e3b64",
     "tickets": "feb8c6a2cddc0c40570c50e76f58dd469a3e5dc69a5e6c98edafbc27b7eed4d4",
 }
-SIZES = {"lost": 84, "tickets": 56, "short": 56}
+SIZES = {"lost": 84, "tickets": 56, "short": 56, "returning": 56}
 MODES = (
     "round27",
     "offline27",

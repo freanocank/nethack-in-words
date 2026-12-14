@@ -4,6 +4,7 @@ import re
 import unicodedata
 
 import doors
+import glance
 
 CONFLICT = "位置和方向不一致。请直接说要操作哪边的门。没有开关门。"
 # Here a direction describes a position. Do not consume a movement prefix
@@ -20,6 +21,12 @@ EXISTS = re.compile(
     rf"{doors.COUNT}(?:(?P<before>开着|关着)的)?{doors.NOUN}(?P<after>开着|关着)?"
 )
 _AIM = re.compile(rf"(?:朝着?|向|往){_SIDE}")
+_OBSERVE = re.compile(r"看(?!到|见)|观察|瞧|瞅|查")
+_LOOK = re.compile(
+    rf"(?:请你?|能不能|能|可以|麻烦你?|帮忙|帮我|先|只){{0,3}}"
+    rf"(?:远看|查看|观察|看看|瞧瞧|瞅瞅|看|瞧|瞅|查)(?:一下|下|一眼)?"
+    rf"(?:它|{_DOOR}(?:的状态)?|[那这]一?格|是啥|是什么)?(?:吧|吗|呢)?[?]?"
+)
 # Even an unrecognized player-relative statement must not fall back to
 # interpreting the player's position as the direction to the door.
 _RELATION = re.compile(
@@ -46,31 +53,37 @@ _CASUAL = {
 
 def read(text):
     """Return (decision, optional candidate), or None outside this construction."""
-    if (
-        not text.isprintable()
-        or len(text) > 90
-        or "门" not in text
-        or not doors.TRIGGER.search(text)
-    ):
+    if not text.isprintable() or len(text) > 90 or "门" not in text:
         return None
     clean = unicodedata.normalize("NFKC", text).replace(" ", "").rstrip("。!~")
+    looking = _OBSERVE.search(clean)
+    action = doors.TRIGGER.search(clean)
+    if not (action or looking):
+        return None
     for pattern in (HERO, TARGET, EXISTS):
         match = pattern.match(clean)
         if match:
             break
     else:
+        if looking and _RELATION.search(clean):
+            return glance.rejected(), None
         if _RELATION.search(clean) and not doors.QUERY.search(clean):
             return doors.rejected(), None
         return None
 
     scene = match[0]
     tail = clean[match.end() :].removeprefix(",")
+    inspect = looking and _LOOK.fullmatch(tail)
+    if not action and (not inspect or _BLOCK.search(scene)):
+        return glance.rejected(), None
     if not tail or _BLOCK.search(scene) or _BLOCK.search(tail):
         return doors.rejected(), None
     side = doors.COMPASS[match[1]]
     if pattern is HERO:
         dx, dy = doors.OFFSET[side]
         side = doors.DIRECTION[-dx, -dy]
+    if inspect:
+        return dict(op="glance", target=side), None
 
     expected = None
     if pattern is EXISTS:

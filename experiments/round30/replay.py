@@ -20,6 +20,11 @@ def request(direction, verb):
 
 
 def action(game, row, stage, text, target=None, detail=None):
+    if stage == "adjacent":
+        # Keep the independently computed target, cursor path and native detail.
+        dx, dy = target[0] - game.frame.x, target[1] - game.frame.y
+        side = PLAYER[old.native.DIRECTION[dx, dy]]
+        text = f"我站在门的{side}方，先看看门"
     if stage not in old.SURFACE:
         return old.ACTION(game, row, stage, text, target, detail)
     scene, tail = text.split("，")

@@ -30,6 +30,27 @@ def trial(op):
 
 
 class RelativeTests(unittest.TestCase):
+    def test_inspect_and_reuse_without_reversing_twice(self):
+        for word, inverse, direct in PAIRS:
+            for scene, side in (
+                ("我站在门的" + word + "边", inverse),
+                ("门在我的" + word + "边", direct),
+            ):
+                t = trial("open")
+                t.say(scene + "，先看看门")
+                self.assertEqual(t.keys, [";", DIRECTIONS[side], ";"])
+                self.assertFalse(t.writes or t.game.pending)
+                t.say("打开这扇门")
+                self.assertEqual(t.game.pending["intent"]["direction"], side)
+                t.say("取消")
+                self.assertEqual(t.keys, [";", DIRECTIONS[side], ";"])
+
+    def test_no_inspection_when_the_relation_is_unclear(self):
+        for clause in ("不要看它", "先看看它再走", "看看还是开门", "看看西边的门"):
+            t = trial("open")
+            t.say("我站在门的西边，" + clause)
+            self.assertFalse(t.keys or t.game.pending or t.game.door_focus, clause)
+
     def test_both_relations_and_exact_confirmation(self):
         for word, inverse, direct in PAIRS:
             for op, verb in (("open", "开门"), ("close", "关门")):

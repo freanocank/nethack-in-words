@@ -20,6 +20,13 @@ In this game, `往下走一步` moves onto three gold pieces. Type `捡起来` t
 
 ## Quick start
 
+For a first game, follow the steps below and keep the terminal open. There are two launchers with separate saves.
+
+| Launcher | Use it for | Local port |
+| --- | --- | --- |
+| [中文试玩.command](中文试玩.command) | Start a regular game and try a command like `往下走一步`. | 18767 |
+| [最新试玩.command](最新试玩.command) | Try [map queries and route previews](#playing-in-chinese) with a separate Archeologist save. | 18781 |
+
 Install the Xcode Command Line Tools with `xcode-select --install` if needed. You also need Homebrew, Python 3.10 or later and tmux.
 
 ```sh

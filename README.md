@@ -47,6 +47,8 @@ To try the newest features together, double-click [最新试玩.command](最新�
 
 The optional [keyboard guide](experiments/round25/README.md) answers questions such as `开右边的门按什么键` (which keys open the door on my right?). **填入例句** puts an example in the input box for you to edit. With [route previews](experiments/round26/README.md) enabled, click a floor tile and ask `回到我刚才看的那格得按哪些键呀？` (which keys take me to that square?). Each leg shows a direction, key and step count. The character stays put. Keyboard help remains off by default because it can still misread questions.
 
+The optional [local how-to guide](experiments/round27/README.md) also understands some questions without an explicit request for keys. Ask `西南方向迈一步要输啥？` (what do I type to step southwest?) to see `b`. It uses a small character classifier and can miss unfamiliar wording.
+
 See the [location tests](experiments/round13/README.md), [route previews](experiments/round14/README.md), [single-step checks](experiments/round15/README.md), [picking from a pile](experiments/round16/README.md) and [changing the count](experiments/round17/README.md). The examples below also work in the standard client.
 
 The gold `@` marks your character. Click a symbol for its Chinese description or select **全图** for the explored map. Click an inventory item for its original name and available actions. Press Enter to submit a command and ↑ or ↓ to recall earlier inputs.

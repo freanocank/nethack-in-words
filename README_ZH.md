@@ -49,6 +49,8 @@ cd nethack-in-words
 
 可选的[键位求助实验](experiments/round25/README.md)支持提问「开右边的门按什么键」。点击「填入例句」只会写入草稿。同时开启[路线预览](experiments/round26/README.md)后，点一格空地，再问「回到我刚才看的那格得按哪些键呀？」。每段路线都会标出方向、按键和步数，角色留在原地。部分提问仍会误判，键位帮助默认关闭。
 
+启用[本地操作求助](experiments/round27/README.md)后，还可以直接问「西南方向迈一步要输啥？」。页面会显示 `b`，角色不会移动。这个实验用小型字符分类器识别求助，遇到陌生说法可能漏答。
+
 详见[定位测试](experiments/round13/README.md)、[路线预览](experiments/round14/README.md)、[单步检查](experiments/round15/README.md)、[指定拾取](experiments/round16/README.md)和[拾取改量](experiments/round17/README.md)。下面的例句也适用于常规试玩局。
 
 金色的 `@` 是自己。点地图符号可以查看中文解释，点「全图」查看整层已知地图。背包里的字母是本局原版物品编号。点物品可以查看原名和操作。中文输入框按回车发送，↑ 和 ↓ 翻阅本页输入历史。

@@ -16,6 +16,7 @@ import glance
 import ground_dialogue
 import ground_pickup
 import ground_words
+import howto
 import intents
 import inventory
 import key_help
@@ -242,6 +243,7 @@ class Adventure:
     ground_snapshot = None
     ground_edit_filter = None
     key_help = False
+    guide = None
     key_tip = None
     door_filter = None
     door_review = False
@@ -315,8 +317,10 @@ class Adventure:
         door_review=False,
         door_filter=None,
         key_help=False,
+        guide=None,
     ):
-        self.key_help = key_help
+        self.guide = guide
+        self.key_help = key_help or guide is not None
         self.door_review = door_review
         self.door_filter = door_filter
         self.meal_review = meal_review or meal_list
@@ -506,7 +510,8 @@ class Adventure:
             label=None,
             timing=self.clock.snapshot(),
             model=(
-                "本地门指令分类器" if intent.get("door_model") and self.clock.ms["model_ms"]
+                "本地操作求助分类器" if intent.get("guide_model") and self.clock.ms["model_ms"]
+                else "本地门指令分类器" if intent.get("door_model") and self.clock.ms["model_ms"]
                 else "本地进食分类器" if (intent.get("meal_model") or meal_only) and self.clock.ms["model_ms"]
                 else "本地数量角色分类器" if intent.get("slot_model") and self.clock.ms["model_ms"]
                 else "本地拾取改量分类器" if intent.get("ground_edit_model") and self.clock.ms["model_ms"]
@@ -559,7 +564,7 @@ class Adventure:
                 and panel["intent"].get("count", 1) == 1 and food in self.items
                 and meals.ready(frame) and meals.supported(food)):
             meal_summary = f"只吃背包 {item_label(food)} × 1，跳过地上的食物"
-        light = any((self.door_filter, self.meal_filter, self.ground_edit_filter, self.ground_slot_filter,
+        light = any((self.guide and self.guide is not howto.rules, self.door_filter, self.meal_filter, self.ground_edit_filter, self.ground_slot_filter,
                      self.pickup_filter, self.step_filter, self.edit_filter))
         symbols = set("".join(self.map_frame.rows[1:22])) if self.map_frame else set()
         return {
@@ -585,6 +590,7 @@ class Adventure:
             "revisions": self.revisions,
             "glances": self.glances,
             "key_help": self.key_help,
+            "how_to": self.guide.kind if self.guide else None,
             "key_tip": self.key_tip if self.key_help and frame.mode == "play" and not panel else None,
             "door_review": self.door_review,
             "light_doors": self.door_filter is not None,
@@ -795,6 +801,9 @@ class Adventure:
                         intent = dict(intent, show_keys=True)
                     return intent, source
             return request, "中文"
+        if self.guide and clock.measure("parse_ms", howto.candidate, text):
+            request = howto.resolve(text, self.guide, clock)
+            return request, "模型" if self.guide is not howto.rules else "中文"
         if self.door_review and ("门" in text or "扇" in text or self.door_focus) and (
             plan := clock.measure("parse_ms", doors.parse, text, bool(self.door_focus))
         ):
@@ -1143,7 +1152,9 @@ class Adventure:
         return self.state()
 
     def interpret(self, text, cache=None):
-        if self.key_help and (self.pending or self.frame.mode != "play") and key_help.parse(text):
+        if self.key_help and (self.pending or self.frame.mode != "play") and (
+            key_help.parse(text) or self.guide and howto.question(text)
+        ):
             self.intent = dict(op="help", key_query=True)
             return key_help.BUSY
         if cache:

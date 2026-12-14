@@ -1,0 +1,76 @@
+"""Read-only procedural questions that do not mention a keyboard."""
+
+import re
+import unicodedata
+
+import key_help
+import route_words
+
+QUERY = re.compile(
+    r"怎么|如何|怎样|咋|教(?:一?下)?我|教教|操作方法|"
+    r"(?:指令|命令|操作|口令).{0,5}(?:哪|什么|啥|叫)|"
+    r"(?:什么|啥|哪个|哪条).{0,4}(?:指令|命令|操作|口令)|"
+    r"(?:输|输入|敲).{0,4}(?:哪|什么|啥)|不会.{1,12}怎么办"
+)
+EXCLUDE = re.compile(
+    r"为什|为啥|怎么(?:会|没|不|还|又|总|老|只|一直|这么|那么|回事)|"
+    r"该不该|要不要|合适|安全吗|后果|危险|概率|失败|不成功|没法|为什么|"
+    r"会怎样|怎么样|如何才能知道|多久|怎么知道|怎么判断|如何判断|怎么选|"
+    r"示范|自动|设置|更改|修改|改名|切换|读档|恢复|记录|日志|"
+    r"不用|别(?:给|再|说|教|回答|解释|动)|不想|没叫|没有问|问过|问我|问的是|"
+    r"我会|我知道|我懂|已经会|听说|转述|引用|说过|怎么说|怎么翻译|"
+    r"他说|她说|他问|她问|别人|朋友|例如|比如|原话|这句话|[「」『』“”《》]|"
+    r"先.+再|同时|然后|接着|顺便|再把|两个|都讲|还是|或者|取消|算了|改口|不对|"
+    r"直接(?:给我|帮我|替我)|(?:帮我|替我)直接|麻烦你执行"
+)
+
+
+def question(text):
+    return (
+        isinstance(text, str)
+        and text.isprintable()
+        and 1 <= len(text) <= 80
+        and bool(QUERY.search(text))
+    )
+
+
+def candidate(text):
+    if not question(text) or key_help.KEY.search(text):
+        return False
+    s = unicodedata.normalize("NFKC", text).replace(" ", "")
+    if EXCLUDE.search(s):
+        return False
+    route = route_words.parse(s)
+    return not (route and (route["op"] == "path" or route.get("recover_path")))
+
+
+def rules(text):
+    return key_help.subject(
+        unicodedata.normalize("NFKC", text).replace(" ", "")
+    ) or "none", 1.0
+
+
+rules.threshold = 1.0
+rules.kind = "rules"
+
+
+def resolve(text, guide, clock):
+    """A missed, ambiguous or failed classification never dispatches an action."""
+    request = dict(op="help", key_query=True)
+    try:
+        topic, score = clock.measure(
+            "parse_ms" if guide is rules else "model_ms", guide, text
+        )
+        if guide is not rules:
+            request["guide_model"] = guide.kind
+        if topic not in key_help.GUIDE or not guide.threshold <= score <= 1:
+            return request
+        if topic in ("open", "close", "move"):
+            side = key_help.direction(text)
+            if side:
+                request["key_direction"] = side
+    except ValueError:
+        return request
+    except Exception as exc:
+        return dict(request, error=type(exc).__name__)
+    return dict(request, key_topic=topic)

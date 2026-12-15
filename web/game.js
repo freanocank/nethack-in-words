@@ -113,6 +113,9 @@ function mapReady() {
 function walkPending() {
   return data?.route_walk === true && data.pending === "route_walk";
 }
+function petWaitPending() {
+  return data?.pending === "pet_wait";
+}
 function stepPending() {
   return data?.route_steps === true && data.pending === "route_step";
 }
@@ -160,7 +163,7 @@ function canEditPickup(allowed) {
   );
 }
 function reviewPending() {
-  return walkPending() || pickupPending() || stepPending() || mealPending() || doorPending();
+  return walkPending() || petWaitPending() || pickupPending() || stepPending() || mealPending() || doorPending();
 }
 // Choosing a meal or checking a clause can lead to a new proposal. Keep the
 // same input guards, but never expose the fixed approval button in those states.
@@ -181,6 +184,7 @@ function currentSummary(summary) {
   );
 }
 function canApprove() {
+  if (petWaitPending()) return data.watch_pending && currentSummary(data.pet_wait_summary);
   if (walkPending()) {
     const n = data.walk_length;
     return currentSummary(data.walk_summary) && Number.isInteger(n) && n >= 1 && n <= 20 && n <= reviewEvent()?.path?.points?.length;
@@ -198,6 +202,7 @@ function canApprove() {
 function reviewSummary(step) {
   if (hasDraftInHistory()) return "按 ↓ 取回草稿";
   if (say.value || composing) return "回车发送，Esc 清空";
+  if (petWaitPending()) return canApprove() ? data.pet_wait_summary : "无法核对等待，请取消";
   if (walkPending()) return canApprove() ? data.walk_summary : "路线已变化，请取消";
   if (doorPending()) return canApprove() ? data.door_summary : "无法核对门，请取消";
   if (mealPending()) return canApprove() ? data.meal_summary : "无法核对食物，请取消";
@@ -946,6 +951,14 @@ function renderChoices(f) {
     button(box, "用原版按键", toggleRaw);
   } else if (f.mode === "play") {
     const event = data.events.at(-1);
+    if (data.can_wait_pet && !data.pending && event === reviewEvent()) {
+      const wait = button(box, "等宠物一回合，再重算路线");
+      wait.title = "确认后只等待，走路需另行确认";
+      onReviewClick(wait, (current) => {
+        if (event === current && data.can_wait_pet && !say.value && !composing && !hasDraftInHistory())
+          void send("等宠物一回合，再重算路线");
+      });
+    }
     if (data.resume_cap && !data.pending && event === reviewEvent()) {
       const again = button(box, "重算到原目标的路线");
       again.title = "最多 " + data.resume_cap + " 步，重新确认后才会移动";
@@ -1423,6 +1436,7 @@ function render() {
     const first = data.meal_rows.find((row, i) => selectableMeal(row, i + 1));
     say.placeholder = first ? "点选食物，或说「" + first.request + "」" : "这些食物无法核对";
   } else if (canEditWalk()) say.placeholder = "可说「改成两步」，再确认或取消";
+  else if (petWaitPending() && !raw) say.placeholder = "只等一回合，确认或取消";
   else if (walkPending() && !raw) say.placeholder = "核对路线后输入「确定」或「取消」";
   else if (stepPending() && !raw) say.placeholder = "输入「确定」试走一步，或「取消」";
   else if (data.ground_pickups && ev.ground?.some((item) => item.request) && !raw)
@@ -1553,6 +1567,7 @@ function previewHint(p, unknown) {
     const target = p.hp_goal === "full" ? "满血" : `${p.hp_goal} 点生命值`;
     return `等到${target}，最多 ${p.prediction.count} 回合。受伤、看到疑似生物或有新消息就停。`;
   }
+  if (p.pet_wait) return "先核对原目标。确认后原地等一回合，移动要另行确认。";
   if (p.watch) return "次数是上限。确认后每回合检查地图，看到疑似生物或新消息就停。";
   if (p.door === true) return "尚未执行。下一步还要核对相邻门的位置和状态。";
   if (p.followup)

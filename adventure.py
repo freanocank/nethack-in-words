@@ -27,6 +27,7 @@ import locate
 import meal_choice
 import meals
 import menu_page
+import pet_pause
 import portions as transfers
 import predictors
 import quantity_edit
@@ -254,6 +255,7 @@ class Adventure:
     spoken_walk = False
     stair_walk = False
     spoken_targets = False
+    pet_wait = False
     resume_walk = False
     stopped_walk = None
     door_walk = False
@@ -367,6 +369,7 @@ class Adventure:
         stair_walk=False,
         spoken_targets=False,
         resume_walk=False,
+        pet_wait=False,
         door_walk=False,
         gold_walk=False,
         gold_choice=False,
@@ -393,6 +396,7 @@ class Adventure:
         self.door_review = door_review
         self.door_filter = door_filter
         self.resume_walk = resume_walk and watch_turns and route_steps
+        self.pet_wait = pet_wait and self.resume_walk
         self.stopped_walk = None
         self.spoken_targets = spoken_targets and (self.stair_walk or self.gold_walk)
         self.approach_filter = approach_filter if self.door_walk or self.spoken_targets else None
@@ -708,6 +712,8 @@ class Adventure:
             "stair_walk": self.stair_walk,
             "spoken_targets": self.spoken_targets,
             "resume_walk": self.resume_walk,
+            "can_wait_pet": self.pet_wait and bool(walk_resume.active(self, waiting=True)),
+            "pet_wait_summary": panel.get("summary", "") if panel.get("type") == "pet_wait" else "",
             "resume_cap": saved.cap if (saved := walk_resume.active(self)) else 0,
             "door_walk": self.door_walk,
             "light_approach": self.approach_filter is not None,
@@ -928,6 +934,8 @@ class Adventure:
         if self.guide and clock.measure("parse_ms", howto.live_candidate, text):
             request = howto.resolve(text, self.guide, clock)
             return request, "模型" if self.guide is not howto.rules else "中文"
+        if self.pet_wait and (plan := pet_pause.recognize(self, text, clock)):
+            return plan, "模型" if plan.get("approach_model") else "指代"
         if self.resume_walk and (plan := walk_resume.recognize(self, text, clock, route_walk._STOP)):
             return plan, "模型" if plan.get("approach_model") else "指代"
         if self.door_walk and (plan := approach_words.recognize(
@@ -1188,6 +1196,7 @@ class Adventure:
             preview_id=preview_id,
             door=bool(intent.get("door")),
             watch=bool(intent.get("watch")),
+            pet_wait=bool(intent.get("next_walk")),
             hp_goal=intent.get("hp_goal"),
             stock=stock_count.title(intent.get("stock_sources", "")),
             stock_from=stock_count.title(intent.get("stock_from", "")),
@@ -1362,6 +1371,8 @@ class Adventure:
             self.pending = None
             if self.frame.fingerprint != question["at"]:
                 return "画面有变化，请重新选择。"
+            if question["type"] == "pet_wait":
+                return pet_pause.confirm(self, question, text)
             if question.get("intent", {}).get("watch"):
                 return turn_watch.confirm(self, question, text) if self.watch_turns else turn_watch.HINT
             if question["type"] == "ground_pickup":
@@ -1531,6 +1542,8 @@ class Adventure:
             return rest_until.HINT
         if intent.get("watch_error"):
             return turn_watch.HINT if self.watch_turns else turn_watch.DISABLED
+        if intent.get("next_walk"):
+            return pet_pause.offer(self, intent)
         if intent.get("watch"):
             return turn_watch.offer(self, intent) if self.watch_turns else turn_watch.HINT
         if self.key_help and intent.get("key_query"):

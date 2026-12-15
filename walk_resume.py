@@ -33,6 +33,7 @@ class Destination:
     goal: tuple
     glyph: str
     cap: int
+    pet_blocked: bool = False
 
 
 def save(game, request, plan, initial, done, allowed):
@@ -45,6 +46,13 @@ def save(game, request, plan, initial, done, allowed):
         return ""
     current = game.frame
     glyph = initial.cell(*plan.goal)
+    pets = set(map(tuple, current.pets or ()))
+    x, y = plan.points[done]
+    blockers = {(x, y), plan.goal}
+    if x != current.x and y != current.y:
+        blockers.update(((current.x, y), (x, current.y)))
+    blocked = game.pet_wait and bool(pets & blockers)
+    covered = blocked and plan.goal in pets
     if (
         turn_watch.reason(current)
         or game.native_menu
@@ -52,18 +60,25 @@ def save(game, request, plan, initial, done, allowed):
         or current.stats != {**initial.stats, "turn": initial.stats["turn"] + done}
         or (current.x, current.y) != plan.points[done - 1]
         or glyph not in _TITLES
-        or current.cell(*plan.goal) != glyph
-        or plan.goal in route_words.stamp(current)[1]
+        or (not covered and (current.cell(*plan.goal) != glyph or plan.goal in pets))
     ):
         return ""
     # An interrupted segment retains its unused steps. After a complete short
     # segment, another explicit request can propose at most the same length.
     cap = allowed - done or allowed
-    game.stopped_walk = Destination(route_words.stamp(current), plan.goal, glyph, cap)
-    return f"可说「继续去刚才那儿」重算到{_TITLES[glyph]}的路线，最多 {cap} 步，需重新确认。"
+    game.stopped_walk = Destination(
+        route_words.stamp(current), plan.goal, glyph, cap, blocked
+    )
+    hint = "可说「等宠物一回合，再重算路线」。" if blocked else ""
+    if covered:
+        return "宠物遮住了原目标。" + hint
+    return (
+        hint
+        + f"可说「继续去刚才那儿」重算到{_TITLES[glyph]}的路线，最多 {cap} 步，需重新确认。"
+    )
 
 
-def active(game):
+def active(game, *, waiting=False):
     saved = game.stopped_walk
     if (
         not game.resume_walk
@@ -72,8 +87,12 @@ def active(game):
         or game.native_menu
         or saved.at != route_words.stamp(game.frame)
         or turn_watch.reason(game.frame)
-        or saved.goal in saved.at[1]
-        or game.frame.cell(*saved.goal) != saved.glyph
+        or (waiting and not (game.pet_wait and saved.pet_blocked))
+        or (saved.goal in saved.at[1] and not waiting)
+        or (
+            saved.goal not in saved.at[1]
+            and game.frame.cell(*saved.goal) != saved.glyph
+        )
     ):
         return None
     return saved
@@ -114,7 +133,7 @@ def match(text, stop, saved):
     return masked, limit
 
 
-def recognize(game, text, clock, stop):
+def recognize(game, text, clock, stop, *, waiting=False):
     if text == "继续" or not (
         _TRIGGER.search(text) or (_REF.search(text) and re.search(r"去|到|挪|走", text))
     ):
@@ -130,7 +149,7 @@ def recognize(game, text, clock, stop):
     query = clock.measure("parse_ms", route_words.parse, text, game.broad_routes)
     if query and "last" in (query.get("target"), query.get("recover_path")):
         return
-    saved = active(game)
+    saved = active(game, waiting=waiting)
     if not saved and not _TRIGGER.search(text):
         return
     if not saved or not (parsed := clock.measure("parse_ms", match, text, stop, saved)):

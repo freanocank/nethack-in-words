@@ -73,6 +73,8 @@ cd nethack-in-words
 
 也可以直接说「走到下楼梯，有怪就停」。地图上只有一处对应楼梯时，客户端会[画出路线并请你确认](experiments/round38/README.md)，不用先问路。
 
+试试「走到左边那堆金币，有怪就停」。如果左边有多堆，可改说「左上方」。核对路线并确认后才会[走到金币所在格](experiments/round39/README.md)。即使打开了自动拾取，最后一步也会把金币留在地上。
+
 详见[定位测试](experiments/round13/README.md)、[路线预览](experiments/round14/README.md)、[单步检查](experiments/round15/README.md)、[指定拾取](experiments/round16/README.md)和[拾取改量](experiments/round17/README.md)。下面的例句也适用于常规试玩局。
 
 金色的 `@` 是自己。点地图符号可以查看中文解释，点「全图」查看整层已知地图。背包里的字母是本局原版物品编号。点物品可以查看原名和操作。中文输入框按回车发送，↑ 和 ↓ 翻阅本页输入历史。

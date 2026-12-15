@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import re
 from collections import Counter
 from functools import partial
 from unittest.mock import patch
@@ -20,7 +21,7 @@ BACK = "沿路线走到上楼梯，遇到怪就停"
 LIMIT = "沿路线走两步，有怪就停"
 
 
-def confirm(g, row, path, limit):
+def confirm(g, row, path, limit, *, gold=False):
     start = g.frame
     channel = g.tty.control()
     send = channel.send
@@ -51,7 +52,9 @@ def confirm(g, row, path, limit):
                 "blocked",
             )
         key = DIRECTIONS[direction(step, p)]
-        check(value == (";", key, ";", key)[phase], "unexpected_key")
+        pile = gold and p == tuple(path["goal"]) and i == len(points) - 1
+        move = "m" + key if pile else key
+        check(value == (";", key, ";", move)[phase], "unexpected_key")
         check(
             f.stats == step.stats
             and f.rows[1:] == step.rows[1:]
@@ -71,6 +74,15 @@ def confirm(g, row, path, limit):
                 ">": {"staircase down", "branch staircase down"},
                 "#": {"corridor", "lit corridor", "dark corridor"},
             }
+            if pile:
+                check(
+                    f.cell(*p) == "$"
+                    and re.fullmatch(
+                        r"(a gold piece|([1-9][0-9]*|some) gold pieces)", looks[-1]
+                    ),
+                    "invalid_pile",
+                )
+                expected["$"] = {looks[-1]}
             check(
                 looks[-1] in expected.get(f.cell(*p), ()) and looks[-1] in f.message,
                 "unverified_tile",

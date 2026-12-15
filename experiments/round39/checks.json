@@ -1,0 +1,737 @@
+{
+  "replay": {
+    "previous": {
+      "field": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 1,
+        "calls": 0,
+        "ms": {
+          "n": 72,
+          "median": 0.073,
+          "p95": 0.167
+        }
+      },
+      "gold": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 2,
+        "calls": 2,
+        "ms": {
+          "n": 144,
+          "median": 0.07,
+          "p95": 0.155
+        }
+      }
+    },
+    "previous_off": {
+      "field": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 1,
+        "calls": 0,
+        "ms": {
+          "n": 72,
+          "median": 0.059,
+          "p95": 0.135
+        }
+      },
+      "gold": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 2,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.055,
+          "p95": 0.124
+        }
+      }
+    },
+    "current": {
+      "field": {
+        "hits": 12,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 72,
+          "median": 0.066,
+          "p95": 0.118
+        }
+      },
+      "gold": {
+        "hits": 24,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 2,
+        "ms": {
+          "n": 144,
+          "median": 0.105,
+          "p95": 0.145
+        }
+      }
+    },
+    "current_off": {
+      "field": {
+        "hits": 12,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 72,
+          "median": 0.065,
+          "p95": 0.122
+        }
+      },
+      "gold": {
+        "hits": 24,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.105,
+          "p95": 0.123
+        }
+      }
+    },
+    "disabled": {
+      "field": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 1,
+        "calls": 0,
+        "ms": {
+          "n": 72,
+          "median": 0.073,
+          "p95": 0.145
+        }
+      },
+      "gold": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 2,
+        "calls": 2,
+        "ms": {
+          "n": 144,
+          "median": 0.068,
+          "p95": 0.159
+        }
+      }
+    }
+  },
+  "stock": {
+    "results": {
+      "no_unique_target": 44,
+      "arrived": 12,
+      "obstructed": 1,
+      "unsafe": 6,
+      "refused": 1
+    },
+    "confirmed": 13,
+    "moves": 37,
+    "edit_ms": {
+      "n": 18,
+      "median": 0.523,
+      "p95": 6.623
+    },
+    "confirmed_ms": {
+      "request": {
+        "n": 26,
+        "median": 0.66,
+        "p95": 1.211
+      },
+      "confirm": {
+        "n": 13,
+        "median": 63.758,
+        "p95": 128.517
+      }
+    },
+    "examples": [
+      {
+        "index": 21,
+        "ms": {
+          "request": [
+            0.7615,
+            0.4877
+          ],
+          "cancel": [
+            0.443
+          ],
+          "stale": [
+            0.4445
+          ],
+          "edit": [
+            0.5044,
+            0.4938
+          ],
+          "confirm": [
+            128.5165
+          ],
+          "duplicate": [
+            0.6737
+          ]
+        },
+        "inspections": [],
+        "walks": [
+          {
+            "path": [
+              [
+                25,
+                14
+              ],
+              [
+                25,
+                15
+              ],
+              [
+                26,
+                15
+              ],
+              [
+                26,
+                16
+              ],
+              [
+                26,
+                17
+              ],
+              [
+                26,
+                18
+              ]
+            ],
+            "keys": [
+              ";",
+              "j",
+              ";",
+              "j",
+              ";",
+              "j",
+              ";",
+              "j",
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "j",
+              ";",
+              "j",
+              ";",
+              "j",
+              ";",
+              "j",
+              ";",
+              "j",
+              ";",
+              "mj"
+            ],
+            "details": [
+              "floor of a room",
+              "floor of a room",
+              "floor of a room",
+              "floor of a room",
+              "floor of a room",
+              "7 gold pieces"
+            ],
+            "turn": 1,
+            "reply": "已核实 6/6 步。已到达目标。可说「看脚下」核对物品。",
+            "message": "",
+            "end": [
+              26,
+              18
+            ],
+            "turn_after": 7
+          }
+        ],
+        "goal": [
+          26,
+          18
+        ],
+        "origin": [
+          25,
+          13
+        ],
+        "money": 0,
+        "detail": "some gold pieces",
+        "setting": "Autopickup: ON, for all objects.",
+        "text": "走到右下方的金币，有怪就停",
+        "preview": "目标是右下方的金币 (26,18)，全程 6 步。本次最多 6 步至 (26,18)。下 2 步 → 右 1 步 → 下 3 步。逐格查看，有疑似生物、阻挡或新消息就停。最后一步不拾取金币。确定吗？",
+        "edits": [
+          {
+            "text": "先走一格看看",
+            "before": 6,
+            "after": 1,
+            "endpoint": [
+              25,
+              14
+            ],
+            "turn": 1
+          },
+          {
+            "text": "整段都走完吧",
+            "before": 1,
+            "after": 6,
+            "endpoint": [
+              26,
+              18
+            ],
+            "turn": 1
+          }
+        ],
+        "money_after": 0,
+        "floor": "You see here 7 gold pieces.",
+        "result": "arrived"
+      },
+      {
+        "index": 7,
+        "ms": {
+          "request": [
+            1.1307,
+            0.5591
+          ],
+          "cancel": [
+            0.5523
+          ],
+          "stale": [
+            0.5281
+          ],
+          "edit": [
+            0.6278,
+            0.4577
+          ],
+          "confirm": [
+            43.1175
+          ],
+          "duplicate": [
+            0.6105
+          ]
+        },
+        "inspections": [],
+        "walks": [
+          {
+            "path": [
+              [
+                10,
+                4
+              ],
+              [
+                10,
+                5
+              ],
+              [
+                9,
+                6
+              ],
+              [
+                8,
+                7
+              ]
+            ],
+            "keys": [
+              ";",
+              "j",
+              ";",
+              "j",
+              ";",
+              "j",
+              ";",
+              "j"
+            ],
+            "details": [
+              "floor of a room",
+              "floor of a room"
+            ],
+            "turn": 1,
+            "reply": "已核实 2/4 步。宠物挡在斜角。",
+            "message": "",
+            "end": [
+              10,
+              5
+            ],
+            "turn_after": 3
+          }
+        ],
+        "goal": [
+          8,
+          7
+        ],
+        "origin": [
+          10,
+          3
+        ],
+        "money": 0,
+        "detail": "some gold pieces",
+        "setting": "Autopickup: ON, for all objects.",
+        "text": "走到左下方的金币，有怪就停",
+        "preview": "目标是左下方的金币 (8,7)，全程 4 步。本次最多 4 步至 (8,7)。下 2 步 → 左下 2 步。逐格查看，有疑似生物、阻挡或新消息就停。最后一步不拾取金币。确定吗？",
+        "edits": [
+          {
+            "text": "先走一格看看",
+            "before": 4,
+            "after": 1,
+            "endpoint": [
+              10,
+              4
+            ],
+            "turn": 1
+          },
+          {
+            "text": "整段都走完吧",
+            "before": 1,
+            "after": 4,
+            "endpoint": [
+              8,
+              7
+            ],
+            "turn": 1
+          }
+        ],
+        "result": "obstructed"
+      }
+    ]
+  },
+  "pairs": {
+    "results": {
+      "no_candidate": 56,
+      "hidden": 4,
+      "no_setup": 1,
+      "obstructed": 1,
+      "arrived": 2
+    },
+    "confirmed": 3,
+    "moves": 6,
+    "edit_ms": {},
+    "confirmed_ms": {
+      "request": {
+        "n": 3,
+        "median": 0.38,
+        "p95": 0.507
+      },
+      "confirm": {
+        "n": 6,
+        "median": 21.533,
+        "p95": 63.361
+      }
+    },
+    "examples": [
+      {
+        "index": 57,
+        "ms": {
+          "setup": [
+            0.7196
+          ],
+          "confirm": [
+            21.0319,
+            63.3614
+          ],
+          "duplicate": [
+            0.5137,
+            0.4868
+          ],
+          "ambiguous": [
+            0.3064
+          ],
+          "stale": [
+            0.2935
+          ],
+          "request": [
+            0.3648
+          ]
+        },
+        "inspections": [],
+        "walks": [
+          {
+            "path": [
+              [
+                51,
+                12
+              ],
+              [
+                51,
+                13
+              ],
+              [
+                51,
+                14
+              ]
+            ],
+            "keys": [
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "j",
+              ";",
+              "j",
+              ";",
+              "j",
+              ";",
+              "mj"
+            ],
+            "details": [
+              "floor of a room",
+              "floor of a room",
+              "5 gold pieces"
+            ],
+            "turn": 3,
+            "reply": "已核实 3/3 步。已到达目标。可说「看脚下」核对物品。",
+            "message": "",
+            "end": [
+              51,
+              14
+            ],
+            "turn_after": 6
+          }
+        ],
+        "natural": [
+          51,
+          14
+        ],
+        "dropped": [
+          49,
+          12
+        ],
+        "amount": 654,
+        "setup": {
+          "path": [
+            [
+              50,
+              12
+            ]
+          ],
+          "keys": [
+            ";",
+            "l",
+            ";",
+            "l"
+          ],
+          "details": [
+            "floor of a room"
+          ],
+          "turn": 2,
+          "reply": "已核实 1/1 步。已到步数上限。宠物挡在斜角。请重新预览。",
+          "message": "",
+          "end": [
+            50,
+            12
+          ],
+          "turn_after": 3
+        },
+        "rejection": "指定范围有 2 堆金币。请指明方位，例如「走到左上方的金币，有怪就停」。没有移动。",
+        "origin": [
+          50,
+          12
+        ],
+        "text": "走到右边那堆金币，有怪就停",
+        "preview": "目标是右方的金币 (51,14)，全程 3 步。本次最多 3 步至 (51,14)。右 1 步 → 下 2 步。逐格查看，有疑似生物、阻挡或新消息就停。最后一步不拾取金币。确定吗？",
+        "floor": "There is a fountain here.  You see here 5 gold pieces.",
+        "result": "arrived"
+      },
+      {
+        "index": 19,
+        "ms": {
+          "setup": [
+            0.6812
+          ],
+          "confirm": [
+            21.4771,
+            42.1934
+          ],
+          "duplicate": [
+            0.4129,
+            0.3689
+          ],
+          "ambiguous": [
+            0.2702
+          ],
+          "stale": [
+            0.28
+          ],
+          "request": [
+            0.3799
+          ]
+        },
+        "inspections": [],
+        "walks": [
+          {
+            "path": [
+              [
+                24,
+                12
+              ],
+              [
+                23,
+                13
+              ],
+              [
+                22,
+                13
+              ]
+            ],
+            "keys": [
+              ";",
+              "b",
+              ";",
+              "b",
+              ";",
+              "b",
+              ";",
+              "b"
+            ],
+            "details": [
+              "floor of a room",
+              "floor of a room"
+            ],
+            "turn": 3,
+            "reply": "已核实 2/3 步。宠物挡在下一格。",
+            "message": "",
+            "end": [
+              23,
+              13
+            ],
+            "turn_after": 5
+          }
+        ],
+        "natural": [
+          22,
+          13
+        ],
+        "dropped": [
+          26,
+          10
+        ],
+        "amount": 323,
+        "setup": {
+          "path": [
+            [
+              25,
+              11
+            ]
+          ],
+          "keys": [
+            ";",
+            "b",
+            ";",
+            "b"
+          ],
+          "details": [
+            "floor of a room"
+          ],
+          "turn": 2,
+          "reply": "已核实 1/1 步。已到步数上限。余下 3 步，继续前需重新确认。",
+          "message": "",
+          "end": [
+            25,
+            11
+          ],
+          "turn_after": 3
+        },
+        "rejection": "指定范围有 2 堆金币。请指明方位，例如「走到左上方的金币，有怪就停」。没有移动。",
+        "origin": [
+          25,
+          11
+        ],
+        "text": "走到左边那堆金币，有怪就停",
+        "preview": "目标是左方的金币 (22,13)，全程 3 步。本次最多 3 步至 (22,13)。左下 2 步 → 左 1 步。逐格查看，有疑似生物、阻挡或新消息就停。最后一步不拾取金币。确定吗？",
+        "result": "obstructed"
+      }
+    ]
+  },
+  "chrome": [
+    {
+      "text": "走到右边那堆金币，有怪就停",
+      "turn": 1,
+      "position": [
+        51,
+        5
+      ],
+      "gold": 0,
+      "keys": [],
+      "reply": "目标是右方的金币 (57,5)，全程 7 步。本次最多 7 步至 (57,5)。上 1 步 → 右 5 步 → 右下 1 步。逐格查看，有疑似生物、阻挡或新消息就停。最后一步不拾取金币。确定吗？",
+      "message": ""
+    },
+    {
+      "text": "先走两步吧",
+      "turn": 1,
+      "position": [
+        51,
+        5
+      ],
+      "gold": 0,
+      "keys": [],
+      "reply": "本次从 7 步改为 2 步。目标是右方的金币 (57,5)，全程 7 步。本次最多 2 步至 (52,4)。上 1 步 → 右 1 步。逐格查看，有疑似生物、阻挡或新消息就停。最后一步不拾取金币。确定吗？",
+      "message": ""
+    },
+    {
+      "text": "走完剩下的路线",
+      "turn": 1,
+      "position": [
+        51,
+        5
+      ],
+      "gold": 0,
+      "keys": [],
+      "reply": "本次从 2 步改为 7 步。目标是右方的金币 (57,5)，全程 7 步。本次最多 7 步至 (57,5)。上 1 步 → 右 5 步 → 右下 1 步。逐格查看，有疑似生物、阻挡或新消息就停。最后一步不拾取金币。确定吗？",
+      "message": ""
+    },
+    {
+      "text": "确定",
+      "turn": 8,
+      "position": [
+        57,
+        5
+      ],
+      "gold": 0,
+      "keys": [
+        ";",
+        "k",
+        ";",
+        "k",
+        ";",
+        "l",
+        ";",
+        "l",
+        ";",
+        "l",
+        ";",
+        "l",
+        ";",
+        "l",
+        ";",
+        "l",
+        ";",
+        "l",
+        ";",
+        "l",
+        ";",
+        "l",
+        ";",
+        "l",
+        ";",
+        "n",
+        ";",
+        "mn"
+      ],
+      "reply": "已核实 7/7 步。已到达目标。可说「看脚下」核对物品。",
+      "message": ""
+    },
+    {
+      "text": "看脚下",
+      "turn": 8,
+      "position": [
+        57,
+        5
+      ],
+      "gold": 0,
+      "keys": [
+        ":"
+      ],
+      "reply": "",
+      "message": "You see here 7 gold pieces."
+    }
+  ]
+}

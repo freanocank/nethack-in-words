@@ -71,6 +71,8 @@ For an even number of steps, try `先走一半吧` (go halfway for now). [Tests 
 
 You can also ask `走到下楼梯，有怪就停` (walk to the downstairs and stop if a creature appears). When a single matching staircase is visible, the game [draws the route and asks for confirmation](experiments/round38/README.md) in one exchange.
 
+Try `走到左边那堆金币，有怪就停` to [walk to the gold on your left](experiments/round39/README.md). If several piles match, narrow it down with a direction such as `左上` (upper left). Confirm the route to move. The final step leaves the gold on the ground even with autopickup on.
+
 See the [location tests](experiments/round13/README.md), [route previews](experiments/round14/README.md), [single-step checks](experiments/round15/README.md), [picking from a pile](experiments/round16/README.md) and [changing the count](experiments/round17/README.md). The examples below also work in the standard client.
 
 The gold `@` marks your character. Click a symbol for its Chinese description or select **全图** for the explored map. Click an inventory item for its original name and available actions. Press Enter to submit a command and ↑ or ↓ to recall earlier inputs.

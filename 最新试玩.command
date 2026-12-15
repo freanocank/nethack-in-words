@@ -15,6 +15,7 @@ if [[ -x "$py" && -f .local/round2/candidate/fluent/frozen.safetensors ]]; then
                 [[ ! -f .local/round19/model/light.json ]] || args+=(--light-ground-roles)
                 [[ ! -f .local/round21/model/light.json ]] || args+=(--light-meals)
                 [[ ! -f .local/round24/model/light.json ]] || args+=(--light-doors)
+                [[ ! -f .local/round45/model/contrast.json ]] || args+=(--light-stock)
                 exec "$py" -B "${args[@]}" --model mini14
             fi
             exec "$py" -B "${args[@]}" --model mini7

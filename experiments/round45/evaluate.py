@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
+import stock_count
 from experiments.round3.compare import timing
 from experiments.round15.head import normalize
 from experiments.round42.opening import client
@@ -63,7 +64,7 @@ def scorers(out):
     }
 
 
-def measure(g, prompts, truth):
+def measure(g, prompts, truth, drafts=False):
     rows = []
     for case in prompts:
         row = ask(g, case, truth)
@@ -83,6 +84,29 @@ def measure(g, prompts, truth):
                 ]:
                     row["ok"] = not row["pending"]
         row["ms_model"] = event["timing"]["model_ms"]
+        if drafts and not row["ok"] and case[1] != "-" and g.intent.get("stock_draft"):
+            panel = stock_count.panel(g)
+            (draft,) = panel["examples"]
+            if row["keys"] or row["pending"]:
+                raise RuntimeError("Draft should be read-free")
+            reply = ask(g, (*case[:2], draft), truth)
+            answer = g.events[-1].get("stock")
+            expected = {place: truth[case[0]][place] for place in case[1]}
+            reply["ok"] = (
+                answer == dict(target=case[0], counts=expected)
+                and not reply["pending"]
+                and (
+                    reply["ok"]
+                    or (
+                        case[1] == "P"
+                        and (
+                            "件匹配物品" in reply["reply"]
+                            or "没找到符合" in reply["reply"]
+                        )
+                    )
+                )
+            )
+            row["draft"] = reply
         rows.append(row)
     pos = [r for r in rows if r["scope"] != "-"]
     neg = [r for r in rows if r["scope"] == "-"]
@@ -90,6 +114,7 @@ def measure(g, prompts, truth):
         rows=rows,
         stats=dict(
             positive=len(pos),
+            recovered=sum(bool(r.get("draft", {}).get("ok")) for r in pos),
             hits=sum(r["ok"] for r in pos),
             negative=len(neg),
             errors=sum(not r["ok"] for r in neg),
@@ -105,10 +130,19 @@ def main():
     parser.add_argument("--group", choices=HASHES, default="open")
     parser.add_argument("--model", type=Path, default=OUT)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--drafts",
+        action="store_true",
+        help="Replay only v2 and submit suggested questions on missed positives",
+    )
     args = parser.parse_args()
     prompts = cases(args.group)
     args.output.mkdir(exist_ok=False, parents=True)
-    models = scorers(args.model)
+    models = (
+        {"contrast": MORE.load_light(args.model / MORE.light.name)}
+        if args.drafts
+        else scorers(args.model)
+    )
     with client(True, stock_counts=True, stock_take=True) as adviser:
         for i in range(16):
             with isolated_game("archeologist") as g:
@@ -133,7 +167,7 @@ def main():
                     for k, v in filters.items():
                         setattr(g, k, v if enabled else None)
                     g.stock_filter = scorer
-                    result = measure(g, prompts, truth)
+                    result = measure(g, prompts, truth, drafts=args.drafts)
                     report[mode] = result
                     print(mode, result["stats"], flush=True)
                     (args.output / "runs.json").write_text(

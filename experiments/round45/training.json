@@ -1,0 +1,473 @@
+{
+  "run": {
+    "seed": 4501,
+    "cost": 25,
+    "train": 3000,
+    "dev": 720,
+    "light": "char_cues",
+    "default": "char_cues",
+    "models": {
+      "char": {
+        "epoch": 1,
+        "threshold": 0.8,
+        "hits": 47,
+        "wrong": 0,
+        "benefit": 47,
+        "grid": {
+          "0.5": {
+            "hits": 201,
+            "wrong": 78,
+            "benefit": -1749
+          },
+          "0.6": {
+            "hits": 149,
+            "wrong": 37,
+            "benefit": -776
+          },
+          "0.65": {
+            "hits": 138,
+            "wrong": 27,
+            "benefit": -537
+          },
+          "0.7": {
+            "hits": 120,
+            "wrong": 18,
+            "benefit": -330
+          },
+          "0.75": {
+            "hits": 81,
+            "wrong": 7,
+            "benefit": -94
+          },
+          "0.8": {
+            "hits": 47,
+            "wrong": 0,
+            "benefit": 47
+          },
+          "0.85": {
+            "hits": 23,
+            "wrong": 0,
+            "benefit": 23
+          },
+          "0.9": {
+            "hits": 1,
+            "wrong": 0,
+            "benefit": 1
+          },
+          "0.925": {
+            "hits": 0,
+            "wrong": 0,
+            "benefit": 0
+          },
+          "0.95": {
+            "hits": 0,
+            "wrong": 0,
+            "benefit": 0
+          },
+          "0.975": {
+            "hits": 0,
+            "wrong": 0,
+            "benefit": 0
+          },
+          "0.99": {
+            "hits": 0,
+            "wrong": 0,
+            "benefit": 0
+          },
+          "0.995": {
+            "hits": 0,
+            "wrong": 0,
+            "benefit": 0
+          },
+          "0.999": {
+            "hits": 0,
+            "wrong": 0,
+            "benefit": 0
+          },
+          "1.0": {
+            "hits": 0,
+            "wrong": 0,
+            "benefit": 0
+          }
+        },
+        "errors": {
+          "0": 313
+        },
+        "file": "char.json",
+        "parameters": 2622,
+        "bytes": 81105,
+        "seconds": 0.275
+      },
+      "char_cues": {
+        "epoch": 1,
+        "threshold": 0.5,
+        "hits": 330,
+        "wrong": 0,
+        "benefit": 330,
+        "grid": {
+          "0.5": {
+            "hits": 330,
+            "wrong": 0,
+            "benefit": 330
+          },
+          "0.6": {
+            "hits": 247,
+            "wrong": 0,
+            "benefit": 247
+          },
+          "0.65": {
+            "hits": 208,
+            "wrong": 0,
+            "benefit": 208
+          },
+          "0.7": {
+            "hits": 174,
+            "wrong": 0,
+            "benefit": 174
+          },
+          "0.75": {
+            "hits": 152,
+            "wrong": 0,
+            "benefit": 152
+          },
+          "0.8": {
+            "hits": 130,
+            "wrong": 0,
+            "benefit": 130
+          },
+          "0.85": {
+            "hits": 91,
+            "wrong": 0,
+            "benefit": 91
+          },
+          "0.9": {
+            "hits": 37,
+            "wrong": 0,
+            "benefit": 37
+          },
+          "0.925": {
+            "hits": 8,
+            "wrong": 0,
+            "benefit": 8
+          },
+          "0.95": {
+            "hits": 0,
+            "wrong": 0,
+            "benefit": 0
+          },
+          "0.975": {
+            "hits": 0,
+            "wrong": 0,
+            "benefit": 0
+          },
+          "0.99": {
+            "hits": 0,
+            "wrong": 0,
+            "benefit": 0
+          },
+          "0.995": {
+            "hits": 0,
+            "wrong": 0,
+            "benefit": 0
+          },
+          "0.999": {
+            "hits": 0,
+            "wrong": 0,
+            "benefit": 0
+          },
+          "1.0": {
+            "hits": 0,
+            "wrong": 0,
+            "benefit": 0
+          }
+        },
+        "errors": {
+          "0": 30
+        },
+        "file": "char_cues.json",
+        "parameters": 2628,
+        "bytes": 81113,
+        "seconds": 0.261
+      },
+      "minilm": {
+        "epoch": 5,
+        "threshold": 0.99,
+        "hits": 14,
+        "wrong": 0,
+        "benefit": 14,
+        "grid": {
+          "0.5": {
+            "hits": 273,
+            "wrong": 30,
+            "benefit": -477
+          },
+          "0.6": {
+            "hits": 243,
+            "wrong": 18,
+            "benefit": -207
+          },
+          "0.65": {
+            "hits": 229,
+            "wrong": 17,
+            "benefit": -196
+          },
+          "0.7": {
+            "hits": 212,
+            "wrong": 15,
+            "benefit": -163
+          },
+          "0.75": {
+            "hits": 199,
+            "wrong": 12,
+            "benefit": -101
+          },
+          "0.8": {
+            "hits": 184,
+            "wrong": 10,
+            "benefit": -66
+          },
+          "0.85": {
+            "hits": 161,
+            "wrong": 10,
+            "benefit": -89
+          },
+          "0.9": {
+            "hits": 127,
+            "wrong": 7,
+            "benefit": -48
+          },
+          "0.925": {
+            "hits": 102,
+            "wrong": 5,
+            "benefit": -23
+          },
+          "0.95": {
+            "hits": 75,
+            "wrong": 4,
+            "benefit": -25
+          },
+          "0.975": {
+            "hits": 39,
+            "wrong": 3,
+            "benefit": -36
+          },
+          "0.99": {
+            "hits": 14,
+            "wrong": 0,
+            "benefit": 14
+          },
+          "0.995": {
+            "hits": 7,
+            "wrong": 0,
+            "benefit": 7
+          },
+          "0.999": {
+            "hits": 0,
+            "wrong": 0,
+            "benefit": 0
+          },
+          "1.0": {
+            "hits": 0,
+            "wrong": 0,
+            "benefit": 0
+          }
+        },
+        "errors": {
+          "0": 346
+        },
+        "file": "count.safetensors",
+        "parameters": 391,
+        "bytes": 1860,
+        "seconds": 6.94
+      }
+    },
+    "sha256": {
+      "train.jsonl": "1dec385a9a62ffdb90e8ad01ce77d347ebd1115a0a05d4993f1df739f6c00bf4",
+      "dev.jsonl": "21d0bc648597883b42f6e6b82e10730fef78df404106cfb3e960b3ac808a3aa8",
+      "light.json": "37ca227ebb38a3a0b59833a44d02c8b56aefc3923f9b2e0ada4cd050d0b0bc5f",
+      "char.json": "3927b9b034999da0df040a53f6c547d96dee4cd909131ce9786829c1faa675a0",
+      "char_cues.json": "37ca227ebb38a3a0b59833a44d02c8b56aefc3923f9b2e0ada4cd050d0b0bc5f",
+      "count.safetensors": "13318f96cf4ec7130fed44c655efb42c6c2df6e3f155c4aab64c7e36dc782472"
+    }
+  },
+  "latency": {
+    "cpu_threads": 1,
+    "n": 720,
+    "warmup": 20,
+    "models": {
+      "char": {
+        "hits": 47,
+        "wrong": 0,
+        "median_ms": 0.014291377738118172,
+        "p95_ms": 0.019624829292297363
+      },
+      "char_cues": {
+        "hits": 330,
+        "wrong": 0,
+        "median_ms": 0.016417121514678,
+        "p95_ms": 0.023333122953772545
+      },
+      "minilm": {
+        "hits": 14,
+        "wrong": 0,
+        "median_ms": 7.282957900315523,
+        "p95_ms": 11.676207883283496
+      }
+    }
+  },
+  "top": {
+    "seed": 4501,
+    "encoder": "f40429d838cfcfc4d8324605fae1086915b07391253c2505b6f9d25d51d4daab",
+    "chosen": {
+      "epoch": 2,
+      "threshold": 0.99,
+      "hits": 18,
+      "wrong": 0,
+      "benefit": 18
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "threshold": 0.99,
+        "hits": 1,
+        "wrong": 0,
+        "benefit": 1
+      },
+      {
+        "epoch": 2,
+        "threshold": 0.99,
+        "hits": 18,
+        "wrong": 0,
+        "benefit": 18
+      },
+      {
+        "epoch": 3,
+        "threshold": 0.999,
+        "hits": 4,
+        "wrong": 0,
+        "benefit": 4
+      },
+      {
+        "epoch": 4,
+        "threshold": 0.999,
+        "hits": 7,
+        "wrong": 0,
+        "benefit": 7
+      },
+      {
+        "epoch": 5,
+        "threshold": 0.999,
+        "hits": 17,
+        "wrong": 0,
+        "benefit": 17
+      }
+    ],
+    "parameters": 3549319,
+    "seconds": 29.044,
+    "sha256": "8a1e5c5b160c7bf95b1b9c27175078592a3e6a9fb551605ad5cea415d30b84d0",
+    "latency_ms": {
+      "n": 720,
+      "median": 6.809,
+      "p95": 7.62
+    }
+  },
+  "more": {
+    "epoch": 12,
+    "threshold": 0.975,
+    "hits": 334,
+    "wrong": 0,
+    "benefit": 334,
+    "grid": {
+      "0.5": {
+        "hits": 565,
+        "wrong": 136,
+        "benefit": -2835
+      },
+      "0.6": {
+        "hits": 552,
+        "wrong": 125,
+        "benefit": -2573
+      },
+      "0.65": {
+        "hits": 541,
+        "wrong": 111,
+        "benefit": -2234
+      },
+      "0.7": {
+        "hits": 524,
+        "wrong": 95,
+        "benefit": -1851
+      },
+      "0.75": {
+        "hits": 511,
+        "wrong": 82,
+        "benefit": -1539
+      },
+      "0.8": {
+        "hits": 500,
+        "wrong": 67,
+        "benefit": -1175
+      },
+      "0.85": {
+        "hits": 479,
+        "wrong": 55,
+        "benefit": -896
+      },
+      "0.9": {
+        "hits": 451,
+        "wrong": 39,
+        "benefit": -524
+      },
+      "0.925": {
+        "hits": 434,
+        "wrong": 32,
+        "benefit": -366
+      },
+      "0.95": {
+        "hits": 409,
+        "wrong": 19,
+        "benefit": -66
+      },
+      "0.975": {
+        "hits": 334,
+        "wrong": 0,
+        "benefit": 334
+      },
+      "0.99": {
+        "hits": 235,
+        "wrong": 0,
+        "benefit": 235
+      },
+      "0.995": {
+        "hits": 164,
+        "wrong": 0,
+        "benefit": 164
+      },
+      "0.999": {
+        "hits": 77,
+        "wrong": 0,
+        "benefit": 77
+      },
+      "1.0": {
+        "hits": 0,
+        "wrong": 0,
+        "benefit": 0
+      }
+    },
+    "errors": {
+      "0": 266
+    },
+    "file": "contrast.json",
+    "parameters": 4106,
+    "bytes": 125456,
+    "seconds": 0.431,
+    "sha256": "e880fe6ffcc7600d0420591c183d84190d580cda56941f3fe61759cb34271358",
+    "train": 6200,
+    "dev": 1200,
+    "latency_ms": {
+      "n": 1200,
+      "median": 0.013,
+      "p95": 0.018
+    }
+  }
+}

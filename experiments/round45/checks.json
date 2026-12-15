@@ -1,0 +1,638 @@
+{
+  "open": {
+    "version": "67d984f",
+    "truth": {
+      "口粮": {
+        "P": 1,
+        "S": 1,
+        "F": 1
+      },
+      "试金石": {
+        "P": 1,
+        "S": 0,
+        "F": 0
+      },
+      "苹果": {
+        "P": 0,
+        "S": 0,
+        "F": 0
+      }
+    },
+    "turn": 3,
+    "skipped": 0,
+    "rules": {
+      "positive": 24,
+      "hits": 4,
+      "negative": 24,
+      "errors": 0,
+      "wrong_scope": 0,
+      "pending": 0,
+      "queries_ms": {
+        "n": 4,
+        "median": 30.684,
+        "p95": 52.593
+      }
+    },
+    "previous": {
+      "positive": 24,
+      "hits": 4,
+      "negative": 24,
+      "errors": 0,
+      "wrong_scope": 0,
+      "pending": 2,
+      "queries_ms": {
+        "n": 4,
+        "median": 30.714,
+        "p95": 52.447
+      }
+    },
+    "cues": {
+      "positive": 24,
+      "hits": 23,
+      "negative": 24,
+      "errors": 9,
+      "wrong_scope": 0,
+      "pending": 0,
+      "queries_ms": {
+        "n": 23,
+        "median": 44.679,
+        "p95": 52.635
+      }
+    },
+    "char": {
+      "positive": 24,
+      "hits": 7,
+      "negative": 24,
+      "errors": 0,
+      "wrong_scope": 0,
+      "pending": 2,
+      "queries_ms": {
+        "n": 7,
+        "median": 22.598,
+        "p95": 52.934
+      }
+    },
+    "char_cues": {
+      "positive": 24,
+      "hits": 23,
+      "negative": 24,
+      "errors": 1,
+      "wrong_scope": 0,
+      "pending": 0,
+      "queries_ms": {
+        "n": 23,
+        "median": 45.142,
+        "p95": 52.71
+      }
+    },
+    "frozen": {
+      "positive": 24,
+      "hits": 4,
+      "negative": 24,
+      "errors": 0,
+      "wrong_scope": 0,
+      "pending": 2,
+      "queries_ms": {
+        "n": 4,
+        "median": 30.536,
+        "p95": 52.682
+      }
+    },
+    "tuned": {
+      "positive": 24,
+      "hits": 4,
+      "negative": 24,
+      "errors": 0,
+      "wrong_scope": 0,
+      "pending": 2,
+      "queries_ms": {
+        "n": 4,
+        "median": 30.425,
+        "p95": 52.367
+      }
+    }
+  },
+  "drafts-open": {
+    "version": "7be3feb",
+    "truth": {
+      "口粮": {
+        "P": 1,
+        "S": 1,
+        "F": 1
+      },
+      "试金石": {
+        "P": 1,
+        "S": 0,
+        "F": 0
+      },
+      "苹果": {
+        "P": 0,
+        "S": 0,
+        "F": 0
+      }
+    },
+    "turn": 3,
+    "skipped": 0,
+    "contrast": {
+      "positive": 24,
+      "recovered": 11,
+      "hits": 13,
+      "negative": 24,
+      "errors": 0,
+      "wrong_scope": 0,
+      "pending": 0,
+      "queries_ms": {
+        "n": 13,
+        "median": 43.743,
+        "p95": 51.005
+      }
+    }
+  },
+  "field": {
+    "version": "735494e",
+    "truth": {
+      "口粮": {
+        "P": 1,
+        "S": 1,
+        "F": 1
+      },
+      "试金石": {
+        "P": 1,
+        "S": 0,
+        "F": 0
+      },
+      "苹果": {
+        "P": 0,
+        "S": 0,
+        "F": 0
+      }
+    },
+    "turn": 3,
+    "skipped": 0,
+    "rules": {
+      "positive": 16,
+      "hits": 0,
+      "negative": 16,
+      "errors": 0,
+      "wrong_scope": 0,
+      "pending": 0,
+      "queries_ms": null
+    },
+    "previous": {
+      "positive": 16,
+      "hits": 0,
+      "negative": 16,
+      "errors": 0,
+      "wrong_scope": 0,
+      "pending": 1,
+      "queries_ms": null
+    },
+    "cues": {
+      "positive": 16,
+      "hits": 15,
+      "negative": 16,
+      "errors": 6,
+      "wrong_scope": 0,
+      "pending": 0,
+      "queries_ms": {
+        "n": 15,
+        "median": 23.11,
+        "p95": 53.179
+      }
+    },
+    "char": {
+      "positive": 16,
+      "hits": 2,
+      "negative": 16,
+      "errors": 0,
+      "wrong_scope": 0,
+      "pending": 1,
+      "queries_ms": {
+        "n": 2,
+        "median": 30.9,
+        "p95": 45.956
+      }
+    },
+    "char_cues": {
+      "positive": 16,
+      "hits": 15,
+      "negative": 16,
+      "errors": 4,
+      "wrong_scope": 0,
+      "pending": 0,
+      "queries_ms": {
+        "n": 15,
+        "median": 23.475,
+        "p95": 52.953
+      }
+    },
+    "frozen": {
+      "positive": 16,
+      "hits": 0,
+      "negative": 16,
+      "errors": 0,
+      "wrong_scope": 0,
+      "pending": 1,
+      "queries_ms": null
+    },
+    "tuned": {
+      "positive": 16,
+      "hits": 0,
+      "negative": 16,
+      "errors": 0,
+      "wrong_scope": 0,
+      "pending": 1,
+      "queries_ms": null
+    }
+  },
+  "drafts-field": {
+    "version": "7be3feb",
+    "truth": {
+      "口粮": {
+        "P": 3,
+        "S": 1,
+        "F": 1
+      },
+      "试金石": {
+        "P": 1,
+        "S": 0,
+        "F": 0
+      },
+      "苹果": {
+        "P": 0,
+        "S": 0,
+        "F": 0
+      }
+    },
+    "turn": 3,
+    "skipped": 0,
+    "contrast": {
+      "positive": 16,
+      "recovered": 9,
+      "hits": 7,
+      "negative": 16,
+      "errors": 0,
+      "wrong_scope": 0,
+      "pending": 0,
+      "queries_ms": {
+        "n": 7,
+        "median": 22.539,
+        "p95": 51.633
+      }
+    }
+  },
+  "fresh": {
+    "version": "c128cb8",
+    "truth": {
+      "口粮": {
+        "P": 1,
+        "S": 1,
+        "F": 1
+      },
+      "试金石": {
+        "P": 1,
+        "S": 0,
+        "F": 0
+      },
+      "苹果": {
+        "P": 0,
+        "S": 0,
+        "F": 0
+      }
+    },
+    "turn": 3,
+    "skipped": 0,
+    "rules": {
+      "positive": 16,
+      "hits": 0,
+      "negative": 16,
+      "errors": 0,
+      "wrong_scope": 0,
+      "pending": 0,
+      "queries_ms": null
+    },
+    "previous": {
+      "positive": 16,
+      "hits": 0,
+      "negative": 16,
+      "errors": 1,
+      "wrong_scope": 0,
+      "pending": 1,
+      "queries_ms": null
+    },
+    "cues": {
+      "positive": 16,
+      "hits": 15,
+      "negative": 16,
+      "errors": 10,
+      "wrong_scope": 0,
+      "pending": 0,
+      "queries_ms": {
+        "n": 15,
+        "median": 22.731,
+        "p95": 51.832
+      }
+    },
+    "char": {
+      "positive": 16,
+      "hits": 3,
+      "negative": 16,
+      "errors": 1,
+      "wrong_scope": 0,
+      "pending": 1,
+      "queries_ms": {
+        "n": 3,
+        "median": 15.212,
+        "p95": 44.579
+      }
+    },
+    "char_cues": {
+      "positive": 16,
+      "hits": 15,
+      "negative": 16,
+      "errors": 7,
+      "wrong_scope": 0,
+      "pending": 0,
+      "queries_ms": {
+        "n": 15,
+        "median": 22.548,
+        "p95": 51.947
+      }
+    },
+    "frozen": {
+      "positive": 16,
+      "hits": 0,
+      "negative": 16,
+      "errors": 1,
+      "wrong_scope": 0,
+      "pending": 1,
+      "queries_ms": null
+    },
+    "tuned": {
+      "positive": 16,
+      "hits": 0,
+      "negative": 16,
+      "errors": 1,
+      "wrong_scope": 0,
+      "pending": 1,
+      "queries_ms": null
+    },
+    "contrast": {
+      "positive": 16,
+      "hits": 14,
+      "negative": 16,
+      "errors": 1,
+      "wrong_scope": 0,
+      "pending": 0,
+      "queries_ms": {
+        "n": 14,
+        "median": 22.576,
+        "p95": 51.896
+      }
+    }
+  },
+  "drafts-fresh": {
+    "version": "7be3feb",
+    "truth": {
+      "口粮": {
+        "P": 1,
+        "S": 1,
+        "F": 1
+      },
+      "试金石": {
+        "P": 1,
+        "S": 0,
+        "F": 0
+      },
+      "苹果": {
+        "P": 0,
+        "S": 0,
+        "F": 0
+      }
+    },
+    "turn": 3,
+    "skipped": 0,
+    "contrast": {
+      "positive": 16,
+      "recovered": 2,
+      "hits": 14,
+      "negative": 16,
+      "errors": 0,
+      "wrong_scope": 0,
+      "pending": 0,
+      "queries_ms": {
+        "n": 14,
+        "median": 22.569,
+        "p95": 51.598
+      }
+    }
+  },
+  "client": {
+    "version": "7be3feb",
+    "truth": {
+      "口粮": {
+        "P": 1,
+        "S": 1,
+        "F": 1
+      },
+      "试金石": {
+        "P": 1,
+        "S": 0,
+        "F": 0
+      },
+      "苹果": {
+        "P": 0,
+        "S": 0,
+        "F": 0
+      }
+    },
+    "turn": 3,
+    "skipped": 0,
+    "rules": {
+      "positive": 12,
+      "hits": 2,
+      "negative": 12,
+      "errors": 0,
+      "wrong_scope": 0,
+      "pending": 0,
+      "queries_ms": {
+        "n": 2,
+        "median": 33.606,
+        "p95": 51.894
+      }
+    },
+    "previous": {
+      "positive": 12,
+      "hits": 2,
+      "negative": 12,
+      "errors": 0,
+      "wrong_scope": 0,
+      "pending": 1,
+      "queries_ms": {
+        "n": 2,
+        "median": 33.445,
+        "p95": 51.779
+      }
+    },
+    "cues": {
+      "positive": 12,
+      "hits": 11,
+      "negative": 12,
+      "errors": 5,
+      "wrong_scope": 0,
+      "pending": 0,
+      "queries_ms": {
+        "n": 11,
+        "median": 22.258,
+        "p95": 51.697
+      }
+    },
+    "char": {
+      "positive": 12,
+      "hits": 4,
+      "negative": 12,
+      "errors": 0,
+      "wrong_scope": 0,
+      "pending": 0,
+      "queries_ms": {
+        "n": 4,
+        "median": 33.059,
+        "p95": 51.221
+      }
+    },
+    "char_cues": {
+      "positive": 12,
+      "hits": 11,
+      "negative": 12,
+      "errors": 3,
+      "wrong_scope": 0,
+      "pending": 0,
+      "queries_ms": {
+        "n": 11,
+        "median": 22.248,
+        "p95": 51.062
+      }
+    },
+    "frozen": {
+      "positive": 12,
+      "hits": 2,
+      "negative": 12,
+      "errors": 0,
+      "wrong_scope": 0,
+      "pending": 0,
+      "queries_ms": {
+        "n": 2,
+        "median": 33.347,
+        "p95": 51.721
+      }
+    },
+    "tuned": {
+      "positive": 12,
+      "hits": 2,
+      "negative": 12,
+      "errors": 0,
+      "wrong_scope": 0,
+      "pending": 0,
+      "queries_ms": {
+        "n": 2,
+        "median": 33.278,
+        "p95": 51.457
+      }
+    },
+    "contrast": {
+      "positive": 12,
+      "hits": 7,
+      "negative": 12,
+      "errors": 0,
+      "wrong_scope": 0,
+      "pending": 0,
+      "queries_ms": {
+        "n": 7,
+        "median": 15.12,
+        "p95": 51.398
+      }
+    }
+  },
+  "drafts-client": {
+    "version": "7be3feb",
+    "truth": {
+      "口粮": {
+        "P": 1,
+        "S": 1,
+        "F": 1
+      },
+      "试金石": {
+        "P": 1,
+        "S": 0,
+        "F": 0
+      },
+      "苹果": {
+        "P": 0,
+        "S": 0,
+        "F": 0
+      }
+    },
+    "turn": 3,
+    "skipped": 0,
+    "contrast": {
+      "positive": 12,
+      "recovered": 5,
+      "hits": 7,
+      "negative": 12,
+      "errors": 0,
+      "wrong_scope": 0,
+      "pending": 0,
+      "queries_ms": {
+        "n": 7,
+        "median": 22.542,
+        "p95": 51.676
+      }
+    }
+  },
+  "chrome": [
+    {
+      "text": "帮我确认一下脚下现在的口粮数量",
+      "reply": "「口粮」脚下 × 1。合计 × 1。",
+      "turn": 3,
+      "model": "本地清点分类器",
+      "keys": [
+        "i",
+        "\u001b",
+        ":"
+      ]
+    },
+    {
+      "text": "我那随身麻袋里的口粮现在是几份来着",
+      "reply": "没有查看物品。如果想查当前数量，可以问「随身麻袋有多少口粮？」。",
+      "turn": 3,
+      "model": "本地清点分类器",
+      "keys": []
+    },
+    {
+      "text": "随身麻袋有多少口粮？",
+      "reply": "「口粮」随身麻袋 × 1。合计 × 1。",
+      "turn": 3,
+      "model": null,
+      "keys": [
+        "i",
+        "\u001b",
+        "a",
+        "h",
+        "o",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "刚开始的时候背包里一共几块试金石",
+      "reply": "没有查看物品。如果想查当前数量，可以问「背包有多少试金石？」。",
+      "turn": 3,
+      "model": "本地清点分类器",
+      "keys": []
+    }
+  ],
+  "direct_model_reads_ms": {
+    "n": 35,
+    "median": 22.542,
+    "p95": 51.598
+  }
+}

@@ -85,6 +85,8 @@ cd nethack-in-words
 
 清点后可以直接说「从麻袋拿一份」或「从地上捡一份」来[指定取用位置](experiments/round44/README.md)。先核对物品和数量，确认后才取用。
 
+试试「帮我确认一下脚下现在的口粮数量」。[本地清点分类器](experiments/round45/README.md)没把握时会给出可编辑的问句。点击填入草稿，按回车才会查询当前数量。
+
 详见[定位测试](experiments/round13/README.md)、[路线预览](experiments/round14/README.md)、[单步检查](experiments/round15/README.md)、[指定拾取](experiments/round16/README.md)和[拾取改量](experiments/round17/README.md)。下面的例句也适用于常规试玩局。
 
 金色的 `@` 是自己。点地图符号可以查看中文解释，点「全图」查看整层已知地图。背包里的字母是本局原版物品编号。点物品可以查看原名和操作。中文输入框按回车发送，↑ 和 ↓ 翻阅本页输入历史。

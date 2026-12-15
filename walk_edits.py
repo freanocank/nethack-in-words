@@ -26,6 +26,7 @@ _FORMS = tuple(
         ("move", rf"(?:先|就)?按{_COUNT}来"),
         ("raise_to", rf"(?:增加|加|延长|调高)到{_COUNT}"),
         ("lower_to", rf"(?:减少|减|缩短?|调低)到{_COUNT}"),
+        ("more", rf"再走多{_COUNT}"),
         ("more", rf"{_DELTA}(?:多走|增加|加上?|添|延长|调高|往上调){_COUNT}"),
         ("less", rf"{_DELTA}(?:少走|减少|减掉?|减去|扣掉?|缩短|调低|往下调){_COUNT}"),
         ("half", r"步数减半|只走刚才的一半"),

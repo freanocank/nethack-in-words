@@ -907,6 +907,17 @@ function renderChoices(f) {
   if (data.pending === "confirm" || data.pending === "clause" || f.mode === "yesno") {
     if (data.followup?.transfer || data.watch_pending) {
       const proposal = reviewEvent();
+      if (data.followup?.can_preview && data.pending === "confirm") {
+        const inspect = button(box, "预览数量", () => {
+          if (!proposal || proposal !== reviewEvent() || waiting || raw || guide.open) return;
+          if (composing || say.value || hasDraftInHistory()) {
+            notify("请先提交或清空草稿，再预览数量。");
+            return;
+          }
+          void send("预览数量");
+        });
+        inspect.title = "查看当前和预计数量，暂不移动物品";
+      }
       button(box, "确定", () => {
         if (!proposal || proposal !== reviewEvent() || raw || guide.open) return;
         if (hasDraftInHistory()) {

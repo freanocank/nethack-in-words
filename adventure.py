@@ -43,6 +43,7 @@ import route_words
 import sacks
 import spoken_actions
 import stock_count
+import transfer_preview
 import stock_question
 import stock_take as taking_stock
 import surroundings
@@ -357,6 +358,8 @@ class Adventure:
     glances = False
     broad_glances = True
     glance_info = None
+    transfer_previews = False
+    preview_filter = None
     paired_edits = False
     pair_filter = None
     revisions = False
@@ -376,6 +379,7 @@ class Adventure:
         portions=False,
         reserves=False,
         revisions=False,
+        transfer_previews=False,
         paired_edits=False,
         tuned_pairs=False,
         edit_filter=None,
@@ -480,6 +484,7 @@ class Adventure:
         self.quick_cursor = fast_tty and glances
         self.glances = glances
         revisions = revisions or glances
+        self.transfer_previews = transfer_previews and revisions
         self.paired_edits = paired_edits and revisions
         self.revisions = revisions
         self.edit_filter = edit_filter
@@ -1542,6 +1547,10 @@ class Adventure:
                 and prior["op"] in quantity_edit.COUNTED
                 and text not in ("确定", "确认")
             ):
+                if self.transfer_previews:
+                    answer = transfer_preview.handle(self, text, prior, KEYS["apply"], question_matches)
+                    if answer is not None:
+                        return answer
                 answer = quantity_edit.handle(self, text, prior)
                 if answer is not None:
                     return answer

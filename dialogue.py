@@ -329,7 +329,17 @@ def panel(game):
         import quantity_edit
 
         if question["intent"]["op"] in quantity_edit.COUNTED:
-            return quantity_edit.panel(question["intent"])
+            result = quantity_edit.panel(question["intent"])
+            if getattr(game, "transfer_previews", False):
+                import paired_edit
+                import transfer_preview
+
+                if view := question.get("projection"):
+                    result["summary"] = "当前 → 预计 · " + view["target"] + " · " + transfer_preview.summary(view)
+                    result["projection"] = view
+                elif question["intent"].get("target") in paired_edit.UNIT:
+                    result["can_preview"] = True
+            return result
     if (
         game.reserves
         and question

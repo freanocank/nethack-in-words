@@ -13,6 +13,7 @@ import collect_gold
 import contextual
 import dialogue
 import door_position
+import door_walk as approaching
 import doors
 import glance
 import ground_dialogue
@@ -250,6 +251,7 @@ class Adventure:
     walk_edits = False
     spoken_walk = False
     stair_walk = False
+    door_walk = False
     gold_walk = False
     gold_choice = False
     collect_gold = False
@@ -356,6 +358,7 @@ class Adventure:
         walk_edits=False,
         spoken_walk=False,
         stair_walk=False,
+        door_walk=False,
         gold_walk=False,
         gold_choice=False,
         pack_counts=False,
@@ -369,6 +372,7 @@ class Adventure:
         self.walk_edits = walk_edits and watch_turns and route_steps
         self.spoken_walk = self.walk_edits and spoken_walk
         self.stair_walk = stair_walk and route_steps and watch_turns
+        self.door_walk = door_walk and door_review and route_steps and watch_turns
         self.gold_walk = gold_walk and route_steps and watch_turns
         self.gold_choice = gold_choice and self.gold_walk
         self.stock_counts = stock_counts
@@ -686,6 +690,7 @@ class Adventure:
             "walk_edits": self.walk_edits,
             "spoken_walk": self.spoken_walk,
             "stair_walk": self.stair_walk,
+            "door_walk": self.door_walk,
             "gold_walk": self.gold_walk,
             "gold_choice": self.gold_choice,
             "collect_gold": self.collect_gold,
@@ -902,6 +907,8 @@ class Adventure:
         if self.guide and clock.measure("parse_ms", howto.live_candidate, text):
             request = howto.resolve(text, self.guide, clock)
             return request, "模型" if self.guide is not howto.rules else "中文"
+        if self.door_walk and (plan := clock.measure("parse_ms", approaching.parse, text, route_walk._STOP)):
+            return plan, "中文"
         if self.collect_gold:
             if text == "确认拾取":
                 return stepping.rejected("当前没有待确认的拾取。"), "中文"
@@ -1152,6 +1159,7 @@ class Adventure:
             hp_goal=intent.get("hp_goal"),
             stock=stock_count.title(intent.get("stock_sources", "")),
             stock_from=stock_count.title(intent.get("stock_from", "")),
+            walk_door="door_side" in intent,
             walk_gold="gold_side" in intent,
             collect_gold="collect_count" in intent,
             walk_stairs=intent.get("stairs") if intent.get("direct") else None,

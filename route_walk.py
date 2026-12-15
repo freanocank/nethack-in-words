@@ -3,6 +3,7 @@
 import re
 import unicodedata
 
+import door_walk
 import farlook
 import gold_choice
 import ground_pickup
@@ -236,6 +237,8 @@ def blocked(game, request):
         return HINT
     if reason := turn_watch.reason(frame):
         return reason
+    if "door_side" in request and not door_walk.valid(game, request, plan):
+        return door_walk.CHANGED
     gold = "gold_side" in request
     if "collect_count" in request:
         n = request["collect_count"]
@@ -283,7 +286,9 @@ def begin(game, request):
     # Only an initial explicit request can plan. Edits and approvals always
     # use the immutable route from the original proposal.
     game.walk_plan = None
-    if "gold_side" in request:
+    if "door_side" in request:
+        message = door_walk.plan(game, request)
+    elif "gold_side" in request:
         if not game.gold_walk:
             return GOLD_HINT
         message = _gold_route(game, request)
@@ -315,7 +320,10 @@ def offer(game, request):
     caution = "不会上下楼。"
     if request.get("direct"):
         gx, gy = plan.goal
-        if "gold_side" in request:
+        if "door_side" in request:
+            target = "候选门 +"
+            caution = "确认后先核实 + 是关着的门，再走到门旁。不会开门。"
+        elif "gold_side" in request:
             target = (
                 request["gold_side"] + "方的金币" if request["gold_side"] else "金币"
             )
@@ -405,6 +413,9 @@ def confirm(game, question, text):
     game.intent, game.source = request, "确认"
     game.walk_plan = None
     segment = plan.points[: request["limit"]]
+    if "door_side" in request:
+        if issue := door_walk.verify(game, plan.goal):
+            return issue
     initial = game.frame
     done = 0
     for point in segment:
@@ -415,6 +426,8 @@ def confirm(game, question, text):
     summary = f"已核实 {done}/{len(segment)} 步。"
     if done == len(plan.points):
         summary += "已到目标旁。" if plan.adjacent else "已到达目标。"
+        if "door_side" in request and not reason:
+            return summary + door_walk.verify(game, plan.goal, arrived=True)
         if "collect_count" in request and not reason:
             # A fresh read after the last move closes the gap before inspecting
             # the floor. No automatic pickup, even for one known stack.

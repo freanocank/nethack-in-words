@@ -4,7 +4,6 @@ import re
 
 from nhtty import DIR_CN, OFFSET, Frame
 
-
 _AREA = r"(?:(?:我(?:的)?)?(?:身边|周围|周边|附近|四周|四处|周遭)|周边环境|周围环境|周围的环境|环境|地图)"
 _LOOK = r"(?:观察|环顾|查看|看看|看一看|看|瞧瞧|瞧|瞅瞅|描述|说说|扫一眼|看一眼)(?:一下|一圈)?"
 _QUERY = re.compile(

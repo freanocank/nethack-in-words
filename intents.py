@@ -334,7 +334,8 @@ def parse(text: str) -> dict:
             text = compact = consume[2] + consume[1]
     if not question and (
         search := re.fullmatch(
-            r"(?:就?在(?:这儿|这里|原地)|原地)?再?(?:仔细)?(?:搜|搜索|搜寻)上?" + _NUM + r"(?:下|次|遍)", compact
+            r"(?:(?:就?在(?:这儿|这里|原地)|原地)?再?(?:仔细)?(?:搜|搜索|搜寻)|(?:在)?原地(?:仔细)?找找)上?"
+            + _NUM + r"(?:下|次|遍)", compact
         )
     ):
         return _repeat("search", search[1])

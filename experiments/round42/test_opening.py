@@ -17,6 +17,7 @@ class PackCounts(unittest.TestCase):
         g.adviser = Mock()
         for text, noun in (
             ("我身上带了几份口粮？", "口粮"),
+            ("数一下我现在背包里有多少口粮", "口粮"),
             ("清点一下背包里剩下多少份干粮", "干粮"),
             ("我的行囊里的试金石剩几块", "试金石"),
             ("包里还有几瓶蓝色药水", "蓝色药水"),
@@ -65,6 +66,7 @@ class PackCounts(unittest.TestCase):
             intents.parse("摘下我头上戴着的软呢帽"), dict(op="takeoff", target="软呢帽")
         )
         for text in (
+            "原地仔细找找两遍有用吗",
             "原地搜寻半次",
             "先别原地搜寻两次",
             "原地搜寻两次？",

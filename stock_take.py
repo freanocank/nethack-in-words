@@ -17,12 +17,14 @@ STALE = "没有可核对的清点结果，请重新清点或说出完整物品�
 _SACK = r"(?:我(?:的)?|我?随身的?)?麻袋(?:里(?:面|头)?|中)?"
 _FLOOR = r"(?:我)?(?:脚底?下|脚边|地上|地面上?)"
 _SOURCE = re.compile(rf"(?P<sack>{_SACK})|{_FLOOR}")
-_LEAD = re.compile(r"^(?:请你?|帮我|给我|先|那就|那|就|只|麻烦你?|替我|把|将){0,4}")
+_LEAD = re.compile(
+    r"^(?:请你?|帮我|给我|我想|先|那就|那|就|只|麻烦你?|替我|把|将){0,4}"
+)
 _END = re.compile(r"(?:就好|就行|吧|一下|了){0,2}$")
-_PICK = r"(?:捡(?:起来|起|回|走)?|拾取|拿(?:起来|起|回|走)?|收起来)"
-_OUT = r"(?:取(?:出来?|回|走)?|拿(?:出来?|回|走)?|掏(?:出来?)?)"
+_PICK = r"(?:捡(?:起来|起|回来?|走)?|拾(?:取|起来|起)|拿(?:起来|起|回来?|走)?|收起来)"
+_OUT = r"(?:取(?:出来?|回来?|走)?|拿(?:出来?|回来?|走)?|掏(?:出来?)?)"
 _AMOUNT = re.compile(rf"(?P<n>{ground_dialogue.NUMBER})(?P<unit>{ground_words.UNIT})")
-_WHOLE = r"(?:全都|全部|整组|都|全|一整组)"
+_WHOLE = r"(?:全都|全部|整组|都|全|一整组|统统)"
 _ACTION = re.compile(r"拿|取|掏|捡|拾|收起")
 _UNITS = {"试金石": "块", "苹果": "颗", "口粮": "份"}
 
@@ -75,9 +77,9 @@ def shape(place, s):
     end = r"(?:出来?|回来)?" if place == "S" else r"(?:起来|回来)?"
     return bool(
         re.fullmatch(
-            rf"(?:从?@的?(?:只|就)?(?:{_WHOLE})?{verb}(?:[那这]?#|{_WHOLE})?{end}"
+            rf"(?:[从在]?@的?,?(?:给我|帮我)?(?:只|就)?(?:{_WHOLE})?{verb}(?:[那这]?#|{_WHOLE})?{end}"
             rf"|{verb}@的?(?:[那这]?#|{_WHOLE})?{end}"
-            rf"|@的?(?:[那这]?#)?(?:{_WHOLE})?{verb})",
+            rf"|@的?(?:[那这]?#,?)?(?:我?都要|{_WHOLE})?{verb})",
             s,
         )
     )
@@ -88,9 +90,16 @@ def refuse(reason):
 
 
 def recognize(game, text):
-    if not _ACTION.search(text) or len(text) > 100 or not text.isprintable():
+    if len(text) > 100 or not text.isprintable():
         return None
     focus = game.stock_focus
+    if focus and re.fullmatch(
+        rf"(?:我说的是|我是说|就是)(?:{_SACK}|{_FLOOR})的?[这那](?:份|个|一份|一个)[。!]?",
+        text,
+    ):
+        return refuse("已看到位置。要取用请明确说出动作和数量。")
+    if not _ACTION.search(text):
+        return None
     line = unicodedata.normalize("NFKC", text).rstrip("。!")
     if re.search(
         r"[@#]|[0-9一二两三四五六七八九十] +[0-9一二两三四五六七八九十]", line
@@ -125,7 +134,7 @@ def recognize(game, text):
         count = ground_dialogue.number(amount["n"])
         if (
             not 1 <= count <= item.count
-            or re.search(_WHOLE, s)
+            or (re.search(_WHOLE, s) and count != item.count)
             or not ground_dialogue.compatible(s, item)
             or item.noun in _UNITS
             and amount["unit"] not in (_UNITS[item.noun], "个", "件")

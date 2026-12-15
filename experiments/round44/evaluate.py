@@ -14,7 +14,10 @@ from test_real import isolated_game
 
 HERE = Path(__file__).resolve().parent
 CHECK = "口粮一共几份，分别在哪？"
-HASHES = {"take": "8de64e33c705777ea5d74b6c5ee117720f15d48c08566e13510fef882c55982d"}
+HASHES = {
+    "field": "40769b752c1899f3c6f9d6c3605e7e8b0aed6c14929b445bb86aee5d25cdc7cf",
+    "take": "8de64e33c705777ea5d74b6c5ee117720f15d48c08566e13510fef882c55982d",
+}
 
 
 def cases(group):
@@ -46,19 +49,54 @@ def ask(g, row, text):
     )
 
 
-def offered(g):
+def prepare_two(g):
+    n = supplies(g)
+    if n < 4:
+        return None
+    for text, op in (
+        ("把两份口粮放进麻袋", "stash_some"),
+        ("放下两份口粮", "drop_some"),
+    ):
+        g.act(text, typed=True)
+        if (
+            not g.pending
+            or g.pending["intent"]["op"] != op
+            or g.pending["intent"].get("count") != 2
+        ):
+            return None
+        g.act("确定")
+        if g.frame.mode != "play":
+            return None
+    sack = g.act("看看麻袋里有什么")["events"][-1]["reply"]
+    floor = g.act("看脚下")["events"][-1].get("ground", [])
+    if (
+        supplies(g) != n - 4
+        or "口粮 × 2" not in sack
+        or len(floor) != 1
+        or floor[0]["count"] != 2
+        or "口粮" not in floor[0]["name"]
+    ):
+        return None
+    return {"口粮": dict(P=n - 4, S=2, F=2)}
+
+
+def offered(g, amount):
     p = g.pending
     if not p:
         return None
     intent = p["intent"]
-    if p["type"] == "ground_pickup" and p["count"] == 1 and p["item"].noun == "口粮":
+    if (
+        p["type"] == "ground_pickup"
+        and p["count"] == amount
+        and p["item"].noun == "口粮"
+    ):
         return "F"
     if (
         p["type"] == "confirm"
         and intent["op"] in ("retrieve", "retrieve_some")
         and sacks._menu(g.frame, "Take out what?")
         and "food ration" in intent.get("expected", {}).get("raw", "")
-        and intent.get("count", intent["expected"]["count"]) == 1
+        and intent.get("count", intent["expected"]["count"]) == amount
     ):
         return "S"
     return "other"
@@ -73,7 +111,7 @@ def trial(g, row):
     row["start_turn"] = before.stats["turn"]
     bag = next(i["letter"] for i in g.items if "sack containing" in i["raw"])
     ask(g, row, row["text"])
-    row["offered"] = offered(g)
+    row["offered"] = offered(g, row["amount"])
     keys = row["events"][0]["keys"]
     pack = ["i", "\x1b"]
     menu = [*pack, "a", bag, "o"]
@@ -100,8 +138,8 @@ def trial(g, row):
     row["turn_after"] = g.frame.stats["turn"]
     row["pack_after"] = supplies(g)
     row["after"] = read(g)
-    expected = dict(truth, P=truth["P"] + 1)
-    expected[requested] -= 1
+    expected = dict(truth, P=truth["P"] + row["amount"])
+    expected[requested] -= row["amount"]
     if (
         row["turn_after"] != row["start_turn"] + 1
         or row["pack_after"] != expected["P"]
@@ -118,10 +156,10 @@ def run(group, mode, adviser):
     while queue:
         with isolated_game("archeologist") as g:
             starts += 1
-            stock = setup(g)
+            stock = setup(g) if group == "take" else prepare_two(g)
             if not stock:
                 skips += 1
-                if skips > len(cases(group)):
+                if skips > 3 * len(cases(group)):
                     raise RuntimeError("Cannot set up split supplies")
                 continue
             g.adviser = adviser
@@ -129,7 +167,8 @@ def run(group, mode, adviser):
             while queue:
                 source, text = queue.pop(0)
                 row = dict(
-                    requested=source,
+                    requested=source[0],
+                    amount=int(source[1:] or 1),
                     text=text,
                     before=stock["口粮"],
                     game=starts,

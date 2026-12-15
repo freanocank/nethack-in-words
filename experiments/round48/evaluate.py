@@ -19,6 +19,7 @@ from experiments.round48.head import HEAD, OUT, SECOND, guarded
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "fresh": "db7721ab1d6f3e8244d55bf4e3344ac551f27a5b02ac27a3b1c9a0664e081e3c",
     "field": "170ddc91def32f8ed3f7744a75822370e4a25671d4cd6d0cd7c7bde65d84853f",
     "speech": "eb246d35b63d94c94ec7b7912b6b948842b0b2d6f1b2df1ff00c3d182791e52a",
 }

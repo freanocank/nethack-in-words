@@ -79,6 +79,8 @@ If several piles match, [choose a pile](experiments/round41/README.md) by clicki
 
 Ask `身上带了几份口粮？` to count food rations in your inventory. After putting one in a sack, ask again. [Opening scenarios](experiments/round42/README.md) show how to check the two quantities separately.
 
+Ask `口粮一共几份，分别在哪？` to [count rations in three places](experiments/round43/README.md). The client checks your inventory, carried sack and the square underfoot. If a location cannot be verified, it leaves the total out.
+
 See the [location tests](experiments/round13/README.md), [route previews](experiments/round14/README.md), [single-step checks](experiments/round15/README.md), [picking from a pile](experiments/round16/README.md) and [changing the count](experiments/round17/README.md). The examples below also work in the standard client.
 
 The gold `@` marks your character. Click a symbol for its Chinese description or select **全图** for the explored map. Click an inventory item for its original name and available actions. Press Enter to submit a command and ↑ or ↓ to recall earlier inputs.

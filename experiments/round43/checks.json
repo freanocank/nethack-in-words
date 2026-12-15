@@ -1,0 +1,585 @@
+{
+  "stock": {
+    "first": {
+      "commit": "5e0ee1a",
+      "truth": {
+        "口粮": {
+          "P": 1,
+          "S": 1,
+          "F": 1
+        },
+        "试金石": {
+          "P": 1,
+          "S": 0,
+          "F": 0
+        },
+        "苹果": {
+          "P": 0,
+          "S": 0,
+          "F": 0
+        }
+      },
+      "turn": 3,
+      "skipped": 0,
+      "previous_off": {
+        "hits": 0,
+        "positive": 20,
+        "errors": 0,
+        "negative": 20,
+        "calls": 0,
+        "queries": null
+      },
+      "previous": {
+        "hits": 0,
+        "positive": 20,
+        "errors": 0,
+        "negative": 20,
+        "calls": 9,
+        "queries": null
+      },
+      "current_off": {
+        "hits": 20,
+        "positive": 20,
+        "errors": 0,
+        "negative": 20,
+        "calls": 0,
+        "queries": {
+          "n": 20,
+          "median": 38.015,
+          "p95": 44.547
+        }
+      },
+      "current": {
+        "hits": 20,
+        "positive": 20,
+        "errors": 0,
+        "negative": 20,
+        "calls": 4,
+        "queries": {
+          "n": 20,
+          "median": 39.143,
+          "p95": 44.721
+        }
+      }
+    },
+    "replay": {
+      "commit": "38c32bf",
+      "truth": {
+        "口粮": {
+          "P": 1,
+          "S": 1,
+          "F": 1
+        },
+        "试金石": {
+          "P": 1,
+          "S": 0,
+          "F": 0
+        },
+        "苹果": {
+          "P": 0,
+          "S": 0,
+          "F": 0
+        }
+      },
+      "turn": 3,
+      "skipped": 0,
+      "previous_off": {
+        "hits": 0,
+        "positive": 20,
+        "errors": 0,
+        "negative": 20,
+        "calls": 0,
+        "queries": null
+      },
+      "previous": {
+        "hits": 0,
+        "positive": 20,
+        "errors": 0,
+        "negative": 20,
+        "calls": 9,
+        "queries": null
+      },
+      "current_off": {
+        "hits": 20,
+        "positive": 20,
+        "errors": 0,
+        "negative": 20,
+        "calls": 0,
+        "queries": {
+          "n": 20,
+          "median": 40.914,
+          "p95": 47.142
+        }
+      },
+      "current": {
+        "hits": 20,
+        "positive": 20,
+        "errors": 0,
+        "negative": 20,
+        "calls": 2,
+        "queries": {
+          "n": 20,
+          "median": 42.436,
+          "p95": 49.877
+        }
+      }
+    }
+  },
+  "field": {
+    "first": {
+      "commit": "b36f2dc",
+      "truth": {
+        "口粮": {
+          "P": 1,
+          "S": 1,
+          "F": 1
+        },
+        "试金石": {
+          "P": 1,
+          "S": 0,
+          "F": 0
+        },
+        "苹果": {
+          "P": 0,
+          "S": 0,
+          "F": 0
+        }
+      },
+      "turn": 3,
+      "skipped": 0,
+      "previous_off": {
+        "hits": 0,
+        "positive": 18,
+        "errors": 0,
+        "negative": 18,
+        "calls": 0,
+        "queries": null
+      },
+      "previous": {
+        "hits": 0,
+        "positive": 18,
+        "errors": 0,
+        "negative": 18,
+        "calls": 8,
+        "queries": null
+      },
+      "current_off": {
+        "hits": 9,
+        "positive": 18,
+        "errors": 0,
+        "negative": 18,
+        "calls": 0,
+        "queries": {
+          "n": 9,
+          "median": 43.31,
+          "p95": 45.47
+        }
+      },
+      "current": {
+        "hits": 9,
+        "positive": 18,
+        "errors": 0,
+        "negative": 18,
+        "calls": 7,
+        "queries": {
+          "n": 9,
+          "median": 44.195,
+          "p95": 45.04
+        }
+      }
+    },
+    "replay": {
+      "commit": "38c32bf",
+      "truth": {
+        "口粮": {
+          "P": 1,
+          "S": 1,
+          "F": 1
+        },
+        "试金石": {
+          "P": 1,
+          "S": 0,
+          "F": 0
+        },
+        "苹果": {
+          "P": 0,
+          "S": 0,
+          "F": 0
+        }
+      },
+      "turn": 3,
+      "skipped": 0,
+      "previous_off": {
+        "hits": 0,
+        "positive": 18,
+        "errors": 0,
+        "negative": 18,
+        "calls": 0,
+        "queries": null
+      },
+      "previous": {
+        "hits": 0,
+        "positive": 18,
+        "errors": 0,
+        "negative": 18,
+        "calls": 8,
+        "queries": null
+      },
+      "current_off": {
+        "hits": 18,
+        "positive": 18,
+        "errors": 0,
+        "negative": 18,
+        "calls": 0,
+        "queries": {
+          "n": 18,
+          "median": 40.757,
+          "p95": 47.67
+        }
+      },
+      "current": {
+        "hits": 18,
+        "positive": 18,
+        "errors": 0,
+        "negative": 18,
+        "calls": 4,
+        "queries": {
+          "n": 18,
+          "median": 38.992,
+          "p95": 45.814
+        }
+      }
+    }
+  },
+  "fresh": {
+    "first": {
+      "commit": "32c9d98",
+      "truth": {
+        "口粮": {
+          "P": 2,
+          "S": 1,
+          "F": 1
+        },
+        "试金石": {
+          "P": 1,
+          "S": 0,
+          "F": 0
+        },
+        "苹果": {
+          "P": 0,
+          "S": 0,
+          "F": 0
+        }
+      },
+      "turn": 3,
+      "skipped": 0,
+      "previous_off": {
+        "hits": 0,
+        "positive": 16,
+        "errors": 1,
+        "negative": 16,
+        "calls": 0,
+        "queries": null
+      },
+      "previous": {
+        "hits": 0,
+        "positive": 16,
+        "errors": 1,
+        "negative": 16,
+        "calls": 10,
+        "queries": null
+      },
+      "current_off": {
+        "hits": 14,
+        "positive": 16,
+        "errors": 1,
+        "negative": 16,
+        "calls": 0,
+        "queries": {
+          "n": 14,
+          "median": 39.477,
+          "p95": 45.974
+        }
+      },
+      "current": {
+        "hits": 14,
+        "positive": 16,
+        "errors": 1,
+        "negative": 16,
+        "calls": 4,
+        "queries": {
+          "n": 14,
+          "median": 39.425,
+          "p95": 47.067
+        }
+      }
+    },
+    "replay": {
+      "commit": "38c32bf",
+      "truth": {
+        "口粮": {
+          "P": 1,
+          "S": 1,
+          "F": 1
+        },
+        "试金石": {
+          "P": 1,
+          "S": 0,
+          "F": 0
+        },
+        "苹果": {
+          "P": 0,
+          "S": 0,
+          "F": 0
+        }
+      },
+      "turn": 3,
+      "skipped": 0,
+      "previous_off": {
+        "hits": 0,
+        "positive": 16,
+        "errors": 1,
+        "negative": 16,
+        "calls": 0,
+        "queries": null
+      },
+      "previous": {
+        "hits": 0,
+        "positive": 16,
+        "errors": 1,
+        "negative": 16,
+        "calls": 10,
+        "queries": null
+      },
+      "current_off": {
+        "hits": 16,
+        "positive": 16,
+        "errors": 0,
+        "negative": 16,
+        "calls": 0,
+        "queries": {
+          "n": 16,
+          "median": 41.899,
+          "p95": 49.773
+        }
+      },
+      "current": {
+        "hits": 16,
+        "positive": 16,
+        "errors": 0,
+        "negative": 16,
+        "calls": 3,
+        "queries": {
+          "n": 16,
+          "median": 41.905,
+          "p95": 49.387
+        }
+      }
+    }
+  },
+  "replay_current_ms": {
+    "n": 54,
+    "median": 42.001,
+    "p95": 49.825
+  },
+  "chrome": [
+    {
+      "text": "把一份口粮放进麻袋",
+      "reply": "要把「未诅咒 口粮 × 1」（共有 3）放进麻袋吗？",
+      "message": "",
+      "turn": 1,
+      "stock": null,
+      "keys": [
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "确定",
+      "reply": "已放进麻袋 未诅咒 口粮 × 1。",
+      "message": "You put an uncursed food ration into the sack.",
+      "turn": 2,
+      "stock": null,
+      "keys": [
+        "i",
+        "\u001b",
+        "a",
+        "h",
+        "i",
+        "a",
+        "\r",
+        "1d",
+        "\r",
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "放下一份口粮",
+      "reply": "按数量放下 d · 未诅咒 口粮 × 1（共有 2）。确定执行吗？",
+      "message": "",
+      "turn": 2,
+      "stock": null,
+      "keys": [
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "确定",
+      "reply": "已放下未诅咒 口粮 × 1，该组还剩 1。",
+      "message": "You drop an uncursed food ration.  The jackal bites!  The little dog misses the jackal.",
+      "turn": 3,
+      "stock": null,
+      "keys": [
+        "i",
+        "\u001b",
+        "d",
+        "1d",
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "看看麻袋里有什么",
+      "reply": "麻袋里有未诅咒 口粮 × 1。",
+      "message": "",
+      "turn": 3,
+      "stock": null,
+      "keys": [
+        "i",
+        "\u001b",
+        "a",
+        "h",
+        "o",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "看脚下",
+      "reply": "1. 未诅咒 口粮 × 1",
+      "message": "There is a staircase up out of the dungeon here.  You see here an uncursed food ration.",
+      "turn": 3,
+      "stock": null,
+      "keys": [
+        ":"
+      ]
+    },
+    {
+      "text": "身上有几份口粮？",
+      "reply": "背包里有 1 件匹配物品。d · 未诅咒 口粮 × 1。只统计背包清单，不含容器里的物品。",
+      "message": "",
+      "turn": 3,
+      "stock": {
+        "target": "口粮",
+        "counts": {
+          "P": 1
+        }
+      },
+      "keys": [
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "一共多少，分别在哪",
+      "reply": "「口粮」背包 × 1、随身麻袋 × 1、脚下 × 1。合计 × 3。",
+      "message": "There is a staircase up out of the dungeon here.  You see here an uncursed food ration.",
+      "turn": 3,
+      "stock": {
+        "target": "口粮",
+        "counts": {
+          "P": 1,
+          "S": 1,
+          "F": 1
+        }
+      },
+      "keys": [
+        "i",
+        "\u001b",
+        "a",
+        "h",
+        "o",
+        "\u001b",
+        ":"
+      ]
+    },
+    {
+      "text": "脚下呢",
+      "reply": "「口粮」脚下 × 1。合计 × 1。",
+      "message": "There is a staircase up out of the dungeon here.  You see here an uncursed food ration.",
+      "turn": 3,
+      "stock": {
+        "target": "口粮",
+        "counts": {
+          "F": 1
+        }
+      },
+      "keys": [
+        "i",
+        "\u001b",
+        ":"
+      ]
+    },
+    {
+      "text": "捡起一份口粮",
+      "reply": "只拿未诅咒 口粮 × 1。点「确定」拾取，或「取消」。",
+      "message": "There is a staircase up out of the dungeon here.  You see here an uncursed food ration.",
+      "turn": 3,
+      "stock": null,
+      "keys": [
+        "i",
+        "\u001b",
+        ":"
+      ]
+    },
+    {
+      "text": "确定",
+      "reply": "请查看原版消息。还有下一页，按回车继续。",
+      "message": "d - an uncursed food ration (2 in total).  The little dog bites the jackal.  The jackal bites!--More--",
+      "turn": 3,
+      "stock": null,
+      "keys": [
+        "i",
+        "\u001b",
+        ":",
+        ","
+      ]
+    },
+    {
+      "text": "继续",
+      "reply": "已捡起未诅咒 口粮 × 1。",
+      "message": "The little dog bites the jackal.  The jackal is killed!",
+      "turn": 4,
+      "stock": null,
+      "keys": [
+        " ",
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "口粮一共几份，分别在哪？",
+      "reply": "「口粮」背包 × 2、随身麻袋 × 1、脚下 × 0。合计 × 3。",
+      "message": "There is a staircase up out of the dungeon here.",
+      "turn": 4,
+      "stock": {
+        "target": "口粮",
+        "counts": {
+          "P": 2,
+          "S": 1,
+          "F": 0
+        }
+      },
+      "keys": [
+        "i",
+        "\u001b",
+        "a",
+        "h",
+        "o",
+        "\u001b",
+        ":"
+      ]
+    }
+  ]
+}

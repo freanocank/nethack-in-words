@@ -81,6 +81,8 @@ cd nethack-in-words
 
 问「身上带了几份口粮？」可以查看背包里的数量。存进麻袋一份后再问一次，或说「看看麻袋里有什么」。[连续开局测试](experiments/round42/README.md)记录了两边的数量变化。
 
+问「口粮一共几份，分别在哪？」可以[同时清点三个位置](experiments/round43/README.md)。客户端分别核对背包、随身麻袋和脚下这一格。有一处没查清时就不报合计。
+
 详见[定位测试](experiments/round13/README.md)、[路线预览](experiments/round14/README.md)、[单步检查](experiments/round15/README.md)、[指定拾取](experiments/round16/README.md)和[拾取改量](experiments/round17/README.md)。下面的例句也适用于常规试玩局。
 
 金色的 `@` 是自己。点地图符号可以查看中文解释，点「全图」查看整层已知地图。背包里的字母是本局原版物品编号。点物品可以查看原名和操作。中文输入框按回车发送，↑ 和 ↓ 翻阅本页输入历史。

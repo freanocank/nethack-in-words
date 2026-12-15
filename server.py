@@ -220,6 +220,7 @@ def main():
     p.add_argument("--pack-counts", action="store_true", help="Count a named item in the current inventory")
     p.add_argument("--collect-gold", action="store_true", help="Offer a separate gold pickup after walking to a named pile")
     p.add_argument("--gold-choice", action="store_true", help="Choose a pile by direction or displayed number before proposing a walk")
+    p.add_argument("--light-approach", action="store_true", help="Score spoken requests to approach one door")
     p.add_argument("--door-walk", action="store_true", help="Approach one verified closed door without opening it")
     p.add_argument("--gold-walk", action="store_true", help="Propose a watched walk onto visible gold without picking it up")
     p.add_argument("--stair-walk", action="store_true", help="Draw and propose a watched route to unique visible stairs")
@@ -248,6 +249,16 @@ def main():
         args.meal_review = True
     meal_filter = None
     door_filter = None
+    approach_filter = None
+    if args.light_approach:
+        if args.no_ai or not args.door_walk:
+            p.error("--light-approach requires --door-walk and cannot be used with --no-ai")
+        from experiments.round48.head import HEAD
+
+        try:
+            approach_filter = HEAD.load_light()
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            p.error(f"Invalid or missing approach classifier ({error}). See experiments/round48/README.md")
     stock_filter = None
     if args.light_stock:
         if args.no_ai or not args.stock_counts:
@@ -337,7 +348,7 @@ def main():
         from experiments.round10.micro import load
 
         edit_filter = load()
-    if args.model == "light" and not any((guide, stock_filter, door_filter, meal_filter, ground_edit_filter, ground_slot_filter, pickup_filter, step_filter, edit_filter)):
+    if args.model == "light" and not any((guide, approach_filter, stock_filter, door_filter, meal_filter, ground_edit_filter, ground_slot_filter, pickup_filter, step_filter, edit_filter)):
         p.error("--model light requires a local classifier such as --light-doors")
     os.umask(0o077)
     if not shutil.which("tmux"):
@@ -394,6 +405,7 @@ def main():
         stock_filter=stock_filter,
         collect_gold=args.collect_gold,
         door_filter=door_filter,
+        approach_filter=approach_filter,
         meal_filter=meal_filter,
         fast_meals=meal_filter is not None,
         ground_roles=args.ground_roles,

@@ -9,11 +9,11 @@ from pathlib import Path
 from time import monotonic
 
 import actions
+import approach_words
 import collect_gold
 import contextual
 import dialogue
 import door_position
-import door_walk as approaching
 import doors
 import glance
 import ground_dialogue
@@ -273,6 +273,7 @@ class Adventure:
     guide = None
     key_tip = None
     door_filter = None
+    approach_filter = None
     door_review = False
     door_focus = None
     door_blocked = False
@@ -352,6 +353,7 @@ class Adventure:
         meal_list=False,
         door_review=False,
         door_filter=None,
+        approach_filter=None,
         key_help=False,
         guide=None,
         watch_turns=False,
@@ -383,6 +385,7 @@ class Adventure:
         self.key_help = key_help or guide is not None
         self.door_review = door_review
         self.door_filter = door_filter
+        self.approach_filter = approach_filter if self.door_walk else None
         self.meal_review = meal_review or meal_list
         self.meal_list = meal_list
         self.meal_filter = meal_filter
@@ -575,7 +578,8 @@ class Adventure:
             label=None,
             timing=self.clock.snapshot(),
             model=(
-                "本地清点分类器" if intent.get("stock_model") and self.clock.ms["model_ms"]
+                "本地靠近目标分类器" if intent.get("approach_model") and self.clock.ms["model_ms"]
+                else "本地清点分类器" if intent.get("stock_model") and self.clock.ms["model_ms"]
                 else "本地金币拾取分类器" if intent.get("fetch_model") and self.clock.ms["model_ms"]
                 else "本地操作求助分类器" if intent.get("guide_model") and self.clock.ms["model_ms"]
                 else "本地门指令分类器" if intent.get("door_model") and self.clock.ms["model_ms"]
@@ -636,7 +640,7 @@ class Adventure:
                 and panel["intent"].get("count", 1) == 1 and food in self.items
                 and meals.ready(frame) and meals.supported(food)):
             meal_summary = f"只吃背包 {item_label(food)} × 1，跳过地上的食物"
-        light = any((self.stock_filter, self.guide and self.guide is not howto.rules, self.door_filter, self.meal_filter, self.ground_edit_filter, self.ground_slot_filter,
+        light = any((self.approach_filter, self.stock_filter, self.guide and self.guide is not howto.rules, self.door_filter, self.meal_filter, self.ground_edit_filter, self.ground_slot_filter,
                      self.pickup_filter, self.step_filter, self.edit_filter))
         symbols = set("".join(self.map_frame.rows[1:22])) if self.map_frame else set()
         return {
@@ -691,6 +695,7 @@ class Adventure:
             "spoken_walk": self.spoken_walk,
             "stair_walk": self.stair_walk,
             "door_walk": self.door_walk,
+            "light_approach": self.approach_filter is not None,
             "gold_walk": self.gold_walk,
             "gold_choice": self.gold_choice,
             "collect_gold": self.collect_gold,
@@ -907,8 +912,10 @@ class Adventure:
         if self.guide and clock.measure("parse_ms", howto.live_candidate, text):
             request = howto.resolve(text, self.guide, clock)
             return request, "模型" if self.guide is not howto.rules else "中文"
-        if self.door_walk and (plan := clock.measure("parse_ms", approaching.parse, text, route_walk._STOP)):
-            return plan, "中文"
+        if self.door_walk and (plan := approach_words.recognize(
+            text, route_walk._STOP, clock, self.approach_filter
+        )):
+            return plan, "模型" if plan.get("approach_model") else "中文"
         if self.collect_gold:
             if text == "确认拾取":
                 return stepping.rejected("当前没有待确认的拾取。"), "中文"

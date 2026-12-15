@@ -1,0 +1,702 @@
+{
+  "revision": "2638e2f",
+  "stats": {
+    "light_off": {
+      "breath": {
+        "hits": 11,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 20,
+        "ms": {
+          "n": 144,
+          "median": 0.026,
+          "p95": 0.084
+        }
+      },
+      "still": {
+        "hits": 11,
+        "negative_errors": 1,
+        "premature": 0,
+        "calls": 20,
+        "ms": {
+          "n": 96,
+          "median": 0.026,
+          "p95": 0.073
+        }
+      },
+      "pause": {
+        "hits": 15,
+        "negative_errors": 1,
+        "premature": 0,
+        "calls": 35,
+        "ms": {
+          "n": 144,
+          "median": 0.024,
+          "p95": 0.038
+        }
+      },
+      "rest": {
+        "hits": 24,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 1,
+        "ms": {
+          "n": 144,
+          "median": 0.014,
+          "p95": 0.026
+        }
+      },
+      "limits": {
+        "hits": 20,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.014,
+          "p95": 0.017
+        }
+      }
+    },
+    "strict_off": {
+      "breath": {
+        "hits": 24,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.014,
+          "p95": 0.079
+        }
+      },
+      "still": {
+        "hits": 16,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 96,
+          "median": 0.016,
+          "p95": 0.131
+        }
+      },
+      "pause": {
+        "hits": 23,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.011,
+          "p95": 0.018
+        }
+      },
+      "rest": {
+        "hits": 24,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.013,
+          "p95": 0.017
+        }
+      },
+      "limits": {
+        "hits": 20,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.013,
+          "p95": 0.017
+        }
+      }
+    },
+    "mini": {
+      "breath": {
+        "hits": 6,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 22,
+        "ms": {
+          "n": 144,
+          "median": 0.157,
+          "p95": 3.705
+        }
+      },
+      "still": {
+        "hits": 5,
+        "negative_errors": 3,
+        "premature": 0,
+        "calls": 25,
+        "ms": {
+          "n": 96,
+          "median": 3.441,
+          "p95": 3.653
+        }
+      },
+      "pause": {
+        "hits": 11,
+        "negative_errors": 2,
+        "premature": 0,
+        "calls": 36,
+        "ms": {
+          "n": 144,
+          "median": 3.431,
+          "p95": 3.641
+        }
+      },
+      "rest": {
+        "hits": 24,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 3,
+        "ms": {
+          "n": 144,
+          "median": 0.015,
+          "p95": 3.506
+        }
+      },
+      "limits": {
+        "hits": 20,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.014,
+          "p95": 0.017
+        }
+      }
+    },
+    "previous_off": {
+      "breath": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.008,
+          "p95": 0.109
+        }
+      },
+      "still": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 96,
+          "median": 0.009,
+          "p95": 0.121
+        }
+      },
+      "pause": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.006,
+          "p95": 0.059
+        }
+      },
+      "rest": {
+        "hits": 24,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.013,
+          "p95": 0.018
+        }
+      },
+      "limits": {
+        "hits": 20,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.013,
+          "p95": 0.017
+        }
+      }
+    },
+    "gate": {
+      "breath": {
+        "hits": 20,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 22,
+        "ms": {
+          "n": 144,
+          "median": 0.018,
+          "p95": 0.155
+        }
+      },
+      "still": {
+        "hits": 16,
+        "negative_errors": 4,
+        "premature": 0,
+        "calls": 25,
+        "ms": {
+          "n": 96,
+          "median": 0.02,
+          "p95": 3.591
+        }
+      },
+      "pause": {
+        "hits": 22,
+        "negative_errors": 13,
+        "premature": 0,
+        "calls": 36,
+        "ms": {
+          "n": 144,
+          "median": 0.018,
+          "p95": 0.024
+        }
+      },
+      "rest": {
+        "hits": 24,
+        "negative_errors": 1,
+        "premature": 0,
+        "calls": 3,
+        "ms": {
+          "n": 144,
+          "median": 0.014,
+          "p95": 0.024
+        }
+      },
+      "limits": {
+        "hits": 20,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.014,
+          "p95": 0.022
+        }
+      }
+    },
+    "char": {
+      "breath": {
+        "hits": 11,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 22,
+        "ms": {
+          "n": 144,
+          "median": 0.025,
+          "p95": 0.186
+        }
+      },
+      "still": {
+        "hits": 9,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 25,
+        "ms": {
+          "n": 96,
+          "median": 0.026,
+          "p95": 4.231
+        }
+      },
+      "pause": {
+        "hits": 14,
+        "negative_errors": 1,
+        "premature": 0,
+        "calls": 36,
+        "ms": {
+          "n": 144,
+          "median": 0.022,
+          "p95": 0.044
+        }
+      },
+      "rest": {
+        "hits": 24,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 3,
+        "ms": {
+          "n": 144,
+          "median": 0.015,
+          "p95": 0.057
+        }
+      },
+      "limits": {
+        "hits": 20,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.014,
+          "p95": 0.019
+        }
+      }
+    },
+    "strict": {
+      "breath": {
+        "hits": 24,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 1,
+        "ms": {
+          "n": 144,
+          "median": 0.015,
+          "p95": 0.151
+        }
+      },
+      "still": {
+        "hits": 16,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 7,
+        "ms": {
+          "n": 96,
+          "median": 0.017,
+          "p95": 3.535
+        }
+      },
+      "pause": {
+        "hits": 23,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.011,
+          "p95": 0.018
+        }
+      },
+      "rest": {
+        "hits": 24,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 2,
+        "ms": {
+          "n": 144,
+          "median": 0.014,
+          "p95": 0.02
+        }
+      },
+      "limits": {
+        "hits": 20,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.013,
+          "p95": 0.017
+        }
+      }
+    },
+    "light": {
+      "breath": {
+        "hits": 11,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 22,
+        "ms": {
+          "n": 144,
+          "median": 0.028,
+          "p95": 0.176
+        }
+      },
+      "still": {
+        "hits": 11,
+        "negative_errors": 1,
+        "premature": 0,
+        "calls": 25,
+        "ms": {
+          "n": 96,
+          "median": 0.032,
+          "p95": 3.717
+        }
+      },
+      "pause": {
+        "hits": 15,
+        "negative_errors": 1,
+        "premature": 0,
+        "calls": 36,
+        "ms": {
+          "n": 144,
+          "median": 0.024,
+          "p95": 0.048
+        }
+      },
+      "rest": {
+        "hits": 24,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 3,
+        "ms": {
+          "n": 144,
+          "median": 0.015,
+          "p95": 0.033
+        }
+      },
+      "limits": {
+        "hits": 20,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.014,
+          "p95": 0.017
+        }
+      }
+    },
+    "previous": {
+      "breath": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 7,
+        "ms": {
+          "n": 144,
+          "median": 0.012,
+          "p95": 3.735
+        }
+      },
+      "still": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 10,
+        "ms": {
+          "n": 96,
+          "median": 0.013,
+          "p95": 3.72
+        }
+      },
+      "pause": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 5,
+        "ms": {
+          "n": 144,
+          "median": 0.007,
+          "p95": 3.528
+        }
+      },
+      "rest": {
+        "hits": 24,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 2,
+        "ms": {
+          "n": 144,
+          "median": 0.014,
+          "p95": 0.023
+        }
+      },
+      "limits": {
+        "hits": 20,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.011,
+          "p95": 0.018
+        }
+      }
+    }
+  },
+  "negative_errors": {
+    "light_off": [
+      "原地满血",
+      "我记得站着休息直到满血"
+    ],
+    "strict_off": [],
+    "mini": [
+      "原地满血",
+      "站着血量满了",
+      "原地休整到满血了，多谢",
+      "感谢你帮我在这里等到满血",
+      "打个比方，原地歇到满血"
+    ],
+    "previous_off": [],
+    "gate": [
+      "原地满血",
+      "站着血量满了",
+      "先别动，满血了",
+      "原地休整到满血了，多谢",
+      "在这里等到满血需要多长时间",
+      "感觉这里适合原地等到满血",
+      "感谢你帮我在这里等到满血",
+      "幸亏原地等到满血",
+      "幸好我在原地歇到满血",
+      "原地停着等血满太慢了",
+      "原地等到满血效率高低",
+      "我记得站着休息直到满血",
+      "打个比方，原地歇到满血",
+      "原地等到满血这个操作很危险",
+      "原地缓到血量满了还要等",
+      "等到满血得花多少时间",
+      "愿望是能在这里安静地等到满血",
+      "条件允许就休息到满血"
+    ],
+    "char": [
+      "我记得站着休息直到满血"
+    ],
+    "strict": [],
+    "light": [
+      "原地满血",
+      "我记得站着休息直到满血"
+    ],
+    "previous": []
+  },
+  "missed": [
+    "让血量慢慢回满，原地等着"
+  ],
+  "intermediate_errors": [
+    "我得在这里休整到满血了",
+    "站着血量满了"
+  ],
+  "stock_before": {
+    "results": {
+      "full": {
+        "target": 14,
+        "unavailable_start": 20,
+        "unhurt": 3,
+        "message": 4,
+        "blocked_path": 1,
+        "limit": 2,
+        "not_wall": 2,
+        "appeared": 2
+      }
+    },
+    "no_key": 430,
+    "sent": 160,
+    "ms": {
+      "n": 22,
+      "median": 35.05,
+      "p95": 122.691
+    },
+    "requests": {
+      "先别动，缓到血条满了": 3,
+      "原地喘口气，把血养满吧": 5,
+      "我想静养到满血": 3,
+      "就地休息一下让血回满": 5,
+      "就在这里站着等到满血": 4,
+      "在这里等血条恢复满就好": 2
+    }
+  },
+  "stock": {
+    "results": {
+      "full": {
+        "message": 12,
+        "unhurt": 1,
+        "unavailable_start": 11,
+        "target": 11,
+        "limit": 1
+      }
+    },
+    "no_key": 420,
+    "sent": 147,
+    "ms": {
+      "n": 24,
+      "median": 36.763,
+      "p95": 73.565
+    },
+    "requests": {
+      "先别动，缓到血条满了": 2,
+      "在这里等血条恢复满就好": 6,
+      "就地休息一下让血回满": 3,
+      "原地喘口气，把血养满吧": 5,
+      "我想静养到满血": 3,
+      "就在这里站着等到满血": 5
+    }
+  },
+  "browser": {
+    "client": "iab",
+    "chrome": "{}",
+    "events": [
+      {
+        "text": "状态",
+        "turn": 2,
+        "hp": 16,
+        "reply": "生命 16/18，魔力 1/1，防御 AC 6，经验等级 1，第 2 回合。",
+        "keys": []
+      },
+      {
+        "text": "先别动，满血了",
+        "turn": 2,
+        "hp": 16,
+        "reply": "没有执行。请每次只说一个明确动作。例如「往东走三步」。",
+        "keys": []
+      },
+      {
+        "text": "我记得站着休息直到满血",
+        "turn": 2,
+        "hp": 16,
+        "reply": "没有执行。请说明目标，例如「原地休息到满血」或「最多等五回合，血量回到12就停」。",
+        "keys": []
+      },
+      {
+        "text": "先别动，缓到血条满了",
+        "turn": 2,
+        "hp": 16,
+        "reply": "当前生命值 16/18。原地等到 18 点，最多 20 回合。受伤、看到疑似生物或有新消息就停。只能检查屏幕上的信息。确定吗？",
+        "keys": []
+      },
+      {
+        "text": "确定",
+        "turn": 22,
+        "hp": 17,
+        "reply": "等待已核实 20/20 回合。生命值 16 → 17/18（最近核实）。已到回合上限，尚未达到目标 18。",
+        "keys": [
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          "."
+        ]
+      },
+      {
+        "text": "原地喘口气，把血养满吧",
+        "turn": 22,
+        "hp": 17,
+        "reply": "当前生命值 17/18。原地等到 18 点，最多 20 回合。受伤、看到疑似生物或有新消息就停。只能检查屏幕上的信息。确定吗？",
+        "keys": []
+      },
+      {
+        "text": "确定",
+        "turn": 23,
+        "hp": 18,
+        "reply": "等待已核实 1/20 回合。生命值 17 → 18/18（最近核实）。已达到目标 18。",
+        "keys": [
+          "."
+        ]
+      }
+    ]
+  }
+}

@@ -249,6 +249,7 @@ class Adventure:
     key_help = False
     guide = None
     key_tip = None
+    rest_filter = None
     door_filter = None
     door_review = False
     door_focus = None
@@ -319,6 +320,7 @@ class Adventure:
         ground_slot_filter=None,
         meal_list=False,
         door_review=False,
+        rest_filter=None,
         door_filter=None,
         key_help=False,
         guide=None,
@@ -328,6 +330,7 @@ class Adventure:
         self.guide = guide
         self.key_help = key_help or guide is not None
         self.door_review = door_review
+        self.rest_filter = rest_filter
         self.door_filter = door_filter
         self.meal_review = meal_review or meal_list
         self.meal_list = meal_list
@@ -517,6 +520,7 @@ class Adventure:
             timing=self.clock.snapshot(),
             model=(
                 "本地操作求助分类器" if intent.get("guide_model") and self.clock.ms["model_ms"]
+                else "本地休息分类器" if intent.get("rest_model") and self.clock.ms["model_ms"]
                 else "本地门指令分类器" if intent.get("door_model") and self.clock.ms["model_ms"]
                 else "本地进食分类器" if (intent.get("meal_model") or meal_only) and self.clock.ms["model_ms"]
                 else "本地数量角色分类器" if intent.get("slot_model") and self.clock.ms["model_ms"]
@@ -573,7 +577,7 @@ class Adventure:
                 and panel["intent"].get("count", 1) == 1 and food in self.items
                 and meals.ready(frame) and meals.supported(food)):
             meal_summary = f"只吃背包 {item_label(food)} × 1，跳过地上的食物"
-        light = any((self.guide and self.guide is not howto.rules, self.door_filter, self.meal_filter, self.ground_edit_filter, self.ground_slot_filter,
+        light = any((self.guide and self.guide is not howto.rules, self.rest_filter, self.door_filter, self.meal_filter, self.ground_edit_filter, self.ground_slot_filter,
                      self.pickup_filter, self.step_filter, self.edit_filter))
         symbols = set("".join(self.map_frame.rows[1:22])) if self.map_frame else set()
         return {
@@ -603,6 +607,7 @@ class Adventure:
             "key_tip": self.key_tip if self.key_help and frame.mode == "play" and not panel else None,
             "door_review": self.door_review,
             "watch_pending": bool(panel.get("intent", {}).get("watch")),
+            "light_rest": self.rest_filter is not None,
             "light_doors": self.door_filter is not None,
             "door_blocked": self.door_blocked and frame.mode == "direction",
             "door_summary": panel.get("summary", "") if panel.get("type") == "door" else "",
@@ -823,8 +828,13 @@ class Adventure:
         if self.guide and clock.measure("parse_ms", howto.live_candidate, text):
             request = howto.resolve(text, self.guide, clock)
             return request, "模型" if self.guide is not howto.rules else "中文"
-        if plan := (clock.measure("parse_ms", rest_until.parse, text)
-                    or clock.measure("parse_ms", turn_watch.parse, text)):
+        plan = clock.measure("parse_ms", rest_until.parse, text)
+        if self.rest_filter and self.watch_turns and (not plan or plan.get("rest_error")):
+            from experiments.round34.policy import suggest
+
+            if proposal := suggest(text, self.rest_filter, clock):
+                return proposal, "模型"
+        if plan or (plan := clock.measure("parse_ms", turn_watch.parse, text)):
             if not self.watch_turns:
                 return dict(op="unsafe", watch_error=True), "中文"
             return plan, "中文"

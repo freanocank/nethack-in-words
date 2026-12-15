@@ -213,9 +213,12 @@ def main():
     p.add_argument("--practice", action="store_true", help="Open the optional practice dialog")
     p.add_argument("--model", choices=(*predictors.NAMES, "light"), default="qwen")
     p.add_argument("--fast-tty", action="store_true")
+    p.add_argument("--walk-edits", action="store_true", help="Edit the number of steps before confirming a watched walk")
     p.add_argument("--watch-turns", action="store_true", help="Confirm bounded searches and waits with a visible creature stop condition")
     p.add_argument("--open", action="store_true")
     args = p.parse_args()
+    if args.walk_edits and not (args.route_steps and args.watch_turns):
+        p.error("--walk-edits requires --route-steps and --watch-turns")
     if args.meal_list:
         args.meal_review = True
     meal_filter = None
@@ -341,6 +344,7 @@ def main():
         guide=guide,
         door_review=args.door_review,
         watch_turns=args.watch_turns,
+        walk_edits=args.walk_edits,
         door_filter=door_filter,
         meal_filter=meal_filter,
         fast_meals=meal_filter is not None,

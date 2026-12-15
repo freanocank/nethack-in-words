@@ -133,6 +133,16 @@ const pickupEdits = [
   ["groundMore", "多拿一个", (count, total) => count < Math.min(total, 20)],
   ["groundAll", "全拿", (count, total) => count < total],
 ];
+const walkEdits = [
+  ["walkLess", "少走一步", (n) => n > 1],
+  ["walkMore", "多走一步", (n, total) => n < Math.min(total, 20)],
+  ["walkAll", "走完剩下的路线", (n, total) => n < total && total <= 20],
+];
+function canEditWalk(allowed) {
+  if (!walkPending() || !data.walk_edits || !canApprove() || raw) return false;
+  const total = reviewEvent().path.points.length;
+  return total > 1 && (!allowed || allowed(data.walk_length, total));
+}
 function canEditPickup(allowed) {
   if (!pickupPending() || data.ground_followups !== true || !data.ground_summary) return false;
   const { ground_count: count, ground_total: total } = data;
@@ -291,6 +301,8 @@ function instruction() {
     if (data.route_walk) {
       box.append(el("h3", "沿预览路线走一段"),
         el("p", "确认一次，最多走 20 格。每格先查看，遇到疑似生物、阻挡、状态变化或新消息就停。隐藏陷阱仍可能造成伤害。走到楼梯不会自动换层。"));
+      if (data.walk_edits)
+        box.append(el("p", "确认前可说「改成两步」「少走一步」，或用按钮调整。只改这段步数，目的地和停止条件不变。改完还要确定。"));
       example("沿路线走三步，有怪就停", true);
       example("沿路线走到下楼梯，最多四步，有怪就停", true);
     }
@@ -1352,7 +1364,8 @@ function render() {
   else if (data.meal_rows?.length && !raw && !data.pending) {
     const first = data.meal_rows.find((row, i) => selectableMeal(row, i + 1));
     say.placeholder = first ? "点选食物，或说「" + first.request + "」" : "这些食物无法核对";
-  } else if (walkPending() && !raw) say.placeholder = "核对路线后输入「确定」或「取消」";
+  } else if (canEditWalk()) say.placeholder = "可说「改成两步」，再确认或取消";
+  else if (walkPending() && !raw) say.placeholder = "核对路线后输入「确定」或「取消」";
   else if (stepPending() && !raw) say.placeholder = "输入「确定」试走一步，或「取消」";
   else if (data.ground_pickups && ev.ground?.some((item) => item.request) && !raw)
     say.placeholder = data.ground_followups ? "试试「捡第一项」，或说出物品名" : "说出物品和数量，或点选上方物品";
@@ -1405,6 +1418,8 @@ function updateSendButton() {
   for (const b of $("mealPicks").querySelectorAll("button")) b.disabled = !b.value || !mapIdle();
   if (data?.meal_pending)
     for (const b of $("replies").querySelectorAll("button")) b.disabled = !mapIdle();
+  $("walkAdjust").hidden = !canEditWalk();
+  for (const [id, , allowed] of walkEdits) $(id).disabled = !mapIdle() || !canEditWalk(allowed);
   $("groundAdjust").hidden = !canEditPickup() || raw || data.frame.mode !== "play";
   for (const [id, , allowed] of pickupEdits) $(id).disabled = !mapIdle() || !canEditPickup(allowed);
   $("stepDecision").hidden = !reviewPending() || raw || data.frame.mode !== "play";
@@ -1657,7 +1672,7 @@ function onReviewClick(control, action) {
 function bindReviewButton(id, text, pending, editAllowed) {
   onReviewClick($(id), (current) => {
     if (pending !== reviewPending() || (!pending && data.pending)) return;
-    if (editAllowed && !canEditPickup(editAllowed)) return;
+    if (editAllowed && !editAllowed()) return;
     if (text !== "取消" && !(pending ? canApprove() : stepDirection())) return;
     void send(text, "say", { approvalEvent: text === "确定" ? current : undefined });
   });
@@ -1665,7 +1680,8 @@ function bindReviewButton(id, text, pending, editAllowed) {
 bindReviewButton("routeStep", "沿路线走一步", false);
 bindReviewButton("confirmStep", "确定", true);
 bindReviewButton("cancelStep", "取消", true);
-for (const [id, text, allowed] of pickupEdits) bindReviewButton(id, text, true, allowed);
+for (const [id, text, allowed] of pickupEdits) bindReviewButton(id, text, true, () => canEditPickup(allowed));
+for (const [id, text, allowed] of walkEdits) bindReviewButton(id, text, true, () => canEditWalk(allowed));
 let approvalInput, approvalComposition;
 $("send").onpointerdown = () => {
   if (!composing) approvalComposition = undefined;

@@ -408,33 +408,33 @@ aside {
   white-space: nowrap;
   padding-inline: 10px;
 }
-#groundAdjust {
+:is(#groundAdjust, #walkAdjust) {
   display: flex;
   flex: none;
   align-self: center;
   margin-left: auto;
   gap: 6px;
 }
-#groundAdjust button {
+:is(#groundAdjust, #walkAdjust) button {
   white-space: nowrap;
   padding-inline: 8px;
 }
 @media (max-width: 960px) {
-  .reading:has(#groundAdjust:not([hidden])) {
+  .reading:has(:is(#groundAdjust, #walkAdjust):not([hidden])) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 6px;
     max-height: 120px;
     padding-block: 9px;
   }
-  .reading:has(#groundAdjust:not([hidden])) .feedback {
+  .reading:has(:is(#groundAdjust, #walkAdjust):not([hidden])) .feedback {
     grid-column: 1 / -1;
     grid-row: 1;
   }
 }
 @media (max-width: 345px) {
-  #groundAdjust button,
-  .reading:has(#groundAdjust:not([hidden])) #stepDecision button {
+  :is(#groundAdjust, #walkAdjust) button,
+  .reading:has(:is(#groundAdjust, #walkAdjust):not([hidden])) #stepDecision button {
     padding-inline: 5px;
   }
 }
@@ -457,7 +457,7 @@ aside {
   align-self: center;
 }
 #groundPicks button,
-#groundAdjust button,
+:is(#groundAdjust, #walkAdjust) button,
 #editReply button,
 #doorPick button,
 #previewRoute,

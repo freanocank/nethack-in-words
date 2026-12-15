@@ -233,6 +233,7 @@ def short_status(frame):
 
 
 class Adventure:
+    walk_edits = False
     watch_turns = False
     review_context = False
     dialogue_mode = False
@@ -324,8 +325,10 @@ class Adventure:
         key_help=False,
         guide=None,
         watch_turns=False,
+        walk_edits=False,
     ):
         self.watch_turns = watch_turns
+        self.walk_edits = walk_edits and watch_turns and route_steps
         self.guide = guide
         self.key_help = key_help or guide is not None
         self.door_review = door_review
@@ -625,6 +628,7 @@ class Adventure:
             "ground_summary": f"{panel['item'].name} × {panel['count']}" if panel.get("type") == "ground_pickup" else "",
             "route_steps": self.route_steps,
             "route_walk": self.route_steps and self.watch_turns,
+            "walk_edits": self.walk_edits,
             "walk_length": panel.get("length", 0) if panel.get("type") == "route_walk" else 0,
             "walk_summary": panel.get("summary", "") if panel.get("type") == "route_walk" else "",
             "light_steps": self.step_filter is not None,

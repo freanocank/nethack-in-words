@@ -8,6 +8,7 @@ import intents
 import route_guard
 import route_steps
 import turn_watch
+import walk_edits
 from nhtty import DIRECTIONS, OFFSET
 from route_words import directions, stamp
 
@@ -155,13 +156,24 @@ def advance(game, point, glyph):
 
 
 def confirm(game, question, text):
-    if text != "确定":
+    editing = text != "确定"
+    if editing and (not game.walk_edits or text in ("取消", "不")):
         return "已取消这段路线，没有移动。"
     request, plan = question["intent"], game.walk_plan
     if not plan or question.get("plan") != plan:
         return route_steps.LOST
     if reason := blocked(game, request):
         return reason
+    if editing:
+        current = question["length"]
+        edit = game.clock.measure("parse_ms", walk_edits.parse, text)
+        limit = walk_edits.resolve(edit, current, len(plan.points))
+        if not limit or current != min(len(plan.points), request["limit"]):
+            game.intent = dict(op="unsafe", step_error=HINT)
+            return "已取消这段路线，没有移动。改步数时请明确说「改成两步」或「少走一步」，不能超过原路线或 20 步。"
+        game.intent = dict(request, limit=limit)
+        game.source = "改步数"
+        return f"本次从 {current} 步改为 {limit} 步。" + offer(game, game.intent)
     game.intent, game.source = request, "确认"
     game.walk_plan = None
     segment = plan.points[: request["limit"]]

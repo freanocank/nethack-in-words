@@ -51,6 +51,7 @@ def number(value):
 
 # A caller cannot silently reinterpret a bagful as one individual fruit.
 UNITS = {
+    "金币": "枚",
     "苹果": "颗枚只",
     "口粮": "份",
     "胡萝卜": "根条",

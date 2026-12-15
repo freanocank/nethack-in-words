@@ -975,6 +975,16 @@ function renderChoices(f) {
           void send("等宠物一回合，再重算路线");
       });
     }
+    if (data.gold_arrival && !data.pending && event === reviewEvent()) {
+      for (const text of ["只拿一枚", "地上留一枚", "这堆全拿走"]) {
+        const choice = button(box, text);
+        choice.title = "先核对脚下金币，再确认拾取";
+        onReviewClick(choice, (current) => {
+          if (event === current && data.gold_arrival && !say.value && !composing && !hasDraftInHistory())
+            void send(text);
+        });
+      }
+    }
     if (data.ground_pickups && event.ground && !data.pending) {
       const propose = (label, request) => {
         const control = button(picks, label, () => {
@@ -1565,6 +1575,11 @@ async function pollModel() {
 }
 const keyQueue = [];
 function previewHint(p, unknown) {
+  if (p.arrival_amount) {
+    const [kind, n, left] = p.arrival_amount;
+    const detail = { move: "拿 " + n + " 枚", keep: "地上留 " + n + " 枚", both: "拿 " + n + " 枚，地上留 " + left + " 枚", all: "拿整堆", half: "拿一半，不取整" }[kind];
+    return "核对脚下的金币，" + detail + "。需要单独确认拾取。";
+  }
   if (p.stock_from) return "先核对" + p.stock_from + "的物品与数量，再单独确认是否取用。";
   if (p.stock) return "只清点" + p.stock + "。不存取物品，也不拾取。";
   if (p.collect_gold) return "先确认路线，抵达后查看脚下，拾取数量需另行确认。";
@@ -1600,7 +1615,7 @@ async function preview(text) {
     const unknown = !p.walk_limit && (!p.prediction?.op || p.prediction.op === "unknown");
     box.append(
       el("p", "「" + text + "」", "utterance"),
-      el("h3", p.stock ? "清点「" + p.prediction.target + "」" : p.walk_limit ? "沿预览路线走一段" : describe(p.prediction)),
+      el("h3", p.arrival_amount ? "核对脚下金币" : p.stock ? "清点「" + p.prediction.target + "」" : p.walk_limit ? "沿预览路线走一段" : describe(p.prediction)),
       el(
         "small",
         sourceName(p.source, data.model) +

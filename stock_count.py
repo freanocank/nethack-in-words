@@ -1,0 +1,158 @@
+"""Read the requested locations on one turn, never selecting an object."""
+
+import re
+import unicodedata
+
+import ground_dialogue
+import ground_pickup
+import inventory
+import queries
+import sacks
+
+LABELS = {"P": "背包", "S": "随身麻袋", "F": "脚下"}
+_PLACES = {
+    "P": r"(?:我的?)?(?:背包|包里|身上|物品栏|行囊)(?:里面?|中|内)?",
+    "S": r"(?:我的?)?(?:随身的?)?麻袋(?:里(?:面|头)?|中|内)?",
+    "F": r"(?:我)?(?:脚底?下|脚边|地上|地面上?)",
+}
+_PLACE = "(?:" + "|".join(_PLACES.values()) + ")"
+_JOIN = r"(?:、|,|跟|和|与|以及)"
+_SCOPE = rf"{_PLACE}(?:{_JOIN}{_PLACE}){{0,2}}的?"
+_ITEMS = queries._COUNT_NOUNS.difference(inventory.CATEGORIES["coin"])
+_NOUN = (
+    "(?:" + "|".join(map(re.escape, sorted(_ITEMS, key=lambda x: (-len(x), x)))) + ")"
+)
+_COUNT = rf"(?:现在)?(?:分别|各自?|一共|总共|合计|加起来)?(?:还?(?:有|剩下?)|共有)?{queries._HOW_MANY}"
+_WHERE = r"(?:分别|各自?)在(?:哪(?:里|儿)?|什么地方)"
+_LEAD = re.compile(
+    r"^(?:请你?|麻烦你?|帮我|给我)?(?:帮我)?(?:数一?数|数|清点|看看|查查|查|查看)?(?:一下)?"
+)
+_NAMED = (
+    re.compile(rf"(?P<places>{_SCOPE}){_COUNT}(?P<item>{_NOUN})"),
+    re.compile(rf"(?P<places>{_SCOPE})(?P<item>{_NOUN}){_COUNT}"),
+    re.compile(rf"(?P<item>{_NOUN}),?(?P<places>{_SCOPE}){_COUNT}"),
+)
+_SPLIT = re.compile(rf"(?P<item>{_NOUN})?{_COUNT}[,?]?{_WHERE}")
+_MORE = re.compile(rf"(?:那)?(?P<places>{_SCOPE})(?:呢|{_COUNT})")
+_SIGNAL = re.compile(r"几|多少|分别在哪|(?:麻袋里|脚下|地上)呢")
+
+
+def request(text, focus=None):
+    if len(text) > 80 or not text.isprintable() or not _SIGNAL.search(text):
+        return None
+    line = unicodedata.normalize("NFKC", text).replace(" ", "").rstrip("。?!")
+    line = _LEAD.sub("", line).removesuffix("呀")
+    if match := _SPLIT.fullmatch(line):
+        sources = "PSF"
+        target = match["item"]
+    else:
+        for pattern in _NAMED:
+            if match := pattern.fullmatch(line):
+                target = match["item"]
+                break
+        else:
+            match = _MORE.fullmatch(line)
+            if not match:
+                return None
+            target = None
+        places = re.split(_JOIN, match["places"].removesuffix("的"))
+        tokens = [
+            next(k for k, p in _PLACES.items() if re.fullmatch(p, loc))
+            for loc in places
+        ]
+        sources = "".join(k for k in LABELS if k in tokens)
+        if len(tokens) != len(sources):
+            return dict(
+                op="unsafe", stock_error="同一位置出现多次，请分别说清要查哪些地方。"
+            )
+        if target and sources == "P":
+            return None  # Retain the single-pack query and its existing item focus.
+    if not target and not focus:
+        return dict(op="unsafe", stock_error="请先说清要清点什么物品。")
+    return dict(
+        op="inspect",
+        target=target or focus,
+        stock_sources=sources,
+        stock_reference=not target,
+    )
+
+
+def recognize(game, text):
+    last = game.stock_focus
+    focus = last[1] if last and last[0] == ground_dialogue.stamp(game.frame) else None
+    return request(text, focus)
+
+
+def remember(game, target):
+    game.stock_focus = (ground_dialogue.stamp(game.frame), target)
+
+
+def title(sources):
+    return "、".join(LABELS[s] for s in sources)
+
+
+def panel(game):
+    info = game.stock_info
+    if not info or game.frame.mode != "play" or game.pending:
+        return None
+    counts = info["counts"]
+    options = ["麻袋里呢", "脚下呢"]
+    if len(counts) < len(LABELS):
+        options = ["一共多少，分别在哪", "脚下呢" if "S" in counts else "麻袋里呢"]
+    return dict(summary="清点 · " + info["target"], examples=options)
+
+
+def _floor(game):
+    if not ground_pickup._can_look(game):
+        return None
+    rows = ground_pickup._read(game, look_only=True)
+    if not rows:
+        if game.native == "You see no objects here." or ground_pickup.PREFIX.fullmatch(
+            game.native
+        ):
+            return []
+        return None
+    if not all(ground_pickup.stack(row) for row in rows):
+        return None
+    return [inventory._item("", row, None) for row in rows]
+
+
+def describe(game, intent, apply_key, question_matches):
+    sources, target = intent["stock_sources"], intent["target"]
+    before = game.frame
+    if game.pending or game.native_menu or not ground_pickup._can_look(game):
+        return "现在无法核实物品，请先查看原版画面。"
+    rows = {}
+    if "P" in sources or "S" in sources:
+        if (
+            not game.refresh()
+            or not game.items
+            or not ground_pickup._same(before, game.frame)
+        ):
+            return "没有读到完整的背包，未合计。"
+        rows["P"] = game.items
+    if "S" in sources:
+        rows["S"] = sacks.read_carried(game, apply_key, question_matches)
+        if not ground_pickup._same(before, game.frame):
+            return "查看麻袋时画面有变化，未合计。请查看原版提示。"
+    if "F" in sources:
+        rows["F"] = _floor(game)
+        if not ground_pickup._same(before, game.frame):
+            return "查看脚下时画面有变化，未合计。请查看原版提示。"
+
+    counts = {}
+    for source in sources:
+        items = rows[source]
+        counts[source] = (
+            None
+            if items is None
+            else sum(i["count"] for i in inventory.candidates(items, "inspect", target))
+        )
+    game.stock_info = dict(target=target, counts=counts)
+    remember(game, target)
+    shown = "、".join(
+        LABELS[k] + ("未核实" if v is None else f" × {v}") for k, v in counts.items()
+    )
+    if None in counts.values():
+        return f"「{target}」{shown}。有位置未核实，未合计。"
+    return f"「{target}」{shown}。合计 × {sum(counts.values())}。"

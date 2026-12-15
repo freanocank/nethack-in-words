@@ -1521,6 +1521,7 @@ async function pollModel() {
 }
 const keyQueue = [];
 function previewHint(p, unknown) {
+  if (p.stock) return "只清点" + p.stock + "。不存取物品，也不拾取。";
   if (p.collect_gold) return "先确认路线，抵达后查看脚下，拾取数量需另行确认。";
   if (p.walk_gold) return `先画出到金币的路线，最多 ${p.walk_limit} 步。确认后才移动，最后一步不拾取。`;
   if (p.walk_stairs) return `将先画出到${p.walk_stairs}楼梯的路线，最多 ${p.walk_limit} 步。再次确认后才会移动，不会上下楼。`;
@@ -1552,7 +1553,7 @@ async function preview(text) {
     const unknown = !p.walk_limit && (!p.prediction?.op || p.prediction.op === "unknown");
     box.append(
       el("p", "「" + text + "」", "utterance"),
-      el("h3", p.walk_limit ? "沿预览路线走一段" : describe(p.prediction)),
+      el("h3", p.stock ? "清点「" + p.prediction.target + "」" : p.walk_limit ? "沿预览路线走一段" : describe(p.prediction)),
       el(
         "small",
         sourceName(p.source, data.model) +
@@ -1576,8 +1577,8 @@ async function preview(text) {
       });
     }
     const controls = [];
-    if (!p.followup && !p.watch && !p.walk_limit) controls.push(button(box, "纠错，不执行", () => submit(true)));
-    const action = p.walk_limit ? "核对路线" : p.watch ? "核对停止条件" : p.door === true ? "核对相邻门" : p.followup ? "核对物品" : unknown ? "记入记录" : "继续执行";
+    if (!p.stock && !p.followup && !p.watch && !p.walk_limit) controls.push(button(box, "纠错，不执行", () => submit(true)));
+    const action = p.stock ? "查看数量" : p.walk_limit ? "核对路线" : p.watch ? "核对停止条件" : p.door === true ? "核对相邻门" : p.followup ? "核对物品" : unknown ? "记入记录" : "继续执行";
     controls.push(button(box, action, () => submit(false), "primary"));
     for (const b of controls) b.disabled = true;
     requestAnimationFrame(() => {

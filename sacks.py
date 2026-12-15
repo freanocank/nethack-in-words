@@ -144,6 +144,25 @@ def _items(frame, prompt):
     return items
 
 
+def read_carried(game, apply_key, question_matches):
+    """Read a known sack. Never toggle a row of its take-out menu."""
+    bags = inventory.candidates(game.items, "apply", "麻袋")
+    if len(bags) != 1 or not _ordinary(bags[0]):
+        return None
+    bag = bags[0]
+    if "empty " in bag["raw"]:
+        return []
+    if not question_matches("apply", game.press(apply_key)):
+        return None
+    frame = game.press(bag["letter"])
+    if not _menu(frame, "Do what with your sack?") or "o - take something out" not in _choices(frame):
+        return None
+    items = _contents(game)
+    if _menu(game.frame, "Take out what?"):
+        game.press("\x1b")
+    return items or None
+
+
 def _description(item):
     return f"{item['name']} × {item['count']}"
 

@@ -35,6 +35,7 @@ import route_steps as stepping
 import route_walk
 import route_words
 import sacks
+import stock_count
 import surroundings
 import rest_until
 import turn_watch
@@ -288,6 +289,9 @@ class Adventure:
     step_filter = None
     broad_steps = True
     routes = False
+    stock_counts = False
+    stock_focus = None
+    stock_info = None
     pack_counts = False
     broad_routes = True
     check_routes = False
@@ -348,6 +352,7 @@ class Adventure:
         gold_walk=False,
         gold_choice=False,
         pack_counts=False,
+        stock_counts=False,
         collect_gold=False,
     ):
         self.watch_turns = watch_turns
@@ -356,7 +361,8 @@ class Adventure:
         self.stair_walk = stair_walk and route_steps and watch_turns
         self.gold_walk = gold_walk and route_steps and watch_turns
         self.gold_choice = gold_choice and self.gold_walk
-        self.pack_counts = pack_counts
+        self.stock_counts = stock_counts
+        self.pack_counts = pack_counts or stock_counts
         self.guide = guide
         self.key_help = key_help or guide is not None
         self.door_review = door_review
@@ -411,6 +417,7 @@ class Adventure:
         self.start()
 
     def start(self):
+        self.stock_focus = self.stock_info = None
         self.key_tip = None
         self.door_focus = None
         self.door_blocked = False
@@ -570,6 +577,8 @@ class Adventure:
             reply=reply,
             message=self.native,
         )
+        if self.stock_info:
+            event["stock"] = self.stock_info
         if self.ground_info:
             event["ground"] = self.ground_info
         if self.path_info:
@@ -624,7 +633,7 @@ class Adventure:
             "reply_model": self.supports_replies()
             and not self.adviser.fast_replies
             and self.adviser.status() == "就绪",
-            "followup": dialogue.panel(self) if self.dialogue_mode else None,
+            "followup": stock_count.panel(self) or (dialogue.panel(self) if self.dialogue_mode else None),
             "select_page": frame.mode == "menu" and menu_page.supported(self),
             "saved": frame.dead and self.tty.has_save(),
             "model": self.adviser.model if self.adviser else "本地分类器" if light else "离线规则",
@@ -846,6 +855,8 @@ class Adventure:
 
     def understand(self, text, clock):
         """Only the live game can bind a reference. Practice uses recognize directly."""
+        if self.stock_counts and (plan := clock.measure("parse_ms", stock_count.recognize, self, text)):
+            return plan, "指代" if plan.get("stock_reference") else "中文"
         if self.pack_counts and (request := clock.measure("parse_ms", queries.pack_count, text)):
             return request, "中文"
         if self.key_help and (request := clock.measure("parse_ms", key_help.parse, text)):
@@ -1117,6 +1128,7 @@ class Adventure:
             door=bool(intent.get("door")),
             watch=bool(intent.get("watch")),
             hp_goal=intent.get("hp_goal"),
+            stock=stock_count.title(intent.get("stock_sources", "")),
             walk_gold="gold_side" in intent,
             collect_gold="collect_count" in intent,
             walk_stairs=intent.get("stairs") if intent.get("direct") else None,
@@ -1130,6 +1142,7 @@ class Adventure:
     def act(self, text, kind="say", *, typed=False, preview_id=None, review_only=False):
         before = self.frame
         listing = self.meal_snapshot
+        prior_stock = self.stock_focus
         cache = None
         if review_only and not preview_id:
             raise ValueError("仅标注需要先预览。")
@@ -1146,6 +1159,7 @@ class Adventure:
             ):
                 raise ValueError("预览已变化或失效，请重新预览。")
         self.preview_cache = None
+        self.stock_info = None
         self.key_tip = None
         self.path_info = None
         self.ground_info = None
@@ -1225,7 +1239,9 @@ class Adventure:
                 context = None
         if self.ground_followups and not self.ground_info:
             self.ground_snapshot = None
-        if self.intent.get("floor_reference"):
+        if self.stock_focus is prior_stock:
+            self.stock_focus = None
+        if self.intent.get("floor_reference") or self.intent.get("stock_sources") or self.intent.get("stock_error"):
             context = None
         self.focus = self._next_focus
         if self.routes:
@@ -1440,6 +1456,8 @@ class Adventure:
             return self.answer(text, op, intent)
         if op == "route_walk":
             return route_walk.begin(self, intent)
+        if intent.get("stock_error"):
+            return intent["stock_error"]
         if intent.get("rest_error"):
             return rest_until.HINT
         if intent.get("watch_error"):
@@ -1601,6 +1619,8 @@ class Adventure:
             return glance.inspect(self, target) if self.glances else "未开启地图远看。"
         if op == "help":
             return self.help("")
+        if self.stock_counts and intent.get("stock_sources"):
+            return stock_count.describe(self, intent, KEYS["apply"], question_matches)
         if op == "balance":
             frame = self.press(KEYS[op])
             self.native = frame.message
@@ -1613,6 +1633,9 @@ class Adventure:
             if op == "inspect":
                 if self.dialogue_mode and (item := dialogue.resolve_item(self.items, op, target)):
                     self._next_focus = dict(target=target, item=item.copy(), at=self.frame.fingerprint)
+                if self.stock_counts and intent.get("pack_count"):
+                    stock_count.remember(self, target)
+                    self.stock_info = dict(target=target, counts={"P": sum(i["count"] for i in inventory.candidates(self.items, "inspect", target))})
                 reply = queries.describe(self.items, target)
                 return reply + "只统计背包清单，不含容器里的物品。" if intent.get("pack_count") else reply
             if op == "gear":

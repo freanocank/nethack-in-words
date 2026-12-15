@@ -213,6 +213,7 @@ def main():
     p.add_argument("--practice", action="store_true", help="Open the optional practice dialog")
     p.add_argument("--model", choices=(*predictors.NAMES, "light"), default="qwen")
     p.add_argument("--fast-tty", action="store_true")
+    p.add_argument("--stock-counts", action="store_true", help="Read counts for carried items, sack contents and the ground separately")
     p.add_argument("--pack-counts", action="store_true", help="Count a named item in the current inventory")
     p.add_argument("--collect-gold", action="store_true", help="Offer a separate gold pickup after walking to a named pile")
     p.add_argument("--gold-choice", action="store_true", help="Choose a pile by direction or displayed number before proposing a walk")
@@ -366,6 +367,7 @@ def main():
         gold_walk=args.gold_walk,
         gold_choice=args.gold_choice,
         pack_counts=args.pack_counts,
+        stock_counts=args.stock_counts,
         collect_gold=args.collect_gold,
         door_filter=door_filter,
         meal_filter=meal_filter,

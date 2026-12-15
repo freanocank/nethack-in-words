@@ -138,13 +138,14 @@ const pickupEdits = [
 ];
 const walkEdits = [
   ["walkLess", "少走一步", (n) => n > 1],
-  ["walkMore", "多走一步", (n, total) => n < Math.min(total, 20)],
-  ["walkAll", "走完剩下的路线", (n, total) => n < total && total <= 20],
+  ["walkMore", "多走一步", (n, total, cap) => n < Math.min(total, cap)],
+  ["walkAll", "走完剩下的路线", (n, total, cap) => n < total && total <= cap],
 ];
 function canEditWalk(allowed) {
   if (!walkPending() || !data.walk_edits || !canApprove() || raw) return false;
   const total = reviewEvent().path.points.length;
-  return total > 1 && (!allowed || allowed(data.walk_length, total));
+  const cap = data.walk_ceiling ?? 20;
+  return total > 1 && cap > 1 && (!allowed || allowed(data.walk_length, total, cap));
 }
 function canEditPickup(allowed) {
   if (!pickupPending() || data.ground_followups !== true || !data.ground_summary) return false;
@@ -308,6 +309,8 @@ function instruction() {
         box.append(el("p", "确认前可说「改成两步」「少走一步」，或用按钮调整。只改这段步数，目的地和停止条件不变。改完还要确定。"));
       if (data.spoken_walk)
         box.append(el("p", "也可以说「先走一格看看」或「先走一半吧」。减半按当前显示的步数计算，奇数无法平分，会取消这次提议。"));
+      if (data.resume_walk)
+        box.append(el("p", "走到一半被打断时，下一句可说「继续去刚才那儿」。重新核对路线和步数后再确认，不会自动拾取或换层。"));
       if (data.door_walk) {
         box.append(el("p", "走到门旁前会先核实 + 是关着的门。多处符合时点选一格查看，再说「走到这扇门旁」。靠近后开门需单独确认。"));
         example("走到门边，有怪就停", true);
@@ -943,6 +946,13 @@ function renderChoices(f) {
     button(box, "用原版按键", toggleRaw);
   } else if (f.mode === "play") {
     const event = data.events.at(-1);
+    if (data.resume_cap && !data.pending && event === reviewEvent()) {
+      const again = button(box, "重算到原目标的路线");
+      again.title = "最多 " + data.resume_cap + " 步，重新确认后才会移动";
+      onReviewClick(again, (current) => {
+        if (event === current && data.resume_cap) void send("继续去刚才那儿");
+      });
+    }
     if (data.ground_pickups && event.ground && !data.pending) {
       const propose = (label, request) => {
         const control = button(picks, label, () => {

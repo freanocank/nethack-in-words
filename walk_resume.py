@@ -80,6 +80,12 @@ def active(game):
 
 
 def match(text, stop, saved):
+    explicit = re.fullmatch(
+        rf"(?:请|帮我)?(?:重新|再)(?:规划|画|算)到({_REF.pattern})的(?:路线|路)(?:并|然后)(?:走过去|走到那里)",
+        text,
+    )
+    if explicit:
+        text = "走到" + explicit[1]
     parsed = approach_words.clauses(text, stop, _EXTRA, saved.cap)
     if not parsed:
         return
@@ -102,12 +108,9 @@ def match(text, stop, saved):
     }.get(m["label"], "$+<>"):
         return
     masked = body[: m.start()] + "地标" + body[m.end() :]
-    masked = re.sub(r"^(?:请|帮我)?(?:继续|接着)", "", masked)
-    if re.fullmatch(
-        r"(?:重新|再)(?:规划|画|算)到地标的(?:路线|路)(?:并|然后)(?:走过去|走到那里)",
-        masked,
-    ):
-        masked = "走到地标"
+    masked = re.sub(
+        r"^((?:麻烦你?|请|帮我|带我|咱们|我们|我想){0,2})(?:继续|接着)", r"\1", masked
+    )
     return masked, limit
 
 

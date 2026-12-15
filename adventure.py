@@ -715,6 +715,7 @@ class Adventure:
             "gold_choice": self.gold_choice,
             "collect_gold": self.collect_gold,
             "arrival_pickup": panel.get("type") == "ground_pickup" and panel["intent"].get("after_walk", False),
+            "walk_ceiling": panel.get("intent", {}).get("resume_cap", 20),
             "walk_length": panel.get("length", 0) if panel.get("type") == "route_walk" else 0,
             "walk_summary": panel.get("summary", "") if panel.get("type") == "route_walk" else "",
             "light_steps": self.step_filter is not None,

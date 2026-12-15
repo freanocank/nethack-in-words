@@ -101,6 +101,8 @@ If a pet blocks your route, compare the detour with [waiting one turn](experimen
 
 After walking onto gold, say `只拿两枚` or `地上留一枚` in your next message. [Check the amount to take and leave](experiments/round53/README.md), then click `确认拾取`. The walk never authorizes a pickup.
 
+Try `先替我将一份口粮搁在脚边吧` to set one ration down. The [spoken command comparison](experiments/round54/README.md) covers 13 actions, including putting armor back on.
+
 See the [location tests](experiments/round13/README.md), [route previews](experiments/round14/README.md), [single-step checks](experiments/round15/README.md), [picking from a pile](experiments/round16/README.md) and [changing the count](experiments/round17/README.md). The examples below also work in the standard client.
 
 The gold `@` marks your character. Click a symbol for its Chinese description or select **全图** for the explored map. Click an inventory item for its original name and available actions. Press Enter to submit a command and ↑ or ↓ to recall earlier inputs.

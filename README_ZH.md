@@ -103,6 +103,8 @@ cd nethack-in-words
 
 走到金币格后，下一句可以直接说「只拿两枚」或「地上留一枚」。[核对拿走和留下的数量](experiments/round53/README.md)后点「确认拾取」。确认行走时不会拾取。
 
+试试「先替我将一份口粮搁在脚边吧」。确认后可以说「麻烦瞅一眼脚下现在有啥」。[口语指令对照](experiments/round54/README.md)覆盖穿脱、存取和等待等 13 种动作。
+
 详见[定位测试](experiments/round13/README.md)、[路线预览](experiments/round14/README.md)、[单步检查](experiments/round15/README.md)、[指定拾取](experiments/round16/README.md)和[拾取改量](experiments/round17/README.md)。下面的例句也适用于常规试玩局。
 
 金色的 `@` 是自己。点地图符号可以查看中文解释，点「全图」查看整层已知地图。背包里的字母是本局原版物品编号。点物品可以查看原名和操作。中文输入框按回车发送，↑ 和 ↓ 翻阅本页输入历史。

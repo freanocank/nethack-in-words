@@ -299,6 +299,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--repeats", type=int, default=3)
+    p.add_argument(
+        "--client-only",
+        action="store_true",
+        help="Replay the two deployed modes without loading the experimental baselines",
+    )
     args = p.parse_args()
     tests = suites()
     args.output.mkdir(parents=True, exist_ok=False)
@@ -307,20 +312,24 @@ def main():
         adviser.loader.result()
         if not adviser.has_fetch():
             raise RuntimeError("Local fetch weights required")
-        models = heads()
-        models.update(
-            new_char=HEAD.load_light(OUT / "char.json"),
-            new_cues=HEAD.load_light(OUT / "char_cues.json"),
-            new_mini=HEAD.load(load_model(LEGACY, BASE).requires_grad_(False).eval()),
-        )
-        models.update(
-            {"safe_" + k: models["new_" + k] for k in ("char", "cues", "mini")}
-        )
+        models = {}
+        if not args.client_only:
+            models = heads()
+            models.update(
+                new_char=HEAD.load_light(OUT / "char.json"),
+                new_cues=HEAD.load_light(OUT / "char_cues.json"),
+                new_mini=HEAD.load(
+                    load_model(LEGACY, BASE).requires_grad_(False).eval()
+                ),
+            )
+            models.update(
+                {"safe_" + k: models["new_" + k] for k in ("char", "cues", "mini")}
+            )
         with (
             patch("adventure.Clock", Meter),
             patch.object(timing, "run", lambda *args: run(*args, models)),
         ):
-            for mode in MODES:
+            for mode in ("live", "live_off") if args.client_only else MODES:
                 data = {
                     k: timing.measure(v, mode, adviser, args.repeats)
                     for k, v in tests.items()

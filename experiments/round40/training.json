@@ -1,0 +1,87 @@
+{
+  "seed": 4088,
+  "cost": 25,
+  "train": 3200,
+  "dev": 640,
+  "light": "char",
+  "default": "char",
+  "models": {
+    "char": {
+      "epoch": 16,
+      "threshold": 0.85,
+      "hits": 166,
+      "wrong": 0,
+      "benefit": 166,
+      "errors": {
+        "0": 154
+      },
+      "file": "char.json",
+      "parameters": 1592,
+      "bytes": 48001,
+      "seconds": 0.164
+    },
+    "char_cues": {
+      "epoch": 12,
+      "threshold": 0.95,
+      "hits": 146,
+      "wrong": 0,
+      "benefit": 146,
+      "errors": {
+        "0": 174
+      },
+      "file": "char_cues.json",
+      "parameters": 1604,
+      "bytes": 48363,
+      "seconds": 0.192
+    },
+    "minilm": {
+      "epoch": 2,
+      "threshold": 0.925,
+      "hits": 177,
+      "wrong": 3,
+      "benefit": 102,
+      "errors": {
+        "0": 143,
+        "4": 1,
+        "2": 2
+      },
+      "file": "fetch.safetensors",
+      "parameters": 401,
+      "bytes": 1908,
+      "seconds": 4.04
+    }
+  },
+  "sha256": {
+    "train.jsonl": "bdfed5cfa5d0b34fcdaabd0e44c5afd7e9879a84a86598a92f5765455022b1eb",
+    "dev.jsonl": "a182090c7778a53a3c65d9e7a81dfb0757c54a83d19dba6c13a1aacc77508927",
+    "light.json": "954f73f5de8fff4161df3d7c199d8637e1973558a6581bf16575b72ec9c7058d",
+    "char.json": "954f73f5de8fff4161df3d7c199d8637e1973558a6581bf16575b72ec9c7058d",
+    "char_cues.json": "6657fa7841b1a55b085a5a47000d0bdce4814f474bb9bb3f9117d03be626f67a",
+    "fetch.safetensors": "4162bb605672dc8b42df5b0e307cc32e9dfddaec1998d2f243378146c21afa59"
+  },
+  "latency": {
+    "cpu_threads": 1,
+    "n": 640,
+    "warmup": 20,
+    "models": {
+      "char": {
+        "hits": 166,
+        "wrong": 0,
+        "median_ms": 0.006416114047169685,
+        "p95_ms": 0.008249888196587563
+      },
+      "char_cues": {
+        "hits": 146,
+        "wrong": 0,
+        "median_ms": 0.01158309169113636,
+        "p95_ms": 0.014916062355041504
+      },
+      "minilm": {
+        "hits": 177,
+        "wrong": 3,
+        "median_ms": 3.4701459808275104,
+        "p95_ms": 3.7560828495770693
+      }
+    }
+  }
+}

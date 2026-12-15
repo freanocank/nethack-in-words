@@ -9,7 +9,7 @@ import route_walk
 
 HINT = "没有移动或拾取。请只指定一堆，例如「去捡右边的两枚金币」。"
 _LEAD = (
-    r"(?:(?:好|行|好吧|行吧|就这么办|那就|劳驾|拜托啦?|帮我个忙),?)?"
+    r"(?:(?:好吧?|行吧?|就这么办|那就|劳驾|拜托啦?|帮我个忙),?)?"
     r"(?:咱们|我想|我决定|我们|干脆|这次)?"
     r"(?:现在就?|赶紧|先)?(?:请你?|麻烦你?|辛苦你)?"
     r"(?:帮我|帮忙|带我|替我|给我)?(?:先)?"
@@ -79,8 +79,8 @@ def parse(text):
 # A recognised lead can only qualify a complete movement-and-pickup command.
 # A classifier never sees the map and never supplies a target or a number.
 _KNOWN = re.compile(
-    r"(?:先|劳驾|咱们|好啊|好嘞|好的|带我|帮帮我|帮我|干脆|快|快些|快点|我们|我想|拜托|替我|有劳了|"
-    r"现在|直接|立刻|立马|给我|请|请你|请帮忙|请替我|赶忙|赶快|这回|这就|马上|马上就|麻烦|麻烦帮忙|麻烦您)[,，]?"
+    r"(?:先|劳驾|咱们|好啊|好嘞|好的|带我|帮帮我|帮我|干脆|快些|快点|快|我们|我想|拜托|替我|有劳了|"
+    r"现在|直接|立刻|立马|给我|请你|请帮忙|请替我|请|赶忙|赶快|这回|这就|马上就|马上|麻烦帮忙|麻烦您|麻烦)[,，]?"
 )
 # Keep the extra lead short. Exclude directions, quantities, negation, reports,
 # past or delayed actions and additional game verbs before calling MiniLM.

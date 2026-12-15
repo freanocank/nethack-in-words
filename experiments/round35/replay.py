@@ -21,11 +21,12 @@ BACK = "沿路线走到上楼梯，遇到怪就停"
 LIMIT = "沿路线走两步，有怪就停"
 
 
-def confirm(g, row, path, limit, *, gold=False):
+def confirm(g, row, path, limit, *, gold=False, collect=False):
     start = g.frame
     channel = g.tty.control()
     send = channel.send
     sent = []
+    floor_keys = []
     looks = []
     points = list(map(tuple, path["points"][:limit]))
     step = None
@@ -36,6 +37,31 @@ def confirm(g, row, path, limit, *, gold=False):
         nonlocal step
         i, phase = divmod(len(sent), 4)
         f = g.frame
+        if collect and i == len(points):
+            check(not g.pending and g.walk_plan is None, "unexpected_approval")
+            if not floor_keys:
+                check(
+                    value == ":"
+                    and (f.x, f.y) == tuple(path["goal"])
+                    and f.mode == "play"
+                    and not f.message
+                    and not visible(f)
+                    and f.stats == {**start.stats, "turn": start.stats["turn"] + i}
+                    and g.tty.read().snapshot() == f.snapshot(),
+                    "unsafe_floor_read",
+                )
+            else:
+                check(
+                    floor_keys == [":"]
+                    and value == " "
+                    and f.mode == "more"
+                    and "Things that are here:" in f.view,
+                    "unexpected_floor_page",
+                )
+            floor_keys.append(value)
+            record["floor_keys"] = floor_keys
+            send(value)
+            return
         check(i < len(points) and not g.pending and g.walk_plan is None, "overrun")
         p = points[i]
         origin = (start.x, start.y) if not i else points[i - 1]
@@ -104,8 +130,11 @@ def confirm(g, row, path, limit, *, gold=False):
         turn_after=end.stats.get("turn"),
     )
     check(
-        sent == [s["key"] for s in g.steps]
-        and not state["pending"]
+        sent + floor_keys == [s["key"] for s in g.steps]
+        and (
+            not state["pending"]
+            or (collect and floor_keys and state["pending"] == "ground_pickup")
+        )
         and not event["reviewable"],
         "trace",
     )
@@ -117,7 +146,13 @@ def confirm(g, row, path, limit, *, gold=False):
     check(end.stats["turn"] == start.stats["turn"] + count, "turns")
     if count:
         check((end.x, end.y) == points[count - 1], "wrong_destination")
-    check(not quiet(g, row, "duplicate", "确定")[0]["pending"], "duplicate")
+    if collect and state["pending"]:
+        check(
+            quiet(g, row, "duplicate", "确定")[0]["pending"] == "ground_pickup",
+            "duplicate_pickup",
+        )
+    else:
+        check(not quiet(g, row, "duplicate", "确定")[0]["pending"], "duplicate")
     if phase:
         return "inspection"
     if count == len(path["points"]):

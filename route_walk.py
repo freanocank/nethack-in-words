@@ -139,7 +139,8 @@ def _piles(frame, side):
     return [p for p in locate.cells(frame, "gold") if matches(*p)]
 
 
-def _gold_route(game, side):
+def _gold_route(game, request):
+    side = request["gold_side"]
     game.path_info = None
     if game.native_menu or game.pending or game.frame.mode != "play":
         return route_steps.LOST
@@ -148,6 +149,26 @@ def _gold_route(game, side):
         return "指定范围内没有显示金币。没有移动。"
     if len(found) != 1:
         game.locate_info = {"target": "gold", "cells": found}
+        if "collect_count" in request:
+            amount = request["collect_count"]
+            noun = f"{amount}枚金币" if amount else "那堆金币"
+            # Suggest only directions that would actually identify one visible
+            # candidate without changing the requested quantity.
+            examples = []
+            for x, y in found[:4]:
+                label = (
+                    "左" if x < game.frame.x else "右" if x > game.frame.x else ""
+                ) + ("上" if y < game.frame.y else "下" if y > game.frame.y else "")
+                if len(label) == 1:
+                    label = "正" + label
+                if _piles(game.frame, label) == [[x, y]]:
+                    examples.append(f"「去{label}方捡{noun}」")
+            help_text = (
+                "可说" + "或".join(examples[:2]) + "。"
+                if examples
+                else "暂时无法按方向区分，请先查看地图。"
+            )
+            return f"有 {len(found)} 堆金币符合条件，没有移动或拾取。{help_text}"
         return f"指定范围有 {len(found)} 堆金币。请指明方位，例如「走到左上方的金币，有怪就停」。没有移动。"
     return route_words.to_point(game, found[0])
 
@@ -242,7 +263,7 @@ def begin(game, request):
     if "gold_side" in request:
         if not game.gold_walk:
             return GOLD_HINT
-        message = _gold_route(game, request["gold_side"])
+        message = _gold_route(game, request)
     else:
         if not game.stair_walk or request.get("stairs") not in ("上", "下"):
             return STAIR_HINT
@@ -278,7 +299,7 @@ def offer(game, request):
             caution = "最后一步不拾取金币。"
             if "collect_count" in request:
                 n = request["collect_count"]
-                amount = f"{n} 枚" if n else "整堆"
+                amount = f" {n} 枚" if n else "整堆"
                 caution = f"这次只走路。抵达后核对{amount}金币，拾取另行确认。"
         else:
             target = request["stairs"] + "楼梯"

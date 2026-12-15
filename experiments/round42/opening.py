@@ -39,6 +39,7 @@ BASE = dict(
 
 SOURCES = {
     "opening": HASH,
+    "fresh": "ce2ca05f93b2cb0778c69a3e525c1ad405148abc4f10fd4386f44b04cc888804",
     "field": "555f2a976b24b8c5890f4e63404b3f02e6cd3ede4f5c14a022ca9d4c55bd7c3c",
 }
 

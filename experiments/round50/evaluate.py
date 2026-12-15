@@ -19,6 +19,7 @@ from experiments.round49.evaluate import DESCRIPTIONS, ORIGIN, Unexpected
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "field": "ab441afc9fab4cae21bef53f4681e9532d7f4612daabeaff1cd2d7810f16ffac",
     "resume": "edbeab8a198c9d4f1ea2c79878f3a42d6eec6f37b2b5ce76b068a063903e74aa",
 }
 FIRST = {

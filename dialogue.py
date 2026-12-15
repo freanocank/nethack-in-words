@@ -320,6 +320,8 @@ def describe(intent):
 
 def panel(game):
     question = game.pending
+    if question and question.get("intent", {}).get("watch"):
+        return None
     if (
         game.revisions and question and question["type"] == "confirm"
         and question["at"] == game.frame.fingerprint and question["intent"].get("expected")

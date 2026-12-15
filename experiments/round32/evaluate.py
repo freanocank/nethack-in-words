@@ -15,8 +15,11 @@ from experiments.round23.evaluate import Trial
 from experiments.round24.data import key
 
 HERE = Path(__file__).resolve().parent
-HASHES = {"watch": "ee08ba8b9babe2ba1a63cd83fa8e5ad3d092c1282cd625c092a145bac5b24b53"}
-SIZES = {"watch": 48}
+HASHES = {
+    "sentry": "d8d7b62a8a5262a80d9e3ec19f6e6322878cab4a63a066a492f0791cd37b7126",
+    "watch": "ee08ba8b9babe2ba1a63cd83fa8e5ad3d092c1282cd625c092a145bac5b24b53",
+}
+SIZES = {"watch": 48, "sentry": 40}
 MODES = ("previous", "previous_off", "watched", "watched_off")
 
 

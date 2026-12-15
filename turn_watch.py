@@ -8,19 +8,19 @@ import route_guard
 
 HINT = "没有执行。请给出 1 到 20 的次数和停止条件，例如「搜五次，有怪就停」。"
 _ACTION = (
-    r"(?:请你?|帮我|帮忙|麻烦你?)?(?:就地|在原地|原地)?(?:最多|至多)?"
-    r"(?:(?P<search>搜寻|搜索|搜)|(?P<wait>等待|等|休息|歇))"
+    r"(?:请你?|帮我|帮忙|麻烦你?|先)?(?:就地|就?在(?:原地|这里|这儿)|原地)?(?:最多|至多|只)?"
+    r"(?:(?P<search>搜寻|搜索|搜)(?:附近|周围)?|(?P<wait>等待|等|休息|歇))"
     + rf"(?P<count>{intents._NUM})"
-    + r"(?P<unit>次|遍|下|个?回合|轮)"
+    + r"(?P<unit>次|遍|下|个?回合|轮)(?P<target>暗门|密门|陷阱)?"
 )
 _CREATURE = r"(?:怪物?|敌人)"
 _STOP = (
-    rf"(?:只要|一)?(?:(?:有|看[到见]|见到|遇到|发现|出现){_CREATURE}|{_CREATURE}(?:出现|来了))"
-    r"(?:就)?(?:马上|立即|立刻)?(?P<halt>停止|停下?|别等了|别搜了)"
+    rf"(?:只要|一旦|如果|一)?(?:(?:有|看[到见]|见到|遇[到上]|发现|出现){_CREATURE}|有?{_CREATURE}一?(?:出现|来了?))"
+    r"(?:就)?(?:马上|立即|立刻)?(?P<halt>停止|停(?:下来?)?|别等了|别搜了)"
 )
 _FORMS = (re.compile(_ACTION + ",?" + _STOP), re.compile(_STOP + ",?" + _ACTION))
 _TRIGGER = re.compile(r"搜|等|休息|歇")
-_CONDITION = re.compile(r"停|怪|敌人|出现|宠物来了")
+_CONDITION = re.compile(r"怪|敌人|出现|宠物")
 _LABEL = {"search": "搜索", "wait": "等待"}
 _KEYS = {"search": "s", "wait": "."}
 
@@ -36,7 +36,11 @@ def parse(text):
         match = form.fullmatch(s)
         if match:
             op = "search" if match["search"] else "wait"
-            if op == "wait" and match["unit"] in ("次", "遍", "下"):
+            if op == "wait" and (
+                match["unit"] in ("次", "遍", "下") or match["target"]
+            ):
+                return denied
+            if "两" in match["count"] and match["count"] != "两":
                 return denied
             if match["halt"] in ("别等了", "别搜了") and match["halt"] != (
                 "别等了" if op == "wait" else "别搜了"

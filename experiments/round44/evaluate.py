@@ -15,6 +15,7 @@ from test_real import isolated_game
 HERE = Path(__file__).resolve().parent
 CHECK = "口粮一共几份，分别在哪？"
 HASHES = {
+    "fresh": "382dbd73b7c9911f54cbe7284a87dd6ea292ce6b1604a8095a148955f0b940c0",
     "field": "40769b752c1899f3c6f9d6c3605e7e8b0aed6c14929b445bb86aee5d25cdc7cf",
     "take": "8de64e33c705777ea5d74b6c5ee117720f15d48c08566e13510fef882c55982d",
 }

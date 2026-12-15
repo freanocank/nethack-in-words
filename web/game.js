@@ -312,6 +312,7 @@ function instruction() {
         box.append(el("p", "走到门旁前会先核实 + 是关着的门。多处符合时点选一格查看，再说「走到这扇门旁」。靠近后开门需单独确认。"));
         example("走到门边，有怪就停", true);
         example("去左边那扇门旁", true);
+        if (data.light_approach) example("先帮我往门边挪过去", true);
       }
       if (data.gold_walk) {
         box.append(el("p", "可以走到金币所在格，最后一步不自动拾取。方位以角色为准。同一方向有多堆时请细分到左上、右下等方向。"));

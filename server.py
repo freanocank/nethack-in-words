@@ -253,10 +253,10 @@ def main():
     if args.light_approach:
         if args.no_ai or not args.door_walk:
             p.error("--light-approach requires --door-walk and cannot be used with --no-ai")
-        from experiments.round48.head import HEAD
+        from experiments.round48.head import guarded
 
         try:
-            approach_filter = HEAD.load_light()
+            approach_filter = guarded()
         except (OSError, ValueError, KeyError, TypeError) as error:
             p.error(f"Invalid or missing approach classifier ({error}). See experiments/round48/README.md")
     stock_filter = None

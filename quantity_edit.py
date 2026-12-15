@@ -294,6 +294,11 @@ def handle(game, text, prior):
         return "取出菜单有变化，请重新选择。"
     if not taking and game.frame.mode != "play":
         return "画面有变化，请重新选择。"
+    if game.paired_edits:
+        import paired_edit
+
+        if answer := paired_edit.handle(game, text, prior):
+            return answer
     if taking and re.search(r"(?:自己带|只带|带着|随身带)", portions.compact(text)):
         game.intent = dict(op="unsafe", followup=True)
         game.press("\x1b")

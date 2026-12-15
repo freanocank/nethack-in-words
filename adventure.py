@@ -349,6 +349,8 @@ class Adventure:
     glances = False
     broad_glances = True
     glance_info = None
+    paired_edits = False
+    pair_filter = None
     revisions = False
     edit_filter = None
     focus = None

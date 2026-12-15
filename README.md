@@ -105,6 +105,8 @@ Try `先替我将一份口粮搁在脚边吧` to set one ration down. The [spoke
 
 After `摘下软呢帽`, try `把它改到 Z 栏` to assign the hat an unused inventory letter. Confirm the change, then say `戴回去` to [put it back on using the new letter](experiments/round55/README.md).
 
+If an inventory letter is taken, say `换个空位` to [find a free letter](experiments/round56/README.md). To change a proposed lowercase letter to uppercase, say `改成大写` before confirming.
+
 See the [location tests](experiments/round13/README.md), [route previews](experiments/round14/README.md), [single-step checks](experiments/round15/README.md), [picking from a pile](experiments/round16/README.md) and [changing the count](experiments/round17/README.md). The examples below also work in the standard client.
 
 The gold `@` marks your character. Click a symbol for its Chinese description or select **全图** for the explored map. Click an inventory item for its original name and available actions. Press Enter to submit a command and ↑ or ↓ to recall earlier inputs.

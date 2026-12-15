@@ -107,6 +107,8 @@ cd nethack-in-words
 
 说「摘下软呢帽」，再说「把它改到 Z 栏」。确认后可以直接说「戴回去」。客户端会[核对新字母和穿戴状态](experiments/round55/README.md)。
 
+背包字母被占用时，说「换个空位」可以[寻找空闲字母](experiments/round56/README.md)。想用提议中字母的大写，可以说「改成大写」，核对后再确认。
+
 详见[定位测试](experiments/round13/README.md)、[路线预览](experiments/round14/README.md)、[单步检查](experiments/round15/README.md)、[指定拾取](experiments/round16/README.md)和[拾取改量](experiments/round17/README.md)。下面的例句也适用于常规试玩局。
 
 金色的 `@` 是自己。点地图符号可以查看中文解释，点「全图」查看整层已知地图。背包里的字母是本局原版物品编号。点物品可以查看原名和操作。中文输入框按回车发送，↑ 和 ↓ 翻阅本页输入历史。

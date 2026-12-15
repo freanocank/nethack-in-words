@@ -18,8 +18,11 @@ from experiments.round32.history import samples
 from nhtty import Frame
 
 HERE = Path(__file__).resolve().parent
-HASHES = {"rest": "e7f24dae60772d0384df781d44a70326daff7444e02de81aa938168d077d1828"}
-SIZES = {"rest": 48}
+HASHES = {
+    "rest": "e7f24dae60772d0384df781d44a70326daff7444e02de81aa938168d077d1828",
+    "limits": "5f469a34847901380bcaddaa6b40b70a23c45de5a00570b398b1bb9427402784",
+}
+SIZES = {"rest": 48, "limits": 40}
 MODES = ("previous", "previous_off", "watched", "watched_off", "disabled")
 
 

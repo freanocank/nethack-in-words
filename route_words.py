@@ -212,7 +212,9 @@ def describe(game, target, *, show_keys=False):
             game.locate_info = {"target": target, "cells": found}
             return f"有 {len(found)} 处 {glyph}，请点其中一格再预览路线。没有移动。"
         point = found[0]
-    route = route_preview.plan(frame, *point)
+    route = route_preview.plan(
+        frame, *point, guarded=game.route_steps and game.watch_turns
+    )
     if route.reason:
         return "从已显示的地面上找不到通往目标的路线。没有移动。"
     game.path_info = dict(

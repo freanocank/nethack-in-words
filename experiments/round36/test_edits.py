@@ -3,6 +3,7 @@
 import unittest
 from unittest.mock import patch
 
+from experiments.round15.test_guard import screen
 from experiments.round35.evaluate import scene
 from experiments.round35.replay import WALK
 from experiments.round35.test_walk import FLOOR, preview
@@ -103,3 +104,17 @@ class Edits(unittest.TestCase):
         self.assertIn("1/4", t.say("确定"))
         self.assertFalse(t.game.pending or t.game.walk_plan)
         self.assertEqual(self.look.call_count, 1)
+
+    def test_preview_respects_corridor_corners(self):
+        # A corridor can be walked on, but it cannot protect a diagonal step.
+        t = preview()
+        g = t.game
+        g.walk_edits = True
+        g.frame = screen(tiles={(8, 4): "#", (7, 5): "#", (8, 5): ">"})
+        t.say("到下楼梯怎么走")
+        self.assertEqual(len(g.walk_plan.points), 2)
+        self.assertIn(g.walk_plan.points[0], ((8, 4), (7, 5)))
+        self.assertEqual(g.walk_plan.points[-1], (8, 5))
+        t.say(WALK)
+        self.assertEqual(g.pending["length"], 2)
+        self.look.assert_not_called()

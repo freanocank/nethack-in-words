@@ -19,7 +19,7 @@ class Route:
     adjacent: bool = False
 
 
-def _shortest(start, ground, goals):
+def _shortest(start, ground, goals, corners):
     """Breadth first by distance, retaining the best arrival for each direction."""
     layer = {start: {None: 0}}
     visited = set()
@@ -52,7 +52,7 @@ def _shortest(start, ground, goals):
                 if (
                     dx
                     and dy
-                    and ((x + dx, y) not in ground or (x, y + dy) not in ground)
+                    and ((x + dx, y) not in corners or (x, y + dy) not in corners)
                 ):
                     continue
 
@@ -68,7 +68,7 @@ def _shortest(start, ground, goals):
     return None
 
 
-def plan(frame: Frame, x: int, y: int) -> Route:
+def plan(frame: Frame, x: int, y: int, *, guarded=False) -> Route:
     """Return steps excluding the hero. An empty success means already adjacent."""
     if frame is None or frame.mode != "play" or frame.dead or "turn" not in frame.stats:
         return Route(reason="not_playing")
@@ -103,7 +103,9 @@ def plan(frame: Frame, x: int, y: int) -> Route:
     else:
         goals = {(x, y)}
 
-    points = _shortest(start, ground, goals)
+    # route_guard.before requires both flanking cells to be plain room floor.
+    corners = {p for p in ground if frame.cell(*p) == "."} if guarded else ground
+    points = _shortest(start, ground, goals, corners)
     if points is None:
         return Route(reason="unreachable")
     return Route(points, adjacent=adjacent)

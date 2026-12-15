@@ -16,7 +16,7 @@ _PLACES = {
     "F": r"(?:我)?(?:脚底?下|脚边|地上|地面上?)",
 }
 _PLACE = "(?:" + "|".join(_PLACES.values()) + ")"
-_JOIN = r"(?:、|,|跟|和|与|以及)"
+_JOIN = r"(?:、|,|跟|和|与|以及|加上?)"
 _SCOPE = rf"{_PLACE}(?:{_JOIN}{_PLACE}){{0,2}}的?"
 _ITEMS = queries._COUNT_NOUNS.difference(inventory.CATEGORIES["coin"])
 _NOUN = (
@@ -25,16 +25,19 @@ _NOUN = (
 _COUNT = rf"(?:现在)?(?:分别|各自?|一共|总共|合计|加起来)?(?:还?(?:有|剩下?)|共有)?{queries._HOW_MANY}"
 _WHERE = r"(?:分别|各自?)在(?:哪(?:里|儿)?|什么地方)"
 _LEAD = re.compile(
-    r"^(?:请你?|麻烦你?|帮我|给我)?(?:帮我)?(?:数一?数|数|清点|看看|查查|查|查看)?(?:一下)?"
+    r"^(?:请你?|麻烦你?|帮我|给我|我想)?(?:帮我)?(?:数一?数|数|清点|看看|查查|查|查看)?(?:一下)?"
 )
 _NAMED = (
     re.compile(rf"(?P<places>{_SCOPE}){_COUNT}(?P<item>{_NOUN})"),
     re.compile(rf"(?P<places>{_SCOPE})(?P<item>{_NOUN}){_COUNT}"),
     re.compile(rf"(?P<item>{_NOUN}),?(?P<places>{_SCOPE}){_COUNT}"),
 )
-_SPLIT = re.compile(rf"(?P<item>{_NOUN})?{_COUNT}[,?]?{_WHERE}")
+_SPLIT = re.compile(rf"(?P<item>{_NOUN})?(?:{_COUNT}[,?]?{_WHERE}|三处{_COUNT})")
+_REPEAT = re.compile(
+    rf"(?P<a>{_PLACE})的?(?P<item>{_NOUN}){_JOIN}(?P<b>{_PLACE})的?(?P=item){_COUNT}"
+)
 _MORE = re.compile(rf"(?:那)?(?P<places>{_SCOPE})(?:呢|{_COUNT})")
-_SIGNAL = re.compile(r"几|多少|分别在哪|(?:麻袋里|脚下|地上)呢")
+_SIGNAL = re.compile(r"几|多少|呢")
 
 
 def request(text, focus=None):
@@ -42,20 +45,26 @@ def request(text, focus=None):
         return None
     line = unicodedata.normalize("NFKC", text).replace(" ", "").rstrip("。?!")
     line = _LEAD.sub("", line).removesuffix("呀")
+    if "几" in line or "多少" in line:
+        line = line.removesuffix("呢")
     if match := _SPLIT.fullmatch(line):
         sources = "PSF"
         target = match["item"]
     else:
-        for pattern in _NAMED:
-            if match := pattern.fullmatch(line):
-                target = match["item"]
-                break
+        if match := _REPEAT.fullmatch(line):
+            target = match["item"]
+            places = [match["a"], match["b"]]
         else:
-            match = _MORE.fullmatch(line)
-            if not match:
-                return None
-            target = None
-        places = re.split(_JOIN, match["places"].removesuffix("的"))
+            for pattern in _NAMED:
+                if match := pattern.fullmatch(line):
+                    target = match["item"]
+                    break
+            else:
+                match = _MORE.fullmatch(line)
+                if not match:
+                    return None
+                target = None
+            places = re.split(_JOIN, match["places"].removesuffix("的"))
         tokens = [
             next(k for k, p in _PLACES.items() if re.fullmatch(p, loc))
             for loc in places
@@ -68,6 +77,8 @@ def request(text, focus=None):
         if target and sources == "P":
             return None  # Retain the single-pack query and its existing item focus.
     if not target and not focus:
+        if line.endswith("呢") and len(sources) == 1:
+            return None
         return dict(op="unsafe", stock_error="请先说清要清点什么物品。")
     return dict(
         op="inspect",

@@ -805,7 +805,7 @@ function renderChoices(f) {
     return;
   }
   if (data.pending === "confirm" || data.pending === "clause" || f.mode === "yesno") {
-    if (data.followup?.transfer) {
+    if (data.followup?.transfer || data.watch_pending) {
       button(box, "确定", () => {
         if (composing || (say.value.trim() && !["确定", "确认"].includes(say.value.trim()))) {
           notify("输入框里还有改动。按回车发送，或清空后确认当前选择。");

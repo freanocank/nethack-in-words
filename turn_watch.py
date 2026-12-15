@@ -1,0 +1,108 @@
+"""One bounded, confirmed request. Only read what the vanilla tty displays."""
+
+import re
+import unicodedata
+
+import intents
+import route_guard
+
+HINT = "没有执行。请给出 1 到 20 的次数和停止条件，例如「搜五次，有怪就停」。"
+_ACTION = (
+    r"(?:请你?|帮我|帮忙|麻烦你?)?(?:就地|在原地|原地)?(?:最多|至多)?"
+    r"(?:(?P<search>搜寻|搜索|搜)|(?P<wait>等待|等|休息|歇))"
+    + rf"(?P<count>{intents._NUM})"
+    + r"(?P<unit>次|遍|下|个?回合|轮)"
+)
+_CREATURE = r"(?:怪物?|敌人)"
+_STOP = (
+    rf"(?:只要|一)?(?:(?:有|看[到见]|见到|遇到|发现|出现){_CREATURE}|{_CREATURE}(?:出现|来了))"
+    r"(?:就)?(?:马上|立即|立刻)?(?P<halt>停止|停下?|别等了|别搜了)"
+)
+_FORMS = (re.compile(_ACTION + ",?" + _STOP), re.compile(_STOP + ",?" + _ACTION))
+_TRIGGER = re.compile(r"搜|等|休息|歇")
+_CONDITION = re.compile(r"停|怪|敌人|出现|宠物来了")
+_LABEL = {"search": "搜索", "wait": "等待"}
+_KEYS = {"search": "s", "wait": "."}
+
+
+def parse(text):
+    if not _TRIGGER.search(text) or not _CONDITION.search(text):
+        return None
+    denied = dict(op="unsafe", watch_error=True)
+    if not text.isprintable() or len(text) > 80:
+        return denied
+    s = unicodedata.normalize("NFKC", text).replace(" ", "").rstrip("。!")
+    for form in _FORMS:
+        match = form.fullmatch(s)
+        if match:
+            op = "search" if match["search"] else "wait"
+            if op == "wait" and match["unit"] in ("次", "遍", "下"):
+                return denied
+            if match["halt"] in ("别等了", "别搜了") and match["halt"] != (
+                "别等了" if op == "wait" else "别搜了"
+            ):
+                return denied
+            plan = intents._repeat(op, match["count"], watch=True)
+            return plan if plan["op"] == op else denied
+    return denied
+
+
+def reason(frame):
+    if issue := route_guard.status(frame):
+        return issue
+    pets = {tuple(p) for p in frame.pets or []}
+    for y in range(1, 22):
+        for x, c in enumerate(frame.at(y)[:79]):
+            if (
+                (c.isalpha() or c in "@&:;,'~")
+                and (x, y) not in pets
+                and (x, y) != (frame.x, frame.y)
+            ):
+                return f"地图上 ({x},{y}) 有疑似生物 {c}，已停下。"
+    return ""
+
+
+def offer(game, plan):
+    if why := reason(game.frame):
+        return why + "没有执行。"
+    game.ask("confirm", plan)
+    game.pending["watch_pets"] = tuple(map(tuple, game.frame.pets or ()))
+    return f"原地{_LABEL[plan['op']]}，最多 {plan['count']} 次。看到非宠物生物符号或新消息就停。只能检查屏幕上的信息。确定吗？"
+
+
+def confirm(game, question, text):
+    if text not in ("确定", "确认"):
+        return "已取消，没有搜索或等待。"
+    plan = question["intent"]
+    op, count = plan["op"], plan["count"]
+    if (
+        op not in _KEYS
+        or type(count) is not int
+        or not 1 <= count <= 20
+        or tuple(map(tuple, game.frame.pets or ())) != question["watch_pets"]
+    ):
+        return "状态有变，已取消。"
+    game.intent, game.source = plan, "确认"
+    done = 0
+    why = reason(game.frame)
+    while not why and done < count:
+        before = game.frame
+        now = game.press(_KEYS[op])
+        game.native = now.message
+        if now.dead or now.mode != "play":
+            why = game.hint()
+            break
+        if now.stats.get("turn") != before.stats["turn"] + 1:
+            why = "回合变化异常，已停下。"
+            break
+        done += 1
+        if (now.x, now.y) != (before.x, before.y) or now.stats != {
+            **before.stats,
+            "turn": now.stats["turn"],
+        }:
+            why = "位置或状态有变化，已停下。"
+        elif now.message:
+            why = "游戏有新消息，已停下。"
+        else:
+            why = reason(now)
+    return f"{_LABEL[op]}已核实 {done}/{count} 回合。" + why

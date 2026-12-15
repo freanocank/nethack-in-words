@@ -34,6 +34,7 @@ import route_steps as stepping
 import route_words
 import sacks
 import surroundings
+import turn_watch
 from actions import ITEMS, NAMES
 from nhtty import DIR_CN, DIRECTIONS, OFFSET, Tty
 from study import Clock, Study, compact_context
@@ -230,6 +231,7 @@ def short_status(frame):
 
 
 class Adventure:
+    watch_turns = False
     review_context = False
     dialogue_mode = False
     portions = False
@@ -319,7 +321,9 @@ class Adventure:
         door_filter=None,
         key_help=False,
         guide=None,
+        watch_turns=False,
     ):
+        self.watch_turns = watch_turns
         self.guide = guide
         self.key_help = key_help or guide is not None
         self.door_review = door_review
@@ -541,7 +545,7 @@ class Adventure:
             event["glance"] = self.glance_info
         if (
             event["reviewable"] and event["prediction"]["op"] == "unknown"
-            and not intent.get("route") and not intent.get("door_error")
+            and not intent.get("route") and not intent.get("door_error") and not intent.get("watch_error")
         ):
             # Never drop a condition, attribution, or disputed door position.
             if proposal := contextual.candidate(text):
@@ -597,6 +601,7 @@ class Adventure:
             "how_to": self.guide.kind if self.guide else None,
             "key_tip": self.key_tip if self.key_help and frame.mode == "play" and not panel else None,
             "door_review": self.door_review,
+            "watch_pending": bool(panel.get("intent", {}).get("watch")),
             "light_doors": self.door_filter is not None,
             "door_blocked": self.door_blocked and frame.mode == "direction",
             "door_summary": panel.get("summary", "") if panel.get("type") == "door" else "",
@@ -817,6 +822,8 @@ class Adventure:
         if self.guide and clock.measure("parse_ms", howto.live_candidate, text):
             request = howto.resolve(text, self.guide, clock)
             return request, "模型" if self.guide is not howto.rules else "中文"
+        if self.watch_turns and (plan := clock.measure("parse_ms", turn_watch.parse, text)):
+            return plan, "中文"
         if self.door_review and ("门" in text or "扇" in text or self.door_focus):
             relative = clock.measure("parse_ms", door_position.read, text)
             if relative is not None:
@@ -1086,7 +1093,7 @@ class Adventure:
         self.intent = {}
         self._next_focus = None
         current = self.clock.measure("game_ms", self.tty.read)
-        if current.fingerprint != before.fingerprint or ((self.routes or self.ground_followups or self.meal_list or self.door_review) and current.pets != before.pets):
+        if current.fingerprint != before.fingerprint or ((self.routes or self.ground_followups or self.meal_list or self.door_review or self.watch_turns) and current.pets != before.pets):
             self.frame = current
             self.pending = None
             reply = "游戏画面已改变，请重新确认。"
@@ -1195,6 +1202,8 @@ class Adventure:
             self.pending = None
             if self.frame.fingerprint != question["at"]:
                 return "画面有变化，请重新选择。"
+            if question["intent"].get("watch"):
+                return turn_watch.confirm(self, question, text) if self.watch_turns else turn_watch.HINT
             if question["type"] == "ground_pickup":
                 if self.ground_followups and self.ground_pickups and text not in ("确定", "取消", "不"):
                     return ground_dialogue.change(self, question, text)
@@ -1342,6 +1351,10 @@ class Adventure:
             self.native_menu = False
         if self.frame.mode != "play":
             return self.answer(text, op, intent)
+        if intent.get("watch_error"):
+            return turn_watch.HINT
+        if intent.get("watch"):
+            return turn_watch.offer(self, intent) if self.watch_turns else turn_watch.HINT
         if self.key_help and intent.get("key_query"):
             self.key_tip, reply = key_help.describe(intent, KEYS)
             return reply
@@ -1665,7 +1678,7 @@ class Adventure:
                 break
             if count > 1 and any(
                 self.frame.cell(self.frame.x + dx, self.frame.y + dy).isalpha()
-                and [self.frame.x + dx, self.frame.y + dy] not in self.frame.pets
+                and [self.frame.x + dx, self.frame.y + dy] not in (self.frame.pets or ())
                 for dx, dy in OFFSET.values()
             ):
                 reason = "身旁出现生物，已停下。"

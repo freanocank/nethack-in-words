@@ -8,7 +8,7 @@ def _point(value):
     return isinstance(value, (list, tuple)) and len(value) == 2 and map_cell(*value)
 
 
-def _status(frame):
+def status(frame):
     if frame is None or frame.dead or frame.mode != "play":
         return "请先回到游戏地图。"
     if not map_cell(frame.x, frame.y) or frame.cell(frame.x, frame.y) != "@":
@@ -42,7 +42,7 @@ def _danger(frame, center, pets):
 
 def before(frame: Frame | None, point) -> str:
     """An empty reason still requires an independent native floor inspection."""
-    if reason := _status(frame):
+    if reason := status(frame):
         return reason
     # The top line in play mode can still describe the last inspected square.
     if not _point(point):
@@ -68,7 +68,7 @@ def before(frame: Frame | None, point) -> str:
 
 def after(old: Frame, new: Frame | None, point) -> str:
     """Check the observed outcome. A subsequent step needs its own fresh checks."""
-    if reason := before(old, point) or _status(new):
+    if reason := before(old, point) or status(new):
         return reason
     if (new.x, new.y) != tuple(point):
         return "角色没有到达预计的位置。"

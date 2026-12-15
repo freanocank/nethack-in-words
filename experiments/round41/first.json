@@ -1,0 +1,110 @@
+{
+  "first": {
+    "piles": {
+      "revision": "c5f987a",
+      "stats": {
+        "previous": {
+          "sha256": "601fdae0c36b0137cf3b9caadc7e4044c9bf595a3e5f324751b0e7e69f1c2211",
+          "hits": 0,
+          "negative_errors": 2,
+          "premature": 0,
+          "calls": 40,
+          "ms": {
+            "n": 144,
+            "median": 0.175,
+            "p95": 5.948
+          }
+        },
+        "previous_off": {
+          "sha256": "21e876a46d42560f77ed76681ce4e316bb72b55546e3b63a66073d1a9c272dba",
+          "hits": 0,
+          "negative_errors": 0,
+          "premature": 0,
+          "calls": 0,
+          "ms": {
+            "n": 144,
+            "median": 0.073,
+            "p95": 0.16
+          }
+        },
+        "current": {
+          "sha256": "c37ae61d1d2496981d1bac9904623fcde3a63699511386f2b1976ab310859573",
+          "hits": 24,
+          "negative_errors": 0,
+          "premature": 0,
+          "calls": 0,
+          "ms": {
+            "n": 144,
+            "median": 0.166,
+            "p95": 0.359
+          }
+        },
+        "current_off": {
+          "sha256": "c37ae61d1d2496981d1bac9904623fcde3a63699511386f2b1976ab310859573",
+          "hits": 24,
+          "negative_errors": 0,
+          "premature": 0,
+          "calls": 0,
+          "ms": {
+            "n": 144,
+            "median": 0.182,
+            "p95": 0.243
+          }
+        }
+      }
+    },
+    "replies": {
+      "revision": "836ed7b",
+      "stats": {
+        "previous": {
+          "sha256": "7b240c21fca68efad0a94ff5d125ce68215d5197d5a0d5056ed72358cb37c471",
+          "hits": 0,
+          "negative_errors": 1,
+          "premature": 2,
+          "calls": 12,
+          "ms": {
+            "n": 72,
+            "median": 0.199,
+            "p95": 12.295
+          }
+        },
+        "previous_off": {
+          "sha256": "a392a23136e77540c6d4a889b9fcfdaad4a0ea318e758d5b84f63888134be15c",
+          "hits": 0,
+          "negative_errors": 1,
+          "premature": 2,
+          "calls": 0,
+          "ms": {
+            "n": 72,
+            "median": 0.114,
+            "p95": 0.328
+          }
+        },
+        "current": {
+          "sha256": "dc152a09e0f6616b72aedeadd2be3e281f25e433e3581d677b9c0addde9e6788",
+          "hits": 11,
+          "negative_errors": 0,
+          "premature": 0,
+          "calls": 0,
+          "ms": {
+            "n": 72,
+            "median": 0.196,
+            "p95": 0.665
+          }
+        },
+        "current_off": {
+          "sha256": "dc152a09e0f6616b72aedeadd2be3e281f25e433e3581d677b9c0addde9e6788",
+          "hits": 11,
+          "negative_errors": 0,
+          "premature": 0,
+          "calls": 0,
+          "ms": {
+            "n": 72,
+            "median": 0.156,
+            "p95": 0.52
+          }
+        }
+      }
+    }
+  }
+}

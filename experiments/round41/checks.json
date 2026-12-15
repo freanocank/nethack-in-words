@@ -1,0 +1,1819 @@
+{
+  "replay": {
+    "current": {
+      "replies": {
+        "hits": 12,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 72,
+          "median": 0.2,
+          "p95": 0.32
+        }
+      },
+      "piles": {
+        "hits": 24,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.18,
+          "p95": 0.254
+        }
+      }
+    },
+    "current_off": {
+      "replies": {
+        "hits": 12,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 72,
+          "median": 0.199,
+          "p95": 0.509
+        }
+      },
+      "piles": {
+        "hits": 24,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.227,
+          "p95": 0.508
+        }
+      }
+    },
+    "previous": {
+      "replies": {
+        "hits": 0,
+        "negative_errors": 1,
+        "premature": 2,
+        "calls": 12,
+        "ms": {
+          "n": 72,
+          "median": 0.112,
+          "p95": 6.784
+        }
+      },
+      "piles": {
+        "hits": 0,
+        "negative_errors": 2,
+        "premature": 0,
+        "calls": 40,
+        "ms": {
+          "n": 144,
+          "median": 0.139,
+          "p95": 5.53
+        }
+      }
+    },
+    "previous_off": {
+      "replies": {
+        "hits": 0,
+        "negative_errors": 1,
+        "premature": 2,
+        "calls": 0,
+        "ms": {
+          "n": 72,
+          "median": 0.058,
+          "p95": 0.154
+        }
+      },
+      "piles": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.072,
+          "p95": 0.135
+        }
+      }
+    }
+  },
+  "stock": {
+    "results": {
+      "no_axis": 5,
+      "no_candidate": 71,
+      "hidden": 8,
+      "failure": 1,
+      "floor_unverified": 1,
+      "no_setup": 7,
+      "partial": 1,
+      "setup_interrupted": 1,
+      "obstructed": 1
+    },
+    "confirmed": 3,
+    "moves": 7,
+    "edit_ms": {},
+    "games": 96,
+    "ms": {
+      "question": {
+        "n": 6,
+        "median": 0.452,
+        "p95": 0.656
+      },
+      "select": {
+        "n": 6,
+        "median": 0.75,
+        "p95": 6.544
+      },
+      "confirm": {
+        "n": 3,
+        "median": 43.14,
+        "p95": 91.859
+      },
+      "pickup": {
+        "n": 1,
+        "median": 39.145,
+        "p95": 39.145
+      }
+    },
+    "trials": [
+      {
+        "index": 4,
+        "ms": {},
+        "inspections": [],
+        "walks": [],
+        "natural": [
+          4,
+          7
+        ],
+        "dropped": [
+          6,
+          7
+        ],
+        "amount": 1,
+        "result": "failure",
+        "error": "ValueError('drop')"
+      },
+      {
+        "index": 16,
+        "ms": {
+          "setup": [
+            1.1365
+          ],
+          "confirm": [
+            21.9268,
+            43.14
+          ],
+          "duplicate": [
+            0.5636,
+            0.6734
+          ],
+          "question": [
+            0.4801,
+            0.4236
+          ],
+          "select": [
+            6.5444,
+            0.5617
+          ],
+          "cancel": [
+            0.4254
+          ],
+          "stale": [
+            0.4126
+          ]
+        },
+        "inspections": [],
+        "walks": [
+          {
+            "path": [
+              [
+                31,
+                15
+              ],
+              [
+                30,
+                16
+              ]
+            ],
+            "keys": [
+              ";",
+              "b",
+              ";",
+              "b",
+              ";",
+              "b",
+              ";",
+              "mb"
+            ],
+            "details": [
+              "floor of a room",
+              "5 gold pieces"
+            ],
+            "turn": 3,
+            "reply": "已核实 2/2 步。已到达目标。游戏有新消息，请先查看。",
+            "message": "The little dog picks up a gold piece.  The little dog drops a gold piece.",
+            "end": [
+              30,
+              16
+            ],
+            "turn_after": 5
+          }
+        ],
+        "natural": [
+          30,
+          16
+        ],
+        "dropped": [
+          32,
+          13
+        ],
+        "amount": 285,
+        "setup": {
+          "path": [
+            [
+              32,
+              14
+            ]
+          ],
+          "keys": [
+            ";",
+            "j",
+            ";",
+            "j"
+          ],
+          "details": [
+            "floor of a room"
+          ],
+          "turn": 2,
+          "reply": "已核实 1/1 步。已到步数上限。余下 3 步，继续前需重新确认。",
+          "message": "",
+          "end": [
+            32,
+            14
+          ],
+          "turn_after": 3
+        },
+        "origin": [
+          32,
+          14
+        ],
+        "axis": 1,
+        "shown": [
+          [
+            32,
+            13
+          ],
+          [
+            30,
+            16
+          ]
+        ],
+        "ordinal": "第1堆",
+        "proposals": [
+          "目标是上方的金币 (32,13)，全程 1 步。本次最多 1 步至 (32,13)。上 1 步。逐格查看，有疑似生物、阻挡或新消息就停。这次只走路。抵达后核对 1 枚金币，拾取另行确认。确定吗？",
+          "目标是左下方的金币 (30,16)，全程 2 步。本次最多 2 步至 (30,16)。左下 2 步。逐格查看，有疑似生物、阻挡或新消息就停。这次只走路。抵达后核对 1 枚金币，拾取另行确认。确定吗？"
+        ],
+        "direction": "下边那堆",
+        "money": 0,
+        "result": "floor_unverified"
+      },
+      {
+        "index": 38,
+        "ms": {
+          "setup": [
+            0.7824
+          ],
+          "confirm": [
+            21.3076,
+            91.8587
+          ],
+          "duplicate": [
+            0.5263,
+            0.4325
+          ],
+          "question": [
+            0.3737,
+            0.344
+          ],
+          "select": [
+            0.6947,
+            0.6151
+          ],
+          "cancel": [
+            0.8358
+          ],
+          "stale": [
+            0.5159
+          ],
+          "pickup": [
+            39.1452
+          ],
+          "again": [
+            0.3766
+          ]
+        },
+        "inspections": [],
+        "walks": [
+          {
+            "path": [
+              [
+                26,
+                18
+              ],
+              [
+                27,
+                17
+              ],
+              [
+                28,
+                16
+              ],
+              [
+                27,
+                15
+              ]
+            ],
+            "keys": [
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "u",
+              ";",
+              "u",
+              ";",
+              "u",
+              ";",
+              "u",
+              ";",
+              "y",
+              ";",
+              "my"
+            ],
+            "details": [
+              "floor of a room",
+              "floor of a room",
+              "floor of a room",
+              "3 gold pieces"
+            ],
+            "turn": 3,
+            "floor_keys": [
+              ":"
+            ],
+            "reply": "已核实 4/4 步。已到达目标。脚下有 3 枚金币，准备拿 1 枚，留下 2 枚。点「确认拾取」或「取消」。",
+            "message": "You see here 3 gold pieces.",
+            "end": [
+              27,
+              15
+            ],
+            "turn_after": 7
+          }
+        ],
+        "natural": [
+          27,
+          15
+        ],
+        "dropped": [
+          24,
+          18
+        ],
+        "amount": 21,
+        "setup": {
+          "path": [
+            [
+              25,
+              18
+            ]
+          ],
+          "keys": [
+            ";",
+            "l",
+            ";",
+            "l"
+          ],
+          "details": [
+            "floor of a room"
+          ],
+          "turn": 2,
+          "reply": "已核实 1/1 步。已到步数上限。余下 4 步，继续前需重新确认。",
+          "message": "",
+          "end": [
+            25,
+            18
+          ],
+          "turn_after": 3
+        },
+        "origin": [
+          25,
+          18
+        ],
+        "axis": 0,
+        "shown": [
+          [
+            24,
+            18
+          ],
+          [
+            27,
+            15
+          ]
+        ],
+        "ordinal": "第1堆",
+        "proposals": [
+          "目标是左方的金币 (24,18)，全程 1 步。本次最多 1 步至 (24,18)。左 1 步。逐格查看，有疑似生物、阻挡或新消息就停。这次只走路。抵达后核对 1 枚金币，拾取另行确认。确定吗？",
+          "目标是右上方的金币 (27,15)，全程 4 步。本次最多 4 步至 (27,15)。右 1 步 → 右上 2 步 → 左上 1 步。逐格查看，有疑似生物、阻挡或新消息就停。这次只走路。抵达后核对 1 枚金币，拾取另行确认。确定吗？"
+        ],
+        "direction": "右边那堆",
+        "money": 0,
+        "floor": "You see here 3 gold pieces.",
+        "pickup_keys": [
+          "i",
+          "\u001b",
+          ":",
+          "1,",
+          "i",
+          "\u001b"
+        ],
+        "pickup": "已捡起金币 × 1。",
+        "taken": 1,
+        "after": 1,
+        "remaining": "You see here 2 gold pieces.",
+        "result": "partial"
+      },
+      {
+        "index": 78,
+        "ms": {
+          "setup": [
+            1.007
+          ],
+          "confirm": [
+            23.5083,
+            23.0702
+          ],
+          "duplicate": [
+            0.8646,
+            0.8689
+          ],
+          "question": [
+            0.6559,
+            0.5513
+          ],
+          "select": [
+            0.9761,
+            0.8063
+          ],
+          "cancel": [
+            0.7153
+          ],
+          "stale": [
+            0.5518
+          ]
+        },
+        "inspections": [],
+        "walks": [
+          {
+            "path": [
+              [
+                58,
+                19
+              ],
+              [
+                59,
+                18
+              ]
+            ],
+            "keys": [
+              ";",
+              "l",
+              ";",
+              "l"
+            ],
+            "details": [
+              "floor of a room"
+            ],
+            "turn": 3,
+            "reply": "已核实 1/2 步。宠物挡在斜角。",
+            "message": "",
+            "end": [
+              58,
+              19
+            ],
+            "turn_after": 4
+          }
+        ],
+        "natural": [
+          59,
+          18
+        ],
+        "dropped": [
+          56,
+          19
+        ],
+        "amount": 628,
+        "setup": {
+          "path": [
+            [
+              57,
+              19
+            ]
+          ],
+          "keys": [
+            ";",
+            "l",
+            ";",
+            "l"
+          ],
+          "details": [
+            "floor of a room"
+          ],
+          "turn": 2,
+          "reply": "已核实 1/1 步。已到步数上限。余下 2 步，继续前需重新确认。",
+          "message": "",
+          "end": [
+            57,
+            19
+          ],
+          "turn_after": 3
+        },
+        "origin": [
+          57,
+          19
+        ],
+        "axis": 0,
+        "shown": [
+          [
+            56,
+            19
+          ],
+          [
+            59,
+            18
+          ]
+        ],
+        "ordinal": "第1堆",
+        "proposals": [
+          "目标是左方的金币 (56,19)，全程 1 步。本次最多 1 步至 (56,19)。左 1 步。逐格查看，有疑似生物、阻挡或新消息就停。这次只走路。抵达后核对 1 枚金币，拾取另行确认。确定吗？",
+          "目标是右上方的金币 (59,18)，全程 2 步。本次最多 2 步至 (59,18)。右 1 步 → 右上 1 步。逐格查看，有疑似生物、阻挡或新消息就停。这次只走路。抵达后核对 1 枚金币，拾取另行确认。确定吗？"
+        ],
+        "direction": "右边那堆",
+        "result": "obstructed"
+      }
+    ]
+  },
+  "stock2": {
+    "results": {
+      "no_candidate": 79,
+      "no_setup": 4,
+      "no_axis": 4,
+      "message": 1,
+      "partial": 5,
+      "hidden": 3
+    },
+    "confirmed": 6,
+    "moves": 15,
+    "edit_ms": {},
+    "games": 96,
+    "ms": {
+      "question": {
+        "n": 12,
+        "median": 0.702,
+        "p95": 1.197
+      },
+      "select": {
+        "n": 12,
+        "median": 1.045,
+        "p95": 7.146
+      },
+      "confirm": {
+        "n": 6,
+        "median": 77.508,
+        "p95": 100.91
+      },
+      "pickup": {
+        "n": 5,
+        "median": 44.0,
+        "p95": 44.953
+      }
+    },
+    "trials": [
+      {
+        "index": 9,
+        "ms": {
+          "setup": [
+            1.8778
+          ],
+          "confirm": [
+            27.7615,
+            21.9125
+          ],
+          "duplicate": [
+            6.4198,
+            0.5884
+          ],
+          "question": [
+            0.428,
+            0.3682
+          ],
+          "select": [
+            7.1455,
+            0.8411
+          ],
+          "cancel": [
+            0.4188
+          ],
+          "stale": [
+            0.4154
+          ]
+        },
+        "inspections": [],
+        "walks": [
+          {
+            "path": [
+              [
+                31,
+                6
+              ],
+              [
+                30,
+                6
+              ],
+              [
+                29,
+                6
+              ],
+              [
+                28,
+                6
+              ],
+              [
+                27,
+                6
+              ],
+              [
+                26,
+                6
+              ]
+            ],
+            "keys": [
+              ";",
+              "b",
+              ";",
+              "b"
+            ],
+            "details": [
+              "floor of a room"
+            ],
+            "turn": 3,
+            "reply": "已核实 1/6 步。游戏有新消息，请先查看。",
+            "message": "The little dog picks up a gold piece.",
+            "end": [
+              31,
+              6
+            ],
+            "turn_after": 4
+          }
+        ],
+        "natural": [
+          26,
+          6
+        ],
+        "dropped": [
+          33,
+          5
+        ],
+        "amount": 262,
+        "drop_message": "You drop 262 gold pieces.",
+        "setup": {
+          "path": [
+            [
+              32,
+              5
+            ]
+          ],
+          "keys": [
+            ";",
+            "h",
+            ";",
+            "h"
+          ],
+          "details": [
+            "floor of a room"
+          ],
+          "turn": 2,
+          "reply": "已核实 1/1 步。已到步数上限。余下 6 步，继续前需重新确认。",
+          "message": "",
+          "end": [
+            32,
+            5
+          ],
+          "turn_after": 3
+        },
+        "origin": [
+          32,
+          5
+        ],
+        "axis": 0,
+        "shown": [
+          [
+            33,
+            5
+          ],
+          [
+            26,
+            6
+          ]
+        ],
+        "ordinal": "第1堆",
+        "proposals": [
+          "目标是右方的金币 (33,5)，全程 1 步。本次最多 1 步至 (33,5)。右 1 步。逐格查看，有疑似生物、阻挡或新消息就停。这次只走路。抵达后核对 1 枚金币，拾取另行确认。确定吗？",
+          "目标是左下方的金币 (26,6)，全程 6 步。本次最多 6 步至 (26,6)。左下 1 步 → 左 5 步。逐格查看，有疑似生物、阻挡或新消息就停。这次只走路。抵达后核对 1 枚金币，拾取另行确认。确定吗？"
+        ],
+        "direction": "左边那堆",
+        "result": "message"
+      },
+      {
+        "index": 14,
+        "ms": {
+          "setup": [
+            0.9003
+          ],
+          "confirm": [
+            22.7809,
+            74.138
+          ],
+          "duplicate": [
+            0.7735,
+            0.5544
+          ],
+          "question": [
+            0.6683,
+            0.708
+          ],
+          "select": [
+            0.8227,
+            0.7291
+          ],
+          "cancel": [
+            0.688
+          ],
+          "stale": [
+            1.2512
+          ],
+          "pickup": [
+            40.1953
+          ],
+          "again": [
+            0.4616
+          ]
+        },
+        "inspections": [],
+        "walks": [
+          {
+            "path": [
+              [
+                9,
+                11
+              ],
+              [
+                10,
+                12
+              ],
+              [
+                11,
+                12
+              ]
+            ],
+            "keys": [
+              ";",
+              "j",
+              ";",
+              "j",
+              ";",
+              "n",
+              ";",
+              "n",
+              ";",
+              "l",
+              ";",
+              "ml"
+            ],
+            "details": [
+              "floor of a room",
+              "floor of a room",
+              "3 gold pieces"
+            ],
+            "turn": 3,
+            "floor_keys": [
+              ":"
+            ],
+            "reply": "已核实 3/3 步。已到达目标。脚下有 3 枚金币，准备拿 1 枚，留下 2 枚。点「确认拾取」或「取消」。",
+            "message": "You see here 3 gold pieces.",
+            "end": [
+              11,
+              12
+            ],
+            "turn_after": 6
+          }
+        ],
+        "natural": [
+          11,
+          12
+        ],
+        "dropped": [
+          8,
+          9
+        ],
+        "amount": 123,
+        "drop_message": "You drop 123 gold pieces.",
+        "setup": {
+          "path": [
+            [
+              9,
+              10
+            ]
+          ],
+          "keys": [
+            ";",
+            "n",
+            ";",
+            "n"
+          ],
+          "details": [
+            "floor of a room"
+          ],
+          "turn": 2,
+          "reply": "已核实 1/1 步。已到步数上限。宠物挡在斜角。请重新预览。",
+          "message": "",
+          "end": [
+            9,
+            10
+          ],
+          "turn_after": 3
+        },
+        "origin": [
+          9,
+          10
+        ],
+        "axis": 0,
+        "shown": [
+          [
+            8,
+            9
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "ordinal": "第1堆",
+        "proposals": [
+          "目标是左上方的金币 (8,9)，全程 1 步。本次最多 1 步至 (8,9)。左上 1 步。逐格查看，有疑似生物、阻挡或新消息就停。这次只走路。抵达后核对 1 枚金币，拾取另行确认。确定吗？",
+          "目标是右下方的金币 (11,12)，全程 3 步。本次最多 3 步至 (11,12)。下 1 步 → 右下 1 步 → 右 1 步。逐格查看，有疑似生物、阻挡或新消息就停。这次只走路。抵达后核对 1 枚金币，拾取另行确认。确定吗？"
+        ],
+        "direction": "右边那堆",
+        "money": 0,
+        "floor": "You see here 3 gold pieces.",
+        "pickup_keys": [
+          "i",
+          "\u001b",
+          ":",
+          "1,",
+          "i",
+          "\u001b"
+        ],
+        "pickup": "已捡起金币 × 1。",
+        "taken": 1,
+        "after": 1,
+        "remaining": "You see here 2 gold pieces.",
+        "result": "partial"
+      },
+      {
+        "index": 41,
+        "ms": {
+          "setup": [
+            1.6445
+          ],
+          "confirm": [
+            25.4504,
+            80.9841
+          ],
+          "duplicate": [
+            1.2971,
+            1.015
+          ],
+          "question": [
+            1.0215,
+            1.1973
+          ],
+          "select": [
+            1.1063,
+            1.4728
+          ],
+          "cancel": [
+            0.9361
+          ],
+          "stale": [
+            1.4566
+          ],
+          "pickup": [
+            44.5985
+          ],
+          "again": [
+            0.9008
+          ]
+        },
+        "inspections": [],
+        "walks": [
+          {
+            "path": [
+              [
+                6,
+                4
+              ],
+              [
+                6,
+                5
+              ],
+              [
+                6,
+                6
+              ]
+            ],
+            "keys": [
+              ";",
+              "n",
+              ";",
+              "n",
+              ";",
+              "j",
+              ";",
+              "j",
+              ";",
+              "j",
+              ";",
+              "mj"
+            ],
+            "details": [
+              "floor of a room",
+              "floor of a room",
+              "5 gold pieces"
+            ],
+            "turn": 3,
+            "floor_keys": [
+              ":"
+            ],
+            "reply": "已核实 3/3 步。已到达目标。脚下有 5 枚金币，准备拿 1 枚，留下 4 枚。点「确认拾取」或「取消」。",
+            "message": "You see here 5 gold pieces.",
+            "end": [
+              6,
+              6
+            ],
+            "turn_after": 6
+          }
+        ],
+        "natural": [
+          6,
+          6
+        ],
+        "dropped": [
+          4,
+          3
+        ],
+        "amount": 345,
+        "drop_message": "You drop 345 gold pieces.",
+        "setup": {
+          "path": [
+            [
+              5,
+              3
+            ]
+          ],
+          "keys": [
+            ";",
+            "l",
+            ";",
+            "l"
+          ],
+          "details": [
+            "floor of a room"
+          ],
+          "turn": 2,
+          "reply": "已核实 1/1 步。已到步数上限。余下 3 步，继续前需重新确认。",
+          "message": "",
+          "end": [
+            5,
+            3
+          ],
+          "turn_after": 3
+        },
+        "origin": [
+          5,
+          3
+        ],
+        "axis": 0,
+        "shown": [
+          [
+            4,
+            3
+          ],
+          [
+            6,
+            6
+          ]
+        ],
+        "ordinal": "第1堆",
+        "proposals": [
+          "目标是左方的金币 (4,3)，全程 1 步。本次最多 1 步至 (4,3)。左 1 步。逐格查看，有疑似生物、阻挡或新消息就停。这次只走路。抵达后核对 1 枚金币，拾取另行确认。确定吗？",
+          "目标是右下方的金币 (6,6)，全程 3 步。本次最多 3 步至 (6,6)。右下 1 步 → 下 2 步。逐格查看，有疑似生物、阻挡或新消息就停。这次只走路。抵达后核对 1 枚金币，拾取另行确认。确定吗？"
+        ],
+        "direction": "右边那堆",
+        "money": 0,
+        "floor": "You see here 5 gold pieces.",
+        "pickup_keys": [
+          "i",
+          "\u001b",
+          ":",
+          "1,",
+          "i",
+          "\u001b"
+        ],
+        "pickup": "已捡起金币 × 1。",
+        "taken": 1,
+        "after": 1,
+        "remaining": "You see here 4 gold pieces.",
+        "result": "partial"
+      },
+      {
+        "index": 43,
+        "ms": {
+          "setup": [
+            1.7338
+          ],
+          "confirm": [
+            26.3882,
+            34.6329
+          ],
+          "duplicate": [
+            1.1489,
+            0.9808
+          ],
+          "question": [
+            0.9694,
+            0.9915
+          ],
+          "select": [
+            1.4915,
+            1.8074
+          ],
+          "cancel": [
+            0.7878
+          ],
+          "stale": [
+            1.0896
+          ],
+          "pickup": [
+            44.9528
+          ],
+          "again": [
+            1.379
+          ]
+        },
+        "inspections": [],
+        "walks": [
+          {
+            "path": [
+              [
+                67,
+                6
+              ]
+            ],
+            "keys": [
+              ";",
+              "n",
+              ";",
+              "mn"
+            ],
+            "details": [
+              "7 gold pieces"
+            ],
+            "turn": 3,
+            "floor_keys": [
+              ":"
+            ],
+            "reply": "已核实 1/1 步。已到达目标。脚下有 7 枚金币，准备拿 1 枚，留下 6 枚。点「确认拾取」或「取消」。",
+            "message": "You see here 7 gold pieces.",
+            "end": [
+              67,
+              6
+            ],
+            "turn_after": 4
+          }
+        ],
+        "natural": [
+          67,
+          6
+        ],
+        "dropped": [
+          65,
+          5
+        ],
+        "amount": 510,
+        "drop_message": "You drop 510 gold pieces.",
+        "setup": {
+          "path": [
+            [
+              66,
+              5
+            ]
+          ],
+          "keys": [
+            ";",
+            "l",
+            ";",
+            "l"
+          ],
+          "details": [
+            "floor of a room"
+          ],
+          "turn": 2,
+          "reply": "已核实 1/1 步。已到步数上限。余下 2 步，继续前需重新确认。",
+          "message": "",
+          "end": [
+            66,
+            5
+          ],
+          "turn_after": 3
+        },
+        "origin": [
+          66,
+          5
+        ],
+        "axis": 0,
+        "shown": [
+          [
+            65,
+            5
+          ],
+          [
+            67,
+            6
+          ]
+        ],
+        "ordinal": "第1堆",
+        "proposals": [
+          "目标是左方的金币 (65,5)，全程 1 步。本次最多 1 步至 (65,5)。左 1 步。逐格查看，有疑似生物、阻挡或新消息就停。这次只走路。抵达后核对 1 枚金币，拾取另行确认。确定吗？",
+          "目标是右下方的金币 (67,6)，全程 1 步。本次最多 1 步至 (67,6)。右下 1 步。逐格查看，有疑似生物、阻挡或新消息就停。这次只走路。抵达后核对 1 枚金币，拾取另行确认。确定吗？"
+        ],
+        "direction": "右边那堆",
+        "money": 0,
+        "floor": "You see here 7 gold pieces.",
+        "pickup_keys": [
+          "i",
+          "\u001b",
+          ":",
+          "1,",
+          "i",
+          "\u001b"
+        ],
+        "pickup": "已捡起金币 × 1。",
+        "taken": 1,
+        "after": 1,
+        "remaining": "You see here 6 gold pieces.",
+        "result": "partial"
+      },
+      {
+        "index": 51,
+        "ms": {
+          "setup": [
+            1.3497
+          ],
+          "confirm": [
+            24.1164,
+            80.8787
+          ],
+          "duplicate": [
+            1.5183,
+            0.7666
+          ],
+          "question": [
+            0.8182,
+            0.637
+          ],
+          "select": [
+            0.965,
+            0.882
+          ],
+          "cancel": [
+            0.7284
+          ],
+          "stale": [
+            0.8747
+          ],
+          "pickup": [
+            43.9996
+          ],
+          "again": [
+            0.7325
+          ]
+        },
+        "inspections": [],
+        "walks": [
+          {
+            "path": [
+              [
+                23,
+                16
+              ],
+              [
+                24,
+                16
+              ],
+              [
+                25,
+                15
+              ]
+            ],
+            "keys": [
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "u",
+              ";",
+              "mu"
+            ],
+            "details": [
+              "floor of a room",
+              "floor of a room",
+              "7 gold pieces"
+            ],
+            "turn": 3,
+            "floor_keys": [
+              ":"
+            ],
+            "reply": "已核实 3/3 步。已到达目标。脚下有 7 枚金币，准备拿 1 枚，留下 6 枚。点「确认拾取」或「取消」。",
+            "message": "You see here 7 gold pieces.",
+            "end": [
+              25,
+              15
+            ],
+            "turn_after": 6
+          }
+        ],
+        "natural": [
+          25,
+          15
+        ],
+        "dropped": [
+          21,
+          16
+        ],
+        "amount": 106,
+        "drop_message": "You drop 106 gold pieces.",
+        "setup": {
+          "path": [
+            [
+              22,
+              16
+            ]
+          ],
+          "keys": [
+            ";",
+            "l",
+            ";",
+            "l"
+          ],
+          "details": [
+            "floor of a room"
+          ],
+          "turn": 2,
+          "reply": "已核实 1/1 步。已到步数上限。余下 3 步，继续前需重新确认。",
+          "message": "",
+          "end": [
+            22,
+            16
+          ],
+          "turn_after": 3
+        },
+        "origin": [
+          22,
+          16
+        ],
+        "axis": 0,
+        "shown": [
+          [
+            21,
+            16
+          ],
+          [
+            25,
+            15
+          ]
+        ],
+        "ordinal": "第1堆",
+        "proposals": [
+          "目标是左方的金币 (21,16)，全程 1 步。本次最多 1 步至 (21,16)。左 1 步。逐格查看，有疑似生物、阻挡或新消息就停。这次只走路。抵达后核对 1 枚金币，拾取另行确认。确定吗？",
+          "目标是右上方的金币 (25,15)，全程 3 步。本次最多 3 步至 (25,15)。右 2 步 → 右上 1 步。逐格查看，有疑似生物、阻挡或新消息就停。这次只走路。抵达后核对 1 枚金币，拾取另行确认。确定吗？"
+        ],
+        "direction": "右边那堆",
+        "money": 0,
+        "floor": "You see here 7 gold pieces.",
+        "pickup_keys": [
+          "i",
+          "\u001b",
+          ":",
+          "1,",
+          "i",
+          "\u001b"
+        ],
+        "pickup": "已捡起金币 × 1。",
+        "taken": 1,
+        "after": 1,
+        "remaining": "You see here 6 gold pieces.",
+        "result": "partial"
+      },
+      {
+        "index": 86,
+        "ms": {
+          "setup": [
+            1.2281
+          ],
+          "confirm": [
+            24.3218,
+            100.9096
+          ],
+          "duplicate": [
+            0.8619,
+            0.6224
+          ],
+          "question": [
+            0.6966,
+            0.6292
+          ],
+          "select": [
+            0.9862,
+            1.1034
+          ],
+          "cancel": [
+            0.7125
+          ],
+          "stale": [
+            0.6823
+          ],
+          "pickup": [
+            41.6542
+          ],
+          "again": [
+            0.7254
+          ]
+        },
+        "inspections": [],
+        "walks": [
+          {
+            "path": [
+              [
+                59,
+                15
+              ],
+              [
+                58,
+                15
+              ],
+              [
+                57,
+                15
+              ],
+              [
+                56,
+                15
+              ]
+            ],
+            "keys": [
+              ";",
+              "y",
+              ";",
+              "y",
+              ";",
+              "h",
+              ";",
+              "h",
+              ";",
+              "h",
+              ";",
+              "h",
+              ";",
+              "h",
+              ";",
+              "mh"
+            ],
+            "details": [
+              "floor of a room",
+              "floor of a room",
+              "floor of a room",
+              "3 gold pieces"
+            ],
+            "turn": 3,
+            "floor_keys": [
+              ":"
+            ],
+            "reply": "已核实 4/4 步。已到达目标。脚下有 3 枚金币，准备拿 1 枚，留下 2 枚。点「确认拾取」或「取消」。",
+            "message": "You see here 3 gold pieces.",
+            "end": [
+              56,
+              15
+            ],
+            "turn_after": 7
+          }
+        ],
+        "natural": [
+          56,
+          15
+        ],
+        "dropped": [
+          60,
+          17
+        ],
+        "amount": 216,
+        "drop_message": "You drop 216 gold pieces.",
+        "setup": {
+          "path": [
+            [
+              60,
+              16
+            ]
+          ],
+          "keys": [
+            ";",
+            "k",
+            ";",
+            "k"
+          ],
+          "details": [
+            "floor of a room"
+          ],
+          "turn": 2,
+          "reply": "已核实 1/1 步。已到步数上限。宠物挡在剩余路线的 (58,16)，请重新预览。",
+          "message": "",
+          "end": [
+            60,
+            16
+          ],
+          "turn_after": 3
+        },
+        "origin": [
+          60,
+          16
+        ],
+        "axis": 1,
+        "shown": [
+          [
+            60,
+            17
+          ],
+          [
+            56,
+            15
+          ]
+        ],
+        "ordinal": "第1堆",
+        "proposals": [
+          "目标是下方的金币 (60,17)，全程 1 步。本次最多 1 步至 (60,17)。下 1 步。逐格查看，有疑似生物、阻挡或新消息就停。这次只走路。抵达后核对 1 枚金币，拾取另行确认。确定吗？",
+          "目标是左上方的金币 (56,15)，全程 4 步。本次最多 4 步至 (56,15)。左上 1 步 → 左 3 步。逐格查看，有疑似生物、阻挡或新消息就停。这次只走路。抵达后核对 1 枚金币，拾取另行确认。确定吗？"
+        ],
+        "direction": "上边那堆",
+        "money": 0,
+        "floor": "You see here 3 gold pieces.",
+        "pickup_keys": [
+          "i",
+          "\u001b",
+          ":",
+          "1,",
+          "i",
+          "\u001b"
+        ],
+        "pickup": "已捡起金币 × 1。",
+        "taken": 1,
+        "after": 1,
+        "remaining": "You see here 2 gold pieces.",
+        "result": "partial"
+      }
+    ]
+  },
+  "chrome_before_cursor_fix": [
+    {
+      "text": "去捡两枚金币",
+      "reply": "有 2 堆金币符合条件，抵达后核对 2 枚金币。点选坐标，也可说「第 2 堆」或「正右方那堆」。选好还要确认路线。",
+      "turn": 3,
+      "cursor": [
+        52,
+        13
+      ],
+      "gold": 0,
+      "steps": []
+    },
+    {
+      "text": "第1堆",
+      "reply": "目标是右方的金币 (53,13)，全程 1 步。本次最多 1 步至 (53,13)。右 1 步。逐格查看，有疑似生物、阻挡或新消息就停。这次只走路。抵达后核对 2 枚金币，拾取另行确认。确定吗？",
+      "turn": 3,
+      "cursor": [
+        52,
+        13
+      ],
+      "gold": 0,
+      "steps": []
+    },
+    {
+      "text": "取消",
+      "reply": "已取消这段路线，没有移动。",
+      "turn": 3,
+      "cursor": [
+        52,
+        13
+      ],
+      "gold": 0,
+      "steps": []
+    },
+    {
+      "text": "去捡两枚金币",
+      "reply": "有 2 堆金币符合条件，抵达后核对 2 枚金币。点选坐标，也可说「第 2 堆」或「正右方那堆」。选好还要确认路线。",
+      "turn": 3,
+      "cursor": [
+        52,
+        13
+      ],
+      "gold": 0,
+      "steps": []
+    },
+    {
+      "text": "左下那堆，拿一枚",
+      "reply": "目标是左下方的金币 (49,14)，全程 3 步。本次最多 3 步至 (49,14)。左上 1 步 → 左下 2 步。逐格查看，有疑似生物、阻挡或新消息就停。这次只走路。抵达后核对 1 枚金币，拾取另行确认。确定吗？",
+      "turn": 3,
+      "cursor": [
+        52,
+        13
+      ],
+      "gold": 0,
+      "steps": []
+    },
+    {
+      "text": "确定",
+      "reply": "已核实 2/3 步。原版未确认下一格地形，没有发送移动键。",
+      "turn": 5,
+      "cursor": [
+        50,
+        13
+      ],
+      "gold": 0,
+      "steps": [
+        {
+          "key": ";",
+          "message": "Pick a monster, object or location.",
+          "cursor": [
+            52,
+            13
+          ]
+        },
+        {
+          "key": "y",
+          "message": "floor of a room",
+          "cursor": [
+            51,
+            12
+          ]
+        },
+        {
+          "key": ";",
+          "message": ".        a doorway or the floor of a room or the dark part of a room or ice (floor of a room)",
+          "cursor": [
+            52,
+            13
+          ]
+        },
+        {
+          "key": "y",
+          "message": "",
+          "cursor": [
+            51,
+            12
+          ]
+        },
+        {
+          "key": ";",
+          "message": "Pick a monster, object or location.",
+          "cursor": [
+            51,
+            12
+          ]
+        },
+        {
+          "key": "b",
+          "message": "floor of a room",
+          "cursor": [
+            50,
+            13
+          ]
+        },
+        {
+          "key": ";",
+          "message": ".        a doorway or the floor of a room or the dark part of a room or ice (floor of a room)",
+          "cursor": [
+            51,
+            12
+          ]
+        },
+        {
+          "key": "b",
+          "message": "",
+          "cursor": [
+            50,
+            13
+          ]
+        },
+        {
+          "key": ";",
+          "message": "Pick a monster, object or location.",
+          "cursor": [
+            50,
+            13
+          ]
+        },
+        {
+          "key": "b",
+          "message": "Pick a monster, object or location.",
+          "cursor": [
+            49,
+            14
+          ]
+        },
+        {
+          "key": ";",
+          "message": "$        a pile of coins or a valid position (3 gold pieces)",
+          "cursor": [
+            50,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "text": "去捡一枚金币",
+      "reply": "有 2 堆金币符合条件，抵达后核对 1 枚金币。点选坐标，也可说「第 2 堆」或「左下那堆」。选好还要确认路线。",
+      "turn": 5,
+      "cursor": [
+        50,
+        13
+      ],
+      "gold": 0,
+      "steps": []
+    },
+    {
+      "text": "第1堆",
+      "reply": "目标是左下方的金币 (49,14)，全程 1 步。本次最多 1 步至 (49,14)。左下 1 步。逐格查看，有疑似生物、阻挡或新消息就停。这次只走路。抵达后核对 1 枚金币，拾取另行确认。确定吗？",
+      "turn": 5,
+      "cursor": [
+        50,
+        13
+      ],
+      "gold": 0,
+      "steps": []
+    },
+    {
+      "text": "确定",
+      "reply": "已核实 1/1 步。已到达目标。脚下有 3 枚金币，准备拿 1 枚，留下 2 枚。点「确认拾取」或「取消」。",
+      "turn": 6,
+      "cursor": [
+        49,
+        14
+      ],
+      "gold": 0,
+      "steps": [
+        {
+          "key": ";",
+          "message": "Pick a monster, object or location.",
+          "cursor": [
+            50,
+            13
+          ]
+        },
+        {
+          "key": "b",
+          "message": "3 gold pieces",
+          "cursor": [
+            49,
+            14
+          ]
+        },
+        {
+          "key": ";",
+          "message": "$        a pile of coins or a valid position (3 gold pieces)",
+          "cursor": [
+            50,
+            13
+          ]
+        },
+        {
+          "key": "mb",
+          "message": "",
+          "cursor": [
+            49,
+            14
+          ]
+        },
+        {
+          "key": ":",
+          "message": "You see here 3 gold pieces.",
+          "cursor": [
+            49,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "text": "确认拾取",
+      "reply": "已捡起金币 × 1。",
+      "turn": 7,
+      "cursor": [
+        49,
+        14
+      ],
+      "gold": 1,
+      "steps": [
+        {
+          "key": "i",
+          "message": "Weapons",
+          "cursor": [
+            65,
+            18
+          ]
+        },
+        {
+          "key": "\u001b",
+          "message": "",
+          "cursor": [
+            49,
+            14
+          ]
+        },
+        {
+          "key": ":",
+          "message": "You see here 3 gold pieces.",
+          "cursor": [
+            49,
+            14
+          ]
+        },
+        {
+          "key": "1,",
+          "message": "$ - a gold piece.",
+          "cursor": [
+            49,
+            14
+          ]
+        },
+        {
+          "key": "i",
+          "message": "Coins",
+          "cursor": [
+            65,
+            20
+          ]
+        },
+        {
+          "key": "\u001b",
+          "message": "",
+          "cursor": [
+            49,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "text": "看脚下",
+      "reply": "1. 金币 × 2",
+      "turn": 7,
+      "cursor": [
+        49,
+        14
+      ],
+      "gold": 1,
+      "steps": [
+        {
+          "key": ":",
+          "message": "You see here 2 gold pieces.",
+          "cursor": [
+            49,
+            14
+          ]
+        }
+      ]
+    }
+  ]
+}

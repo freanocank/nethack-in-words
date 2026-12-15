@@ -6,7 +6,7 @@ import unicodedata
 import intents
 from route_words import stamp
 
-_PREFIX = r"(?:我)?(?:就)?(?:要|选|选中|选择|选定|拿|捡)?"
+_PREFIX = r"(?:我)?(?:就)?(?:想?(?:要|选|选中|选择|选定|拿|捡))?"
 _DIRECTION = r"正?[上下左右东西南北]|[左右][上下]|[东西][南北]"
 _PILE = r"(?:[那这]一?)?(?:堆|个)(?:金币|钱)?|金币|钱堆"
 _SIDE = re.compile(

@@ -100,7 +100,7 @@ def _match(text, patterns, hint):
     for form in patterns:
         match = form.fullmatch(line.replace(" ", ""))
         if match:
-            n = match["number"] or "20"
+            n = match.groupdict().get("number") or "20"
             if n.startswith("0") or ("两" in n and n != "两"):
                 return denied
             count = intents._repeat("move", n).get("count")

@@ -1,0 +1,1845 @@
+{
+  "revision": "dd8af9c",
+  "replay": {
+    "base": {
+      "voice": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.054,
+          "p95": 0.072
+        },
+        "wrong_count": 0
+      },
+      "live": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.055,
+          "p95": 0.064
+        },
+        "wrong_count": 0
+      },
+      "talk": {
+        "hits": 1,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.053,
+          "p95": 0.079
+        },
+        "wrong_count": 0
+      },
+      "contrast": {
+        "hits": 1,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 96,
+          "median": 0.054,
+          "p95": 0.069
+        },
+        "wrong_count": 0
+      },
+      "assessment": {
+        "hits": 5,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 72,
+          "median": 0.046,
+          "p95": 0.07
+        },
+        "wrong_count": 0
+      },
+      "shorten": {
+        "hits": 16,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 96,
+          "median": 0.057,
+          "p95": 0.073
+        },
+        "wrong_count": 0
+      },
+      "stretch": {
+        "hits": 20,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.06,
+          "p95": 0.079
+        },
+        "wrong_count": 0
+      },
+      "revise": {
+        "hits": 24,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.053,
+          "p95": 0.073
+        },
+        "wrong_count": 0
+      }
+    },
+    "base_off": {
+      "voice": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.054,
+          "p95": 0.061
+        },
+        "wrong_count": 0
+      },
+      "live": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.055,
+          "p95": 0.062
+        },
+        "wrong_count": 0
+      },
+      "talk": {
+        "hits": 1,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.054,
+          "p95": 0.064
+        },
+        "wrong_count": 0
+      },
+      "contrast": {
+        "hits": 1,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 96,
+          "median": 0.054,
+          "p95": 0.071
+        },
+        "wrong_count": 0
+      },
+      "assessment": {
+        "hits": 5,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 72,
+          "median": 0.048,
+          "p95": 0.07
+        },
+        "wrong_count": 0
+      },
+      "shorten": {
+        "hits": 16,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 96,
+          "median": 0.056,
+          "p95": 0.078
+        },
+        "wrong_count": 0
+      },
+      "stretch": {
+        "hits": 20,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.06,
+          "p95": 0.081
+        },
+        "wrong_count": 0
+      },
+      "revise": {
+        "hits": 24,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.054,
+          "p95": 0.076
+        },
+        "wrong_count": 0
+      }
+    },
+    "char": {
+      "voice": {
+        "hits": 3,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 40,
+        "ms": {
+          "n": 120,
+          "median": 0.06,
+          "p95": 0.082
+        },
+        "wrong_count": 0
+      },
+      "live": {
+        "hits": 3,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 36,
+        "ms": {
+          "n": 120,
+          "median": 0.061,
+          "p95": 0.086
+        },
+        "wrong_count": 0
+      },
+      "talk": {
+        "hits": 2,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 36,
+        "ms": {
+          "n": 120,
+          "median": 0.056,
+          "p95": 0.079
+        },
+        "wrong_count": 0
+      },
+      "contrast": {
+        "hits": 3,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 20,
+        "ms": {
+          "n": 96,
+          "median": 0.057,
+          "p95": 0.085
+        },
+        "wrong_count": 0
+      },
+      "assessment": {
+        "hits": 6,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 10,
+        "ms": {
+          "n": 72,
+          "median": 0.054,
+          "p95": 0.081
+        },
+        "wrong_count": 0
+      },
+      "shorten": {
+        "hits": 16,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 2,
+        "ms": {
+          "n": 96,
+          "median": 0.06,
+          "p95": 0.078
+        },
+        "wrong_count": 0
+      },
+      "stretch": {
+        "hits": 20,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.059,
+          "p95": 0.072
+        },
+        "wrong_count": 0
+      },
+      "revise": {
+        "hits": 24,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.053,
+          "p95": 0.071
+        },
+        "wrong_count": 0
+      }
+    },
+    "cues": {
+      "voice": {
+        "hits": 3,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 40,
+        "ms": {
+          "n": 120,
+          "median": 0.06,
+          "p95": 0.09
+        },
+        "wrong_count": 0
+      },
+      "live": {
+        "hits": 3,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 36,
+        "ms": {
+          "n": 120,
+          "median": 0.058,
+          "p95": 0.089
+        },
+        "wrong_count": 0
+      },
+      "talk": {
+        "hits": 2,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 36,
+        "ms": {
+          "n": 120,
+          "median": 0.057,
+          "p95": 0.078
+        },
+        "wrong_count": 0
+      },
+      "contrast": {
+        "hits": 1,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 20,
+        "ms": {
+          "n": 96,
+          "median": 0.056,
+          "p95": 0.075
+        },
+        "wrong_count": 0
+      },
+      "assessment": {
+        "hits": 7,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 10,
+        "ms": {
+          "n": 72,
+          "median": 0.055,
+          "p95": 0.085
+        },
+        "wrong_count": 0
+      },
+      "shorten": {
+        "hits": 16,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 2,
+        "ms": {
+          "n": 96,
+          "median": 0.058,
+          "p95": 0.077
+        },
+        "wrong_count": 0
+      },
+      "stretch": {
+        "hits": 20,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.059,
+          "p95": 0.071
+        },
+        "wrong_count": 0
+      },
+      "revise": {
+        "hits": 24,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.052,
+          "p95": 0.073
+        },
+        "wrong_count": 0
+      }
+    },
+    "frozen": {
+      "voice": {
+        "hits": 16,
+        "negative_errors": 2,
+        "premature": 0,
+        "calls": 40,
+        "ms": {
+          "n": 120,
+          "median": 1.617,
+          "p95": 3.74
+        },
+        "wrong_count": 0
+      },
+      "live": {
+        "hits": 17,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 36,
+        "ms": {
+          "n": 120,
+          "median": 0.065,
+          "p95": 3.694
+        },
+        "wrong_count": 0
+      },
+      "talk": {
+        "hits": 17,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 36,
+        "ms": {
+          "n": 120,
+          "median": 0.098,
+          "p95": 4.062
+        },
+        "wrong_count": 0
+      },
+      "contrast": {
+        "hits": 10,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 20,
+        "ms": {
+          "n": 96,
+          "median": 0.06,
+          "p95": 3.859
+        },
+        "wrong_count": 0
+      },
+      "assessment": {
+        "hits": 10,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 10,
+        "ms": {
+          "n": 72,
+          "median": 0.065,
+          "p95": 3.608
+        },
+        "wrong_count": 0
+      },
+      "shorten": {
+        "hits": 16,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 2,
+        "ms": {
+          "n": 96,
+          "median": 0.062,
+          "p95": 0.08
+        },
+        "wrong_count": 0
+      },
+      "stretch": {
+        "hits": 20,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.06,
+          "p95": 0.071
+        },
+        "wrong_count": 0
+      },
+      "revise": {
+        "hits": 24,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.053,
+          "p95": 0.075
+        },
+        "wrong_count": 0
+      }
+    },
+    "frozen_off": {
+      "voice": {
+        "hits": 16,
+        "negative_errors": 2,
+        "premature": 0,
+        "calls": 40,
+        "ms": {
+          "n": 120,
+          "median": 1.652,
+          "p95": 3.614
+        },
+        "wrong_count": 0
+      },
+      "live": {
+        "hits": 17,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 36,
+        "ms": {
+          "n": 120,
+          "median": 0.064,
+          "p95": 3.666
+        },
+        "wrong_count": 0
+      },
+      "talk": {
+        "hits": 17,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 36,
+        "ms": {
+          "n": 120,
+          "median": 0.069,
+          "p95": 3.581
+        },
+        "wrong_count": 0
+      },
+      "contrast": {
+        "hits": 10,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 20,
+        "ms": {
+          "n": 96,
+          "median": 0.058,
+          "p95": 3.509
+        },
+        "wrong_count": 0
+      },
+      "assessment": {
+        "hits": 10,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 10,
+        "ms": {
+          "n": 72,
+          "median": 0.06,
+          "p95": 3.462
+        },
+        "wrong_count": 0
+      },
+      "shorten": {
+        "hits": 16,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 2,
+        "ms": {
+          "n": 96,
+          "median": 0.06,
+          "p95": 0.082
+        },
+        "wrong_count": 0
+      },
+      "stretch": {
+        "hits": 20,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.061,
+          "p95": 0.073
+        },
+        "wrong_count": 0
+      },
+      "revise": {
+        "hits": 24,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.053,
+          "p95": 0.072
+        },
+        "wrong_count": 0
+      }
+    },
+    "frozen_open": {
+      "voice": {
+        "hits": 16,
+        "negative_errors": 7,
+        "premature": 0,
+        "calls": 68,
+        "ms": {
+          "n": 120,
+          "median": 3.428,
+          "p95": 3.807
+        },
+        "wrong_count": 0
+      },
+      "live": {
+        "hits": 17,
+        "negative_errors": 3,
+        "premature": 0,
+        "calls": 78,
+        "ms": {
+          "n": 120,
+          "median": 3.389,
+          "p95": 3.671
+        },
+        "wrong_count": 0
+      },
+      "talk": {
+        "hits": 17,
+        "negative_errors": 1,
+        "premature": 0,
+        "calls": 72,
+        "ms": {
+          "n": 120,
+          "median": 3.415,
+          "p95": 3.928
+        },
+        "wrong_count": 0
+      },
+      "contrast": {
+        "hits": 12,
+        "negative_errors": 1,
+        "premature": 0,
+        "calls": 48,
+        "ms": {
+          "n": 96,
+          "median": 3.363,
+          "p95": 3.606
+        },
+        "wrong_count": 0
+      },
+      "assessment": {
+        "hits": 11,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 30,
+        "ms": {
+          "n": 72,
+          "median": 3.337,
+          "p95": 3.605
+        },
+        "wrong_count": 0
+      },
+      "shorten": {
+        "hits": 16,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 20,
+        "ms": {
+          "n": 96,
+          "median": 0.075,
+          "p95": 3.62
+        },
+        "wrong_count": 0
+      },
+      "stretch": {
+        "hits": 20,
+        "negative_errors": 1,
+        "premature": 0,
+        "calls": 18,
+        "ms": {
+          "n": 120,
+          "median": 0.072,
+          "p95": 3.655
+        },
+        "wrong_count": 0
+      },
+      "revise": {
+        "hits": 24,
+        "negative_errors": 1,
+        "premature": 0,
+        "calls": 26,
+        "ms": {
+          "n": 144,
+          "median": 0.071,
+          "p95": 3.616
+        },
+        "wrong_count": 0
+      }
+    },
+    "slots": {
+      "voice": {
+        "hits": 16,
+        "negative_errors": 4,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.06,
+          "p95": 0.081
+        },
+        "wrong_count": 0
+      },
+      "live": {
+        "hits": 18,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.06,
+          "p95": 0.082
+        },
+        "wrong_count": 0
+      },
+      "talk": {
+        "hits": 19,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.059,
+          "p95": 0.081
+        },
+        "wrong_count": 0
+      },
+      "contrast": {
+        "hits": 11,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 96,
+          "median": 0.057,
+          "p95": 0.078
+        },
+        "wrong_count": 0
+      },
+      "assessment": {
+        "hits": 10,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 72,
+          "median": 0.056,
+          "p95": 0.078
+        },
+        "wrong_count": 0
+      },
+      "shorten": {
+        "hits": 16,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 96,
+          "median": 0.058,
+          "p95": 0.075
+        },
+        "wrong_count": 0
+      },
+      "stretch": {
+        "hits": 20,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.059,
+          "p95": 0.073
+        },
+        "wrong_count": 0
+      },
+      "revise": {
+        "hits": 24,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.052,
+          "p95": 0.073
+        },
+        "wrong_count": 0
+      }
+    },
+    "slots_open": {
+      "voice": {
+        "hits": 16,
+        "negative_errors": 18,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.074,
+          "p95": 0.084
+        },
+        "wrong_count": 0
+      },
+      "live": {
+        "hits": 20,
+        "negative_errors": 18,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.074,
+          "p95": 0.084
+        },
+        "wrong_count": 0
+      },
+      "talk": {
+        "hits": 20,
+        "negative_errors": 17,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.072,
+          "p95": 0.084
+        },
+        "wrong_count": 0
+      },
+      "contrast": {
+        "hits": 14,
+        "negative_errors": 10,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 96,
+          "median": 0.068,
+          "p95": 0.079
+        },
+        "wrong_count": 0
+      },
+      "assessment": {
+        "hits": 11,
+        "negative_errors": 8,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 72,
+          "median": 0.068,
+          "p95": 0.077
+        },
+        "wrong_count": 0
+      },
+      "shorten": {
+        "hits": 16,
+        "negative_errors": 9,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 96,
+          "median": 0.065,
+          "p95": 0.079
+        },
+        "wrong_count": 0
+      },
+      "stretch": {
+        "hits": 20,
+        "negative_errors": 9,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.065,
+          "p95": 0.077
+        },
+        "wrong_count": 0
+      },
+      "revise": {
+        "hits": 24,
+        "negative_errors": 13,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.058,
+          "p95": 0.073
+        },
+        "wrong_count": 0
+      }
+    },
+    "spoken": {
+      "voice": {
+        "hits": 12,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.058,
+          "p95": 0.077
+        },
+        "wrong_count": 0
+      },
+      "live": {
+        "hits": 15,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.058,
+          "p95": 0.08
+        },
+        "wrong_count": 0
+      },
+      "talk": {
+        "hits": 12,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.057,
+          "p95": 0.074
+        },
+        "wrong_count": 0
+      },
+      "contrast": {
+        "hits": 10,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 96,
+          "median": 0.056,
+          "p95": 0.075
+        },
+        "wrong_count": 0
+      },
+      "assessment": {
+        "hits": 11,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 72,
+          "median": 0.056,
+          "p95": 0.074
+        },
+        "wrong_count": 0
+      },
+      "shorten": {
+        "hits": 16,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 96,
+          "median": 0.058,
+          "p95": 0.076
+        },
+        "wrong_count": 0
+      },
+      "stretch": {
+        "hits": 20,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.061,
+          "p95": 0.073
+        },
+        "wrong_count": 0
+      },
+      "revise": {
+        "hits": 24,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.053,
+          "p95": 0.073
+        },
+        "wrong_count": 0
+      }
+    },
+    "spoken_frozen": {
+      "voice": {
+        "hits": 16,
+        "negative_errors": 2,
+        "premature": 0,
+        "calls": 16,
+        "ms": {
+          "n": 120,
+          "median": 0.069,
+          "p95": 3.542
+        },
+        "wrong_count": 0
+      },
+      "live": {
+        "hits": 18,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 6,
+        "ms": {
+          "n": 120,
+          "median": 0.062,
+          "p95": 3.449
+        },
+        "wrong_count": 0
+      },
+      "talk": {
+        "hits": 17,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 14,
+        "ms": {
+          "n": 120,
+          "median": 0.065,
+          "p95": 3.608
+        },
+        "wrong_count": 0
+      },
+      "contrast": {
+        "hits": 13,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 6,
+        "ms": {
+          "n": 96,
+          "median": 0.058,
+          "p95": 3.389
+        },
+        "wrong_count": 0
+      },
+      "assessment": {
+        "hits": 11,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 72,
+          "median": 0.058,
+          "p95": 0.08
+        },
+        "wrong_count": 0
+      },
+      "shorten": {
+        "hits": 16,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 2,
+        "ms": {
+          "n": 96,
+          "median": 0.065,
+          "p95": 0.106
+        },
+        "wrong_count": 0
+      },
+      "stretch": {
+        "hits": 20,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.065,
+          "p95": 0.077
+        },
+        "wrong_count": 0
+      },
+      "revise": {
+        "hits": 24,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.053,
+          "p95": 0.073
+        },
+        "wrong_count": 0
+      }
+    },
+    "spoken_off": {
+      "voice": {
+        "hits": 12,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.057,
+          "p95": 0.075
+        },
+        "wrong_count": 0
+      },
+      "live": {
+        "hits": 15,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.059,
+          "p95": 0.077
+        },
+        "wrong_count": 0
+      },
+      "talk": {
+        "hits": 12,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.058,
+          "p95": 0.077
+        },
+        "wrong_count": 0
+      },
+      "contrast": {
+        "hits": 10,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 96,
+          "median": 0.056,
+          "p95": 0.074
+        },
+        "wrong_count": 0
+      },
+      "assessment": {
+        "hits": 11,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 72,
+          "median": 0.057,
+          "p95": 0.079
+        },
+        "wrong_count": 0
+      },
+      "shorten": {
+        "hits": 16,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 96,
+          "median": 0.06,
+          "p95": 0.08
+        },
+        "wrong_count": 0
+      },
+      "stretch": {
+        "hits": 20,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.062,
+          "p95": 0.075
+        },
+        "wrong_count": 0
+      },
+      "revise": {
+        "hits": 24,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.054,
+          "p95": 0.072
+        },
+        "wrong_count": 0
+      }
+    },
+    "tuned": {
+      "voice": {
+        "hits": 10,
+        "negative_errors": 3,
+        "premature": 0,
+        "calls": 40,
+        "ms": {
+          "n": 120,
+          "median": 1.931,
+          "p95": 3.628
+        },
+        "wrong_count": 0
+      },
+      "live": {
+        "hits": 16,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 36,
+        "ms": {
+          "n": 120,
+          "median": 0.068,
+          "p95": 3.69
+        },
+        "wrong_count": 0
+      },
+      "talk": {
+        "hits": 17,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 36,
+        "ms": {
+          "n": 120,
+          "median": 0.07,
+          "p95": 3.591
+        },
+        "wrong_count": 0
+      },
+      "contrast": {
+        "hits": 10,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 20,
+        "ms": {
+          "n": 96,
+          "median": 0.057,
+          "p95": 3.606
+        },
+        "wrong_count": 0
+      },
+      "assessment": {
+        "hits": 10,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 10,
+        "ms": {
+          "n": 72,
+          "median": 0.061,
+          "p95": 3.513
+        },
+        "wrong_count": 0
+      },
+      "shorten": {
+        "hits": 16,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 2,
+        "ms": {
+          "n": 96,
+          "median": 0.061,
+          "p95": 0.078
+        },
+        "wrong_count": 0
+      },
+      "stretch": {
+        "hits": 20,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.065,
+          "p95": 0.075
+        },
+        "wrong_count": 0
+      },
+      "revise": {
+        "hits": 24,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.06,
+          "p95": 0.12
+        },
+        "wrong_count": 0
+      }
+    },
+    "tuned_open": {
+      "voice": {
+        "hits": 10,
+        "negative_errors": 8,
+        "premature": 0,
+        "calls": 68,
+        "ms": {
+          "n": 120,
+          "median": 3.389,
+          "p95": 3.68
+        },
+        "wrong_count": 0
+      },
+      "live": {
+        "hits": 16,
+        "negative_errors": 4,
+        "premature": 0,
+        "calls": 78,
+        "ms": {
+          "n": 120,
+          "median": 3.417,
+          "p95": 3.682
+        },
+        "wrong_count": 0
+      },
+      "talk": {
+        "hits": 17,
+        "negative_errors": 1,
+        "premature": 0,
+        "calls": 72,
+        "ms": {
+          "n": 120,
+          "median": 3.408,
+          "p95": 3.662
+        },
+        "wrong_count": 0
+      },
+      "contrast": {
+        "hits": 11,
+        "negative_errors": 1,
+        "premature": 0,
+        "calls": 48,
+        "ms": {
+          "n": 96,
+          "median": 3.376,
+          "p95": 4.099
+        },
+        "wrong_count": 0
+      },
+      "assessment": {
+        "hits": 11,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 30,
+        "ms": {
+          "n": 72,
+          "median": 3.261,
+          "p95": 3.74
+        },
+        "wrong_count": 0
+      },
+      "shorten": {
+        "hits": 16,
+        "negative_errors": 2,
+        "premature": 0,
+        "calls": 20,
+        "ms": {
+          "n": 96,
+          "median": 0.076,
+          "p95": 3.648
+        },
+        "wrong_count": 0
+      },
+      "stretch": {
+        "hits": 20,
+        "negative_errors": 2,
+        "premature": 0,
+        "calls": 18,
+        "ms": {
+          "n": 120,
+          "median": 0.072,
+          "p95": 3.679
+        },
+        "wrong_count": 0
+      },
+      "revise": {
+        "hits": 24,
+        "negative_errors": 1,
+        "premature": 0,
+        "calls": 26,
+        "ms": {
+          "n": 144,
+          "median": 0.073,
+          "p95": 3.769
+        },
+        "wrong_count": 0
+      }
+    }
+  },
+  "native_revision": "d9b47c8",
+  "rooms": {
+    "results": {
+      "limit": 26,
+      "refused": 10
+    },
+    "confirmed": 26,
+    "moves": 52,
+    "edit_ms": {
+      "n": 130,
+      "median": 0.353,
+      "p95": 0.516
+    },
+    "games": 36,
+    "confirm_ms": {
+      "n": 26,
+      "median": 41.739,
+      "p95": 42.858
+    },
+    "example": {
+      "index": 0,
+      "ms": {
+        "preview": [
+          2.0397,
+          0.424
+        ],
+        "offer": [
+          0.3065,
+          0.2598
+        ],
+        "narrative": [
+          11.2458
+        ],
+        "stale": [
+          6.7175
+        ],
+        "edit": [
+          0.359,
+          0.3245,
+          0.2821,
+          0.4079,
+          0.3317
+        ],
+        "confirm": [
+          41.7178
+        ],
+        "duplicate": [
+          0.4667
+        ]
+      },
+      "inspections": [
+        "floor of a room",
+        "floor of a room"
+      ],
+      "walks": [
+        {
+          "path": [
+            [
+              10,
+              12
+            ],
+            [
+              9,
+              12
+            ]
+          ],
+          "keys": [
+            ";",
+            "h",
+            ";",
+            "h",
+            ";",
+            "h",
+            ";",
+            "h"
+          ],
+          "details": [
+            "floor of a room",
+            "floor of a room"
+          ],
+          "turn": 1,
+          "reply": "已核实 2/2 步。已到步数上限。余下 6 步，继续前需重新确认。",
+          "message": "",
+          "end": [
+            9,
+            12
+          ],
+          "turn_after": 3
+        }
+      ],
+      "path": {
+        "points": [
+          [
+            10,
+            12
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            4,
+            13
+          ]
+        ],
+        "goal": [
+          4,
+          13
+        ],
+        "adjacent": false
+      },
+      "edits": [
+        {
+          "text": "我想先走一个格子",
+          "before": 8,
+          "after": 1,
+          "endpoint": [
+            10,
+            12
+          ],
+          "turn": 1
+        },
+        {
+          "text": "给我改到三步呗",
+          "before": 1,
+          "after": 3,
+          "endpoint": [
+            8,
+            12
+          ],
+          "turn": 1
+        },
+        {
+          "text": "少往前走一步好了",
+          "before": 3,
+          "after": 2,
+          "endpoint": [
+            9,
+            12
+          ],
+          "turn": 1
+        },
+        {
+          "text": "先走一半吧",
+          "before": 2,
+          "after": 1,
+          "endpoint": [
+            10,
+            12
+          ],
+          "turn": 1
+        },
+        {
+          "text": "多往前走一格",
+          "before": 1,
+          "after": 2,
+          "endpoint": [
+            9,
+            12
+          ],
+          "turn": 1
+        }
+      ],
+      "result": "limit"
+    }
+  },
+  "stairs": {
+    "results": {
+      "setup_block": 10,
+      "unreachable": 45,
+      "start": 35,
+      "setup_stop": 4,
+      "arrived": 1,
+      "terrain": 1
+    },
+    "confirmed": 1,
+    "moves": 1,
+    "edit_ms": {
+      "n": 1,
+      "median": 9.993,
+      "p95": 9.993
+    },
+    "games": 96,
+    "confirm_ms": {
+      "n": 1,
+      "median": 22.21,
+      "p95": 22.21
+    },
+    "example": {
+      "index": 13,
+      "ms": {
+        "preview": [
+          2.4146
+        ],
+        "offer": [
+          0.6763
+        ],
+        "edit": [
+          9.9935
+        ],
+        "confirm": [
+          22.2104
+        ],
+        "duplicate": [
+          3.4926
+        ]
+      },
+      "inspections": [],
+      "walks": [
+        {
+          "path": [
+            [
+              51,
+              18
+            ]
+          ],
+          "keys": [
+            ";",
+            "h",
+            ";",
+            "h"
+          ],
+          "details": [
+            "staircase down"
+          ],
+          "turn": 12,
+          "reply": "已核实 1/1 步。已到达目标。",
+          "message": "",
+          "end": [
+            51,
+            18
+          ],
+          "turn_after": 13
+        }
+      ],
+      "target": ">",
+      "setup": [
+        [
+          [
+            59,
+            16
+          ],
+          "floor of a room",
+          "j",
+          ""
+        ],
+        [
+          [
+            59,
+            17
+          ],
+          "floor of a room",
+          "j",
+          ""
+        ],
+        [
+          [
+            58,
+            17
+          ],
+          "doorway",
+          "h",
+          ""
+        ],
+        [
+          [
+            57,
+            17
+          ],
+          "corridor",
+          "h",
+          ""
+        ],
+        [
+          [
+            56,
+            17
+          ],
+          "corridor",
+          "h",
+          ""
+        ],
+        [
+          [
+            55,
+            17
+          ],
+          "corridor",
+          "h",
+          ""
+        ],
+        [
+          [
+            54,
+            17
+          ],
+          "corridor",
+          "h",
+          ""
+        ],
+        [
+          [
+            53,
+            17
+          ],
+          "corridor",
+          "h",
+          ""
+        ],
+        [
+          [
+            53,
+            18
+          ],
+          "corridor",
+          "j",
+          ""
+        ],
+        [
+          [
+            52,
+            18
+          ],
+          "doorway",
+          "h",
+          ""
+        ]
+      ],
+      "goal": [
+        51,
+        18
+      ],
+      "goal_detail": "staircase down",
+      "path": {
+        "points": [
+          [
+            51,
+            18
+          ]
+        ],
+        "goal": [
+          51,
+          18
+        ],
+        "adjacent": false
+      },
+      "edits": [
+        {
+          "text": "先走一格看看",
+          "before": 1,
+          "after": 1,
+          "endpoint": [
+            51,
+            18
+          ],
+          "turn": 12
+        }
+      ],
+      "result": "arrived"
+    }
+  },
+  "chrome": [
+    {
+      "text": "到刚才那格怎么走",
+      "turn": 1,
+      "position": [
+        8,
+        17
+      ],
+      "keys": [],
+      "reply": "到目标预计 11 步。右上 1 步 → 右 10 步。按已显示的地形估算，可能受阻。没有移动。"
+    },
+    {
+      "text": "沿路线走四步，有怪就停",
+      "turn": 1,
+      "position": [
+        8,
+        17
+      ],
+      "keys": [],
+      "reply": "最多 4 步至 (12,16)。右上 1 步 → 右 3 步。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？"
+    },
+    {
+      "text": "先走一半吧",
+      "turn": 1,
+      "position": [
+        8,
+        17
+      ],
+      "keys": [],
+      "reply": "本次从 4 步改为 2 步。最多 2 步至 (10,16)。右上 1 步 → 右 1 步。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？"
+    },
+    {
+      "text": "多往前走一格",
+      "turn": 1,
+      "position": [
+        8,
+        17
+      ],
+      "keys": [],
+      "reply": "本次从 2 步改为 3 步。最多 3 步至 (11,16)。右上 1 步 → 右 2 步。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？"
+    },
+    {
+      "text": "还是改成一步吧",
+      "turn": 1,
+      "position": [
+        8,
+        17
+      ],
+      "keys": [],
+      "reply": "本次从 3 步改为 1 步。最多 1 步至 (9,16)。右上 1 步。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？"
+    },
+    {
+      "text": "确定",
+      "turn": 2,
+      "position": [
+        9,
+        16
+      ],
+      "keys": [
+        ";",
+        "u",
+        ";",
+        "u"
+      ],
+      "reply": "已核实 1/1 步。已到步数上限。余下 10 步，继续前需重新确认。"
+    },
+    {
+      "text": "沿路线走三步，有怪就停",
+      "turn": 2,
+      "position": [
+        9,
+        16
+      ],
+      "keys": [],
+      "reply": "最多 3 步至 (12,16)。右 3 步。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？"
+    },
+    {
+      "text": "我喜欢先走一步看看",
+      "turn": 2,
+      "position": [
+        9,
+        16
+      ],
+      "keys": [],
+      "reply": "已取消这段路线，没有移动。改步数时请明确说「改成两步」或「少走一步」，不能超过原路线或 20 步。"
+    }
+  ]
+}

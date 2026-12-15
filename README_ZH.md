@@ -69,6 +69,8 @@ cd nethack-in-words
 
 确认前可以说「改成两步」或「少走一步」，地图会标出[调整后的终点](experiments/round36/README.md)。改步数不消耗回合，点「确定」才会走。
 
+当前步数为偶数时，还可以说「先走一半吧」。[口语改步数实验](experiments/round37/README.md)对比了两种本地 MiniLM 方案和整句匹配。试玩采用整句匹配，没有模型权重也能用。
+
 详见[定位测试](experiments/round13/README.md)、[路线预览](experiments/round14/README.md)、[单步检查](experiments/round15/README.md)、[指定拾取](experiments/round16/README.md)和[拾取改量](experiments/round17/README.md)。下面的例句也适用于常规试玩局。
 
 金色的 `@` 是自己。点地图符号可以查看中文解释，点「全图」查看整层已知地图。背包里的字母是本局原版物品编号。点物品可以查看原名和操作。中文输入框按回车发送，↑ 和 ↓ 翻阅本页输入历史。

@@ -1,0 +1,421 @@
+{
+  "baseline": {
+    "client": "b91a1f1",
+    "previous": {
+      "hits": 0,
+      "stops": 10,
+      "questions": 20,
+      "unwanted": 0,
+      "completed": 2,
+      "latency": null,
+      "pages": 1,
+      "direct_classifier_hits": 0
+    },
+    "previous_off": {
+      "hits": 0,
+      "stops": 10,
+      "questions": 20,
+      "unwanted": 0,
+      "completed": 2,
+      "latency": null,
+      "pages": 0,
+      "direct_classifier_hits": 0
+    }
+  },
+  "initial": {
+    "client": "fd6e9f6",
+    "current": {
+      "hits": 7,
+      "stops": 10,
+      "questions": 20,
+      "unwanted": 0,
+      "completed": 2,
+      "latency": {
+        "n": 7,
+        "median": 22.778,
+        "p95": 52.403
+      },
+      "pages": 4,
+      "direct_classifier_hits": 0
+    },
+    "current_off": {
+      "hits": 9,
+      "stops": 10,
+      "questions": 20,
+      "unwanted": 0,
+      "completed": 3,
+      "latency": {
+        "n": 9,
+        "median": 21.856,
+        "p95": 52.659
+      },
+      "pages": 0,
+      "direct_classifier_hits": 0
+    }
+  },
+  "field": {
+    "client": "14a9b0e",
+    "current": {
+      "hits": 10,
+      "stops": 14,
+      "questions": 30,
+      "unwanted": 1,
+      "completed": 2,
+      "latency": {
+        "n": 10,
+        "median": 22.198,
+        "p95": 51.053
+      },
+      "pages": 4,
+      "direct_classifier_hits": 4
+    },
+    "current_off": {
+      "hits": 6,
+      "stops": 15,
+      "questions": 30,
+      "unwanted": 0,
+      "completed": 3,
+      "latency": {
+        "n": 6,
+        "median": 21.816,
+        "p95": 49.916
+      },
+      "pages": 2,
+      "direct_classifier_hits": 0
+    },
+    "previous": {
+      "hits": 0,
+      "stops": 14,
+      "questions": 30,
+      "unwanted": 1,
+      "completed": 2,
+      "latency": null,
+      "pages": 1,
+      "direct_classifier_hits": 0
+    },
+    "previous_off": {
+      "hits": 0,
+      "stops": 15,
+      "questions": 30,
+      "unwanted": 0,
+      "completed": 3,
+      "latency": null,
+      "pages": 0,
+      "direct_classifier_hits": 0
+    }
+  },
+  "fresh": {
+    "client": "2ea9e98",
+    "current": {
+      "hits": 14,
+      "stops": 15,
+      "questions": 30,
+      "unwanted": 0,
+      "completed": 5,
+      "latency": {
+        "n": 14,
+        "median": 18.965,
+        "p95": 53.459
+      },
+      "pages": 1,
+      "direct_classifier_hits": 5
+    },
+    "current_off": {
+      "hits": 9,
+      "stops": 15,
+      "questions": 30,
+      "unwanted": 0,
+      "completed": 3,
+      "latency": {
+        "n": 9,
+        "median": 21.882,
+        "p95": 51.214
+      },
+      "pages": 0,
+      "direct_classifier_hits": 0
+    },
+    "previous": {
+      "hits": 0,
+      "stops": 14,
+      "questions": 30,
+      "unwanted": 1,
+      "completed": 2,
+      "latency": null,
+      "pages": 1,
+      "direct_classifier_hits": 0
+    },
+    "previous_off": {
+      "hits": 0,
+      "stops": 15,
+      "questions": 30,
+      "unwanted": 0,
+      "completed": 3,
+      "latency": null,
+      "pages": 2,
+      "direct_classifier_hits": 0
+    }
+  },
+  "replay-turns": {
+    "client": "2ea9e98",
+    "current": {
+      "hits": 10,
+      "stops": 10,
+      "questions": 20,
+      "unwanted": 0,
+      "completed": 4,
+      "latency": {
+        "n": 10,
+        "median": 18.717,
+        "p95": 53.092
+      },
+      "pages": 0,
+      "direct_classifier_hits": 0
+    },
+    "current_off": {
+      "hits": 10,
+      "stops": 10,
+      "questions": 20,
+      "unwanted": 0,
+      "completed": 4,
+      "latency": {
+        "n": 10,
+        "median": 19.102,
+        "p95": 53.555
+      },
+      "pages": 2,
+      "direct_classifier_hits": 0
+    }
+  },
+  "replay-field": {
+    "client": "2ea9e98",
+    "current": {
+      "hits": 13,
+      "stops": 15,
+      "questions": 30,
+      "unwanted": 0,
+      "completed": 4,
+      "latency": {
+        "n": 13,
+        "median": 21.311,
+        "p95": 53.046
+      },
+      "pages": 1,
+      "direct_classifier_hits": 5
+    },
+    "current_off": {
+      "hits": 8,
+      "stops": 15,
+      "questions": 30,
+      "unwanted": 0,
+      "completed": 3,
+      "latency": {
+        "n": 8,
+        "median": 22.107,
+        "p95": 54.942
+      },
+      "pages": 0,
+      "direct_classifier_hits": 0
+    }
+  },
+  "ui": [
+    {
+      "text": "把一份口粮存进麻袋",
+      "reply": "要把「未诅咒 口粮 × 1」（共有 3）放进麻袋吗？",
+      "turn": 1,
+      "model": null,
+      "keys": [
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "改成两份",
+      "reply": "改为「未诅咒 口粮 · 身上共 3 · 留 1 · 存 2」。请重新确认，尚未移动物品。",
+      "turn": 1,
+      "model": null,
+      "keys": []
+    },
+    {
+      "text": "确定",
+      "reply": "已放进麻袋 未诅咒 口粮 × 2。",
+      "turn": 2,
+      "model": null,
+      "keys": [
+        "i",
+        "\u001b",
+        "a",
+        "h",
+        "i",
+        "a",
+        "\r",
+        "2d",
+        "\r",
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "现在还剩多少",
+      "reply": "「口粮」背包 × 1、随身麻袋 × 2、脚下 × 0。合计 × 3。",
+      "turn": 2,
+      "model": null,
+      "keys": [
+        "i",
+        "\u001b",
+        "a",
+        "h",
+        "o",
+        "\u001b",
+        ":"
+      ]
+    },
+    {
+      "text": "从麻袋取一份",
+      "reply": "要从麻袋取出「未诅咒 口粮 × 1」（共有 2）吗？",
+      "turn": 2,
+      "model": null,
+      "keys": [
+        "i",
+        "\u001b",
+        "a",
+        "h",
+        "o"
+      ]
+    },
+    {
+      "text": "确定",
+      "reply": "已从麻袋取出 未诅咒 口粮 × 1。",
+      "turn": 3,
+      "model": null,
+      "keys": [
+        "1a",
+        "\r",
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "告诉我麻袋里面还剩多少份",
+      "reply": "「口粮」随身麻袋 × 1。合计 × 1。",
+      "turn": 3,
+      "model": "本地清点分类器",
+      "keys": [
+        "i",
+        "\u001b",
+        "a",
+        "h",
+        "o",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "从麻袋取一份",
+      "reply": "要从麻袋取出「未诅咒 口粮 × 1」（共有 1）吗？",
+      "turn": 3,
+      "model": null,
+      "keys": [
+        "i",
+        "\u001b",
+        "a",
+        "h",
+        "o"
+      ]
+    },
+    {
+      "text": "取消",
+      "reply": "已取消，没有移动物品。",
+      "turn": 3,
+      "model": null,
+      "keys": [
+        "\u001b"
+      ]
+    },
+    {
+      "text": "现在还剩多少",
+      "reply": "生命 13/13，魔力 2/2，防御 AC 9，经验等级 1，第 3 回合。",
+      "turn": 3,
+      "model": "MiniLM · 118M · 路线预览",
+      "keys": []
+    }
+  ],
+  "cancel": [
+    {
+      "text": "把一块试金石放进麻袋",
+      "reply": "要把「未诅咒 试金石 × 1」（共有 1）放进麻袋吗？",
+      "turn": 1,
+      "model": null,
+      "keys": [
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "确定",
+      "reply": "已放进麻袋 未诅咒 试金石 × 1。",
+      "turn": 2,
+      "model": null,
+      "keys": [
+        "i",
+        "\u001b",
+        "a",
+        "h",
+        "i",
+        "a",
+        "\r",
+        "g",
+        "\r",
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "现在还剩几块？",
+      "reply": "「试金石」背包 × 0、随身麻袋 × 1、脚下 × 0。合计 × 1。",
+      "turn": 2,
+      "model": null,
+      "keys": [
+        "i",
+        "\u001b",
+        "a",
+        "h",
+        "o",
+        "\u001b",
+        ":"
+      ]
+    },
+    {
+      "text": "从麻袋取一块",
+      "reply": "要从麻袋取出「未诅咒 试金石 × 1」（共有 1）吗？",
+      "turn": 2,
+      "model": null,
+      "keys": [
+        "i",
+        "\u001b",
+        "a",
+        "h",
+        "o"
+      ]
+    },
+    {
+      "text": "取消",
+      "reply": "已取消，没有移动物品。",
+      "turn": 2,
+      "model": null,
+      "keys": [
+        "\u001b"
+      ]
+    },
+    {
+      "text": "现在还剩多少",
+      "reply": "请说清要查什么，例如「背包里还剩多少口粮」。",
+      "turn": 2,
+      "model": null,
+      "keys": []
+    }
+  ],
+  "current_combined_ms": {
+    "n": 37,
+    "median": 20.855,
+    "p95": 53.092
+  }
+}

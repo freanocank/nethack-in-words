@@ -5,6 +5,7 @@ import unicodedata
 
 import intents
 import walk_edits
+import walk_spoken
 
 _NUMBER = re.compile(intents._NUM + r"(?:小?步|个?格子?)")
 _HALF = re.compile("减半|走(?:到)?一半|走半程")
@@ -22,7 +23,8 @@ _OTHER = re.compile(
     r"如果|要是|除非|万一|假如|的话|问|怎么|为何|为什么|是否|能否|吗|么|呢|啥|什么|"
     r"告诉|听说|说过|他说|她说|别人|有人|提醒|建议|翻译|预览|演示|解释|显示|"
     r"上[次回把局轮]|刚|之前|以前|曾经|当时|原来|本来|原本|以前|昨天|已经|过去|先前|从前|起初|"
-    r"以为|记得|回想|说|想知道|以后|下次|待会|稍后|[走迈挪减加]了|[走迈挪]过"
+    r"以为|记得|回想|说|想知道|以后|下次|待会|稍后|[走迈挪减加]了|[走迈挪]过|"
+    r"能|可以|似乎|看起|也许|感觉|好像|明明|可能|打算|计划|应该|只要|觉得|看来"
 )
 
 
@@ -92,6 +94,10 @@ def classify(text, score, clock, mode, exact=walk_edits.parse):
     edit = exact(text)
     if edit:
         return edit
+    if mode.startswith("spoken"):
+        normalized = walk_spoken.parse(text)
+        if normalized or mode != "spoken_frozen":
+            return normalized
     proposed = extract(text, guarded=not mode.endswith("_open"))
     if not proposed or mode in ("slots", "slots_open"):
         return proposed

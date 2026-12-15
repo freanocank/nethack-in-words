@@ -392,7 +392,7 @@ class Adventure:
         self.key_help = key_help or guide is not None
         self.door_review = door_review
         self.door_filter = door_filter
-        self.resume_walk = resume_walk and self.watch_turns and self.route_steps
+        self.resume_walk = resume_walk and watch_turns and route_steps
         self.stopped_walk = None
         self.spoken_targets = spoken_targets and (self.stair_walk or self.gold_walk)
         self.approach_filter = approach_filter if self.door_walk or self.spoken_targets else None

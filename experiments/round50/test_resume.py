@@ -1,8 +1,10 @@
 import unittest
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 import route_words
 import walk_resume
+from adventure import Adventure
 from experiments.round50.evaluate import Room, screen
 
 
@@ -13,6 +15,18 @@ class Replan(unittest.TestCase):
         glance.start()
         self.addCleanup(glance.stop)
         return room
+
+    def test_launcher_flags(self):
+        with TemporaryDirectory() as home, patch.object(Adventure, "start"):
+            for steps, watch in ((True, True), (False, True), (True, False)):
+                g = Adventure(
+                    home=home,
+                    ai=False,
+                    route_steps=steps,
+                    watch_turns=watch,
+                    resume_walk=True,
+                )
+                self.assertEqual(g.resume_walk, steps and watch)
 
     def test_map_button(self):
         r = self.room()

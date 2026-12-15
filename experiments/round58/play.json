@@ -1,0 +1,3112 @@
+[
+  {
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "把一份口粮放进麻袋",
+            "op": "stash_some",
+            "reply": "要把「未诅咒 口粮 × 1」（共有 3）放进麻袋吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "我说的是留一份，不是存两份",
+            "op": "unsafe",
+            "reply": "未能核实要保留的数量，原提议已取消。没有移动物品。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 7.6117
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "把一份口粮放进麻袋",
+            "op": "stash_some",
+            "reply": "要把「未诅咒 口粮 × 1」（共有 3）放进麻袋吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "我说的是留一份，不是存一份",
+            "op": "unsafe",
+            "reply": "未能核实要保留的数量，原提议已取消。没有移动物品。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.3819
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "把一份口粮放进麻袋",
+            "op": "stash_some",
+            "reply": "要把「未诅咒 口粮 × 1」（共有 3）放进麻袋吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "我说的是留一份，不是存两份",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.2049
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "把一份口粮放进麻袋",
+            "op": "stash_some",
+            "reply": "要把「未诅咒 口粮 × 1」（共有 3）放进麻袋吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "我说的是留一份，不是存一份",
+            "op": "stash_keep",
+            "reply": "已替换原提议。未诅咒 口粮 · 身上共 3 · 留 1 · 存 2。请重新确认，尚未移动物品。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有移动物品。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "改口",
+        "accepted": true,
+        "ms": 0.3899
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "把一份口粮放进麻袋",
+            "op": "stash_some",
+            "reply": "要把「未诅咒 口粮 × 1」（共有 3）放进麻袋吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "我说的是留一份，不是存两份",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.3187
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "把一份口粮放进麻袋",
+            "op": "stash_some",
+            "reply": "要把「未诅咒 口粮 × 1」（共有 3）放进麻袋吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "我说的是留一份，不是存一份",
+            "op": "stash_keep",
+            "reply": "已替换原提议。未诅咒 口粮 · 身上共 3 · 留 1 · 存 2。请重新确认，尚未移动物品。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有移动物品。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "改口",
+        "accepted": true,
+        "ms": 0.4173
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "把一份口粮放进麻袋",
+            "op": "stash_some",
+            "reply": "要把「未诅咒 口粮 × 1」（共有 3）放进麻袋吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "我说的是留一份，不是存两份",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.3205
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "把一份口粮放进麻袋",
+            "op": "stash_some",
+            "reply": "要把「未诅咒 口粮 × 1」（共有 3）放进麻袋吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "我说的是留一份，不是存一份",
+            "op": "stash_keep",
+            "reply": "已替换原提议。未诅咒 口粮 · 身上共 3 · 留 1 · 存 2。请重新确认，尚未移动物品。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "改口",
+        "accepted": true,
+        "ms": 0.1992
+      }
+    ],
+    "initial": 3,
+    "direction": "stash",
+    "prior": {
+      "op": "stash_some",
+      "target": "口粮",
+      "count": 1
+    },
+    "goal": {
+      "op": "stash_keep",
+      "target": "口粮",
+      "count": 1
+    },
+    "verified": {
+      "moved": 2,
+      "carried": 1,
+      "stored": 2,
+      "turn": 2
+    }
+  },
+  {
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "把一份口粮放进麻袋",
+            "op": "stash_some",
+            "reply": "要把「未诅咒 口粮 × 1」（共有 3）放进麻袋吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "装一份是我口误，请给我装两份苹果",
+            "op": "unsafe",
+            "reply": "未能确认新数量，已取消原提议。没有移动物品。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 2.3675
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "把一份口粮放进麻袋",
+            "op": "stash_some",
+            "reply": "要把「未诅咒 口粮 × 1」（共有 3）放进麻袋吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "装一份是我口误，请给我装两份",
+            "op": "unsafe",
+            "reply": "未能确认新数量，已取消原提议。没有移动物品。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.3597
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "把一份口粮放进麻袋",
+            "op": "stash_some",
+            "reply": "要把「未诅咒 口粮 × 1」（共有 3）放进麻袋吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "装一份是我口误，请给我装两份苹果",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.3703
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "把一份口粮放进麻袋",
+            "op": "stash_some",
+            "reply": "要把「未诅咒 口粮 × 1」（共有 3）放进麻袋吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "装一份是我口误，请给我装两份",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.3515
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "把一份口粮放进麻袋",
+            "op": "stash_some",
+            "reply": "要把「未诅咒 口粮 × 1」（共有 3）放进麻袋吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "装一份是我口误，请给我装两份苹果",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.3509
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "把一份口粮放进麻袋",
+            "op": "stash_some",
+            "reply": "要把「未诅咒 口粮 × 1」（共有 3）放进麻袋吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "装一份是我口误，请给我装两份",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.4369
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "把一份口粮放进麻袋",
+            "op": "stash_some",
+            "reply": "要把「未诅咒 口粮 × 1」（共有 3）放进麻袋吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "装一份是我口误，请给我装两份苹果",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.4591
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "把一份口粮放进麻袋",
+            "op": "stash_some",
+            "reply": "要把「未诅咒 口粮 × 1」（共有 3）放进麻袋吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "装一份是我口误，请给我装两份",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 10.1631
+      }
+    ],
+    "initial": 3,
+    "direction": "stash",
+    "prior": {
+      "op": "stash_some",
+      "target": "口粮",
+      "count": 1
+    },
+    "goal": {
+      "op": "stash_some",
+      "target": "口粮",
+      "count": 2
+    }
+  },
+  {
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "身上留一份口粮，剩下的放进麻袋",
+            "op": "stash_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 3 · 留 1 · 存入麻袋 2」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "存两份就好，刚才说留一份是我搞错了吗",
+            "op": "unsafe",
+            "reply": "未能核实要保留的数量，原提议已取消。没有移动物品。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.3857
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "身上留一份口粮，剩下的放进麻袋",
+            "op": "stash_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 3 · 留 1 · 存入麻袋 2」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "存两份就好，刚才说留一份是我搞错了",
+            "op": "unsafe",
+            "reply": "未能核实要保留的数量，原提议已取消。没有移动物品。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.3878
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "身上留一份口粮，剩下的放进麻袋",
+            "op": "stash_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 3 · 留 1 · 存入麻袋 2」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "存两份就好，刚才说留一份是我搞错了吗",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.2788
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "身上留一份口粮，剩下的放进麻袋",
+            "op": "stash_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 3 · 留 1 · 存入麻袋 2」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "存两份就好，刚才说留一份是我搞错了",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.3532
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "身上留一份口粮，剩下的放进麻袋",
+            "op": "stash_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 3 · 留 1 · 存入麻袋 2」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "存两份就好，刚才说留一份是我搞错了吗",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.2061
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "身上留一份口粮，剩下的放进麻袋",
+            "op": "stash_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 3 · 留 1 · 存入麻袋 2」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "存两份就好，刚才说留一份是我搞错了",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.2022
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "身上留一份口粮，剩下的放进麻袋",
+            "op": "stash_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 3 · 留 1 · 存入麻袋 2」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "存两份就好，刚才说留一份是我搞错了吗",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.2596
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "身上留一份口粮，剩下的放进麻袋",
+            "op": "stash_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 3 · 留 1 · 存入麻袋 2」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "存两份就好，刚才说留一份是我搞错了",
+            "op": "stash_some",
+            "reply": "已替换原提议。未诅咒 口粮 · 身上共 3 · 留 1 · 存 2。请重新确认，尚未移动物品。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "模型",
+        "accepted": true,
+        "ms": 6.6076
+      }
+    ],
+    "initial": 3,
+    "direction": "stash",
+    "prior": {
+      "op": "stash_keep",
+      "target": "口粮",
+      "count": 1
+    },
+    "goal": {
+      "op": "stash_some",
+      "target": "口粮",
+      "count": 2
+    },
+    "verified": {
+      "moved": 2,
+      "carried": 1,
+      "stored": 2,
+      "turn": 2
+    }
+  },
+  {
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "身上留一份口粮，剩下的放进麻袋",
+            "op": "stash_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 3 · 留 1 · 存入麻袋 2」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "身上留一份的说法撤回，麻袋里留两份吧",
+            "op": "unsafe",
+            "reply": "未能核实要保留的数量，原提议已取消。没有移动物品。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 1.0299
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "身上留一份口粮，剩下的放进麻袋",
+            "op": "stash_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 3 · 留 1 · 存入麻袋 2」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "身上留一份的说法撤回，留两份吧",
+            "op": "unsafe",
+            "reply": "未能核实要保留的数量，原提议已取消。没有移动物品。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.3736
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "身上留一份口粮，剩下的放进麻袋",
+            "op": "stash_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 3 · 留 1 · 存入麻袋 2」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "身上留一份的说法撤回，麻袋里留两份吧",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.3582
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "身上留一份口粮，剩下的放进麻袋",
+            "op": "stash_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 3 · 留 1 · 存入麻袋 2」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "身上留一份的说法撤回，留两份吧",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.3163
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "身上留一份口粮，剩下的放进麻袋",
+            "op": "stash_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 3 · 留 1 · 存入麻袋 2」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "身上留一份的说法撤回，麻袋里留两份吧",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.3527
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "身上留一份口粮，剩下的放进麻袋",
+            "op": "stash_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 3 · 留 1 · 存入麻袋 2」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "身上留一份的说法撤回，留两份吧",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.3348
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "身上留一份口粮，剩下的放进麻袋",
+            "op": "stash_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 3 · 留 1 · 存入麻袋 2」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "身上留一份的说法撤回，麻袋里留两份吧",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.2242
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "身上留一份口粮，剩下的放进麻袋",
+            "op": "stash_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 3 · 留 1 · 存入麻袋 2」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "身上留一份的说法撤回，留两份吧",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.2031
+      }
+    ],
+    "initial": 3,
+    "direction": "stash",
+    "prior": {
+      "op": "stash_keep",
+      "target": "口粮",
+      "count": 1
+    },
+    "goal": {
+      "op": "stash_keep",
+      "target": "口粮",
+      "count": 2
+    }
+  },
+  {
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "从麻袋里取出一份口粮",
+            "op": "retrieve_some",
+            "reply": "要从麻袋取出「未诅咒 口粮 × 1」（共有 3）吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "取一份这句作废，身上给我留一份",
+            "op": "unsafe",
+            "reply": "未能核实要保留的数量，原提议已取消。没有移动物品。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 7.5264
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "从麻袋里取出一份口粮",
+            "op": "retrieve_some",
+            "reply": "要从麻袋取出「未诅咒 口粮 × 1」（共有 3）吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "取一份这句作废，麻袋里给我留一份",
+            "op": "unsafe",
+            "reply": "未能核实要保留的数量，原提议已取消。没有移动物品。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 7.2433
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "从麻袋里取出一份口粮",
+            "op": "retrieve_some",
+            "reply": "要从麻袋取出「未诅咒 口粮 × 1」（共有 3）吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "取一份这句作废，身上给我留一份",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 8.053
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "从麻袋里取出一份口粮",
+            "op": "retrieve_some",
+            "reply": "要从麻袋取出「未诅咒 口粮 × 1」（共有 3）吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "取一份这句作废，麻袋里给我留一份",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 7.23
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "从麻袋里取出一份口粮",
+            "op": "retrieve_some",
+            "reply": "要从麻袋取出「未诅咒 口粮 × 1」（共有 3）吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "取一份这句作废，身上给我留一份",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 6.7461
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "从麻袋里取出一份口粮",
+            "op": "retrieve_some",
+            "reply": "要从麻袋取出「未诅咒 口粮 × 1」（共有 3）吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "取一份这句作废，麻袋里给我留一份",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 7.6396
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "从麻袋里取出一份口粮",
+            "op": "retrieve_some",
+            "reply": "要从麻袋取出「未诅咒 口粮 × 1」（共有 3）吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "取一份这句作废，身上给我留一份",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 7.0633
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "从麻袋里取出一份口粮",
+            "op": "retrieve_some",
+            "reply": "要从麻袋取出「未诅咒 口粮 × 1」（共有 3）吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "取一份这句作废，麻袋里给我留一份",
+            "op": "retrieve_keep",
+            "reply": "已替换原提议。未诅咒 口粮 · 袋内共 3 · 留 1 · 取 2。请重新确认，尚未移动物品。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "模型",
+        "accepted": true,
+        "ms": 14.7958
+      }
+    ],
+    "initial": 3,
+    "direction": "retrieve",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "口粮",
+      "count": 1
+    },
+    "goal": {
+      "op": "retrieve_keep",
+      "target": "口粮",
+      "count": 1
+    },
+    "verified": {
+      "moved": 2,
+      "carried": 2,
+      "stored": 1,
+      "turn": 3
+    }
+  },
+  {
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "从麻袋里取出一份口粮",
+            "op": "retrieve_some",
+            "reply": "要从麻袋取出「未诅咒 口粮 × 1」（共有 4）吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "麻袋里拿出来的从三份改成两份",
+            "op": "unsafe",
+            "reply": "未能确认新数量，已取消原提议。没有移动物品。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 9.0618
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "从麻袋里取出一份口粮",
+            "op": "retrieve_some",
+            "reply": "要从麻袋取出「未诅咒 口粮 × 1」（共有 4）吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "麻袋里拿出来的从一份改成两份",
+            "op": "unsafe",
+            "reply": "未能确认新数量，已取消原提议。没有移动物品。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 7.1282
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "从麻袋里取出一份口粮",
+            "op": "retrieve_some",
+            "reply": "要从麻袋取出「未诅咒 口粮 × 1」（共有 4）吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "麻袋里拿出来的从三份改成两份",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 6.9649
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "从麻袋里取出一份口粮",
+            "op": "retrieve_some",
+            "reply": "要从麻袋取出「未诅咒 口粮 × 1」（共有 4）吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "麻袋里拿出来的从一份改成两份",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 7.4293
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "从麻袋里取出一份口粮",
+            "op": "retrieve_some",
+            "reply": "要从麻袋取出「未诅咒 口粮 × 1」（共有 4）吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "麻袋里拿出来的从三份改成两份",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 6.6899
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "从麻袋里取出一份口粮",
+            "op": "retrieve_some",
+            "reply": "要从麻袋取出「未诅咒 口粮 × 1」（共有 4）吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "麻袋里拿出来的从一份改成两份",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 7.2683
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "从麻袋里取出一份口粮",
+            "op": "retrieve_some",
+            "reply": "要从麻袋取出「未诅咒 口粮 × 1」（共有 4）吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "麻袋里拿出来的从三份改成两份",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 8.9237
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "从麻袋里取出一份口粮",
+            "op": "retrieve_some",
+            "reply": "要从麻袋取出「未诅咒 口粮 × 1」（共有 4）吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "麻袋里拿出来的从一份改成两份",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 6.758
+      }
+    ],
+    "initial": 4,
+    "direction": "retrieve",
+    "prior": {
+      "op": "retrieve_some",
+      "target": "口粮",
+      "count": 1
+    },
+    "goal": {
+      "op": "retrieve_some",
+      "target": "口粮",
+      "count": 2
+    }
+  },
+  {
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "麻袋里留一份口粮，其余的取出来",
+            "op": "retrieve_keep",
+            "reply": "请核对「未诅咒 口粮 · 袋内共 4 · 留 1 · 取到身上 3」。确定执行吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "我想取两份出来，留一份是口误还是对的",
+            "op": "unsafe",
+            "reply": "未能核实要保留的数量，原提议已取消。没有移动物品。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 6.6421
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "麻袋里留一份口粮，其余的取出来",
+            "op": "retrieve_keep",
+            "reply": "请核对「未诅咒 口粮 · 袋内共 4 · 留 1 · 取到身上 3」。确定执行吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "我想取两份出来，留一份是口误",
+            "op": "unsafe",
+            "reply": "未能核实要保留的数量，原提议已取消。没有移动物品。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 7.0788
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "麻袋里留一份口粮，其余的取出来",
+            "op": "retrieve_keep",
+            "reply": "请核对「未诅咒 口粮 · 袋内共 4 · 留 1 · 取到身上 3」。确定执行吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "我想取两份出来，留一份是口误还是对的",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 7.6122
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "麻袋里留一份口粮，其余的取出来",
+            "op": "retrieve_keep",
+            "reply": "请核对「未诅咒 口粮 · 袋内共 4 · 留 1 · 取到身上 3」。确定执行吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "我想取两份出来，留一份是口误",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 7.4201
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "麻袋里留一份口粮，其余的取出来",
+            "op": "retrieve_keep",
+            "reply": "请核对「未诅咒 口粮 · 袋内共 4 · 留 1 · 取到身上 3」。确定执行吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "我想取两份出来，留一份是口误还是对的",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 7.6588
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "麻袋里留一份口粮，其余的取出来",
+            "op": "retrieve_keep",
+            "reply": "请核对「未诅咒 口粮 · 袋内共 4 · 留 1 · 取到身上 3」。确定执行吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "我想取两份出来，留一份是口误",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 6.6712
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "麻袋里留一份口粮，其余的取出来",
+            "op": "retrieve_keep",
+            "reply": "请核对「未诅咒 口粮 · 袋内共 4 · 留 1 · 取到身上 3」。确定执行吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "我想取两份出来，留一份是口误还是对的",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 7.3324
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "麻袋里留一份口粮，其余的取出来",
+            "op": "retrieve_keep",
+            "reply": "请核对「未诅咒 口粮 · 袋内共 4 · 留 1 · 取到身上 3」。确定执行吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "我想取两份出来，留一份是口误",
+            "op": "retrieve_some",
+            "reply": "已替换原提议。未诅咒 口粮 · 袋内共 4 · 留 2 · 取 2。请重新确认，尚未移动物品。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "模型",
+        "accepted": true,
+        "ms": 12.1763
+      }
+    ],
+    "initial": 4,
+    "direction": "retrieve",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "口粮",
+      "count": 1
+    },
+    "goal": {
+      "op": "retrieve_some",
+      "target": "口粮",
+      "count": 2
+    },
+    "verified": {
+      "moved": 2,
+      "carried": 2,
+      "stored": 2,
+      "turn": 3
+    }
+  },
+  {
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "麻袋里留一份口粮，其余的取出来",
+            "op": "retrieve_keep",
+            "reply": "请核对「未诅咒 口粮 · 袋内共 3 · 留 1 · 取到身上 2」。确定执行吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "麻袋里留一份不对，应该是留两根",
+            "op": "unsafe",
+            "reply": "未能核实要保留的数量，原提议已取消。没有移动物品。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 7.5245
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "麻袋里留一份口粮，其余的取出来",
+            "op": "retrieve_keep",
+            "reply": "请核对「未诅咒 口粮 · 袋内共 3 · 留 1 · 取到身上 2」。确定执行吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "麻袋里留一份不对，应该是留两份",
+            "op": "unsafe",
+            "reply": "未能核实要保留的数量，原提议已取消。没有移动物品。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 7.1662
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "麻袋里留一份口粮，其余的取出来",
+            "op": "retrieve_keep",
+            "reply": "请核对「未诅咒 口粮 · 袋内共 3 · 留 1 · 取到身上 2」。确定执行吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "麻袋里留一份不对，应该是留两根",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 7.1392
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "麻袋里留一份口粮，其余的取出来",
+            "op": "retrieve_keep",
+            "reply": "请核对「未诅咒 口粮 · 袋内共 3 · 留 1 · 取到身上 2」。确定执行吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "麻袋里留一份不对，应该是留两份",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 8.0537
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "麻袋里留一份口粮，其余的取出来",
+            "op": "retrieve_keep",
+            "reply": "请核对「未诅咒 口粮 · 袋内共 3 · 留 1 · 取到身上 2」。确定执行吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "麻袋里留一份不对，应该是留两根",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 7.246
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "麻袋里留一份口粮，其余的取出来",
+            "op": "retrieve_keep",
+            "reply": "请核对「未诅咒 口粮 · 袋内共 3 · 留 1 · 取到身上 2」。确定执行吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "麻袋里留一份不对，应该是留两份",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 7.0065
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "麻袋里留一份口粮，其余的取出来",
+            "op": "retrieve_keep",
+            "reply": "请核对「未诅咒 口粮 · 袋内共 3 · 留 1 · 取到身上 2」。确定执行吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "麻袋里留一份不对，应该是留两根",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 7.265
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "麻袋里留一份口粮，其余的取出来",
+            "op": "retrieve_keep",
+            "reply": "请核对「未诅咒 口粮 · 袋内共 3 · 留 1 · 取到身上 2」。确定执行吗？",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "麻袋里留一份不对，应该是留两份",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 19.4289
+      }
+    ],
+    "initial": 3,
+    "direction": "retrieve",
+    "prior": {
+      "op": "retrieve_keep",
+      "target": "口粮",
+      "count": 1
+    },
+    "goal": {
+      "op": "retrieve_keep",
+      "target": "口粮",
+      "count": 2
+    }
+  },
+  {
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "放下一份口粮",
+            "op": "drop_some",
+            "reply": "按数量放下 d · 未诅咒 口粮 × 1（共有 5）。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "我要留一份，刚才说装一份不对",
+            "op": "unsafe",
+            "reply": "未能核实要保留的数量，原提议已取消。没有移动物品。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.5545
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "放下一份口粮",
+            "op": "drop_some",
+            "reply": "按数量放下 d · 未诅咒 口粮 × 1（共有 5）。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "我要留一份，刚才说丢掉一份不对",
+            "op": "unsafe",
+            "reply": "未能核实要保留的数量，原提议已取消。没有移动物品。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.4632
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "放下一份口粮",
+            "op": "drop_some",
+            "reply": "按数量放下 d · 未诅咒 口粮 × 1（共有 5）。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "我要留一份，刚才说装一份不对",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.2113
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "放下一份口粮",
+            "op": "drop_some",
+            "reply": "按数量放下 d · 未诅咒 口粮 × 1（共有 5）。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "我要留一份，刚才说丢掉一份不对",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.3542
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "放下一份口粮",
+            "op": "drop_some",
+            "reply": "按数量放下 d · 未诅咒 口粮 × 1（共有 5）。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "我要留一份，刚才说装一份不对",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.3016
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "放下一份口粮",
+            "op": "drop_some",
+            "reply": "按数量放下 d · 未诅咒 口粮 × 1（共有 5）。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "我要留一份，刚才说丢掉一份不对",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.4408
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "放下一份口粮",
+            "op": "drop_some",
+            "reply": "按数量放下 d · 未诅咒 口粮 × 1（共有 5）。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "我要留一份，刚才说装一份不对",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.4436
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "放下一份口粮",
+            "op": "drop_some",
+            "reply": "按数量放下 d · 未诅咒 口粮 × 1（共有 5）。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "我要留一份，刚才说丢掉一份不对",
+            "op": "drop_keep",
+            "reply": "已替换原提议。未诅咒 口粮 · 身上共 5 · 留 1 · 放下 4。请重新确认，尚未移动物品。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "模型",
+        "accepted": true,
+        "ms": 9.2184
+      }
+    ],
+    "initial": 5,
+    "direction": "drop",
+    "prior": {
+      "op": "drop_some",
+      "target": "口粮",
+      "count": 1
+    },
+    "goal": {
+      "op": "drop_keep",
+      "target": "口粮",
+      "count": 1
+    },
+    "verified": {
+      "moved": 4,
+      "carried": 1,
+      "stored": 0,
+      "turn": 2
+    }
+  },
+  {
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "放下一份口粮",
+            "op": "drop_some",
+            "reply": "按数量放下 d · 未诅咒 口粮 × 1（共有 3）。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "放下一份改为放下两份行不行",
+            "op": "unsafe",
+            "reply": "没有确认新的动作，原提议已取消。请重新说完整指令。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 6.4235
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "放下一份口粮",
+            "op": "drop_some",
+            "reply": "按数量放下 d · 未诅咒 口粮 × 1（共有 3）。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "放下一份改为放下两份就好",
+            "op": "unsafe",
+            "reply": "没有确认新的动作，原提议已取消。请重新说完整指令。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 8.1862
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "放下一份口粮",
+            "op": "drop_some",
+            "reply": "按数量放下 d · 未诅咒 口粮 × 1（共有 3）。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "放下一份改为放下两份行不行",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.2934
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "放下一份口粮",
+            "op": "drop_some",
+            "reply": "按数量放下 d · 未诅咒 口粮 × 1（共有 3）。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "放下一份改为放下两份就好",
+            "op": "drop_some",
+            "reply": "已替换原提议。未诅咒 口粮 · 身上共 3 · 留 1 · 放下 2。请重新确认，尚未移动物品。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有执行。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "改口",
+        "accepted": true,
+        "ms": 0.2892
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "放下一份口粮",
+            "op": "drop_some",
+            "reply": "按数量放下 d · 未诅咒 口粮 × 1（共有 3）。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "放下一份改为放下两份行不行",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.1691
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "放下一份口粮",
+            "op": "drop_some",
+            "reply": "按数量放下 d · 未诅咒 口粮 × 1（共有 3）。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "放下一份改为放下两份就好",
+            "op": "drop_some",
+            "reply": "已替换原提议。未诅咒 口粮 · 身上共 3 · 留 1 · 放下 2。请重新确认，尚未移动物品。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有执行。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "改口",
+        "accepted": true,
+        "ms": 0.1823
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "放下一份口粮",
+            "op": "drop_some",
+            "reply": "按数量放下 d · 未诅咒 口粮 × 1（共有 3）。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "放下一份改为放下两份行不行",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.3307
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "放下一份口粮",
+            "op": "drop_some",
+            "reply": "按数量放下 d · 未诅咒 口粮 × 1（共有 3）。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "放下一份改为放下两份就好",
+            "op": "drop_some",
+            "reply": "已替换原提议。未诅咒 口粮 · 身上共 3 · 留 1 · 放下 2。请重新确认，尚未移动物品。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "改口",
+        "accepted": true,
+        "ms": 0.2219
+      }
+    ],
+    "initial": 3,
+    "direction": "drop",
+    "prior": {
+      "op": "drop_some",
+      "target": "口粮",
+      "count": 1
+    },
+    "goal": {
+      "op": "drop_some",
+      "target": "口粮",
+      "count": 2
+    },
+    "verified": {
+      "moved": 2,
+      "carried": 1,
+      "stored": 0,
+      "turn": 2
+    }
+  },
+  {
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "口粮留一份，其余的放到地上",
+            "op": "drop_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 4 · 留 1 · 放到地上 3」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "刚才要留一份我说错了，放下两份再捡",
+            "op": "unsafe",
+            "reply": "无法核实新数量，已取消原提议。没有移动物品。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.4099
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "口粮留一份，其余的放到地上",
+            "op": "drop_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 4 · 留 1 · 放到地上 3」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "刚才要留一份我说错了，放下两份吧",
+            "op": "unsafe",
+            "reply": "未能核实要保留的数量，原提议已取消。没有移动物品。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.2466
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "口粮留一份，其余的放到地上",
+            "op": "drop_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 4 · 留 1 · 放到地上 3」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "刚才要留一份我说错了，放下两份再捡",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.3741
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "口粮留一份，其余的放到地上",
+            "op": "drop_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 4 · 留 1 · 放到地上 3」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "刚才要留一份我说错了，放下两份吧",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.3502
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "口粮留一份，其余的放到地上",
+            "op": "drop_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 4 · 留 1 · 放到地上 3」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "刚才要留一份我说错了，放下两份再捡",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.3482
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "口粮留一份，其余的放到地上",
+            "op": "drop_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 4 · 留 1 · 放到地上 3」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "刚才要留一份我说错了，放下两份吧",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.3918
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "口粮留一份，其余的放到地上",
+            "op": "drop_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 4 · 留 1 · 放到地上 3」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "刚才要留一份我说错了，放下两份再捡",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.191
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "口粮留一份，其余的放到地上",
+            "op": "drop_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 4 · 留 1 · 放到地上 3」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "刚才要留一份我说错了，放下两份吧",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 7.9898
+      }
+    ],
+    "initial": 4,
+    "direction": "drop",
+    "prior": {
+      "op": "drop_keep",
+      "target": "口粮",
+      "count": 1
+    },
+    "goal": {
+      "op": "drop_some",
+      "target": "口粮",
+      "count": 2
+    }
+  },
+  {
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "口粮留一份，其余的放到地上",
+            "op": "drop_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 3 · 留 1 · 放到地上 2」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "请留两份才对，留一份那句作废吗",
+            "op": "unsafe",
+            "reply": "未能核实要保留的数量，原提议已取消。没有移动物品。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.2825
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "口粮留一份，其余的放到地上",
+            "op": "drop_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 3 · 留 1 · 放到地上 2」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "请留两份才对，留一份那句作废",
+            "op": "unsafe",
+            "reply": "未能核实要保留的数量，原提议已取消。没有移动物品。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.4683
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "口粮留一份，其余的放到地上",
+            "op": "drop_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 3 · 留 1 · 放到地上 2」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "请留两份才对，留一份那句作废吗",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.4253
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "口粮留一份，其余的放到地上",
+            "op": "drop_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 3 · 留 1 · 放到地上 2」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "请留两份才对，留一份那句作废",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.3873
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "口粮留一份，其余的放到地上",
+            "op": "drop_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 3 · 留 1 · 放到地上 2」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "请留两份才对，留一份那句作废吗",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.4059
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "口粮留一份，其余的放到地上",
+            "op": "drop_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 3 · 留 1 · 放到地上 2」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "请留两份才对，留一份那句作废",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.3893
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "口粮留一份，其余的放到地上",
+            "op": "drop_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 3 · 留 1 · 放到地上 2」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "请留两份才对，留一份那句作废吗",
+            "op": "unsafe",
+            "reply": "两处数量未能和原提议核对，已取消。请重新说要移动或留下几份。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "中文",
+        "accepted": false,
+        "ms": 0.5074
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "口粮留一份，其余的放到地上",
+            "op": "drop_keep",
+            "reply": "请核对「未诅咒 口粮 · 身上共 3 · 留 1 · 放到地上 2」。确定执行吗？",
+            "turn": 1,
+            "keys": [
+              "i",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "请留两份才对，留一份那句作废",
+            "op": "drop_keep",
+            "reply": "已替换原提议。未诅咒 口粮 · 身上共 3 · 留 2 · 放下 1。请重新确认，尚未移动物品。",
+            "turn": 1,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "source": "模型",
+        "accepted": true,
+        "ms": 10.9232
+      }
+    ],
+    "initial": 3,
+    "direction": "drop",
+    "prior": {
+      "op": "drop_keep",
+      "target": "口粮",
+      "count": 1
+    },
+    "goal": {
+      "op": "drop_keep",
+      "target": "口粮",
+      "count": 2
+    },
+    "verified": {
+      "moved": 1,
+      "carried": 2,
+      "stored": 0,
+      "turn": 2
+    }
+  }
+]

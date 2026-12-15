@@ -16,7 +16,7 @@ _CONFLICT = re.compile(
     r"祝福|诅咒|未鉴定|已鉴定|普通|新的|旧的|没付|未付|腐烂|坏的|新鲜|"
     r"还是|或者|除[去开了]|只算|忽略|不要算|不算|不含|包括|加减|相比|[0-9]|"
     r"拿|取|捡|拾|掏|放下|放进|存入|扔|丢|吃|喝|穿|戴|买|卖|走|移动|打开|关上|"
-    r"多了|少了|差[了几]|多出|少掉|增加|减少|变化|才算|一样|上层|下层|几种|"
+    r"多了|(?<!多)少了|差[了几]|多出|少掉|增加|减少|变化|才算|一样|上层|下层|几种|"
     r"谁|何必|难道|凭什么|干[嘛吗]|哪有|哪里|何时|为什么|有必要|用得着|为啥|"
     r"[他她它人]说|[他她人]问|有人|转述|引[用述]|原话|听到|写着|比如|假定|"
     r"按键|怎么|如何|快捷键|命令|系统|[「」“”\"@#;:]"
@@ -26,7 +26,7 @@ _CONFLICT = re.compile(
 # After a transfer, allow discourse and count words around the literal location.
 # Unknown content could introduce a different item or a different unit of time.
 _FILLER = re.compile(
-    r"请|麻烦|劳驾|帮忙|帮|我|你|给|那|先|再|想知道|告诉|报个数|报下|说说|"
+    r"请|麻烦|劳驾|帮忙|帮|我|你|给|那|先|再|想知道|告诉|报个数|报一下|报下|说说|"
     r"看一看|看看|看|查查|查|确认|核对|清点|盘点|数数|数|一下|下|一眼|现在|目前|"
     r"到底|究竟|一共|总共|合计|加起来|各自|各|分别|合起来|算起来|一起|这下|"
     r"带着|放着|装着|存着|剩下|剩|还|有|是|了|的|来着|呀|呗|呢|啊|吧|吗|"
@@ -35,10 +35,10 @@ _FILLER = re.compile(
 )
 
 
-def omitted(line, locations, target):
+def omitted(line, locations):
     outer = line[: locations[0].start()] + "@" + line[locations[-1].end() :]
     tokens = list(re.finditer(rf"{stock.queries._HOW_MANY}|数量|总数", outer))
-    if len(tokens) != 1 or stock.wrong_unit(line, target):
+    if len(tokens) != 1:
         return False
     token = tokens[0]
     # Keep the boundaries so words on opposite sides cannot form a new word.
@@ -68,7 +68,12 @@ def candidate(text, recent=None):
         return
     subject = _SCOPE.sub("@", line)
     items = _ITEM.findall(subject)
-    if not items and recent and omitted(line, locations, recent):
+    if not items and recent and omitted(line, locations):
+        if stock.wrong_unit(line, recent):
+            return dict(
+                op="unsafe",
+                stock_error=f"刚才移动的是「{recent}」。请核对单位或指定其他物品。",
+            )
         return dict(
             op="inspect", target=recent, stock_sources=sources, stock_reference=True
         )
@@ -81,8 +86,8 @@ def candidate(text, recent=None):
 
 def recognize(text, clock, scorer, recent=None):
     plan = clock.measure("parse_ms", candidate, text, recent)
-    if not plan:
-        return
+    if not plan or plan.get("stock_error"):
+        return plan
     try:
         score = clock.measure("model_ms", scorer, text)
         if math.isfinite(score) and scorer.threshold <= score <= 1.0:

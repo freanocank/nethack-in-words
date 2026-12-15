@@ -126,7 +126,9 @@ _AFTER = re.compile(
 
 
 def wrong_unit(text, target):
-    allowed = ground_dialogue.UNITS.get(target, "") + "个件"
+    allowed = (
+        ground_dialogue.UNITS.get(target, stock_take._UNITS.get(target, "")) + "个件"
+    )
     return any(
         m[0][-1] not in "几少" + allowed for m in re.finditer(queries._HOW_MANY, text)
     )
@@ -137,6 +139,13 @@ def after_transfer(text, target):
         return None
     line = unicodedata.normalize("NFKC", text).replace(" ", "").rstrip("。?!")
     plan = request(line.removesuffix("了"), target)
+    if not plan:
+        # Preserve the literal scope when the time word comes before it.
+        location_first = re.sub(
+            r"^(?:那)?(?:这下|现在|目前)(?=" + _PLACE + ")", "", line
+        )
+        if location_first != line:
+            plan = request(location_first.removesuffix("了"), target)
     if plan and not plan.get("stock_reference"):
         return plan
     if not plan and _AFTER.fullmatch(line):

@@ -1437,6 +1437,7 @@ async function pollModel() {
 }
 const keyQueue = [];
 function previewHint(p, unknown) {
+  if (p.watch) return "次数是上限。确认后每回合检查地图，看到疑似生物或新消息就停。";
   if (p.door === true) return "尚未执行。下一步还要核对相邻门的位置和状态。";
   if (p.followup)
     return unknown
@@ -1483,8 +1484,8 @@ async function preview(text) {
       });
     }
     const controls = [];
-    if (!p.followup) controls.push(button(box, "纠错，不执行", () => submit(true)));
-    const action = p.door === true ? "核对相邻门" : p.followup ? "核对物品" : unknown ? "记入记录" : "继续执行";
+    if (!p.followup && !p.watch) controls.push(button(box, "纠错，不执行", () => submit(true)));
+    const action = p.watch ? "核对停止条件" : p.door === true ? "核对相邻门" : p.followup ? "核对物品" : unknown ? "记入记录" : "继续执行";
     controls.push(button(box, action, () => submit(false), "primary"));
     for (const b of controls) b.disabled = true;
     requestAnimationFrame(() => {

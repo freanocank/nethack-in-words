@@ -7,6 +7,7 @@ import intents
 import route_guard
 
 HINT = "没有执行。请给出 1 到 20 的次数和停止条件，例如「搜五次，有怪就停」。"
+DISABLED = "此局未开启逐回合检查。没有执行。可在「最新试玩」中使用带停止条件的搜索或等待。"
 _ACTION = (
     r"(?:请你?|帮我|帮忙|麻烦你?|先)?(?:就地|就?在(?:原地|这里|这儿)|原地)?(?:最多|至多|只)?"
     r"(?:(?P<search>搜寻|搜索|搜)(?:附近|周围)?|(?P<wait>等待|等|休息|歇))"
@@ -19,14 +20,15 @@ _STOP = (
     r"(?:就)?(?:马上|立即|立刻)?(?P<halt>停止|停(?:下来?)?|别等了|别搜了)"
 )
 _FORMS = (re.compile(_ACTION + ",?" + _STOP), re.compile(_STOP + ",?" + _ACTION))
-_TRIGGER = re.compile(r"搜|等|休息|歇")
+_TRIGGER = re.compile(r"搜|等(?!级)|休息|歇")
 _CONDITION = re.compile(r"怪|敌人|出现|宠物")
+_HALT = re.compile(r"停|别等了|别搜了")
 _LABEL = {"search": "搜索", "wait": "等待"}
 _KEYS = {"search": "s", "wait": "."}
 
 
 def parse(text):
-    if not _TRIGGER.search(text) or not _CONDITION.search(text):
+    if not (_HALT.search(text) and _CONDITION.search(text) and _TRIGGER.search(text)):
         return None
     denied = dict(op="unsafe", watch_error=True)
     if not text.isprintable() or len(text) > 80:
@@ -94,7 +96,7 @@ def confirm(game, question, text):
         now = game.press(_KEYS[op])
         game.native = now.message
         if now.dead or now.mode != "play":
-            why = game.hint()
+            why = f"第 {done + 1} 次已发出，尚未核实回合变化。" + game.hint()
             break
         if now.stats.get("turn") != before.stats["turn"] + 1:
             why = "回合变化异常，已停下。"

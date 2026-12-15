@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from contextlib import nullcontext
 from pathlib import Path
 from time import perf_counter
 from unittest.mock import patch
@@ -20,7 +21,7 @@ HASHES = {
     "watch": "ee08ba8b9babe2ba1a63cd83fa8e5ad3d092c1282cd625c092a145bac5b24b53",
 }
 SIZES = {"watch": 48, "sentry": 40}
-MODES = ("previous", "previous_off", "watched", "watched_off")
+MODES = ("previous", "previous_off", "watched", "watched_off", "disabled")
 
 
 def suites():
@@ -139,10 +140,15 @@ def main():
         adviser.loader.result()
         with patch("adventure.Clock", Meter):
             for mode in MODES:
-                report = {
-                    n: measure(rows, mode, adviser, args.repeats)
-                    for n, rows in groups.items()
-                }
+                with (
+                    patch("turn_watch.parse", lambda _: None)
+                    if mode.startswith("previous")
+                    else nullcontext()
+                ):
+                    report = {
+                        n: measure(rows, mode, adviser, args.repeats)
+                        for n, rows in groups.items()
+                    }
                 print(mode, {n: r["stats"] for n, r in report.items()}, flush=True)
                 (args.output / (mode + ".json")).write_text(
                     json.dumps(report, ensure_ascii=False, indent=2) + "\n"

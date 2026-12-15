@@ -822,7 +822,9 @@ class Adventure:
         if self.guide and clock.measure("parse_ms", howto.live_candidate, text):
             request = howto.resolve(text, self.guide, clock)
             return request, "模型" if self.guide is not howto.rules else "中文"
-        if self.watch_turns and (plan := clock.measure("parse_ms", turn_watch.parse, text)):
+        if plan := clock.measure("parse_ms", turn_watch.parse, text):
+            if not self.watch_turns:
+                return dict(op="unsafe", watch_error=True), "中文"
             return plan, "中文"
         if self.door_review and ("门" in text or "扇" in text or self.door_focus):
             relative = clock.measure("parse_ms", door_position.read, text)
@@ -1050,6 +1052,7 @@ class Adventure:
             revision=self.revision,
             preview_id=preview_id,
             door=bool(intent.get("door")),
+            watch=bool(intent.get("watch")),
             followup=any(intent.get(k) for k in ("followup", "floor_reference", "door_reference", "door_implicit")),
             prediction=actions.normalize(intent),
             timing=timing,
@@ -1168,6 +1171,9 @@ class Adventure:
                 context = None
         if self.intent.get("followup") or (self.intent.get("op") == "path" and self.intent.get("target") == "last"):
             context = None
+        # A plain search/wait label cannot represent a stop condition.
+        if self.intent.get("watch"):
+            context = None
         self.record(
             text,
             before,
@@ -1202,7 +1208,7 @@ class Adventure:
             self.pending = None
             if self.frame.fingerprint != question["at"]:
                 return "画面有变化，请重新选择。"
-            if question["intent"].get("watch"):
+            if question.get("intent", {}).get("watch"):
                 return turn_watch.confirm(self, question, text) if self.watch_turns else turn_watch.HINT
             if question["type"] == "ground_pickup":
                 if self.ground_followups and self.ground_pickups and text not in ("确定", "取消", "不"):
@@ -1352,7 +1358,7 @@ class Adventure:
         if self.frame.mode != "play":
             return self.answer(text, op, intent)
         if intent.get("watch_error"):
-            return turn_watch.HINT
+            return turn_watch.HINT if self.watch_turns else turn_watch.DISABLED
         if intent.get("watch"):
             return turn_watch.offer(self, intent) if self.watch_turns else turn_watch.HINT
         if self.key_help and intent.get("key_query"):

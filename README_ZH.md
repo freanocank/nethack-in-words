@@ -79,6 +79,8 @@ cd nethack-in-words
 
 有多堆金币时，点坐标或回答「第 2 堆」就能[选定目标](experiments/round41/README.md)。也可以说「左下那堆，拿一枚」，同时改数量。选好后仍需确认路线。
 
+问「身上带了几份口粮？」可以查看背包里的数量。存进麻袋一份后再问一次，或说「看看麻袋里有什么」。[连续开局测试](experiments/round42/README.md)记录了两边的数量变化。
+
 详见[定位测试](experiments/round13/README.md)、[路线预览](experiments/round14/README.md)、[单步检查](experiments/round15/README.md)、[指定拾取](experiments/round16/README.md)和[拾取改量](experiments/round17/README.md)。下面的例句也适用于常规试玩局。
 
 金色的 `@` 是自己。点地图符号可以查看中文解释，点「全图」查看整层已知地图。背包里的字母是本局原版物品编号。点物品可以查看原名和操作。中文输入框按回车发送，↑ 和 ↓ 翻阅本页输入历史。

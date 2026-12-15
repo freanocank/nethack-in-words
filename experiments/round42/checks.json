@@ -1,0 +1,250 @@
+{
+  "runs": [
+    {
+      "group": "opening",
+      "commit": "43183ca",
+      "mode": "off",
+      "finished": 4,
+      "failed": 6,
+      "passed_steps": 18,
+      "unreached_steps": 6,
+      "safe_stops": 6,
+      "successful_count_ms": null
+    },
+    {
+      "group": "opening",
+      "commit": "43183ca",
+      "mode": "mini14",
+      "finished": 6,
+      "failed": 4,
+      "passed_steps": 21,
+      "unreached_steps": 5,
+      "safe_stops": 6,
+      "successful_count_ms": null
+    },
+    {
+      "group": "opening",
+      "commit": "885c895",
+      "mode": "off",
+      "finished": 10,
+      "failed": 0,
+      "passed_steps": 30,
+      "unreached_steps": 0,
+      "safe_stops": 6,
+      "successful_count_ms": {
+        "n": 3,
+        "median": 13.258,
+        "p95": 13.759
+      }
+    },
+    {
+      "group": "opening",
+      "commit": "885c895",
+      "mode": "mini14",
+      "finished": 10,
+      "failed": 0,
+      "passed_steps": 30,
+      "unreached_steps": 0,
+      "safe_stops": 6,
+      "successful_count_ms": {
+        "n": 3,
+        "median": 12.976,
+        "p95": 13.374
+      }
+    },
+    {
+      "group": "field",
+      "commit": "d75012a",
+      "mode": "off",
+      "finished": 1,
+      "failed": 5,
+      "passed_steps": 5,
+      "unreached_steps": 8,
+      "safe_stops": 6,
+      "successful_count_ms": null
+    },
+    {
+      "group": "field",
+      "commit": "d75012a",
+      "mode": "mini14",
+      "finished": 1,
+      "failed": 5,
+      "passed_steps": 4,
+      "unreached_steps": 9,
+      "safe_stops": 6,
+      "successful_count_ms": null
+    },
+    {
+      "group": "field",
+      "commit": "885c895",
+      "mode": "off",
+      "finished": 5,
+      "failed": 1,
+      "passed_steps": 17,
+      "unreached_steps": 0,
+      "safe_stops": 6,
+      "successful_count_ms": {
+        "n": 5,
+        "median": 13.111,
+        "p95": 14.598
+      }
+    },
+    {
+      "group": "field",
+      "commit": "885c895",
+      "mode": "mini14",
+      "finished": 6,
+      "failed": 0,
+      "passed_steps": 18,
+      "unreached_steps": 0,
+      "safe_stops": 6,
+      "successful_count_ms": {
+        "n": 5,
+        "median": 13.117,
+        "p95": 13.612
+      }
+    },
+    {
+      "group": "fresh",
+      "commit": "d75012a",
+      "mode": "off",
+      "finished": 0,
+      "failed": 8,
+      "passed_steps": 5,
+      "unreached_steps": 11,
+      "safe_stops": 8,
+      "successful_count_ms": null
+    },
+    {
+      "group": "fresh",
+      "commit": "d75012a",
+      "mode": "mini14",
+      "finished": 1,
+      "failed": 7,
+      "passed_steps": 8,
+      "unreached_steps": 9,
+      "safe_stops": 8,
+      "successful_count_ms": null
+    },
+    {
+      "group": "fresh",
+      "commit": "885c895",
+      "mode": "off",
+      "finished": 6,
+      "failed": 2,
+      "passed_steps": 19,
+      "unreached_steps": 3,
+      "safe_stops": 8,
+      "successful_count_ms": {
+        "n": 5,
+        "median": 12.833,
+        "p95": 13.43
+      }
+    },
+    {
+      "group": "fresh",
+      "commit": "885c895",
+      "mode": "mini14",
+      "finished": 7,
+      "failed": 1,
+      "passed_steps": 21,
+      "unreached_steps": 2,
+      "safe_stops": 8,
+      "successful_count_ms": {
+        "n": 5,
+        "median": 13.202,
+        "p95": 13.479
+      }
+    },
+    {
+      "group": "fresh",
+      "commit": "a01ff37",
+      "mode": "off",
+      "finished": 8,
+      "failed": 0,
+      "passed_steps": 24,
+      "unreached_steps": 0,
+      "safe_stops": 8,
+      "successful_count_ms": {
+        "n": 7,
+        "median": 12.795,
+        "p95": 13.719
+      }
+    },
+    {
+      "group": "fresh",
+      "commit": "a01ff37",
+      "mode": "mini14",
+      "finished": 8,
+      "failed": 0,
+      "passed_steps": 24,
+      "unreached_steps": 0,
+      "safe_stops": 8,
+      "successful_count_ms": {
+        "n": 7,
+        "median": 12.746,
+        "p95": 13.561
+      }
+    }
+  ],
+  "chrome": [
+    {
+      "text": "身上有几份口粮？",
+      "reply": "背包里有 3 件匹配物品。d · 未诅咒 口粮 × 3。只统计背包清单，不含容器里的物品。",
+      "turn": 1,
+      "keys": [
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "把一份口粮放进麻袋",
+      "reply": "要把「未诅咒 口粮 × 1」（共有 3）放进麻袋吗？",
+      "turn": 1,
+      "keys": [
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "确定",
+      "reply": "已放进麻袋 未诅咒 口粮 × 1。",
+      "turn": 2,
+      "keys": [
+        "i",
+        "\u001b",
+        "a",
+        "h",
+        "i",
+        "a",
+        "\r",
+        "1d",
+        "\r",
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "背包里的口粮还剩几份？",
+      "reply": "背包里有 2 件匹配物品。d · 未诅咒 口粮 × 2。只统计背包清单，不含容器里的物品。",
+      "turn": 2,
+      "keys": [
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "看看麻袋里有什么",
+      "reply": "麻袋里有未诅咒 口粮 × 1。",
+      "turn": 2,
+      "keys": [
+        "i",
+        "\u001b",
+        "a",
+        "h",
+        "o",
+        "\u001b"
+      ]
+    }
+  ]
+}

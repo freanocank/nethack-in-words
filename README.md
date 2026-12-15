@@ -77,6 +77,8 @@ Say `去捡右边那堆金币` to [walk over and review a pickup](experiments/ro
 
 If several piles match, [choose a pile](experiments/round41/README.md) by clicking its coordinates or saying `第 2 堆`. To change the quantity too, try `左下那堆，拿一枚`. Review the route before walking.
 
+Ask `身上带了几份口粮？` to count food rations in your inventory. After putting one in a sack, ask again. [Opening scenarios](experiments/round42/README.md) show how to check the two quantities separately.
+
 See the [location tests](experiments/round13/README.md), [route previews](experiments/round14/README.md), [single-step checks](experiments/round15/README.md), [picking from a pile](experiments/round16/README.md) and [changing the count](experiments/round17/README.md). The examples below also work in the standard client.
 
 The gold `@` marks your character. Click a symbol for its Chinese description or select **全图** for the explored map. Click an inventory item for its original name and available actions. Press Enter to submit a command and ↑ or ↓ to recall earlier inputs.

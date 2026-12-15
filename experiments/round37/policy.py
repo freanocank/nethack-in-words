@@ -16,12 +16,20 @@ _SET = re.compile("走|迈|挪|前进|移动|改|换|设|调|定|最多|只要|�
 _OTHER = re.compile(
     r"[^\u4e00-\u9fff0-9]|"
     r"别|不(?!对)|没|莫|甭|取消|禁止|放弃|作废|确认|确定|算了|撤|"
-    r"向[上下]|往[上下]|左右|左|右|东西|东|西|南|北|退|倒|转|回头|后走|"
+    r"向[上下后]|往[上下后]|左|右|东|西|南|北|退|倒|转|回头|后走|"
     r"门|怪|宠物|楼|搜索?|捡|拿|吃|喝|放下|存|等|回合|再去|然后|接着|顺便|同时|或者?|"
     r"每|各|第|留|剩下[0-9一二两三四五六七八九十]|至少|以内|以上|几|大概|约|将近|多远|还差|前面|"
     r"如果|要是|除非|万一|假如|的话|问|怎么|为何|为什么|是否|能否|吗|么|呢|啥|什么|"
     r"告诉|听说|说过|他说|她说|别人|有人|提醒|建议|翻译|预览|演示|解释|显示|"
-    r"上次|上回|刚才|昨天|已经|以后|下次|待会|稍后|[走迈挪减加]了|[走迈挪]过"
+    r"上[次回把局轮]|刚|之前|以前|曾经|当时|原来|本来|原本|以前|昨天|已经|过去|先前|从前|起初|"
+    r"以为|记得|回想|说|想知道|以后|下次|待会|稍后|[走迈挪减加]了|[走迈挪]过"
+)
+
+
+# Finite endings disallow appending another action or a consequence to a count.
+_END = re.compile(
+    r"(?:就(?:够了?|好|行了?|成|可以了?|停下?|收住|得了)|即可|好了|得了|试试(?:看)?|看看|试试看)?"
+    r"(?:吧|啦|呗|呀|啊)?"
 )
 
 
@@ -39,12 +47,22 @@ def extract(text, guarded=True):
     if len(matches) + bool(half) + bool(all_steps) != 1:
         return None
     if not matches:
-        rest = (_HALF if half else _ALL).sub("", s, count=1)
+        span = half or all_steps
+        rest = s[: span.start()]
+        if guarded and not re.fullmatch(
+            r"(?:它|这段路?|剩下的路线|这条路|全程|整段)?" + _END.pattern,
+            s[span.end() :],
+        ):
+            return None
+        if not guarded:
+            rest += s[span.end() :]
         if re.search(intents._NUM, rest) or _MORE.search(rest) or _LESS.search(rest):
             return None
         return ("half" if half else "all"), 0
     m = matches[0]
     prefix, suffix = s[: m.start()], s[m.end() :]
+    if guarded and not _END.fullmatch(suffix):
+        return None
     if (
         re.search(intents._NUM, prefix + suffix)
         or _MORE.search(suffix)
@@ -57,7 +75,7 @@ def extract(text, guarded=True):
     n = intents._repeat("move", value).get("count")
     if not n or not prefix and not re.match("就(?:够|行|好|成)", suffix):
         return None
-    prefix = prefix.replace("最多", "至多").replace("至多", "限")
+    prefix = re.sub("最多|至多", "限", prefix)
     more, less = bool(_MORE.search(prefix)), bool(_LESS.search(prefix))
     if more and less:
         return None

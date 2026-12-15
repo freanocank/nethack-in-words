@@ -22,7 +22,7 @@ _ITEMS = queries._COUNT_NOUNS.difference(inventory.CATEGORIES["coin"])
 _NOUN = (
     "(?:" + "|".join(map(re.escape, sorted(_ITEMS, key=lambda x: (-len(x), x)))) + ")"
 )
-_COUNT = rf"(?:现在)?(?:分别|各自?|一共|总共|合计|加起来)?(?:还?(?:有|剩下?)|共有)?{queries._HOW_MANY}"
+_COUNT = rf"(?:现在)?(?:分别|各自?|一共|总共|合计|加起来)?(?:还?(?:有|剩下?|放着|装着)|共有)?{queries._HOW_MANY}"
 _WHERE = r"(?:分别|各自?)在(?:哪(?:里|儿)?|什么地方)"
 _LEAD = re.compile(
     r"^(?:请你?|麻烦你?|帮我|给我|我想)?(?:帮我)?(?:数一?数|数|清点|看看|查查|查|查看)?(?:一下)?"
@@ -32,7 +32,9 @@ _NAMED = (
     re.compile(rf"(?P<places>{_SCOPE})(?P<item>{_NOUN}){_COUNT}"),
     re.compile(rf"(?P<item>{_NOUN}),?(?P<places>{_SCOPE}){_COUNT}"),
 )
-_SPLIT = re.compile(rf"(?P<item>{_NOUN})?(?:{_COUNT}[,?]?{_WHERE}|三处{_COUNT})")
+_SPLIT = re.compile(
+    rf"(?P<item>{_NOUN})?(?:{_COUNT}[,?]?{_WHERE}|(?:那|这)?(?:三处|三个地方)(?:合起来)?{_COUNT})"
+)
 _REPEAT = re.compile(
     rf"(?P<a>{_PLACE})的?(?P<item>{_NOUN}){_JOIN}(?P<b>{_PLACE})的?(?P=item){_COUNT}"
 )
@@ -47,6 +49,15 @@ def request(text, focus=None):
     line = _LEAD.sub("", line).removesuffix("呀")
     if "几" in line or "多少" in line:
         line = line.removesuffix("呢")
+    if (
+        re.search(r"附近|周边|旁边|前面|楼上|楼下|远处|隔壁|那边", line)
+        and re.search(r"几|多少", line)
+        and re.search(_NOUN, line)
+    ):
+        return dict(
+            op="unsafe",
+            stock_error="只能核对背包、随身麻袋或脚下这一格的数量。没有查看其他位置。",
+        )
     if match := _SPLIT.fullmatch(line):
         sources = "PSF"
         target = match["item"]
@@ -109,7 +120,11 @@ def panel(game):
     counts = info["counts"]
     options = ["麻袋里呢", "脚下呢"]
     if len(counts) < len(LABELS):
-        options = ["一共多少，分别在哪", "脚下呢" if "S" in counts else "麻袋里呢"]
+        missing = next(k for k in "SFP" if k not in counts)
+        options = [
+            "一共多少，分别在哪",
+            {"S": "麻袋里呢", "F": "脚下呢", "P": "背包里呢"}[missing],
+        ]
     return dict(summary="清点 · " + info["target"], examples=options)
 
 

@@ -115,8 +115,12 @@ def title(sources):
 
 
 def panel(game):
+    if game.frame.mode != "play" or game.pending:
+        return None
+    if draft := getattr(game, "intent", {}).get("stock_draft"):
+        return dict(summary="查询当前数量", examples=[draft])
     info = game.stock_info
-    if not info or game.frame.mode != "play" or game.pending:
+    if not info:
         return None
     counts = info["counts"]
     options = ["麻袋里呢", "脚下呢"]

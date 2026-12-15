@@ -3,6 +3,7 @@
 import argparse
 import json
 from copy import deepcopy
+from pathlib import Path
 from time import perf_counter
 
 import torch
@@ -140,7 +141,7 @@ def load_tuned(out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--output", type=type(OUT), default=OUT)
+    parser.add_argument("--output", type=Path, default=OUT)
     parser.add_argument("--only-top", action="store_true")
     args = parser.parse_args()
     if not args.only_top:

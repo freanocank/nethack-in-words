@@ -246,10 +246,10 @@ def main():
     if args.light_stock:
         if args.no_ai or not args.stock_counts:
             p.error("--light-stock requires --stock-counts or --stock-take and cannot be used with --no-ai")
-        from experiments.round45.data import HEAD
+        from experiments.round45.contrast import MORE
 
         try:
-            stock_filter = HEAD.load_light()
+            stock_filter = MORE.load_light()
         except (OSError, ValueError, KeyError, TypeError) as error:
             p.error(f"Invalid or missing count classifier ({error}). See experiments/round45/README.md")
     guide = None

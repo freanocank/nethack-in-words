@@ -12,10 +12,10 @@ import route_words
 
 HINT = "没有移动。请只指定门的位置，例如「走到左边的门前」，开门需另行确认。"
 CHANGED = "未能核实目标仍是关着的门，已停下。"
-_TRIGGER = re.compile(r"走到|走去|靠近|前往|到.+去|到.*门(?:口|边|前|旁)|去.*门|(?:朝|往).+走|带我到")
-_SIDE = (
-    r"(?P<side>正?[左右上下东西南北]|[左右][上下]|[东西][南北])(?:边|面|侧|方|角)?的?"
+_TRIGGER = re.compile(
+    r"走到|走去|靠近|前往|到.+去|到.*门(?:口|边|前|旁)|去.*门|(?:朝|往).+走|带我到"
 )
+_SIDE = r"(?P<side>正?[左右上下东西南北]|[左右][上下]|[东西][南北])(?:手边|边|面|侧|方|角)?的?"
 _NOUN = (
     rf"(?:(?:{_SIDE})?(?:那(?:一?[扇道个])?)?|(?P<last>这扇|刚才那扇|刚看的那扇))"
     r"(?:关着的|闭着的)?(?:房门|大门|门)(?:口|旁边?|边上?|前面?|跟前|那里|那儿)?"
@@ -63,6 +63,8 @@ def parse(text, stop):
     for pattern in _BODY:
         if m := pattern.fullmatch(body or ""):
             side = (m["side"] or "").translate(_COMPASS)
+            if "手边" in body and not re.search("[左右]手边", body):
+                return denied
             return dict(
                 op="route_walk",
                 stairs="",

@@ -165,6 +165,24 @@ def recognize(game, text):
         return after_transfer(text, target)
     last = game.stock_focus
     focus = last[1] if last and last[0] == ground_dialogue.stamp(game.frame) else None
+    if (
+        getattr(game, "recount", False)
+        and "剩" in text
+        and len(text) <= 80
+        and text.isprintable()
+    ):
+        line = unicodedata.normalize("NFKC", text).replace(" ", "").rstrip("。?!")
+        if _AFTER.fullmatch(line):
+            if focus and not wrong_unit(line, focus):
+                return dict(
+                    op="inspect",
+                    stock_sources="PSF",
+                    target=focus,
+                    stock_reference=True,
+                )
+            return dict(
+                op="unsafe", stock_error="请说清要查什么，例如「背包里还剩多少口粮」。"
+            )
     return request(text, focus)
 
 

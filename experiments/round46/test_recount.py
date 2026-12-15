@@ -66,6 +66,17 @@ class Recount(unittest.TestCase):
             self.assertIsNone(g.transfer_receipt)
             self.assertIsNone(stock_count.recent(g))
 
+    def test_ambiguous_remainder_without_a_subject_never_reaches_general_model(self):
+        t = setup()
+        t.game.adviser = object()
+        self.assertIn("请说清", t.say("现在还剩多少？"))
+        self.assertFalse(t.game.steps or t.game.pending)
+        stock_count.remember(t.game, "苹果")
+        self.assertEqual(
+            stock_count.recognize(t.game, "现在还剩多少")["target"], "苹果"
+        )
+        self.assertIsNone(stock_count.recognize(t.game, "生命还剩多少"))
+
     def test_new_subject_expiry_and_units(self):
         g = setup().game
         stock_count.transferred(g, "2 apples")
@@ -79,6 +90,6 @@ class Recount(unittest.TestCase):
             self.assertIsNone(stock_question.candidate(s, "苹果"), s)
         g.frame = screen(turn=2)
         self.assertIsNone(stock_count.recent(g))
-        self.assertIsNone(stock_count.recognize(g, "还剩多少"))
+        self.assertEqual(stock_count.recognize(g, "还剩多少")["op"], "unsafe")
         stock_count.transferred(g, "an apple named lunch")
         self.assertIsNone(stock_count.recent(g))

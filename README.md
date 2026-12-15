@@ -38,7 +38,7 @@ To try the newest features together, double-click [最新试玩.command](最新�
 1. Ask `宠物在哪` (where’s my pet?). A teal circle marks its position. Click the circle to read the original description.
 2. Try `标出地上的金币` (mark gold on the ground). If several symbols match, the map highlights all of them. Select **全图** for targets outside the current view.
 3. Click a floor tile and ask `到那里怎么走` (how do I get there?), or click **预览路线**. A dashed line and directions show a possible route. Your character stays put.
-4. With the route visible, say `沿路线走一步` (take one step along the route). Check the direction, then select **确定** to try that step or **取消** to stay put. Each step needs a new confirmation.
+4. With the route visible, say `沿路线走一步` (take one step along the route). Check the direction, then select **确定** to try that step or **取消** to stay put. In single-step mode, confirm each step separately.
 5. Try `把一份口粮放进麻袋` (store one ration), then `多存一份` (store one more). Check the quantities, then confirm or cancel.
 6. Select **看脚下** to list items on your tile. If a sack and rations share the tile, say `只捡起一份口粮` (pick up one ration) and check the quantity before confirming. A name without a count selects the whole stack.
 7. You can refer to the [last list](experiments/round18/README.md) in your next command. If it starts with three rations, say `捡第一项` (pick up the first entry), then `地上留一份` (leave one on the floor). The proposal changes to two. You can adjust it again before choosing **确定** or **取消**. You can also [give both counts](experiments/round19/README.md) in one reply, such as `拿两份，地上留一份` (take two, leave one).
@@ -62,6 +62,8 @@ In [最新试玩.command](最新试玩.command), try `搜五次，有怪就停` 
 To [rest until you recover](experiments/round33/README.md), say `等到满血` or `最多等八回合，血量回到15就停` (wait up to eight turns for 15 HP). The default limit is 20 turns. Losing HP stops the wait.
 
 You can also say `原地喘口气，把血养满吧` (catch your breath here until you reach full HP). [Tests of conversational requests](experiments/round34/README.md) favored matching the complete sentence, so this feature runs offline without additional weights.
+
+After previewing a route, try `沿路线走到下楼梯，最多四步，有怪就停` (follow the route toward the downstairs for up to four steps, stopping if a creature appears). [Each square is inspected](experiments/round35/README.md) before moving. One confirmation covers at most 20 steps and never changes floors intentionally.
 
 See the [location tests](experiments/round13/README.md), [route previews](experiments/round14/README.md), [single-step checks](experiments/round15/README.md), [picking from a pile](experiments/round16/README.md) and [changing the count](experiments/round17/README.md). The examples below also work in the standard client.
 

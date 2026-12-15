@@ -1,0 +1,62 @@
+{
+  "seed": 37017,
+  "parameters": 3549327,
+  "seconds": 18.711,
+  "history": [
+    {
+      "epoch": 1,
+      "threshold": 0.7,
+      "hits": 208,
+      "wrong": 1,
+      "benefit": 183
+    },
+    {
+      "epoch": 2,
+      "threshold": 0.999,
+      "hits": 372,
+      "wrong": 3,
+      "benefit": 297
+    },
+    {
+      "epoch": 3,
+      "threshold": 0.999,
+      "hits": 404,
+      "wrong": 15,
+      "benefit": 29
+    },
+    {
+      "epoch": 4,
+      "threshold": 0.999,
+      "hits": 407,
+      "wrong": 11,
+      "benefit": 132
+    },
+    {
+      "epoch": 5,
+      "threshold": 0.999,
+      "hits": 404,
+      "wrong": 10,
+      "benefit": 154
+    },
+    {
+      "epoch": 6,
+      "threshold": 0.999,
+      "hits": 415,
+      "wrong": 13,
+      "benefit": 90
+    }
+  ],
+  "selected": {
+    "epoch": 2,
+    "threshold": 0.999,
+    "hits": 372,
+    "wrong": 3,
+    "benefit": 297
+  },
+  "sha256": "f4992e30267b1b2799d7d70793cbce178796b40847f5a80b44aece5960544364",
+  "single_thread_ms": {
+    "n": 900,
+    "median": 3.519,
+    "p95": 4.065
+  }
+}

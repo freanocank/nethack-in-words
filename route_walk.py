@@ -45,13 +45,13 @@ _GO = (
     rf"{_LEAD}(?:往|朝){_STAIRS}走",
 )
 _GOLD = (
-    r"(?P<gold>(?:正?[左右上下]|[左右][上下])?)(?:边|面|方|侧|角)?"
-    r"(?:的)?(?:地上的)?(?:那堆|这堆)?(?:金币|钱堆|钱)"
+    r"(?:(?P<gold>正?[左右上下]|[左右][上下])(?:边|面|方|侧|角)?的?)?"
+    r"(?:地上的)?(?:[那这]一?堆)?(?:金币|钱堆|钱)"
 )
 _GOLD_GO = (
     rf"{_LEAD}(?:走到|走去|前往|去){_GOLD}(?:那里|那儿|那边)?",
     rf"{_LEAD}到{_GOLD}去",
-    rf"{_LEAD}(?:往|朝){_GOLD}走",
+    rf"{_LEAD}(?:往|朝){_GOLD}(?:那里|那儿|那边)?走",
 )
 _GOLD_DETAIL = re.compile(r"a gold piece|(?:some|[1-9][0-9]*) gold pieces")
 GOLD_HINT = "没有移动。请只指定一堆金币，例如「走到左边那堆金币，有怪就停」。"
@@ -119,7 +119,9 @@ def gold_request(text):
         return None
     if "怪" not in text and "敌人" not in text:
         return None
-    return _match(text, _GOLD_FORMS, GOLD_HINT)
+    return _match(
+        text.replace("遇上", "遇到").replace("碰上", "碰到"), _GOLD_FORMS, GOLD_HINT
+    )
 
 
 def _piles(frame, side):
@@ -170,7 +172,7 @@ def _match(text, patterns, hint):
                     stairs=match.groupdict().get("stairs") or "",
                 )
                 if "gold" in match.groupdict():
-                    result.update(direct=True, gold_side=match["gold"])
+                    result.update(direct=True, gold_side=match["gold"] or "")
                 return result
     return denied
 

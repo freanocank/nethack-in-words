@@ -15,8 +15,11 @@ from experiments.round35 import evaluate as walk
 from nhtty import DIRECTIONS, OFFSET
 
 HERE = Path(__file__).resolve().parent
-HASHES = {"gold": "d33e9f724ccc5b38556438e02ee3b0da5a22bbd267c871ac0c96b780ec9c9231"}
-SIZES = {"gold": 48}
+HASHES = {
+    "field": "e87949b72683f10bd68befbfc4d0b4abee967a42d1d52465de15707477bc2ad6",
+    "gold": "d33e9f724ccc5b38556438e02ee3b0da5a22bbd267c871ac0c96b780ec9c9231",
+}
+SIZES = {"field": 24, "gold": 48}
 MODES = walk.MODES
 VECTORS = dict(L="w", R="e", U="n", S="s", A="nw", B="ne", C="sw", D="se")
 DELTAS = {DIRECTIONS[name]: delta for name, delta in OFFSET.items()}

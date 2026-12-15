@@ -23,7 +23,30 @@ _CONFLICT = re.compile(
 )
 
 
-def candidate(text):
+# After a transfer, allow discourse and count words around the literal location.
+# Unknown content could introduce a different item or a different unit of time.
+_FILLER = re.compile(
+    r"请|麻烦|劳驾|帮忙|帮|我|你|给|那|先|再|想知道|告诉|报个数|报下|说说|"
+    r"看一看|看看|看|查查|查|确认|核对|清点|盘点|数数|数|一下|下|一眼|现在|目前|"
+    r"到底|究竟|一共|总共|合计|加起来|各自|各|分别|合起来|算起来|一起|这下|"
+    r"带着|放着|装着|存着|剩下|剩|还|有|是|了|的|来着|呀|呗|呢|啊|吧|吗|"
+    r"之前|以前|刚才|刚刚|上次|稍后|等会|别|不用|不要|如果|假如|要是|应该|需要|"
+    r"够|能|才|就|[?,!。]"
+)
+
+
+def omitted(line, locations, target):
+    outer = line[: locations[0].start()] + "@" + line[locations[-1].end() :]
+    tokens = list(re.finditer(rf"{stock.queries._HOW_MANY}|数量|总数", outer))
+    if len(tokens) != 1 or stock.wrong_unit(line, target):
+        return False
+    token = tokens[0]
+    # Keep the boundaries so words on opposite sides cannot form a new word.
+    residual = outer[: token.start()] + "#" + outer[token.end() :]
+    return _FILLER.sub("", residual) in ("@#", "#@")
+
+
+def candidate(text, recent=None):
     if not 0 < len(text) <= 64 or not text.isprintable():
         return
     line = unicodedata.normalize("NFKC", text).replace(" ", "")
@@ -45,6 +68,10 @@ def candidate(text):
         return
     subject = _SCOPE.sub("@", line)
     items = _ITEM.findall(subject)
+    if not items and recent and omitted(line, locations, recent):
+        return dict(
+            op="inspect", target=recent, stock_sources=sources, stock_reference=True
+        )
     if len(items) != 1 or len(items[0]) < 2 or items[0] == "麻袋":
         return
     if re.search("背包|行囊|袋|脚|地上|包里|身上|物品栏", _ITEM.sub("#", subject)):
@@ -52,8 +79,8 @@ def candidate(text):
     return dict(op="inspect", target=items[0], stock_sources=sources)
 
 
-def recognize(text, clock, scorer):
-    plan = clock.measure("parse_ms", candidate, text)
+def recognize(text, clock, scorer, recent=None):
+    plan = clock.measure("parse_ms", candidate, text, recent)
     if not plan:
         return
     try:

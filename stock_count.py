@@ -125,6 +125,13 @@ _AFTER = re.compile(
 )
 
 
+def wrong_unit(text, target):
+    allowed = ground_dialogue.UNITS.get(target, "") + "个件"
+    return any(
+        m[0][-1] not in "几少" + allowed for m in re.finditer(queries._HOW_MANY, text)
+    )
+
+
 def after_transfer(text, target):
     if len(text) > 80 or not text.isprintable():
         return None
@@ -136,16 +143,11 @@ def after_transfer(text, target):
         plan = dict(
             op="inspect", stock_sources="PSF", target=target, stock_reference=True
         )
-    if plan:
-        unit = ground_dialogue.UNITS.get(target)
-        if unit and re.search(
-            rf"(?:几|多少)(?![{unit}个件])[把只瓶卷张块份枚条双根面顶颗本柄支套盏袋粒盒副包]",
-            line,
-        ):
-            return dict(
-                op="unsafe",
-                stock_error=f"刚才移动的是「{target}」。请说清要查的物品名。",
-            )
+    if plan and wrong_unit(line, target):
+        return dict(
+            op="unsafe",
+            stock_error=f"刚才移动的是「{target}」。请说清要查的物品名。",
+        )
     return plan
 
 

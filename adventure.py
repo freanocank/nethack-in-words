@@ -877,7 +877,7 @@ class Adventure:
             return plan, "指代"
         if self.pack_counts and (request := clock.measure("parse_ms", queries.pack_count, text)):
             return request, "中文"
-        if self.stock_filter and (request := stock_question.recognize(text, clock, self.stock_filter)):
+        if self.stock_filter and (request := stock_question.recognize(text, clock, self.stock_filter, stock_count.recent(self))):
             return request, "模型"
         if self.key_help and (request := clock.measure("parse_ms", key_help.parse, text)):
             correct = getattr(self.guide, "correct_key", None)

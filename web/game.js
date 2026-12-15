@@ -319,6 +319,7 @@ function instruction() {
         if (data.gold_choice) box.append(el("p", "多堆符合时，点选坐标或说「右上那堆」「第二堆」。选好后还要确认路线。"));
         example("走到金币，有怪就停", true);
         example("走到左边那堆金币，有怪就停", true);
+        if (data.spoken_targets) example(data.light_approach ? "挪到金币那儿就行，别捡" : "走到金币那里，别捡", true);
         if (data.collect_gold) {
           box.append(el("p", "也可以直接要求去捡金币。先确认路线，安全抵达后会查看脚下。核对数量再点「确认拾取」。"));
           example("去捡右边那堆金币", true);
@@ -328,6 +329,10 @@ function instruction() {
       if (data.stair_walk) {
         box.append(el("p", "地图上只有一处目标楼梯时，可以直接要求走过去。先看虚线，核对本次终点后再确认。"));
         example("走到下楼梯，最多三步，有怪就停", true);
+        if (data.spoken_targets) {
+          box.append(el("p", "走到楼梯格后会停下。要换层，请单独说「上楼梯」或「下楼梯」。"));
+          example(data.light_approach ? "带我走到下楼梯那里，先不下楼" : "走到下楼梯", true);
+        }
       }
       example("沿路线走三步，有怪就停", true);
       example("沿路线走到下楼梯，最多四步，有怪就停", true);

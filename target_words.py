@@ -6,6 +6,7 @@ import approach_words
 import door_walk
 import route_steps
 import route_walk
+import route_words
 
 STAIR = re.compile(r"(?P<stairs>[上下])楼梯")
 PILE = re.compile(rf"(?:{door_walk._SIDE})?(?:地上的)?(?:那一?堆)?(?:金币|钱堆|钱)")
@@ -14,7 +15,7 @@ NO_PICK = re.compile(
 )
 NO_LEVEL = re.compile(r"(?:先)?(?:别|不要|不)(?:上下楼|换层|[上下](?:楼梯?|去))")
 PLACE = re.compile(
-    r"(?:所在的?(?:位置|那一?格|格子)|那一?格|那里|那儿|那边|所在格|上(?!面|方|边|楼|去))"
+    r"(?:所在的?(?:位置|那一?格|格子)|那一?格|那个位置|那里|那儿|那边|所在格|上(?!面|方|边|楼|去))"
 )
 TRAVEL = re.compile(r"到|走去|走回|挪|移动|去|送我|领我|带我|前往|靠近|抵达|往|朝|停在")
 OTHER = re.compile(
@@ -93,7 +94,12 @@ def candidate(text, kind):
 
 def recognize(game, text, clock):
     kind = target(text, game.stair_walk, game.gold_walk)
-    if not kind or approach_words._QUERY.search(text) or route_walk._ROUTE.search(text):
+    if (
+        not kind
+        or approach_words._QUERY.search(text)
+        or route_walk._ROUTE.search(text)
+        or route_words._CUE.search(text)
+    ):
         return
     if kind == "gold":
         # Do not steal a positive fetch or an explicit pickup quantity.

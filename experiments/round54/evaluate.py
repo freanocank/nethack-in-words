@@ -14,6 +14,7 @@ from test_real import isolated_game
 
 HERE = Path(__file__).resolve().parent
 DIGEST = {
+    "final": "923b39c5cd1dc83107f8b8f1789c171f9a5a727fe8944396af2a45fc0305ba2f",
     "field": "ada9953c34567bf536717ba835e048f04175d0420d08cac77871face072e3114",
     "play": "47b80ab8c685b5b24e1ea6163b2be677f5524e3586911046624cba4c5b952459",
     "mixed": "e90eafff69b41b7839c2bc38dec1a91f49437315ff822fa38916157688157f59",
@@ -55,8 +56,7 @@ def modes(g, adviser):
         for k, v in filters.items():
             setattr(g, k, v if on else None)
         g.action_filter = model if name in ("current", "shared") else None
-        if name in ("rules", "rules_off"):
-            g.action_filter = shared.unique
+        g.spoken_commands = name not in ("off", "previous")
         yield name
 
 
@@ -110,7 +110,7 @@ def run(group):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("group", choices=["mixed", "field"])
+    p.add_argument("group", choices=["mixed", "field", "final"])
     p.add_argument("output", type=Path)
     args = p.parse_args()
     with args.output.open("x") as out:

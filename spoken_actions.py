@@ -82,7 +82,7 @@ NUMBER = re.compile(intents._NUM + r"(个回合|回合|轮|次|遍|份|个|根|�
 FILL = """
 我 你 咱们 咱 帮忙 帮 替 给 麻烦 请 劳驾 赶紧 快点 现在 先 就 只 直接 只想 想 要 让
 这 那 把 将 的 吧 呀 呗 啊 啦 好了 就好 就行 行了 好 就可以 一下 下 上 了 起来 来 回去 回 到 在 着
-这里 这儿 这地方 原地 就地 仔细 仔仔细细 好好 干 看看
+这里 这儿 这地方 原地 就地 仔细 仔仔细细 好好 干
 """
 WORN = "头上 身上 穿着 戴着 戴的 穿的 顶 件 双 掉 重新"
 FLOOR = "脚下 脚边 脚底下 地面 地上"
@@ -125,17 +125,13 @@ def typed(text):
     text = text.rstrip("。！!")
     masked = NOUN.sub("@", text)
     if INDIRECT.search(masked.replace("什么", "啥")) or re.search(
-        r"讨论|按键|键位|按钮|快捷|解释|举例|提议|建议|计划|估计|似乎|似的|想问|听|让你|叫你|记得|值得|只是|命令|打算|之前|刚才|过了|风险|合适|应该|安全|打听",
+        r"转述|复述|讨论|按键|键位|按钮|快捷|解释|举例|提议|建议|计划|估计|似乎|似的|想问|听|让你|叫你|记得|值得|只是|命令|打算|之前|刚才|过了|风险|合适|应该|安全|打听",
         masked,
     ):
         return
     names = NOUN.findall(text)
     nums = NUMBER.findall(text)
-    if (
-        len(names) > 1
-        or len(nums) > 1
-        or re.search(r"两[三四]|二三|三四|四五|五六|六七|七八|八九|九十", masked)
-    ):
+    if len(names) > 1 or len(nums) > 1:
         return
     if nums:
         value, unit = nums[0]
@@ -178,6 +174,8 @@ def bind(op, args):
     if "".join(tokens) != line or sum(w in VERBS[op].split() for w in tokens) != 1:
         return
     if op in ("wait", "search"):
+        if "到" in tokens:
+            return
         units = ("轮", "回合", "个回合") if op == "wait" else ("遍", "次")
         if not name and unit in units:
             return dict(op=op, count=count)
@@ -186,6 +184,10 @@ def bind(op, args):
             return dict(op=op, target=name)
     elif name in FOOD and unit == FOOD[name]:
         if op in ("stash_some", "retrieve_some") and text.count("麻袋") != 1:
+            return
+        if op == "stash_some" and ("从" in tokens or "出" in tokens):
+            return
+        if op == "retrieve_some" and ("往" in tokens or "进" in tokens):
             return
         if op == "pickup_some" and not re.search(
             r"地上|地面|脚下|脚边|脚底|捡|拾", text
@@ -208,6 +210,20 @@ def unique(args):
 
 def recover(text, prior, clock, model):
     old = prior["op"]
+    if prior.get("followup") or prior.get("watch") or prior.get("floor_reference"):
+        return
+    if old in VERBS or old in VIEWS:
+        if re.search(
+            r"已经|我刚|上回|之前|上次|估计|好像|或许|可能|如果|假如|要是|打算|建议|提议|讨论|按键|快捷键|怎么|代替|队友|朋友|有人|听说|他说|她说|让我去|让我来|转述|复述",
+            text,
+        ):
+            return dict(op="unsafe")
+        if old in ("wait", "search") and "第" in text:
+            return dict(op="unsafe")
+        if old.endswith("_some") and prior.get("target") in FOOD:
+            counts = NUMBER.findall(text)
+            if counts and any(unit != FOOD[prior["target"]] for _, unit in counts):
+                return dict(op="unsafe")
     repair = old in ("wear", "takeoff", "drop_some")
     if old in ("wear", "takeoff") and (
         len(NOUN.findall(text)) > 1
@@ -223,7 +239,7 @@ def recover(text, prior, clock, model):
     args = clock.measure("parse_ms", typed, text)
     if not args:
         return
-    if model is unique:
+    if model is None:
         label = clock.measure("parse_ms", unique, args)
     else:
         try:
@@ -234,8 +250,12 @@ def recover(text, prior, clock, model):
             return
     if prior.get("count") is not None and prior["count"] != args[2]:
         return
-    if repair and (old != label or args[1] == prior.get("target")):
-        return
+    if repair:
+        if old in ("wear", "takeoff") and label in ("wear", "takeoff") and label != old:
+            if plan := bind(label, args):
+                return dict(plan, spoken_action=True)
+        if old != label or args[1] == prior.get("target"):
+            return
     if old == "info" and label not in VIEWS:
         return
     if plan := clock.measure("parse_ms", bind, label, args):

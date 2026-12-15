@@ -285,6 +285,7 @@ class Adventure:
     guide = None
     key_tip = None
     door_filter = None
+    spoken_commands = False
     action_filter = None
     approach_filter = None
     door_review = False
@@ -366,6 +367,7 @@ class Adventure:
         meal_list=False,
         door_review=False,
         door_filter=None,
+        spoken_commands=False,
         action_filter=None,
         approach_filter=None,
         key_help=False,
@@ -409,6 +411,7 @@ class Adventure:
         self.avoid_retrace = avoid_retrace and self.resume_walk
         self.stopped_walk = None
         self.spoken_targets = spoken_targets and (self.stair_walk or self.gold_walk)
+        self.spoken_commands = spoken_commands or action_filter is not None
         self.action_filter = action_filter
         self.approach_filter = approach_filter if self.door_walk or self.spoken_targets else None
         self.meal_review = meal_review or meal_list
@@ -921,10 +924,10 @@ class Adventure:
 
     def understand(self, text, clock):
         prior, source = self._understand(text, clock)
-        if self.action_filter and not self.pending and self.frame.mode == "play":
+        if self.spoken_commands and not self.pending and self.frame.mode == "play":
             plan = spoken_actions.recover(text, prior, clock, self.action_filter)
             if plan:
-                return plan, "模型"
+                return plan, "模型" if self.action_filter and plan.get("spoken_action") else "中文"
         return prior, source
 
     def _understand(self, text, clock):
@@ -1853,6 +1856,7 @@ class Adventure:
             desc += f" × {count}"
         if not approved and (
             model
+            or intent.get("spoken_action")
             or intent.get("background")
             or op in CONFIRM
             or op == "ascend"

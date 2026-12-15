@@ -980,6 +980,16 @@ function renderChoices(f) {
           void send("等宠物一回合，再重算路线");
       });
     }
+    if (data.letter_choices?.length && !data.pending && event === reviewEvent()) {
+      for (const request of data.letter_choices) {
+        const choice = button(box, request);
+        choice.title = "重新核对物品和空位，确认后才调整";
+        onReviewClick(choice, (current) => {
+          if (event === current && data.letter_choices?.includes(request) && !say.value && !composing && !hasDraftInHistory())
+            void send(request);
+        });
+      }
+    }
     if (data.armor_shortcut && !data.pending && event === reviewEvent()) {
       const request = data.armor_shortcut;
       const control = button(box, request);
@@ -1456,6 +1466,7 @@ function render() {
   else if (canEditPickup() && !raw)
     say.placeholder = data.ground_count === 1 ? "可说「多拿一个」，核对后确定" : "可说「只拿一个」，核对后确定";
   else if (pickupPending() && !raw) say.placeholder = "输入「确定」拾取，或「取消」";
+  else if (data.letter_choices?.length && !raw) say.placeholder = "指定新字母，或说「换个空位」";
   else if (gearPending() && !raw)
     say.placeholder = data.gear_summary.includes("→") ? "可说「改成 Z 栏」，核对后确定" : "核对装备后确定或取消";
   else if (doorPending() && !raw)

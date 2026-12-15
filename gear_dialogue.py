@@ -3,6 +3,7 @@
 import re
 
 import inventory
+import letter_choice
 import meals
 from route_words import stamp
 from spoken_actions import ARMOR, FOOD
@@ -89,7 +90,14 @@ def shortcut(g):
 def recognize(g, text):
     if not text.isprintable() or len(text) > 64:
         return
-    s = text.replace(" ", "").rstrip("。！!")
+    s = (
+        letter_choice.clean(text)
+        if g.letter_edits
+        else text.replace(" ", "").rstrip("。！!")
+    )
+    if prior := letter_choice.anchor(g):
+        if changed := letter_choice.revise(g, prior, s):
+            return changed
     item = active(g)
     if m := ADJUST.fullmatch(s) or USE.fullmatch(s):
         subject, dest = m["subject"], m["letter"]
@@ -108,6 +116,8 @@ def recognize(g, text):
         )
     if re.search(r"背包字母|背包编号|字母|[a-zA-Z]栏|(?:改到|挪到)[A-Za-z]", s):
         return dict(op="unsafe", gear_error=HINT)
+    if g.letter_edits and letter_choice.REQUEST.search(s):
+        return dict(op="unsafe", gear_error=letter_choice.HINT)
     if m := RETURN.fullmatch(s):
         subject = m["subject"] or m["after"]
         if subject and not re.fullmatch(REF, subject):
@@ -158,6 +168,8 @@ def offer(g, plan):
         return "背包里未找到唯一匹配项。请查看背包后用当前字母指定。"
     dest = plan["destination"]
     if any(i["letter"] == dest for i in g.items):
+        if g.letter_edits:
+            return letter_choice.remember(g, plan, item)
         return f"背包字母 {dest} 已占用。请选择空闲字母，不会交换或合并。"
     label = f"{item['name']} × {item['count']} · {item['letter']} → {dest}"
     g.ask("confirm", dict(plan, expected=item.copy()))
@@ -169,6 +181,13 @@ def confirm(g, question, text, key):
     plan = question["intent"]
     if text in ("取消", "算了", "不"):
         return "已取消，没有调整背包。"
+    if g.letter_edits and text not in ("确定", "确认"):
+        changed = letter_choice.revise(g, plan, text)
+        if not changed or changed.get("gear_error"):
+            g.intent = changed or dict(op="unsafe")
+            return "已取消原提议。" + g.intent.get("gear_error", letter_choice.HINT)
+        g.intent, g.source = changed, "改口"
+        return offer(g, changed)
     if m := re.fullmatch(r"(?:改成|换成|改到|换到)\s*([a-zA-Z])\s*栏?", text):
         new = m[1]
         g.intent = dict(

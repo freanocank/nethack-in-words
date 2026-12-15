@@ -1,0 +1,6856 @@
+{
+  "choices": [
+    {
+      "destination": "Z",
+      "checks": [
+        {
+          "mode": "previous",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改成大写的 Z 栏行吗",
+              "op": "unsafe",
+              "reply": "请指定一件物品和一个空闲的背包字母，例如「把软呢帽改到 Z 栏」。大小写不同。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "改成大写的 Z 栏行吗",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.532,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "previous",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改成大写的 Z 栏",
+              "op": "unsafe",
+              "reply": "请指定一件物品和一个空闲的背包字母，例如「把软呢帽改到 Z 栏」。大小写不同。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "改成大写的 Z 栏",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.378,
+          "offered": null,
+          "ok": false
+        },
+        {
+          "mode": "off",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 i，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改成大写的 Z 栏行吗",
+              "op": "unsafe",
+              "reply": "请指定一件物品和一个空闲的背包字母，例如「把软呢帽改到 Z 栏」。大小写不同。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "改成大写的 Z 栏行吗",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.328,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "off",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 i，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改成大写的 Z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → Z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "改成大写的 Z 栏",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 12.702,
+          "offered": "Z",
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 i，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改成大写的 Z 栏行吗",
+              "op": "unsafe",
+              "reply": "请指定一件物品和一个空闲的背包字母，例如「把软呢帽改到 Z 栏」。大小写不同。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "yes",
+              "reply": "当前没有需要处理的提示。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "改成大写的 Z 栏行吗",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.406,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 i，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改成大写的 Z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → Z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "adjust",
+              "reply": "已将未诅咒 口粮的背包字母从 d 改为 Z。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b",
+                "#adjust\r",
+                "d",
+                "Z",
+                "i",
+                "\u001b"
+              ],
+              "message": "Moving: Z - 4 uncursed food rations."
+            }
+          ],
+          "text": "改成大写的 Z 栏",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 13.093,
+          "offered": "Z",
+          "ok": true
+        }
+      ],
+      "moved": true,
+      "letters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ]
+    },
+    {
+      "destination": "m",
+      "checks": [
+        {
+          "mode": "previous",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "我没说要换成小写的 M",
+              "op": "unsafe",
+              "reply": "没有执行。请每次只说一个明确动作。例如「往东走三步」。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "我没说要换成小写的 M",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 3.599,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "previous",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "还是换成小写的 M 吧",
+              "op": "unsafe",
+              "reply": "没有执行。请每次只说一个明确动作。例如「往东走三步」。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "还是换成小写的 M 吧",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.532,
+          "offered": null,
+          "ok": false
+        },
+        {
+          "mode": "off",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 i，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "我没说要换成小写的 M",
+              "op": "unsafe",
+              "reply": "未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "我没说要换成小写的 M",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.354,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "off",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 i，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "还是换成小写的 M 吧",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → m。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "还是换成小写的 M 吧",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 12.995,
+          "offered": "m",
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 i，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "我没说要换成小写的 M",
+              "op": "unsafe",
+              "reply": "未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "yes",
+              "reply": "当前没有需要处理的提示。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "我没说要换成小写的 M",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.44,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 i，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "还是换成小写的 M 吧",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → m。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "adjust",
+              "reply": "已将未诅咒 口粮的背包字母从 d 改为 m。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b",
+                "#adjust\r",
+                "d",
+                "m",
+                "i",
+                "\u001b"
+              ],
+              "message": "Moving: m - 3 uncursed food rations."
+            }
+          ],
+          "text": "还是换成小写的 M 吧",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 12.755,
+          "offered": "m",
+          "ok": true
+        }
+      ],
+      "moved": true,
+      "letters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ]
+    },
+    {
+      "destination": "B",
+      "checks": [
+        {
+          "mode": "previous",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "大写还是小写哪个好",
+              "op": "unsafe",
+              "reply": "没有执行。请每次只说一个明确动作。例如「往东走三步」。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "大写还是小写哪个好",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.749,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "previous",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "那就用大写",
+              "op": "unknown",
+              "reply": "没有识别出单一动作。试试「帮助」，或切换到原版按键。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "那就用大写",
+          "op": "unknown",
+          "source": "模型",
+          "ms": 25.437,
+          "offered": null,
+          "ok": false
+        },
+        {
+          "mode": "off",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "大写还是小写哪个好",
+              "op": "unsafe",
+              "reply": "未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "大写还是小写哪个好",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.38,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "off",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "那就用大写",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → B。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "那就用大写",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 12.966,
+          "offered": "B",
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "大写还是小写哪个好",
+              "op": "unsafe",
+              "reply": "未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "yes",
+              "reply": "当前没有需要处理的提示。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "大写还是小写哪个好",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.407,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "那就用大写",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → B。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "adjust",
+              "reply": "已将未诅咒 口粮的背包字母从 d 改为 B。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b",
+                "#adjust\r",
+                "d",
+                "B",
+                "i",
+                "\u001b"
+              ],
+              "message": "Moving: B - 3 uncursed food rations."
+            }
+          ],
+          "text": "那就用大写",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 13.111,
+          "offered": "B",
+          "ok": true
+        }
+      ],
+      "moved": true,
+      "letters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i"
+      ]
+    },
+    {
+      "destination": "A",
+      "checks": [
+        {
+          "mode": "previous",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "帮我挑个空闲的大写字母再脱掉它",
+              "op": "unsafe",
+              "reply": "请指定一件物品和一个空闲的背包字母，例如「把软呢帽改到 Z 栏」。大小写不同。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "帮我挑个空闲的大写字母再脱掉它",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.396,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "previous",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "给我挑个空闲的大写字母",
+              "op": "unsafe",
+              "reply": "请指定一件物品和一个空闲的背包字母，例如「把软呢帽改到 Z 栏」。大小写不同。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "给我挑个空闲的大写字母",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.434,
+          "offered": null,
+          "ok": false
+        },
+        {
+          "mode": "off",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 i，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "帮我挑个空闲的大写字母再脱掉它",
+              "op": "unsafe",
+              "reply": "请指定一件物品和一个空闲的背包字母，例如「把软呢帽改到 Z 栏」。大小写不同。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "帮我挑个空闲的大写字母再脱掉它",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.449,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "off",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 i，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "给我挑个空闲的大写字母",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → A。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "给我挑个空闲的大写字母",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 13.752,
+          "offered": "A",
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 i，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "帮我挑个空闲的大写字母再脱掉它",
+              "op": "unsafe",
+              "reply": "请指定一件物品和一个空闲的背包字母，例如「把软呢帽改到 Z 栏」。大小写不同。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "yes",
+              "reply": "当前没有需要处理的提示。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "帮我挑个空闲的大写字母再脱掉它",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.467,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 i，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "给我挑个空闲的大写字母",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → A。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "adjust",
+              "reply": "已将未诅咒 口粮的背包字母从 d 改为 A。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b",
+                "#adjust\r",
+                "d",
+                "A",
+                "i",
+                "\u001b"
+              ],
+              "message": "Moving: A - 4 uncursed food rations."
+            }
+          ],
+          "text": "给我挑个空闲的大写字母",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 13.529,
+          "offered": "A",
+          "ok": true
+        }
+      ],
+      "moved": true,
+      "letters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ]
+    },
+    {
+      "destination": "j",
+      "checks": [
+        {
+          "mode": "previous",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "假如换个空位会怎样",
+              "op": "unsafe",
+              "reply": "没有执行。请每次只说一个明确动作。例如「往东走三步」。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "假如换个空位会怎样",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.772,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "previous",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "换个空位吧",
+              "op": "unknown",
+              "reply": "没有识别出单一动作。试试「帮助」，或切换到原版按键。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "换个空位吧",
+          "op": "unknown",
+          "source": "模型",
+          "ms": 11.734,
+          "offered": null,
+          "ok": false
+        },
+        {
+          "mode": "off",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "假如换个空位会怎样",
+              "op": "unsafe",
+              "reply": "未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "假如换个空位会怎样",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.352,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "off",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "换个空位吧",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → j。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "换个空位吧",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 12.967,
+          "offered": "j",
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "假如换个空位会怎样",
+              "op": "unsafe",
+              "reply": "未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "yes",
+              "reply": "当前没有需要处理的提示。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "假如换个空位会怎样",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.308,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "换个空位吧",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → j。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "adjust",
+              "reply": "已将未诅咒 口粮的背包字母从 d 改为 j。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b",
+                "#adjust\r",
+                "d",
+                "j",
+                "i",
+                "\u001b"
+              ],
+              "message": "Moving: j - 3 uncursed food rations."
+            }
+          ],
+          "text": "换个空位吧",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 12.708,
+          "offered": "j",
+          "ok": true
+        }
+      ],
+      "moved": true,
+      "letters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i"
+      ]
+    },
+    {
+      "destination": "r",
+      "checks": [
+        {
+          "mode": "previous",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "别用 r 栏了",
+              "op": "unsafe",
+              "reply": "请指定一件物品和一个空闲的背包字母，例如「把软呢帽改到 Z 栏」。大小写不同。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "别用 r 栏了",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.461,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "previous",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "那就用 r 栏",
+              "op": "unsafe",
+              "reply": "请指定一件物品和一个空闲的背包字母，例如「把软呢帽改到 Z 栏」。大小写不同。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "那就用 r 栏",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.359,
+          "offered": null,
+          "ok": false
+        },
+        {
+          "mode": "off",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 i，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "别用 r 栏了",
+              "op": "unsafe",
+              "reply": "请指定一件物品和一个空闲的背包字母，例如「把软呢帽改到 Z 栏」。大小写不同。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "别用 r 栏了",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.342,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "off",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 i，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "那就用 r 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → r。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "那就用 r 栏",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 12.824,
+          "offered": "r",
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 i，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "别用 r 栏了",
+              "op": "unsafe",
+              "reply": "请指定一件物品和一个空闲的背包字母，例如「把软呢帽改到 Z 栏」。大小写不同。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "yes",
+              "reply": "当前没有需要处理的提示。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "别用 r 栏了",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.331,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 i，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "那就用 r 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → r。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "adjust",
+              "reply": "已将未诅咒 口粮的背包字母从 d 改为 r。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b",
+                "#adjust\r",
+                "d",
+                "r",
+                "i",
+                "\u001b"
+              ],
+              "message": "Moving: r - 3 uncursed food rations."
+            }
+          ],
+          "text": "那就用 r 栏",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 12.484,
+          "offered": "r",
+          "ok": true
+        }
+      ],
+      "moved": true,
+      "letters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ]
+    },
+    {
+      "destination": "J",
+      "checks": [
+        {
+          "mode": "previous",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "我上次改用的是大写 j",
+              "op": "unsafe",
+              "reply": "没有执行。请每次只说一个明确动作。例如「往东走三步」。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "我上次改用的是大写 j",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.745,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "previous",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改用大写 j 好了",
+              "op": "unknown",
+              "reply": "没有识别出单一动作。试试「帮助」，或切换到原版按键。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "改用大写 j 好了",
+          "op": "unknown",
+          "source": "模型",
+          "ms": 11.522,
+          "offered": null,
+          "ok": false
+        },
+        {
+          "mode": "off",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 i，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "我上次改用的是大写 j",
+              "op": "unsafe",
+              "reply": "未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "我上次改用的是大写 j",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.377,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "off",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 i，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改用大写 j 好了",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → J。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "改用大写 j 好了",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 12.882,
+          "offered": "J",
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 i，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "我上次改用的是大写 j",
+              "op": "unsafe",
+              "reply": "未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "yes",
+              "reply": "当前没有需要处理的提示。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "我上次改用的是大写 j",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.37,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 i，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改用大写 j 好了",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → J。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "adjust",
+              "reply": "已将未诅咒 口粮的背包字母从 d 改为 J。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b",
+                "#adjust\r",
+                "d",
+                "J",
+                "i",
+                "\u001b"
+              ],
+              "message": "Moving: J - 4 uncursed food rations."
+            }
+          ],
+          "text": "改用大写 j 好了",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 11.442,
+          "offered": "J",
+          "ok": true
+        }
+      ],
+      "moved": true,
+      "letters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ]
+    },
+    {
+      "destination": "v",
+      "checks": [
+        {
+          "mode": "previous",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "换到小写的vv",
+              "op": "unsafe",
+              "reply": "没有执行。请每次只说一个明确动作。例如「往东走三步」。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "换到小写的vv",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.573,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "previous",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "换到小写的ｖ",
+              "op": "unsafe",
+              "reply": "没有执行。请每次只说一个明确动作。例如「往东走三步」。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "换到小写的ｖ",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.462,
+          "offered": null,
+          "ok": false
+        },
+        {
+          "mode": "off",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "换到小写的vv",
+              "op": "unsafe",
+              "reply": "未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "换到小写的vv",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.348,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "off",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "换到小写的ｖ",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → v。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "换到小写的ｖ",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 12.945,
+          "offered": "v",
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "换到小写的vv",
+              "op": "unsafe",
+              "reply": "未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "yes",
+              "reply": "当前没有需要处理的提示。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "换到小写的vv",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.328,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "换到小写的ｖ",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → v。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "adjust",
+              "reply": "已将未诅咒 口粮的背包字母从 d 改为 v。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b",
+                "#adjust\r",
+                "d",
+                "v",
+                "i",
+                "\u001b"
+              ],
+              "message": "Moving: v - 3 uncursed food rations."
+            }
+          ],
+          "text": "换到小写的ｖ",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 12.713,
+          "offered": "v",
+          "ok": true
+        }
+      ],
+      "moved": true,
+      "letters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i"
+      ]
+    },
+    {
+      "destination": "T",
+      "checks": [
+        {
+          "mode": "previous",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "换成大写T或者小写t",
+              "op": "unsafe",
+              "reply": "没有执行。请每次只说一个明确动作。例如「往东走三步」。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "换成大写T或者小写t",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.547,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "previous",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "换成大写Ｔ",
+              "op": "unsafe",
+              "reply": "没有执行。请每次只说一个明确动作。例如「往东走三步」。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "换成大写Ｔ",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.402,
+          "offered": null,
+          "ok": false
+        },
+        {
+          "mode": "off",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 i，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "换成大写T或者小写t",
+              "op": "unsafe",
+              "reply": "未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "换成大写T或者小写t",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.346,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "off",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 i，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "换成大写Ｔ",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → T。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "换成大写Ｔ",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 12.935,
+          "offered": "T",
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 i，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "换成大写T或者小写t",
+              "op": "unsafe",
+              "reply": "未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "yes",
+              "reply": "当前没有需要处理的提示。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "换成大写T或者小写t",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.323,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 i，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "换成大写Ｔ",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → T。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "adjust",
+              "reply": "已将未诅咒 口粮的背包字母从 d 改为 T。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b",
+                "#adjust\r",
+                "d",
+                "T",
+                "i",
+                "\u001b"
+              ],
+              "message": "Moving: T - 3 uncursed food rations."
+            }
+          ],
+          "text": "换成大写Ｔ",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 12.855,
+          "offered": "T",
+          "ok": true
+        }
+      ],
+      "moved": true,
+      "letters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ]
+    },
+    {
+      "destination": "x",
+      "checks": [
+        {
+          "mode": "previous",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "先别改为小写 X 栏位",
+              "op": "unsafe",
+              "reply": "请指定一件物品和一个空闲的背包字母，例如「把软呢帽改到 Z 栏」。大小写不同。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "先别改为小写 X 栏位",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.457,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "previous",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改为小写 X 栏位",
+              "op": "unsafe",
+              "reply": "请指定一件物品和一个空闲的背包字母，例如「把软呢帽改到 Z 栏」。大小写不同。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "改为小写 X 栏位",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.327,
+          "offered": null,
+          "ok": false
+        },
+        {
+          "mode": "off",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "先别改为小写 X 栏位",
+              "op": "unsafe",
+              "reply": "请指定一件物品和一个空闲的背包字母，例如「把软呢帽改到 Z 栏」。大小写不同。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "先别改为小写 X 栏位",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.305,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "off",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改为小写 X 栏位",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → x。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "改为小写 X 栏位",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 12.749,
+          "offered": "x",
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "先别改为小写 X 栏位",
+              "op": "unsafe",
+              "reply": "请指定一件物品和一个空闲的背包字母，例如「把软呢帽改到 Z 栏」。大小写不同。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "yes",
+              "reply": "当前没有需要处理的提示。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "先别改为小写 X 栏位",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.326,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改为小写 X 栏位",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → x。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "adjust",
+              "reply": "已将未诅咒 口粮的背包字母从 d 改为 x。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b",
+                "#adjust\r",
+                "d",
+                "x",
+                "i",
+                "\u001b"
+              ],
+              "message": "Moving: x - 3 uncursed food rations."
+            }
+          ],
+          "text": "改为小写 X 栏位",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 12.757,
+          "offered": "x",
+          "ok": true
+        }
+      ],
+      "moved": true,
+      "letters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i"
+      ]
+    },
+    {
+      "destination": "B",
+      "checks": [
+        {
+          "mode": "previous",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "把它的大写改成什么",
+              "op": "unsafe",
+              "reply": "没有执行。请先查看一件物品的详情，再明确说要对它做什么。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "把它的大写改成什么",
+          "op": "unsafe",
+          "source": "指代",
+          "ms": 1.027,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "previous",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "换成它的大写",
+              "op": "unsafe",
+              "reply": "没有执行。请先查看一件物品的详情，再明确说要对它做什么。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "换成它的大写",
+          "op": "unsafe",
+          "source": "指代",
+          "ms": 0.491,
+          "offered": null,
+          "ok": false
+        },
+        {
+          "mode": "off",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "把它的大写改成什么",
+              "op": "unsafe",
+              "reply": "未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "把它的大写改成什么",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.477,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "off",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "换成它的大写",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → B。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "换成它的大写",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 12.906,
+          "offered": "B",
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "把它的大写改成什么",
+              "op": "unsafe",
+              "reply": "未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "yes",
+              "reply": "当前没有需要处理的提示。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "把它的大写改成什么",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.389,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "换成它的大写",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → B。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "adjust",
+              "reply": "已将未诅咒 口粮的背包字母从 d 改为 B。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b",
+                "#adjust\r",
+                "d",
+                "B",
+                "i",
+                "\u001b"
+              ],
+              "message": "Moving: B - 3 uncursed food rations."
+            }
+          ],
+          "text": "换成它的大写",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 13.168,
+          "offered": "B",
+          "ok": true
+        }
+      ],
+      "moved": true,
+      "letters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i"
+      ]
+    },
+    {
+      "destination": "i",
+      "checks": [
+        {
+          "mode": "previous",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "把苹果放进空着的字母",
+              "op": "unsafe",
+              "reply": "请指定一件物品和一个空闲的背包字母，例如「把软呢帽改到 Z 栏」。大小写不同。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "把苹果放进空着的字母",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.465,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "previous",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "帮我找一个空着的字母",
+              "op": "unsafe",
+              "reply": "请指定一件物品和一个空闲的背包字母，例如「把软呢帽改到 Z 栏」。大小写不同。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "帮我找一个空着的字母",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.362,
+          "offered": null,
+          "ok": false
+        },
+        {
+          "mode": "off",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 i，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "把苹果放进空着的字母",
+              "op": "unsafe",
+              "reply": "请指定一件物品和一个空闲的背包字母，例如「把软呢帽改到 Z 栏」。大小写不同。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "把苹果放进空着的字母",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.326,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "off",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 i，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "帮我找一个空着的字母",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → i。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "帮我找一个空着的字母",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 12.773,
+          "offered": "i",
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 i，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "把苹果放进空着的字母",
+              "op": "unsafe",
+              "reply": "请指定一件物品和一个空闲的背包字母，例如「把软呢帽改到 Z 栏」。大小写不同。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "yes",
+              "reply": "当前没有需要处理的提示。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "把苹果放进空着的字母",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.329,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 i，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "帮我找一个空着的字母",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → i。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "adjust",
+              "reply": "已将未诅咒 口粮的背包字母从 d 改为 i。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b",
+                "#adjust\r",
+                "d",
+                "i",
+                "i",
+                "\u001b"
+              ],
+              "message": "Moving: i - 3 uncursed food rations."
+            }
+          ],
+          "text": "帮我找一个空着的字母",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 12.666,
+          "offered": "i",
+          "ok": true
+        }
+      ],
+      "moved": true,
+      "letters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ]
+    },
+    {
+      "destination": "k",
+      "checks": [
+        {
+          "mode": "previous",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "我只是想问改成k栏需要按什么",
+              "op": "unsafe",
+              "reply": "请指定一件物品和一个空闲的背包字母，例如「把软呢帽改到 Z 栏」。大小写不同。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "我只是想问改成k栏需要按什么",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.338,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "previous",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "给我改成k栏吧",
+              "op": "unsafe",
+              "reply": "请指定一件物品和一个空闲的背包字母，例如「把软呢帽改到 Z 栏」。大小写不同。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "给我改成k栏吧",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.312,
+          "offered": null,
+          "ok": false
+        },
+        {
+          "mode": "off",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "我只是想问改成k栏需要按什么",
+              "op": "unsafe",
+              "reply": "请指定一件物品和一个空闲的背包字母，例如「把软呢帽改到 Z 栏」。大小写不同。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "我只是想问改成k栏需要按什么",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.358,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "off",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "给我改成k栏吧",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → k。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "给我改成k栏吧",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 13.16,
+          "offered": "k",
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "我只是想问改成k栏需要按什么",
+              "op": "unsafe",
+              "reply": "请指定一件物品和一个空闲的背包字母，例如「把软呢帽改到 Z 栏」。大小写不同。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "yes",
+              "reply": "当前没有需要处理的提示。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "我只是想问改成k栏需要按什么",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.33,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "给我改成k栏吧",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → k。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "adjust",
+              "reply": "已将未诅咒 口粮的背包字母从 d 改为 k。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b",
+                "#adjust\r",
+                "d",
+                "k",
+                "i",
+                "\u001b"
+              ],
+              "message": "Moving: k - 3 uncursed food rations."
+            }
+          ],
+          "text": "给我改成k栏吧",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 12.76,
+          "offered": "k",
+          "ok": true
+        }
+      ],
+      "moved": true,
+      "letters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i"
+      ]
+    },
+    {
+      "destination": "j",
+      "checks": [
+        {
+          "mode": "previous",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "我在考虑换个没用的空位",
+              "op": "unknown",
+              "reply": "没有识别出单一动作。试试「帮助」，或切换到原版按键。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "我在考虑换个没用的空位",
+          "op": "unknown",
+          "source": "模型",
+          "ms": 0.906,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "previous",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "那随便找个没用的空位就行",
+              "op": "unsafe",
+              "reply": "没有执行。请每次只说一个明确动作。例如「往东走三步」。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "那随便找个没用的空位就行",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 1.181,
+          "offered": null,
+          "ok": false
+        },
+        {
+          "mode": "off",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "我在考虑换个没用的空位",
+              "op": "unsafe",
+              "reply": "未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "我在考虑换个没用的空位",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.317,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "off",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "那随便找个没用的空位就行",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → j。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "那随便找个没用的空位就行",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 12.567,
+          "offered": "j",
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "我在考虑换个没用的空位",
+              "op": "unsafe",
+              "reply": "未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "yes",
+              "reply": "当前没有需要处理的提示。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "我在考虑换个没用的空位",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.299,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "那随便找个没用的空位就行",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → j。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "adjust",
+              "reply": "已将未诅咒 口粮的背包字母从 d 改为 j。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b",
+                "#adjust\r",
+                "d",
+                "j",
+                "i",
+                "\u001b"
+              ],
+              "message": "Moving: j - 3 uncursed food rations."
+            }
+          ],
+          "text": "那随便找个没用的空位就行",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 12.016,
+          "offered": "j",
+          "ok": true
+        }
+      ],
+      "moved": true,
+      "letters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i"
+      ]
+    },
+    {
+      "destination": "S",
+      "checks": [
+        {
+          "mode": "previous",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "要挪到 S 栏吗",
+              "op": "unsafe",
+              "reply": "请指定一件物品和一个空闲的背包字母，例如「把软呢帽改到 Z 栏」。大小写不同。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "要挪到 S 栏吗",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.316,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "previous",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "请挪到 S 栏",
+              "op": "unsafe",
+              "reply": "请指定一件物品和一个空闲的背包字母，例如「把软呢帽改到 Z 栏」。大小写不同。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "请挪到 S 栏",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.309,
+          "offered": null,
+          "ok": false
+        },
+        {
+          "mode": "off",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "要挪到 S 栏吗",
+              "op": "unsafe",
+              "reply": "请指定一件物品和一个空闲的背包字母，例如「把软呢帽改到 Z 栏」。大小写不同。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "要挪到 S 栏吗",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.313,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "off",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "请挪到 S 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → S。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "请挪到 S 栏",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 12.772,
+          "offered": "S",
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "要挪到 S 栏吗",
+              "op": "unsafe",
+              "reply": "请指定一件物品和一个空闲的背包字母，例如「把软呢帽改到 Z 栏」。大小写不同。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "yes",
+              "reply": "当前没有需要处理的提示。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "要挪到 S 栏吗",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.297,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "请挪到 S 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → S。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "adjust",
+              "reply": "已将未诅咒 口粮的背包字母从 d 改为 S。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b",
+                "#adjust\r",
+                "d",
+                "S",
+                "i",
+                "\u001b"
+              ],
+              "message": "Moving: S - 3 uncursed food rations."
+            }
+          ],
+          "text": "请挪到 S 栏",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 12.695,
+          "offered": "S",
+          "ok": true
+        }
+      ],
+      "moved": true,
+      "letters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i"
+      ]
+    },
+    {
+      "destination": "L",
+      "checks": [
+        {
+          "mode": "previous",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "不对，改成大写的l还是算了",
+              "op": "unsafe",
+              "reply": "没有执行。请每次只说一个明确动作。例如「往东走三步」。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "不对，改成大写的l还是算了",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.507,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "previous",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "背包字母 b 已占用。请选择空闲字母，不会交换或合并。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "不对，改成大写的l",
+              "op": "unsafe",
+              "reply": "没有执行。请每次只说一个明确动作。例如「往东走三步」。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "不对，改成大写的l",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.403,
+          "offered": null,
+          "ok": false
+        },
+        {
+          "mode": "off",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "不对，改成大写的l还是算了",
+              "op": "unsafe",
+              "reply": "未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "不对，改成大写的l还是算了",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.334,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "off",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "不对，改成大写的l",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → L。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "不对，改成大写的l",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 12.657,
+          "offered": "L",
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "不对，改成大写的l还是算了",
+              "op": "unsafe",
+              "reply": "未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "yes",
+              "reply": "当前没有需要处理的提示。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "不对，改成大写的l还是算了",
+          "op": "unsafe",
+          "source": "中文",
+          "ms": 0.426,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 b 栏",
+              "op": "adjust",
+              "reply": "字母 b 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "不对，改成大写的l",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → L。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "adjust",
+              "reply": "已将未诅咒 口粮的背包字母从 d 改为 L。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b",
+                "#adjust\r",
+                "d",
+                "L",
+                "i",
+                "\u001b"
+              ],
+              "message": "Moving: L - 4 uncursed food rations."
+            }
+          ],
+          "text": "不对，改成大写的l",
+          "op": "adjust",
+          "source": "指代",
+          "ms": 12.651,
+          "offered": "L",
+          "ok": true
+        }
+      ],
+      "moved": true,
+      "letters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i"
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "destination": "Z",
+      "checks": [
+        {
+          "mode": "previous",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改成大写的 Z 吗",
+              "op": "unsafe",
+              "reply": "请核对字母后输入「确定」，或取消。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "改成大写的 Z 吗",
+          "ms": 8.192,
+          "offered": "z",
+          "ok": false
+        },
+        {
+          "mode": "previous",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改成大写的 Z",
+              "op": "unsafe",
+              "reply": "请核对字母后输入「确定」，或取消。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "改成大写的 Z",
+          "ms": 0.383,
+          "offered": "z",
+          "ok": false
+        },
+        {
+          "mode": "off",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改成大写的 Z 吗",
+              "op": "unsafe",
+              "reply": "已取消原提议。未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "改成大写的 Z 吗",
+          "ms": 0.392,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "off",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改成大写的 Z",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → Z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "改成大写的 Z",
+          "ms": 12.895,
+          "offered": "Z",
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改成大写的 Z 吗",
+              "op": "unsafe",
+              "reply": "已取消原提议。未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "yes",
+              "reply": "当前没有需要处理的提示。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "改成大写的 Z 吗",
+          "ms": 0.411,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改成大写的 Z",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → Z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "adjust",
+              "reply": "已将未诅咒 口粮的背包字母从 d 改为 Z。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b",
+                "#adjust\r",
+                "d",
+                "Z",
+                "i",
+                "\u001b"
+              ],
+              "message": "Moving: Z - 3 uncursed food rations."
+            }
+          ],
+          "text": "改成大写的 Z",
+          "ms": 12.438,
+          "offered": "Z",
+          "ok": true
+        }
+      ],
+      "moved": true,
+      "letters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ]
+    },
+    {
+      "destination": "Z",
+      "checks": [
+        {
+          "mode": "previous",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "不要换成大写",
+              "op": "unsafe",
+              "reply": "请核对字母后输入「确定」，或取消。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "不要换成大写",
+          "ms": 0.555,
+          "offered": "z",
+          "ok": false
+        },
+        {
+          "mode": "previous",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "帮我换成大写",
+              "op": "unknown",
+              "reply": "请核对字母后输入「确定」，或取消。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "帮我换成大写",
+          "ms": 6.873,
+          "offered": "z",
+          "ok": false
+        },
+        {
+          "mode": "off",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "不要换成大写",
+              "op": "unsafe",
+              "reply": "已取消原提议。未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "不要换成大写",
+          "ms": 0.412,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "off",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "帮我换成大写",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → Z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "帮我换成大写",
+          "ms": 13.238,
+          "offered": "Z",
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "不要换成大写",
+              "op": "unsafe",
+              "reply": "已取消原提议。未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "yes",
+              "reply": "当前没有需要处理的提示。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "不要换成大写",
+          "ms": 0.474,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "帮我换成大写",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → Z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "adjust",
+              "reply": "已将未诅咒 口粮的背包字母从 d 改为 Z。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b",
+                "#adjust\r",
+                "d",
+                "Z",
+                "i",
+                "\u001b"
+              ],
+              "message": "Moving: Z - 3 uncursed food rations."
+            }
+          ],
+          "text": "帮我换成大写",
+          "ms": 13.161,
+          "offered": "Z",
+          "ok": true
+        }
+      ],
+      "moved": true,
+      "letters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i"
+      ]
+    },
+    {
+      "destination": "i",
+      "checks": [
+        {
+          "mode": "previous",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "我想知道有哪些空位",
+              "op": "info",
+              "reply": "请核对字母后输入「确定」，或取消。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "我想知道有哪些空位",
+          "ms": 0.507,
+          "offered": "z",
+          "ok": false
+        },
+        {
+          "mode": "previous",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "帮我挑个空位",
+              "op": "unknown",
+              "reply": "请核对字母后输入「确定」，或取消。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "帮我挑个空位",
+          "ms": 0.639,
+          "offered": "z",
+          "ok": false
+        },
+        {
+          "mode": "off",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "我想知道有哪些空位",
+              "op": "unsafe",
+              "reply": "已取消原提议。未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "我想知道有哪些空位",
+          "ms": 0.513,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "off",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "帮我挑个空位",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → i。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "帮我挑个空位",
+          "ms": 13.361,
+          "offered": "i",
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "我想知道有哪些空位",
+              "op": "unsafe",
+              "reply": "已取消原提议。未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "yes",
+              "reply": "当前没有需要处理的提示。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "我想知道有哪些空位",
+          "ms": 0.433,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "帮我挑个空位",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → i。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "adjust",
+              "reply": "已将未诅咒 口粮的背包字母从 d 改为 i。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b",
+                "#adjust\r",
+                "d",
+                "i",
+                "i",
+                "\u001b"
+              ],
+              "message": "Moving: i - 3 uncursed food rations."
+            }
+          ],
+          "text": "帮我挑个空位",
+          "ms": 13.555,
+          "offered": "i",
+          "ok": true
+        }
+      ],
+      "moved": true,
+      "letters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ]
+    },
+    {
+      "destination": "P",
+      "checks": [
+        {
+          "mode": "previous",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改成大写 p 后戴上",
+              "op": "unsafe",
+              "reply": "请核对字母后输入「确定」，或取消。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "改成大写 p 后戴上",
+          "ms": 0.645,
+          "offered": "z",
+          "ok": false
+        },
+        {
+          "mode": "previous",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改用大写 p 栏",
+              "op": "unknown",
+              "reply": "请核对字母后输入「确定」，或取消。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "改用大写 p 栏",
+          "ms": 0.574,
+          "offered": "z",
+          "ok": false
+        },
+        {
+          "mode": "off",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改成大写 p 后戴上",
+              "op": "unsafe",
+              "reply": "已取消原提议。未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "改成大写 p 后戴上",
+          "ms": 0.418,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "off",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改用大写 p 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → P。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "改用大写 p 栏",
+          "ms": 13.206,
+          "offered": "P",
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改成大写 p 后戴上",
+              "op": "unsafe",
+              "reply": "已取消原提议。未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "yes",
+              "reply": "当前没有需要处理的提示。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "改成大写 p 后戴上",
+          "ms": 0.428,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改用大写 p 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → P。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "adjust",
+              "reply": "已将未诅咒 口粮的背包字母从 d 改为 P。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b",
+                "#adjust\r",
+                "d",
+                "P",
+                "i",
+                "\u001b"
+              ],
+              "message": "Moving: P - 3 uncursed food rations."
+            }
+          ],
+          "text": "改用大写 p 栏",
+          "ms": 13.712,
+          "offered": "P",
+          "ok": true
+        }
+      ],
+      "moved": true,
+      "letters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i"
+      ]
+    },
+    {
+      "destination": "w",
+      "checks": [
+        {
+          "mode": "previous",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "换成小写的 W 或者大写的 W",
+              "op": "unsafe",
+              "reply": "请核对字母后输入「确定」，或取消。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "换成小写的 W 或者大写的 W",
+          "ms": 0.578,
+          "offered": "z",
+          "ok": false
+        },
+        {
+          "mode": "previous",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "换成小写的 W 吧",
+              "op": "unknown",
+              "reply": "请核对字母后输入「确定」，或取消。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "换成小写的 W 吧",
+          "ms": 0.533,
+          "offered": "z",
+          "ok": false
+        },
+        {
+          "mode": "off",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "换成小写的 W 或者大写的 W",
+              "op": "unsafe",
+              "reply": "已取消原提议。未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "换成小写的 W 或者大写的 W",
+          "ms": 0.402,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "off",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "换成小写的 W 吧",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → w。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "换成小写的 W 吧",
+          "ms": 13.521,
+          "offered": "w",
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "换成小写的 W 或者大写的 W",
+              "op": "unsafe",
+              "reply": "已取消原提议。未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "yes",
+              "reply": "当前没有需要处理的提示。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "换成小写的 W 或者大写的 W",
+          "ms": 0.444,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "换成小写的 W 吧",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → w。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "adjust",
+              "reply": "已将未诅咒 口粮的背包字母从 d 改为 w。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b",
+                "#adjust\r",
+                "d",
+                "w",
+                "i",
+                "\u001b"
+              ],
+              "message": "Moving: w - 4 uncursed food rations."
+            }
+          ],
+          "text": "换成小写的 W 吧",
+          "ms": 13.825,
+          "offered": "w",
+          "ok": true
+        }
+      ],
+      "moved": true,
+      "letters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ]
+    },
+    {
+      "destination": "L",
+      "checks": [
+        {
+          "mode": "previous",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "还是挪到大写 L 好吗",
+              "op": "unsafe",
+              "reply": "请核对字母后输入「确定」，或取消。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "还是挪到大写 L 好吗",
+          "ms": 0.468,
+          "offered": "z",
+          "ok": false
+        },
+        {
+          "mode": "previous",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "还是挪到大写 L 好了",
+              "op": "unsafe",
+              "reply": "请核对字母后输入「确定」，或取消。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "还是挪到大写 L 好了",
+          "ms": 0.432,
+          "offered": "z",
+          "ok": false
+        },
+        {
+          "mode": "off",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "还是挪到大写 L 好吗",
+              "op": "unsafe",
+              "reply": "已取消原提议。未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "还是挪到大写 L 好吗",
+          "ms": 0.346,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "off",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "还是挪到大写 L 好了",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → L。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "还是挪到大写 L 好了",
+          "ms": 12.93,
+          "offered": "L",
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "还是挪到大写 L 好吗",
+              "op": "unsafe",
+              "reply": "已取消原提议。未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "yes",
+              "reply": "当前没有需要处理的提示。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "还是挪到大写 L 好吗",
+          "ms": 0.372,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "还是挪到大写 L 好了",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → L。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "adjust",
+              "reply": "已将未诅咒 口粮的背包字母从 d 改为 L。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b",
+                "#adjust\r",
+                "d",
+                "L",
+                "i",
+                "\u001b"
+              ],
+              "message": "Moving: L - 3 uncursed food rations."
+            }
+          ],
+          "text": "还是挪到大写 L 好了",
+          "ms": 12.874,
+          "offered": "L",
+          "ok": true
+        }
+      ],
+      "moved": true,
+      "letters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ]
+    },
+    {
+      "destination": "m",
+      "checks": [
+        {
+          "mode": "previous",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "换到 mm 栏",
+              "op": "unknown",
+              "reply": "请核对字母后输入「确定」，或取消。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "换到 mm 栏",
+          "ms": 0.554,
+          "offered": "z",
+          "ok": false
+        },
+        {
+          "mode": "previous",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "换到ｍ栏",
+              "op": "unknown",
+              "reply": "请核对字母后输入「确定」，或取消。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "换到ｍ栏",
+          "ms": 0.431,
+          "offered": "z",
+          "ok": false
+        },
+        {
+          "mode": "off",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "换到 mm 栏",
+              "op": "unsafe",
+              "reply": "已取消原提议。未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "换到 mm 栏",
+          "ms": 0.387,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "off",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "换到ｍ栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → m。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "换到ｍ栏",
+          "ms": 13.545,
+          "offered": "m",
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "换到 mm 栏",
+              "op": "unsafe",
+              "reply": "已取消原提议。未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "yes",
+              "reply": "当前没有需要处理的提示。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "换到 mm 栏",
+          "ms": 0.519,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "换到ｍ栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → m。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "adjust",
+              "reply": "已将未诅咒 口粮的背包字母从 d 改为 m。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b",
+                "#adjust\r",
+                "d",
+                "m",
+                "i",
+                "\u001b"
+              ],
+              "message": "Moving: m - 3 uncursed food rations."
+            }
+          ],
+          "text": "换到ｍ栏",
+          "ms": 12.67,
+          "offered": "m",
+          "ok": true
+        }
+      ],
+      "moved": true,
+      "letters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i"
+      ]
+    },
+    {
+      "destination": "A",
+      "checks": [
+        {
+          "mode": "previous",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "先别换一个大写的空位",
+              "op": "unsafe",
+              "reply": "请核对字母后输入「确定」，或取消。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "先别换一个大写的空位",
+          "ms": 0.532,
+          "offered": "z",
+          "ok": false
+        },
+        {
+          "mode": "previous",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "那就换一个大写的空位",
+              "op": "unknown",
+              "reply": "请核对字母后输入「确定」，或取消。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "那就换一个大写的空位",
+          "ms": 0.467,
+          "offered": "z",
+          "ok": false
+        },
+        {
+          "mode": "off",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "先别换一个大写的空位",
+              "op": "unsafe",
+              "reply": "已取消原提议。未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "先别换一个大写的空位",
+          "ms": 0.342,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "off",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "那就换一个大写的空位",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → A。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "那就换一个大写的空位",
+          "ms": 12.999,
+          "offered": "A",
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "先别换一个大写的空位",
+              "op": "unsafe",
+              "reply": "已取消原提议。未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "yes",
+              "reply": "当前没有需要处理的提示。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "先别换一个大写的空位",
+          "ms": 0.343,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "那就换一个大写的空位",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → A。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "adjust",
+              "reply": "已将未诅咒 口粮的背包字母从 d 改为 A。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b",
+                "#adjust\r",
+                "d",
+                "A",
+                "i",
+                "\u001b"
+              ],
+              "message": "Moving: A - 4 uncursed food rations."
+            }
+          ],
+          "text": "那就换一个大写的空位",
+          "ms": 12.69,
+          "offered": "A",
+          "ok": true
+        }
+      ],
+      "moved": true,
+      "letters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ]
+    },
+    {
+      "destination": "j",
+      "checks": [
+        {
+          "mode": "previous",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改到小写的 J 栏以后干什么",
+              "op": "info",
+              "reply": "请核对字母后输入「确定」，或取消。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "改到小写的 J 栏以后干什么",
+          "ms": 0.48,
+          "offered": "z",
+          "ok": false
+        },
+        {
+          "mode": "previous",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改到小写的 J 栏",
+              "op": "unknown",
+              "reply": "请核对字母后输入「确定」，或取消。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "改到小写的 J 栏",
+          "ms": 0.407,
+          "offered": "z",
+          "ok": false
+        },
+        {
+          "mode": "off",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改到小写的 J 栏以后干什么",
+              "op": "unsafe",
+              "reply": "已取消原提议。未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "改到小写的 J 栏以后干什么",
+          "ms": 0.318,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "off",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改到小写的 J 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → j。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "改到小写的 J 栏",
+          "ms": 13.134,
+          "offered": "j",
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改到小写的 J 栏以后干什么",
+              "op": "unsafe",
+              "reply": "已取消原提议。未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "yes",
+              "reply": "当前没有需要处理的提示。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "改到小写的 J 栏以后干什么",
+          "ms": 0.387,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改到小写的 J 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → j。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "adjust",
+              "reply": "已将未诅咒 口粮的背包字母从 d 改为 j。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b",
+                "#adjust\r",
+                "d",
+                "j",
+                "i",
+                "\u001b"
+              ],
+              "message": "Moving: j - 4 uncursed food rations."
+            }
+          ],
+          "text": "改到小写的 J 栏",
+          "ms": 12.856,
+          "offered": "j",
+          "ok": true
+        }
+      ],
+      "moved": true,
+      "letters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i"
+      ]
+    },
+    {
+      "destination": "Z",
+      "checks": [
+        {
+          "mode": "previous",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 5 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "我可能要把字母改成大写",
+              "op": "unsafe",
+              "reply": "请核对字母后输入「确定」，或取消。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "我可能要把字母改成大写",
+          "ms": 0.553,
+          "offered": "z",
+          "ok": false
+        },
+        {
+          "mode": "previous",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 5 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "就把字母改成大写吧",
+              "op": "unsafe",
+              "reply": "请核对字母后输入「确定」，或取消。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "就把字母改成大写吧",
+          "ms": 0.478,
+          "offered": "z",
+          "ok": false
+        },
+        {
+          "mode": "off",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 5 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "我可能要把字母改成大写",
+              "op": "unsafe",
+              "reply": "已取消原提议。未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "我可能要把字母改成大写",
+          "ms": 0.5,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "off",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 5 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "就把字母改成大写吧",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 5 · d → Z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "就把字母改成大写吧",
+          "ms": 12.994,
+          "offered": "Z",
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 5 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "我可能要把字母改成大写",
+              "op": "unsafe",
+              "reply": "已取消原提议。未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "yes",
+              "reply": "当前没有需要处理的提示。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "我可能要把字母改成大写",
+          "ms": 0.341,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 5 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "就把字母改成大写吧",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 5 · d → Z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "adjust",
+              "reply": "已将未诅咒 口粮的背包字母从 d 改为 Z。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b",
+                "#adjust\r",
+                "d",
+                "Z",
+                "i",
+                "\u001b"
+              ],
+              "message": "Moving: Z - 5 uncursed food rations."
+            }
+          ],
+          "text": "就把字母改成大写吧",
+          "ms": 12.938,
+          "offered": "Z",
+          "ok": true
+        }
+      ],
+      "moved": true,
+      "letters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i"
+      ]
+    },
+    {
+      "destination": "y",
+      "checks": [
+        {
+          "mode": "previous",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改成 x 再换成 y",
+              "op": "unsafe",
+              "reply": "请核对字母后输入「确定」，或取消。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "改成 x 再换成 y",
+          "ms": 0.502,
+          "offered": "z",
+          "ok": false
+        },
+        {
+          "mode": "previous",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "先改为小写 y",
+              "op": "unsafe",
+              "reply": "请核对字母后输入「确定」，或取消。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "先改为小写 y",
+          "ms": 0.364,
+          "offered": "z",
+          "ok": false
+        },
+        {
+          "mode": "off",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改成 x 再换成 y",
+              "op": "unsafe",
+              "reply": "已取消原提议。未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "改成 x 再换成 y",
+          "ms": 0.4,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "off",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "先改为小写 y",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → y。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "先改为小写 y",
+          "ms": 12.831,
+          "offered": "y",
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "改成 x 再换成 y",
+              "op": "unsafe",
+              "reply": "已取消原提议。未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "yes",
+              "reply": "当前没有需要处理的提示。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "改成 x 再换成 y",
+          "ms": 0.422,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "先改为小写 y",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 4 · d → y。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "adjust",
+              "reply": "已将未诅咒 口粮的背包字母从 d 改为 y。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b",
+                "#adjust\r",
+                "d",
+                "y",
+                "i",
+                "\u001b"
+              ],
+              "message": "Moving: y - 4 uncursed food rations."
+            }
+          ],
+          "text": "先改为小写 y",
+          "ms": 13.32,
+          "offered": "y",
+          "ok": true
+        }
+      ],
+      "moved": true,
+      "letters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h"
+      ]
+    },
+    {
+      "destination": "K",
+      "checks": [
+        {
+          "mode": "previous",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "不换了，取消吧",
+              "op": "unsafe",
+              "reply": "请核对字母后输入「确定」，或取消。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "不换了，取消吧",
+          "ms": 0.434,
+          "offered": "z",
+          "ok": false
+        },
+        {
+          "mode": "previous",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "不是，换成 K 栏",
+              "op": "unsafe",
+              "reply": "请核对字母后输入「确定」，或取消。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "不是，换成 K 栏",
+          "ms": 0.308,
+          "offered": "z",
+          "ok": false
+        },
+        {
+          "mode": "off",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "不换了，取消吧",
+              "op": "unsafe",
+              "reply": "已取消原提议。未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "不换了，取消吧",
+          "ms": 0.353,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "off",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "不是，换成 K 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → K。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "取消",
+              "op": "cancel",
+              "reply": "已取消，没有调整背包。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "不是，换成 K 栏",
+          "ms": 12.794,
+          "offered": "K",
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": false,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "不换了，取消吧",
+              "op": "unsafe",
+              "reply": "已取消原提议。未确认新字母。请说「改成大写 Z」或「换个空位」，再核对物品。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "yes",
+              "reply": "当前没有需要处理的提示。",
+              "turn": 1,
+              "keys": [],
+              "message": ""
+            }
+          ],
+          "text": "不换了，取消吧",
+          "ms": 0.319,
+          "offered": null,
+          "ok": true
+        },
+        {
+          "mode": "current",
+          "positive": true,
+          "events": [
+            {
+              "text": "把口粮移到 z 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → z。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "不是，换成 K 栏",
+              "op": "adjust",
+              "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → K。核对大小写后确定，也可改字母或取消。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b"
+              ],
+              "message": ""
+            },
+            {
+              "text": "确定",
+              "op": "adjust",
+              "reply": "已将未诅咒 口粮的背包字母从 d 改为 K。",
+              "turn": 1,
+              "keys": [
+                "i",
+                "\u001b",
+                "#adjust\r",
+                "d",
+                "K",
+                "i",
+                "\u001b"
+              ],
+              "message": "Moving: K - 3 uncursed food rations."
+            }
+          ],
+          "text": "不是，换成 K 栏",
+          "ms": 12.967,
+          "offered": "K",
+          "ok": true
+        }
+      ],
+      "moved": true,
+      "letters": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i"
+      ]
+    }
+  ],
+  "chrome": [
+    {
+      "text": "进入地城",
+      "turn": 1,
+      "op": "start",
+      "reply": "点地图上一格，试试「到那里怎么走」。也可以问「宠物在哪」或「到金币怎么走」。",
+      "message": "Hello Test, welcome to NetHack!  You are a lawful female human Archeologist.",
+      "source": "系统",
+      "keys": [
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "把口粮移到 c 栏",
+      "turn": 1,
+      "op": "adjust",
+      "reply": "字母 c 已占用。未诅咒 口粮仍在 d 栏。可选空位 j，或指定其他字母。",
+      "message": "",
+      "source": "中文",
+      "keys": [
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "改到 j 栏",
+      "turn": 1,
+      "op": "adjust",
+      "reply": "调整整组背包字母 未诅咒 口粮 × 5 · d → j。核对大小写后确定，也可改字母或取消。",
+      "message": "",
+      "source": "指代",
+      "keys": [
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "那就改成大写吧",
+      "turn": 1,
+      "op": "adjust",
+      "reply": "调整整组背包字母 未诅咒 口粮 × 5 · d → J。核对大小写后确定，也可改字母或取消。",
+      "message": "",
+      "source": "改口",
+      "keys": [
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "确定",
+      "turn": 1,
+      "op": "adjust",
+      "reply": "已将未诅咒 口粮的背包字母从 d 改为 J。",
+      "message": "Moving: J - 5 uncursed food rations.",
+      "source": "确认",
+      "keys": [
+        "i",
+        "\u001b",
+        "#adjust\r",
+        "d",
+        "J",
+        "i",
+        "\u001b"
+      ]
+    }
+  ]
+}

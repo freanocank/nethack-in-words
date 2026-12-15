@@ -4,7 +4,7 @@ cd "${0:A:h}"
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
 export TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1
 [[ -x .local/NetHack-5.0.0/nethack ]] || ./setup.sh
-args=(server.py --role archeologist --profile .local/最新试玩 --port 18781 --fast-tty --review-context --spoken-commands --gear-dialogue --dialogue --route-steps --ground-pickups --ground-followups --reuse-floor --ground-roles --meal-review --meal-list --door-review --watch-turns --walk-edits --spoken-walk --stair-walk --spoken-targets --resume-walk --pet-wait --avoid-retrace --door-walk --gold-walk --gold-choice --collect-gold --arrival-gold --pack-counts --stock-counts --stock-take --recount --open)
+args=(server.py --role archeologist --profile .local/最新试玩 --port 18781 --fast-tty --review-context --spoken-commands --gear-dialogue --letter-edits --dialogue --route-steps --ground-pickups --ground-followups --reuse-floor --ground-roles --meal-review --meal-list --door-review --watch-turns --walk-edits --spoken-walk --stair-walk --spoken-targets --resume-walk --pet-wait --avoid-retrace --door-walk --gold-walk --gold-choice --collect-gold --arrival-gold --pack-counts --stock-counts --stock-take --recount --open)
 py=.local/encoder/venv/bin/python
 if [[ -x "$py" && -f .local/round2/candidate/fluent/frozen.safetensors ]]; then
     if [[ -f .local/round5/wide.safetensors ]]; then

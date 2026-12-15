@@ -25,6 +25,7 @@ import howto
 import intents
 import inventory
 import key_help
+import letter_choice
 import locate
 import meal_choice
 import meals
@@ -287,6 +288,8 @@ class Adventure:
     guide = None
     key_tip = None
     door_filter = None
+    letter_edits = False
+    letter_conflict = None
     gear_dialogue = False
     recent_armor = None
     armor_receipt = None
@@ -372,6 +375,7 @@ class Adventure:
         meal_list=False,
         door_review=False,
         door_filter=None,
+        letter_edits=False,
         gear_dialogue=False,
         spoken_commands=False,
         action_filter=None,
@@ -417,7 +421,8 @@ class Adventure:
         self.avoid_retrace = avoid_retrace and self.resume_walk
         self.stopped_walk = None
         self.spoken_targets = spoken_targets and (self.stair_walk or self.gold_walk)
-        self.gear_dialogue = gear_dialogue
+        self.letter_edits = letter_edits
+        self.gear_dialogue = gear_dialogue or letter_edits
         self.spoken_commands = spoken_commands or action_filter is not None
         self.action_filter = action_filter
         self.approach_filter = approach_filter if self.door_walk or self.spoken_targets else None
@@ -473,6 +478,7 @@ class Adventure:
         self.start()
 
     def start(self):
+        self.letter_conflict = None
         self.recent_armor = self.armor_receipt = None
         self.stock_focus = self.stock_info = self.last_transfer = None
         self.transfer_receipt = None
@@ -534,6 +540,7 @@ class Adventure:
         )
 
     def press(self, key, *, cursor=False):
+        self.letter_conflict = None
         self.recent_armor = self.armor_receipt = None
         self.key_tip = None
         self.door_focus = None
@@ -745,6 +752,7 @@ class Adventure:
             "back_steps": saved.back_steps if saved else 0,
             "door_walk": self.door_walk,
             "gear_summary": panel.get("gear_summary", ""),
+            "letter_choices": letter_choice.buttons(self),
             "armor_shortcut": kit.shortcut(self),
             "light_actions": self.action_filter is not None,
             "light_approach": self.approach_filter is not None,
@@ -1263,6 +1271,7 @@ class Adventure:
         prior_stock = self.stock_focus
         prior_transfer = self.last_transfer
         previous_walk = self.stopped_walk
+        conflict = self.letter_conflict
         prior_armor = self.recent_armor
         prior_arrival = self.gold_arrival
         cache = None
@@ -1361,6 +1370,8 @@ class Adventure:
                 context = None
         if self.ground_followups and not self.ground_info:
             self.ground_snapshot = None
+        if self.letter_conflict is conflict:
+            self.letter_conflict = None
         if self.recent_armor is prior_armor:
             self.recent_armor = None
         if self.intent.get("armor_reference") or self.intent.get("anchor"):

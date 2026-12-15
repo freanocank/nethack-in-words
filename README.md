@@ -91,6 +91,8 @@ Say `走到门边，有怪就停` to [preview a walk to a possible door](experim
 
 With the [local approach classifier](experiments/round48/README.md) installed, try `先帮我往门边挪过去`. The model only judges whether you asked to move. The client uses your stated direction and step limit and still asks for confirmation.
 
+The same model also understands `带我走到下楼梯那里，先不下楼` and `挪到金币那儿就行，别捡`. [Confirming the walk](experiments/round49/README.md) leaves you on the target tile without changing floors or picking up gold.
+
 See the [location tests](experiments/round13/README.md), [route previews](experiments/round14/README.md), [single-step checks](experiments/round15/README.md), [picking from a pile](experiments/round16/README.md) and [changing the count](experiments/round17/README.md). The examples below also work in the standard client.
 
 The gold `@` marks your character. Click a symbol for its Chinese description or select **全图** for the explored map. Click an inventory item for its original name and available actions. Press Enter to submit a command and ↑ or ↓ to recall earlier inputs.

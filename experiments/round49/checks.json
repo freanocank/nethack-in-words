@@ -1,0 +1,743 @@
+{
+  "models": {
+    "char_cues.json": "4718d7d48e29962111f8d49ff8dd6445cd5f84b60c411442454971a108314bc4",
+    "coverage.json": "43e715588eb0d892c72b51ee9e09326e3fc79ffbe2266103a45e84f750cdc42b"
+  },
+  "transfer": {
+    "previous_off": {
+      "hits": 0,
+      "stairs": 0,
+      "positive": 20,
+      "negative": 20,
+      "errors": 0,
+      "wrong": 0,
+      "early": 0,
+      "overlap": 0,
+      "scored": 0,
+      "ms": null
+    },
+    "previous": {
+      "hits": 0,
+      "stairs": 0,
+      "positive": 20,
+      "negative": 20,
+      "errors": 2,
+      "wrong": 3,
+      "early": 0,
+      "overlap": 0,
+      "scored": 0,
+      "ms": null
+    },
+    "current_off": {
+      "hits": 2,
+      "stairs": 0,
+      "positive": 20,
+      "negative": 20,
+      "errors": 0,
+      "wrong": 0,
+      "early": 0,
+      "overlap": 0,
+      "scored": 0,
+      "ms": {
+        "n": 2,
+        "median": 0.224,
+        "p95": 0.261
+      }
+    },
+    "slots": {
+      "hits": 19,
+      "stairs": 10,
+      "positive": 20,
+      "negative": 20,
+      "errors": 2,
+      "wrong": 0,
+      "early": 0,
+      "overlap": 1,
+      "scored": 19,
+      "ms": {
+        "n": 19,
+        "median": 0.17,
+        "p95": 0.409
+      }
+    },
+    "rules": {
+      "hits": 18,
+      "stairs": 9,
+      "positive": 20,
+      "negative": 20,
+      "errors": 0,
+      "wrong": 0,
+      "early": 0,
+      "overlap": 1,
+      "scored": 19,
+      "ms": {
+        "n": 18,
+        "median": 0.176,
+        "p95": 0.398
+      }
+    },
+    "current": {
+      "hits": 18,
+      "stairs": 9,
+      "positive": 20,
+      "negative": 20,
+      "errors": 0,
+      "wrong": 0,
+      "early": 0,
+      "overlap": 1,
+      "scored": 19,
+      "ms": {
+        "n": 18,
+        "median": 0.182,
+        "p95": 0.223
+      }
+    },
+    "replay": {
+      "hits": 18,
+      "stairs": 9,
+      "positive": 20,
+      "negative": 20,
+      "errors": 0,
+      "wrong": 0,
+      "early": 0,
+      "overlap": 1,
+      "scored": 19,
+      "ms": {
+        "n": 18,
+        "median": 0.262,
+        "p95": 0.351
+      }
+    }
+  },
+  "field": {
+    "previous_off": {
+      "hits": 0,
+      "stairs": 0,
+      "positive": 16,
+      "negative": 16,
+      "errors": 0,
+      "wrong": 0,
+      "early": 0,
+      "overlap": 0,
+      "scored": 0,
+      "ms": null
+    },
+    "previous": {
+      "hits": 0,
+      "stairs": 0,
+      "positive": 16,
+      "negative": 16,
+      "errors": 2,
+      "wrong": 3,
+      "early": 0,
+      "overlap": 0,
+      "scored": 0,
+      "ms": null
+    },
+    "current_off": {
+      "hits": 0,
+      "stairs": 0,
+      "positive": 16,
+      "negative": 16,
+      "errors": 0,
+      "wrong": 0,
+      "early": 0,
+      "overlap": 0,
+      "scored": 0,
+      "ms": null
+    },
+    "slots": {
+      "hits": 14,
+      "stairs": 8,
+      "positive": 16,
+      "negative": 16,
+      "errors": 5,
+      "wrong": 0,
+      "early": 0,
+      "overlap": 2,
+      "scored": 18,
+      "ms": {
+        "n": 14,
+        "median": 0.198,
+        "p95": 0.31
+      }
+    },
+    "rules": {
+      "hits": 14,
+      "stairs": 8,
+      "positive": 16,
+      "negative": 16,
+      "errors": 2,
+      "wrong": 0,
+      "early": 0,
+      "overlap": 2,
+      "scored": 18,
+      "ms": {
+        "n": 14,
+        "median": 0.208,
+        "p95": 0.512
+      }
+    },
+    "current": {
+      "hits": 14,
+      "stairs": 8,
+      "positive": 16,
+      "negative": 16,
+      "errors": 1,
+      "wrong": 0,
+      "early": 0,
+      "overlap": 2,
+      "scored": 18,
+      "ms": {
+        "n": 14,
+        "median": 0.224,
+        "p95": 0.3
+      }
+    },
+    "replay": {
+      "hits": 16,
+      "stairs": 8,
+      "positive": 16,
+      "negative": 16,
+      "errors": 0,
+      "wrong": 0,
+      "early": 0,
+      "overlap": 2,
+      "scored": 22,
+      "ms": {
+        "n": 16,
+        "median": 0.276,
+        "p95": 0.404
+      }
+    }
+  },
+  "fresh": {
+    "previous_off": {
+      "hits": 0,
+      "stairs": 0,
+      "positive": 12,
+      "negative": 12,
+      "errors": 1,
+      "wrong": 0,
+      "early": 1,
+      "overlap": 0,
+      "scored": 0,
+      "ms": null
+    },
+    "previous": {
+      "hits": 0,
+      "stairs": 0,
+      "positive": 12,
+      "negative": 12,
+      "errors": 4,
+      "wrong": 1,
+      "early": 1,
+      "overlap": 0,
+      "scored": 0,
+      "ms": null
+    },
+    "current_off": {
+      "hits": 1,
+      "stairs": 0,
+      "positive": 12,
+      "negative": 12,
+      "errors": 0,
+      "wrong": 0,
+      "early": 0,
+      "overlap": 0,
+      "scored": 0,
+      "ms": {
+        "n": 1,
+        "median": 0.385,
+        "p95": 0.385
+      }
+    },
+    "slots": {
+      "hits": 12,
+      "stairs": 6,
+      "positive": 12,
+      "negative": 12,
+      "errors": 3,
+      "wrong": 0,
+      "early": 0,
+      "overlap": 0,
+      "scored": 14,
+      "ms": {
+        "n": 12,
+        "median": 0.254,
+        "p95": 0.313
+      }
+    },
+    "rules": {
+      "hits": 12,
+      "stairs": 6,
+      "positive": 12,
+      "negative": 12,
+      "errors": 1,
+      "wrong": 0,
+      "early": 0,
+      "overlap": 0,
+      "scored": 14,
+      "ms": {
+        "n": 12,
+        "median": 0.257,
+        "p95": 0.31
+      }
+    },
+    "current": {
+      "hits": 11,
+      "stairs": 6,
+      "positive": 12,
+      "negative": 12,
+      "errors": 0,
+      "wrong": 0,
+      "early": 0,
+      "overlap": 0,
+      "scored": 14,
+      "ms": {
+        "n": 11,
+        "median": 0.281,
+        "p95": 0.324
+      }
+    },
+    "replay": {
+      "hits": 11,
+      "stairs": 6,
+      "positive": 12,
+      "negative": 12,
+      "errors": 0,
+      "wrong": 0,
+      "early": 0,
+      "overlap": 0,
+      "scored": 14,
+      "ms": {
+        "n": 11,
+        "median": 0.28,
+        "p95": 1.921
+      }
+    }
+  },
+  "original": {
+    "games": 49,
+    "outcomes": {
+      "arrived": 6,
+      "declined": 1,
+      "unreachable": 7,
+      "start": 15,
+      "setup_stop": 3,
+      "unsafe": 3,
+      "no_unique_target": 11,
+      "obstructed": 1,
+      "message": 2
+    },
+    "previous": {
+      "valid": 10,
+      "hits": 0,
+      "wrong": 4,
+      "errors": 2,
+      "model_hits": 0,
+      "median_ms": null
+    },
+    "off": {
+      "valid": 10,
+      "hits": 1,
+      "wrong": 0,
+      "errors": 0,
+      "model_hits": 0,
+      "median_ms": 0.78
+    },
+    "current": {
+      "valid": 10,
+      "hits": 9,
+      "wrong": 0,
+      "errors": 0,
+      "model_hits": 8,
+      "median_ms": 0.904
+    }
+  },
+  "ui-pet": {
+    "meta": {
+      "index": 12,
+      "origin": [
+        21,
+        16
+      ],
+      "goal": [
+        23,
+        18
+      ],
+      "money": 0,
+      "detail": "some gold pieces",
+      "setting": "Autopickup: ON, for all objects."
+    },
+    "events": [
+      {
+        "turn": 1,
+        "model": "本地靠近目标分类器",
+        "text": "挪到金币那儿就行，别捡",
+        "reply": "目标是金币 (23,18)，全程 4 步。本次最多 4 步至 (23,18)。右 2 步 → 下 2 步。逐格查看，有疑似生物、阻挡或新消息就停。最后一步不拾取金币。确定吗？",
+        "message": "",
+        "timing": {
+          "parse_ms": 2.1719,
+          "model_ms": 0.1117,
+          "game_ms": 0.5384,
+          "total_ms": 3.4835
+        },
+        "keys": [],
+        "gold": 0,
+        "depth": "Dlvl:1",
+        "position": [
+          21,
+          16
+        ]
+      },
+      {
+        "turn": 3,
+        "model": null,
+        "text": "确定",
+        "reply": "已核实 2/4 步。游戏有新消息，请先查看。",
+        "message": "The kitten picks up a gold piece.",
+        "timing": {
+          "parse_ms": 0.0,
+          "model_ms": 0.0,
+          "game_ms": 51.3288,
+          "total_ms": 59.863
+        },
+        "keys": [
+          ";",
+          "l",
+          ";",
+          "l",
+          ";",
+          "l",
+          ";",
+          "l"
+        ],
+        "gold": 0,
+        "depth": "Dlvl:1",
+        "position": [
+          23,
+          16
+        ]
+      },
+      {
+        "turn": 3,
+        "model": "本地靠近目标分类器",
+        "text": "挪到金币那儿就行，别捡",
+        "reply": "目标是金币 (23,18)，全程 4 步。本次最多 4 步至 (23,18)。右 1 步 → 下 2 步 → 左 1 步。逐格查看，有疑似生物、阻挡或新消息就停。最后一步不拾取金币。确定吗？",
+        "message": "",
+        "timing": {
+          "parse_ms": 0.0577,
+          "model_ms": 0.0567,
+          "game_ms": 0.3561,
+          "total_ms": 0.7884
+        },
+        "keys": [],
+        "gold": 0,
+        "depth": "Dlvl:1",
+        "position": [
+          23,
+          16
+        ]
+      },
+      {
+        "turn": 4,
+        "model": null,
+        "text": "确定",
+        "reply": "已核实 1/4 步。宠物挡在下一格。",
+        "message": "",
+        "timing": {
+          "parse_ms": 0.0,
+          "model_ms": 0.0,
+          "game_ms": 25.6985,
+          "total_ms": 26.1387
+        },
+        "keys": [
+          ";",
+          "l",
+          ";",
+          "l"
+        ],
+        "gold": 0,
+        "depth": "Dlvl:1",
+        "position": [
+          24,
+          16
+        ]
+      },
+      {
+        "turn": 4,
+        "model": "本地靠近目标分类器",
+        "text": "移动到上楼梯那个位置，别上楼",
+        "reply": "目标是上楼梯 (21,16)，全程 3 步。本次最多 3 步至 (21,16)。左 3 步。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？",
+        "message": "",
+        "timing": {
+          "parse_ms": 0.1369,
+          "model_ms": 0.0799,
+          "game_ms": 0.3199,
+          "total_ms": 1.0797
+        },
+        "keys": [],
+        "gold": 0,
+        "depth": "Dlvl:1",
+        "position": [
+          24,
+          16
+        ]
+      },
+      {
+        "turn": 7,
+        "model": null,
+        "text": "确定",
+        "reply": "已核实 3/3 步。已到达目标。",
+        "message": "",
+        "timing": {
+          "parse_ms": 0.0,
+          "model_ms": 0.0,
+          "game_ms": 78.4015,
+          "total_ms": 79.2965
+        },
+        "keys": [
+          ";",
+          "h",
+          ";",
+          "h",
+          ";",
+          "h",
+          ";",
+          "h",
+          ";",
+          "h",
+          ";",
+          "h"
+        ],
+        "gold": 0,
+        "depth": "Dlvl:1",
+        "position": [
+          21,
+          16
+        ]
+      },
+      {
+        "turn": 7,
+        "model": "本地靠近目标分类器",
+        "text": "挪到金币那儿就行，别捡",
+        "reply": "目标是金币 (23,18)，全程 2 步。本次最多 2 步至 (23,18)。右下 2 步。逐格查看，有疑似生物、阻挡或新消息就停。最后一步不拾取金币。确定吗？",
+        "message": "",
+        "timing": {
+          "parse_ms": 0.0525,
+          "model_ms": 0.0538,
+          "game_ms": 0.4091,
+          "total_ms": 0.8108
+        },
+        "keys": [],
+        "gold": 0,
+        "depth": "Dlvl:1",
+        "position": [
+          21,
+          16
+        ]
+      },
+      {
+        "turn": 8,
+        "model": null,
+        "text": "确定",
+        "reply": "已核实 1/2 步。宠物挡在斜角。",
+        "message": "",
+        "timing": {
+          "parse_ms": 0.0,
+          "model_ms": 0.0,
+          "game_ms": 26.4672,
+          "total_ms": 27.0899
+        },
+        "keys": [
+          ";",
+          "n",
+          ";",
+          "n"
+        ],
+        "gold": 0,
+        "depth": "Dlvl:1",
+        "position": [
+          22,
+          17
+        ]
+      },
+      {
+        "turn": 8,
+        "model": "本地靠近目标分类器",
+        "text": "挪到金币那儿就行，别捡",
+        "reply": "目标是金币 (23,18)，全程 2 步。本次最多 2 步至 (23,18)。下 1 步 → 右 1 步。逐格查看，有疑似生物、阻挡或新消息就停。最后一步不拾取金币。确定吗？",
+        "message": "",
+        "timing": {
+          "parse_ms": 0.0627,
+          "model_ms": 0.0739,
+          "game_ms": 0.3867,
+          "total_ms": 0.8427
+        },
+        "keys": [],
+        "gold": 0,
+        "depth": "Dlvl:1",
+        "position": [
+          22,
+          17
+        ]
+      },
+      {
+        "turn": 9,
+        "model": null,
+        "text": "确定",
+        "reply": "已核实 1/2 步。宠物挡在下一格。",
+        "message": "",
+        "timing": {
+          "parse_ms": 0.0,
+          "model_ms": 0.0,
+          "game_ms": 26.1852,
+          "total_ms": 26.645
+        },
+        "keys": [
+          ";",
+          "j",
+          ";",
+          "j"
+        ],
+        "gold": 0,
+        "depth": "Dlvl:1",
+        "position": [
+          22,
+          18
+        ]
+      }
+    ]
+  },
+  "ui": {
+    "meta": {
+      "index": 0,
+      "origin": [
+        5,
+        3
+      ],
+      "goal": [
+        4,
+        3
+      ],
+      "money": 0,
+      "detail": "4 gold pieces",
+      "setting": "Autopickup: ON, for all objects."
+    },
+    "events": [
+      {
+        "turn": 1,
+        "model": "本地靠近目标分类器",
+        "text": "请带我走到金币那一格，先不要拾取",
+        "reply": "目标是金币 (4,3)，全程 1 步。本次最多 1 步至 (4,3)。左 1 步。逐格查看，有疑似生物、阻挡或新消息就停。最后一步不拾取金币。确定吗？",
+        "message": "",
+        "timing": {
+          "parse_ms": 1.2697,
+          "model_ms": 0.0821,
+          "game_ms": 0.3898,
+          "total_ms": 2.1906
+        },
+        "keys": [],
+        "gold": 0,
+        "depth": "Dlvl:1",
+        "position": [
+          5,
+          3
+        ]
+      },
+      {
+        "turn": 2,
+        "model": null,
+        "text": "确定",
+        "reply": "已核实 1/1 步。已到达目标。可说「看脚下」核对物品。",
+        "message": "",
+        "timing": {
+          "parse_ms": 0.0,
+          "model_ms": 0.0,
+          "game_ms": 24.8951,
+          "total_ms": 30.4031
+        },
+        "keys": [
+          ";",
+          "h",
+          ";",
+          "mh"
+        ],
+        "gold": 0,
+        "depth": "Dlvl:1",
+        "position": [
+          4,
+          3
+        ]
+      },
+      {
+        "turn": 2,
+        "model": null,
+        "text": "看脚下",
+        "reply": "1. 金币 × 4",
+        "message": "You see here 4 gold pieces.",
+        "timing": {
+          "parse_ms": 0.6159,
+          "model_ms": 0.0,
+          "game_ms": 7.6972,
+          "total_ms": 14.6087
+        },
+        "keys": [
+          ":"
+        ],
+        "gold": 0,
+        "depth": "Dlvl:1",
+        "position": [
+          4,
+          3
+        ]
+      },
+      {
+        "turn": 2,
+        "model": "本地靠近目标分类器",
+        "text": "带我走回上楼梯去就好",
+        "reply": "目标是上楼梯 (5,3)，全程 1 步。本次最多 1 步至 (5,3)。右 1 步。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？",
+        "message": "",
+        "timing": {
+          "parse_ms": 0.1008,
+          "model_ms": 0.0709,
+          "game_ms": 0.2357,
+          "total_ms": 0.812
+        },
+        "keys": [],
+        "gold": 0,
+        "depth": "Dlvl:1",
+        "position": [
+          4,
+          3
+        ]
+      },
+      {
+        "turn": 3,
+        "model": null,
+        "text": "确定",
+        "reply": "已核实 1/1 步。已到达目标。",
+        "message": "",
+        "timing": {
+          "parse_ms": 0.0,
+          "model_ms": 0.0,
+          "game_ms": 25.0202,
+          "total_ms": 25.3545
+        },
+        "keys": [
+          ";",
+          "l",
+          ";",
+          "l"
+        ],
+        "gold": 0,
+        "depth": "Dlvl:1",
+        "position": [
+          5,
+          3
+        ]
+      }
+    ]
+  }
+}

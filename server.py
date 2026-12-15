@@ -220,7 +220,8 @@ def main():
     p.add_argument("--pack-counts", action="store_true", help="Count a named item in the current inventory")
     p.add_argument("--collect-gold", action="store_true", help="Offer a separate gold pickup after walking to a named pile")
     p.add_argument("--gold-choice", action="store_true", help="Choose a pile by direction or displayed number before proposing a walk")
-    p.add_argument("--light-approach", action="store_true", help="Score spoken requests to approach one door")
+    p.add_argument("--spoken-targets", action="store_true", help="Recognize a walk onto visible stairs or gold without changing floors or collecting")
+    p.add_argument("--light-approach", action="store_true", help="Score spoken walks to enabled destinations")
     p.add_argument("--door-walk", action="store_true", help="Approach one verified closed door without opening it")
     p.add_argument("--gold-walk", action="store_true", help="Propose a watched walk onto visible gold without picking it up")
     p.add_argument("--stair-walk", action="store_true", help="Draw and propose a watched route to unique visible stairs")
@@ -235,6 +236,8 @@ def main():
         args.stock_counts = args.ground_followups = args.portions = True
     if args.door_walk and not (args.route_steps and args.watch_turns and args.door_review):
         p.error("--door-walk requires --route-steps, --watch-turns and --door-review")
+    if args.spoken_targets and not (args.gold_walk or args.stair_walk):
+        p.error("--spoken-targets requires --gold-walk or --stair-walk")
     if args.gold_choice and not args.gold_walk:
         p.error("--gold-choice requires --gold-walk")
     if args.gold_walk and not (args.route_steps and args.watch_turns):
@@ -251,8 +254,8 @@ def main():
     door_filter = None
     approach_filter = None
     if args.light_approach:
-        if args.no_ai or not args.door_walk:
-            p.error("--light-approach requires --door-walk and cannot be used with --no-ai")
+        if args.no_ai or not (args.door_walk or args.spoken_targets):
+            p.error("--light-approach requires --door-walk or --spoken-targets and cannot be used with --no-ai")
         from experiments.round48.head import guarded
 
         try:
@@ -395,6 +398,7 @@ def main():
         walk_edits=args.walk_edits,
         spoken_walk=args.spoken_walk,
         stair_walk=args.stair_walk,
+        spoken_targets=args.spoken_targets,
         door_walk=args.door_walk,
         gold_walk=args.gold_walk,
         gold_choice=args.gold_choice,

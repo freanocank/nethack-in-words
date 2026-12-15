@@ -40,6 +40,7 @@ import stock_count
 import stock_question
 import stock_take as taking_stock
 import surroundings
+import target_words
 import rest_until
 import turn_watch
 from actions import ITEMS, NAMES
@@ -251,6 +252,7 @@ class Adventure:
     walk_edits = False
     spoken_walk = False
     stair_walk = False
+    spoken_targets = False
     door_walk = False
     gold_walk = False
     gold_choice = False
@@ -360,6 +362,7 @@ class Adventure:
         walk_edits=False,
         spoken_walk=False,
         stair_walk=False,
+        spoken_targets=False,
         door_walk=False,
         gold_walk=False,
         gold_choice=False,
@@ -385,7 +388,8 @@ class Adventure:
         self.key_help = key_help or guide is not None
         self.door_review = door_review
         self.door_filter = door_filter
-        self.approach_filter = approach_filter if self.door_walk else None
+        self.spoken_targets = spoken_targets and (self.stair_walk or self.gold_walk)
+        self.approach_filter = approach_filter if self.door_walk or self.spoken_targets else None
         self.meal_review = meal_review or meal_list
         self.meal_list = meal_list
         self.meal_filter = meal_filter
@@ -694,6 +698,7 @@ class Adventure:
             "walk_edits": self.walk_edits,
             "spoken_walk": self.spoken_walk,
             "stair_walk": self.stair_walk,
+            "spoken_targets": self.spoken_targets,
             "door_walk": self.door_walk,
             "light_approach": self.approach_filter is not None,
             "gold_walk": self.gold_walk,
@@ -915,6 +920,8 @@ class Adventure:
         if self.door_walk and (plan := approach_words.recognize(
             text, route_walk._STOP, clock, self.approach_filter
         )):
+            return plan, "模型" if plan.get("approach_model") else "中文"
+        if self.spoken_targets and (plan := target_words.recognize(self, text, clock)):
             return plan, "模型" if plan.get("approach_model") else "中文"
         if self.collect_gold:
             if text == "确认拾取":

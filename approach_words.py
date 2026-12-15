@@ -25,13 +25,9 @@ _CONFLICT = re.compile(
 _QUERY = re.compile(r"怎么走|路线|路径|按键|画路|地图|标记|远看|查看|在哪|哪里")
 
 
-def candidate(text, stop):
-    if (
-        "门" not in text
-        or len(text) > 80
-        or not text.isprintable()
-        or _QUERY.search(text)
-    ):
+def clauses(text, stop, leave):
+    """Separate only explicit stop conditions, opt-outs and one valid cap."""
+    if len(text) > 80 or not text.isprintable() or _QUERY.search(text):
         return
     line = unicodedata.normalize("NFKC", text).rstrip("。!")
     if re.search(r"[0-9一二两三四五六七八九十] +[0-9一二两三四五六七八九十]", line):
@@ -39,7 +35,7 @@ def candidate(text, stop):
     parts = []
     limit = None
     for part in line.replace(" ", "").split(","):
-        if _LEAVE.fullmatch(part) or re.fullmatch(
+        if leave.fullmatch(part) or re.fullmatch(
             stop, part.replace("碰上", "碰到").replace("遇上", "遇到")
         ):
             continue
@@ -54,7 +50,13 @@ def candidate(text, stop):
             parts.append(part)
         else:
             return
-    body = ",".join(parts)
+    return ",".join(parts), limit or 20
+
+
+def candidate(text, stop):
+    if "门" not in text or not (parsed := clauses(text, stop, _LEAVE)):
+        return
+    body, limit = parsed
     target = _TARGET.search(body)
     if (
         not target
@@ -81,7 +83,7 @@ def candidate(text, stop):
         direct=True,
         door_last=False,
         door_side=side,
-        limit=limit or 20,
+        limit=limit,
     )
 
 
@@ -92,8 +94,12 @@ def recognize(text, stop, clock, score):
     pair = clock.measure("parse_ms", candidate, text, stop)
     if not pair:
         return plan
+    return classify(pair, clock, score, door_walk.HINT)
+
+
+def classify(pair, clock, score, hint):
     masked, request = pair
-    denied = route_steps.rejected(door_walk.HINT)
+    denied = route_steps.rejected(hint)
     try:
         value = clock.measure("model_ms", score, masked)
         if score.threshold <= value <= 1:

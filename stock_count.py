@@ -129,7 +129,7 @@ def after_transfer(text, target):
     if len(text) > 80 or not text.isprintable():
         return None
     line = unicodedata.normalize("NFKC", text).replace(" ", "").rstrip("。?!")
-    plan = request(text, target)
+    plan = request(line.removesuffix("了"), target)
     if plan and not plan.get("stock_reference"):
         return plan
     if not plan and _AFTER.fullmatch(line):

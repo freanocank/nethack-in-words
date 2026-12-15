@@ -173,6 +173,9 @@ def _amount(items, item):
 
 def _finish(game, item, change):
     game.native = game.frame.message
+    if getattr(game, "recount", False) and game.frame.mode == "more":
+        game.transfer_receipt = (game.frame.fingerprint, item, change, None)
+        return game.hint()
     previous = _amount(game.items, item)
     if not game.refresh():
         return game.hint()

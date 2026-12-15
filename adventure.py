@@ -294,6 +294,7 @@ class Adventure:
     stock_take = False
     recount = False
     last_transfer = None
+    transfer_receipt = None
     stock_filter = None
     stock_counts = False
     stock_focus = None
@@ -430,6 +431,7 @@ class Adventure:
 
     def start(self):
         self.stock_focus = self.stock_info = self.last_transfer = None
+        self.transfer_receipt = None
         self.key_tip = None
         self.door_focus = None
         self.door_blocked = False
@@ -497,6 +499,7 @@ class Adventure:
         before = self.frame
         self.pickup_page = None
         self.ground_receipt = None
+        self.transfer_receipt = None
         self.ground_snapshot = None
         self.last_look = None
         sender = self.tty.move_cursor if cursor else self.tty.send
@@ -1601,8 +1604,15 @@ class Adventure:
         # check through explicit page advances, never replay the action.
         pickup_page = frame.mode == "more" and key == " " and frame.fingerprint == self.pickup_page
         receipt = self.ground_receipt
+        transfer = self.transfer_receipt
         meal = self.meal_receipt
         self.press(key)
+        if transfer and frame.mode == "more" and key == " " and transfer[0] == frame.fingerprint:
+            _, item, change, drop = transfer
+            if drop:
+                self.intent = drop
+                return self.feedback(frame, item)
+            return sacks._finish(self, item, change)
         if meal and frame.mode == "more" and key == " " and meal[0] == frame.fingerprint:
             return meals.feedback(self, *meal[1:])
         if receipt and frame.mode == "more" and key == " " and receipt[0] == frame.fingerprint:
@@ -1836,6 +1846,9 @@ class Adventure:
         self.native = result.message
         op = "pickup" if pickup_page else self.intent["op"]
         if result.mode != "play":
+            if self.recount and item and result.mode == "more" and op in ("drop", "drop_some", "drop_keep"):
+                drop = dict(op=op, count=self.intent.get("count", item["count"]))
+                self.transfer_receipt = (result.fingerprint, item, None, drop)
             if result.mode == "more" and op == "pickup":
                 self.pickup_page = result.fingerprint
             return self.hint()
@@ -1864,7 +1877,7 @@ class Adventure:
             remaining = next((i["count"] for i in self.items if i["letter"] == item["letter"]), 0)
             if item["count"] - remaining == count:
                 if self.recount:
-                    stock_count.transferred(self, item['raw'])
+                    stock_count.transferred(self, item["raw"])
                 return f"已放下{item['name']} × {count}，该组还剩 {remaining}。"
             return "未核实放下的数量，请查看背包和原版消息。"
         if op in ("pickup", "eat", "drink", "read", "throw"):

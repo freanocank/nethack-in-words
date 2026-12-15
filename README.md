@@ -99,6 +99,8 @@ If a pet blocks your route, compare the detour with [waiting one turn](experimen
 
 [Resuming a walk](experiments/round52/README.md) avoids cells already visited on the way to this destination. If you want to backtrack, say `允许走回头路，继续去刚才那儿` and review the route. Permission lasts for one segment.
 
+After walking onto gold, say `只拿两枚` or `地上留一枚` in your next message. [Check the amount to take and leave](experiments/round53/README.md), then click `确认拾取`. The walk never authorizes a pickup.
+
 See the [location tests](experiments/round13/README.md), [route previews](experiments/round14/README.md), [single-step checks](experiments/round15/README.md), [picking from a pile](experiments/round16/README.md) and [changing the count](experiments/round17/README.md). The examples below also work in the standard client.
 
 The gold `@` marks your character. Click a symbol for its Chinese description or select **全图** for the explored map. Click an inventory item for its original name and available actions. Press Enter to submit a command and ↑ or ↓ to recall earlier inputs.

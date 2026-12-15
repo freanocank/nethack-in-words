@@ -15,7 +15,10 @@ from experiments.round42.opening import client
 from farlook import Glance
 from nhtty import Frame
 
-HASHES = {"arrival": "a73750210cb7ff63fcdb45da6c59e91926cdf6010a6b350d8b37790e507826ca"}
+HASHES = {
+    "field": "804a3b89f80a085a3227ab77538a36a1ca57913f5177c82c90b7d34f18282aa4",
+    "arrival": "a73750210cb7ff63fcdb45da6c59e91926cdf6010a6b350d8b37790e507826ca",
+}
 
 
 class UnknownKey(Exception):

@@ -101,6 +101,8 @@ cd nethack-in-words
 
 [中断后续走](experiments/round52/README.md)会避开这次行程已走过的格子。如果愿意折返，可以说「允许走回头路，继续去刚才那儿」。核对路线后再确认，折返许可只对这一段有效。
 
+走到金币格后，下一句可以直接说「只拿两枚」或「地上留一枚」。[核对拿走和留下的数量](experiments/round53/README.md)后点「确认拾取」。确认行走时不会拾取。
+
 详见[定位测试](experiments/round13/README.md)、[路线预览](experiments/round14/README.md)、[单步检查](experiments/round15/README.md)、[指定拾取](experiments/round16/README.md)和[拾取改量](experiments/round17/README.md)。下面的例句也适用于常规试玩局。
 
 金色的 `@` 是自己。点地图符号可以查看中文解释，点「全图」查看整层已知地图。背包里的字母是本局原版物品编号。点物品可以查看原名和操作。中文输入框按回车发送，↑ 和 ↓ 翻阅本页输入历史。

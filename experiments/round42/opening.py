@@ -17,6 +17,7 @@ HERE = Path(__file__).resolve().parent
 HASH = "e8d973e072e2f549db7e322bf0b830f170bf097949083c086d625f80e2ea8ebc"
 BASE = dict(
     review_context=True,
+    pack_counts=True,
     dialogue_mode=True,
     route_steps=True,
     ground_pickups=True,
@@ -104,6 +105,7 @@ def say(g, row, text):
             keys=[s["key"] for s in g.steps],
             turn=event["turn"],
             model=event["model"],
+            message=event["message"],
             timing=event["timing"],
         )
     )

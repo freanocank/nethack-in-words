@@ -265,6 +265,7 @@ def _item(op, target, verb, direction=None):
             return {"op": "unsafe"}
         return _repeat("drop_some", counted[1], target=counted[2])
     if op == "takeoff":
+        target = re.sub(r"^(?:我)?头上(?:戴着?)?的(?=(?:[这那一]顶)?(?:软呢帽|帽子|头盔)$)", "", target)
         target = re.sub(r"^(?:脚上|头上|手上|外头|外面|外层)的?(?=[这那一][双顶只件])", "", target)
     if op in ("takeoff", "wear", "puton", "eat", "drink", "read", "drop", "apply", "throw"):
         target = _PREFIX.sub("", target)
@@ -333,7 +334,7 @@ def parse(text: str) -> dict:
             text = compact = consume[2] + consume[1]
     if not question and (
         search := re.fullmatch(
-            r"(?:就?在(?:这儿|这里|原地))?再?(?:仔细)?(?:搜|搜索|搜寻)上?" + _NUM + r"(?:下|次|遍)", compact
+            r"(?:就?在(?:这儿|这里|原地)|原地)?再?(?:仔细)?(?:搜|搜索|搜寻)上?" + _NUM + r"(?:下|次|遍)", compact
         )
     ):
         return _repeat("search", search[1])
@@ -478,6 +479,16 @@ def parse(text: str) -> dict:
         if _COUNTED.fullmatch(ground[1]):
             return _item("drop", ground[1], "放下")
         return {"op": "unsafe"}
+    if not direction and (ground := re.fullmatch(
+        r"(?:把|将)(.+?)搁(?:在|到)?(?:地上|脚下|脚边)", compact
+    )):
+        if _COUNTED.fullmatch(ground[1]):
+            return _item("drop", ground[1], "放下")
+        return {"op": "unsafe"}
+    if not direction and (hat := re.fullmatch(
+        r"(?:重新戴上((?:[这那一]顶)?(?:软呢帽|帽子|头盔))|(?:把|将)((?:[这那一]顶)?(?:软呢帽|帽子|头盔))重新戴上)", compact
+    )):
+        return _item("wear", hat[1] or hat[2], "戴上")
     if text.startswith("拿起") and text.endswith("用"):
         return _item("apply", text[2:-1], "用", direction)
     for verb, op in _VERBS:

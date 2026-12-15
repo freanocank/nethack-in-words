@@ -288,6 +288,7 @@ class Adventure:
     step_filter = None
     broad_steps = True
     routes = False
+    pack_counts = False
     broad_routes = True
     check_routes = False
     path_info = None
@@ -346,6 +347,7 @@ class Adventure:
         stair_walk=False,
         gold_walk=False,
         gold_choice=False,
+        pack_counts=False,
         collect_gold=False,
     ):
         self.watch_turns = watch_turns
@@ -354,6 +356,7 @@ class Adventure:
         self.stair_walk = stair_walk and route_steps and watch_turns
         self.gold_walk = gold_walk and route_steps and watch_turns
         self.gold_choice = gold_choice and self.gold_walk
+        self.pack_counts = pack_counts
         self.guide = guide
         self.key_help = key_help or guide is not None
         self.door_review = door_review
@@ -843,6 +846,8 @@ class Adventure:
 
     def understand(self, text, clock):
         """Only the live game can bind a reference. Practice uses recognize directly."""
+        if self.pack_counts and (request := clock.measure("parse_ms", queries.pack_count, text)):
+            return request, "中文"
         if self.key_help and (request := clock.measure("parse_ms", key_help.parse, text)):
             correct = getattr(self.guide, "correct_key", None)
             if correct:
@@ -965,6 +970,8 @@ class Adventure:
         return result, source
 
     def recognize(self, text, clock):
+        if self.pack_counts and (request := clock.measure("parse_ms", queries.pack_count, text)):
+            return request, "中文"
         if self.meal_review and (plan := self._meal(text, clock)):
             return plan
         if self.route_steps and (plan := self._step(text, clock)):
@@ -1606,7 +1613,8 @@ class Adventure:
             if op == "inspect":
                 if self.dialogue_mode and (item := dialogue.resolve_item(self.items, op, target)):
                     self._next_focus = dict(target=target, item=item.copy(), at=self.frame.fingerprint)
-                return queries.describe(self.items, target)
+                reply = queries.describe(self.items, target)
+                return reply + "只统计背包清单，不含容器里的物品。" if intent.get("pack_count") else reply
             if op == "gear":
                 worn = [item_label(i) + "（" + i["slot"] + "）" for i in self.items if i["equipped"]]
                 return "当前装备有" + "、".join(worn) + "。" if worn else "没有装备在身的物品。"

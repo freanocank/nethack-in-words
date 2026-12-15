@@ -26,6 +26,35 @@ _DETAIL = re.compile(
 )
 
 
+# Only an explicit inventory scope can answer a quantity question. A sack or
+# a floor stack is a different source, even if it contains the same object.
+_PACK = r"(?:我(?:的|现在)?|现在)?(?:身上|随身|背包(?:里[面头]?|中|内)?|包里[面头]?|行囊里?|物品栏里?)的?"
+_TOTAL = r"(?:现在|目前|一共|总共)?(?:还?(?:剩下?|有|带[着了]?|装着?)|携带[着了]?)?(?:一共|总共)?"
+_HOW_MANY = r"(?:几|多少)[个件把只瓶卷张块份枚条双根面顶颗本柄支套盏袋粒盒副包]?"
+_COUNT = re.compile(
+    rf"(?:请你?|麻烦你?|帮我|给我)?(?:帮我)?(?:数一?数|清点|看看|查查|查|查看)?(?:一下)?"
+    rf"(?:{_PACK}|我(?:现在)?(?:还?带[着了]?|携带[着了]?))"
+    rf"(?:{_TOTAL}{_HOW_MANY}(?P<after>[\u3400-\u9fff]{{1,14}}?)|"
+    rf"(?P<before>[\u3400-\u9fff]{{1,14}}?){_TOTAL}{_HOW_MANY})"
+    r"(?:来着|呢|了|呀|啊)?[?？。！!]?"
+)
+_COUNT_NOUNS = set(inventory.NAMES.values()) | {
+    name for category, names in inventory.CATEGORIES.items() if category != "coin" for name in names
+} | {"干粮", "粮食"} | {
+    color + "药水" for color in inventory.QUALIFIERS.values() if color.endswith("色")
+}
+
+
+def pack_count(text):
+    if len(text) > 80 or not text.isprintable() or ("几" not in text and "多少" not in text):
+        return None
+    match = _COUNT.fullmatch(text.replace(" ", ""))
+    if match:
+        target = match["after"] or match["before"]
+        if target in _COUNT_NOUNS and target not in inventory.CATEGORIES["coin"]:
+            return dict(op="inspect", target=target, pack_count=True)
+
+
 def parse(text):
     if _LOOK.fullmatch(text):
         return {"op": "look"}

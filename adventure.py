@@ -36,6 +36,7 @@ import route_walk
 import route_words
 import sacks
 import stock_count
+import stock_take as taking_stock
 import surroundings
 import rest_until
 import turn_watch
@@ -289,6 +290,7 @@ class Adventure:
     step_filter = None
     broad_steps = True
     routes = False
+    stock_take = False
     stock_counts = False
     stock_focus = None
     stock_info = None
@@ -353,6 +355,7 @@ class Adventure:
         gold_choice=False,
         pack_counts=False,
         stock_counts=False,
+        stock_take=False,
         collect_gold=False,
     ):
         self.watch_turns = watch_turns
@@ -398,6 +401,7 @@ class Adventure:
         self.review_context = review_context
         self.dialogue_mode = dialogue_mode or portions or reserves
         self.portions = portions or reserves
+        self.stock_take = stock_take and stock_counts and self.ground_pickups and self.portions
         self.reserves = reserves
         self.tty = Tty(home, player, persistent=fast_tty, role=role)
         self.logs = self.tty.home / "记录"
@@ -857,6 +861,8 @@ class Adventure:
         """Only the live game can bind a reference. Practice uses recognize directly."""
         if self.stock_counts and (plan := clock.measure("parse_ms", stock_count.recognize, self, text)):
             return plan, "指代" if plan.get("stock_reference") else "中文"
+        if self.stock_take and (plan := clock.measure("parse_ms", taking_stock.recognize, self, text)):
+            return plan, "指代"
         if self.pack_counts and (request := clock.measure("parse_ms", queries.pack_count, text)):
             return request, "中文"
         if self.key_help and (request := clock.measure("parse_ms", key_help.parse, text)):
@@ -1129,6 +1135,7 @@ class Adventure:
             watch=bool(intent.get("watch")),
             hp_goal=intent.get("hp_goal"),
             stock=stock_count.title(intent.get("stock_sources", "")),
+            stock_from=stock_count.title(intent.get("stock_from", "")),
             walk_gold="gold_side" in intent,
             collect_gold="collect_count" in intent,
             walk_stairs=intent.get("stairs") if intent.get("direct") else None,
@@ -1241,7 +1248,7 @@ class Adventure:
             self.ground_snapshot = None
         if self.stock_focus is prior_stock:
             self.stock_focus = None
-        if self.intent.get("floor_reference") or self.intent.get("stock_sources") or self.intent.get("stock_error"):
+        if self.intent.get("floor_reference") or self.intent.get("stock_sources") or self.intent.get("stock_from") or self.intent.get("stock_error"):
             context = None
         self.focus = self._next_focus
         if self.routes:

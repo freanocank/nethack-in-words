@@ -1521,6 +1521,7 @@ async function pollModel() {
 }
 const keyQueue = [];
 function previewHint(p, unknown) {
+  if (p.stock_from) return "先核对" + p.stock_from + "的物品与数量，再单独确认是否取用。";
   if (p.stock) return "只清点" + p.stock + "。不存取物品，也不拾取。";
   if (p.collect_gold) return "先确认路线，抵达后查看脚下，拾取数量需另行确认。";
   if (p.walk_gold) return `先画出到金币的路线，最多 ${p.walk_limit} 步。确认后才移动，最后一步不拾取。`;
@@ -1577,8 +1578,8 @@ async function preview(text) {
       });
     }
     const controls = [];
-    if (!p.stock && !p.followup && !p.watch && !p.walk_limit) controls.push(button(box, "纠错，不执行", () => submit(true)));
-    const action = p.stock ? "查看数量" : p.walk_limit ? "核对路线" : p.watch ? "核对停止条件" : p.door === true ? "核对相邻门" : p.followup ? "核对物品" : unknown ? "记入记录" : "继续执行";
+    if (!p.stock_from && !p.stock && !p.followup && !p.watch && !p.walk_limit) controls.push(button(box, "纠错，不执行", () => submit(true)));
+    const action = p.stock_from ? "核对来源" : p.stock ? "查看数量" : p.walk_limit ? "核对路线" : p.watch ? "核对停止条件" : p.door === true ? "核对相邻门" : p.followup ? "核对物品" : unknown ? "记入记录" : "继续执行";
     controls.push(button(box, action, () => submit(false), "primary"));
     for (const b of controls) b.disabled = true;
     requestAnimationFrame(() => {

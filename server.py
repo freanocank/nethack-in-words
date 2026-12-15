@@ -213,6 +213,7 @@ def main():
     p.add_argument("--practice", action="store_true", help="Open the optional practice dialog")
     p.add_argument("--model", choices=(*predictors.NAMES, "light"), default="qwen")
     p.add_argument("--fast-tty", action="store_true")
+    p.add_argument("--stock-take", action="store_true", help="Propose taking one counted stack from a named source")
     p.add_argument("--stock-counts", action="store_true", help="Read counts for carried items, sack contents and the ground separately")
     p.add_argument("--pack-counts", action="store_true", help="Count a named item in the current inventory")
     p.add_argument("--collect-gold", action="store_true", help="Offer a separate gold pickup after walking to a named pile")
@@ -224,6 +225,8 @@ def main():
     p.add_argument("--watch-turns", action="store_true", help="Confirm bounded searches and waits with a visible creature stop condition")
     p.add_argument("--open", action="store_true")
     args = p.parse_args()
+    if args.stock_take:
+        args.stock_counts = args.ground_followups = args.portions = True
     if args.gold_choice and not args.gold_walk:
         p.error("--gold-choice requires --gold-walk")
     if args.gold_walk and not (args.route_steps and args.watch_turns):
@@ -368,6 +371,7 @@ def main():
         gold_choice=args.gold_choice,
         pack_counts=args.pack_counts,
         stock_counts=args.stock_counts,
+        stock_take=args.stock_take,
         collect_gold=args.collect_gold,
         door_filter=door_filter,
         meal_filter=meal_filter,

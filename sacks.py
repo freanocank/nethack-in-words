@@ -258,6 +258,8 @@ def execute(game, intent, approved, apply_key, question_matches):
     if len(bags) != 1 or not _ordinary(bags[0]):
         return "需要随身携带且能唯一确认的普通麻袋。没有执行。"
     bag = bags[0]
+    if intent.get("stock_from") and (bag["letter"], bag["raw"]) != intent.get("stock_bag"):
+        return "麻袋信息与刚才清点时不同，请重新清点。没有取出物品。"
     if intent.get("generic_bag") and not only_bag(game.items, bag):
         return "有多个可能的袋子。请明确说「麻袋」。没有移动物品。"
     if op in ("stash", "stash_some"):
@@ -304,4 +306,7 @@ def execute(game, intent, approved, apply_key, question_matches):
     if len(matches) != 1:
         game.press("\x1b")
         return "麻袋里没有唯一匹配的物品。没有取出任何东西。"
+    if intent.get("stock_from") and matches[0]["raw"] != intent.get("stock_raw"):
+        game.press("\x1b")
+        return "麻袋内的物品与刚才清点时不同。没有取出物品。"
     return _propose(game, intent, matches[0], bag, putting=False)

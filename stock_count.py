@@ -8,6 +8,7 @@ import ground_pickup
 import inventory
 import queries
 import sacks
+import stock_take
 
 LABELS = {"P": "背包", "S": "随身麻袋", "F": "脚下"}
 _PLACES = {
@@ -105,8 +106,8 @@ def recognize(game, text):
     return request(text, focus)
 
 
-def remember(game, target):
-    game.stock_focus = (ground_dialogue.stamp(game.frame), target)
+def remember(game, target, choices=None):
+    game.stock_focus = (ground_dialogue.stamp(game.frame), target, choices or {})
 
 
 def title(sources):
@@ -125,6 +126,8 @@ def panel(game):
             "一共多少，分别在哪",
             {"S": "麻袋里呢", "F": "脚下呢", "P": "背包里呢"}[missing],
         ]
+    if game.stock_take and game.stock_focus:
+        options = [*stock_take.examples(game.stock_focus), *options][:2]
     return dict(summary="清点 · " + info["target"], examples=options)
 
 
@@ -175,7 +178,11 @@ def describe(game, intent, apply_key, question_matches):
             else sum(i["count"] for i in inventory.candidates(items, "inspect", target))
         )
     game.stock_info = dict(target=target, counts=counts)
-    remember(game, target)
+    remember(
+        game,
+        target,
+        stock_take.anchors(rows, sources, target) if game.stock_take else None,
+    )
     shown = "、".join(
         LABELS[k] + ("未核实" if v is None else f" × {v}") for k, v in counts.items()
     )

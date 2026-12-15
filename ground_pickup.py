@@ -178,6 +178,8 @@ def offer(game, intent):
     item = resolve(rows, target)
     if not item:
         return f"脚下找不到唯一能核对的「{target}」。没有拾取。"
+    if intent.get("stock_from") and item.raw != intent.get("stock_raw"):
+        return "脚下物品与刚才清点时不同。没有拾取。"
     if intent.get("after_walk") and (
         item.noun != "金币"
         or not re.fullmatch(r"a gold piece|[1-9][0-9]* gold pieces", item.raw)

@@ -16,6 +16,7 @@ NAMES = dict(
     route_step="沿路线走一步",
     around="观察周围",
     gear="查看装备",
+    autopickup="自动拾取",
     adjust="调整背包字母",
     inventory="查看背包",
     inspect="查看背包物品",
@@ -95,7 +96,7 @@ DIRECTED = {
 }
 PORTIONS = {"stash_some", "retrieve_some"}
 RESERVES = {"stash_keep", "retrieve_keep", "drop_keep"}
-TARGETED = ITEMS | RESERVES | PORTIONS | {"adjust", "glance", "locate", "path", "pickup", "pickup_some", "name", "cast", "stash", "retrieve", "inspect"}
+TARGETED = ITEMS | RESERVES | PORTIONS | {"adjust", "autopickup", "glance", "locate", "path", "pickup", "pickup_some", "name", "cast", "stash", "retrieve", "inspect"}
 REPEATED = RESERVES | PORTIONS | {"move", "search", "wait", "drop_some", "pickup_some"}
 
 ACTIONS = [
@@ -126,7 +127,11 @@ def validate(label):
         if type(count) is not int or not 1 <= count <= 20:
             raise ValueError("次数须为 1 至 20 的整数。")
         out["count"] = count
-    if op == "path":
+    if op == "autopickup":
+        if label.get("target") not in ("查询", "开启", "关闭"):
+            raise ValueError("请选择查询、开启或关闭。")
+        out["target"] = label["target"]
+    elif op == "path":
         target = label.get("target")
         if not isinstance(target, str) or target not in DESTINATIONS:
             raise ValueError("请选择一个可用目的地。")

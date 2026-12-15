@@ -31,6 +31,7 @@ import meal_choice
 import meals
 import menu_page
 import pet_pause
+import pickup_setting
 import portions as transfers
 import predictors
 import quantity_edit
@@ -57,6 +58,7 @@ KEYS = dict(
     look=":",
     glance=";",
     inspect="i",
+    autopickup="@",
     adjust="#adjust\r",
     balance="$",
     search="s",
@@ -288,6 +290,8 @@ class Adventure:
     guide = None
     key_tip = None
     door_filter = None
+    pickup_settings = False
+    setting_focus = setting_filter = None
     letter_edits = False
     letter_conflict = None
     gear_dialogue = False
@@ -375,6 +379,7 @@ class Adventure:
         meal_list=False,
         door_review=False,
         door_filter=None,
+        pickup_settings=False,
         letter_edits=False,
         gear_dialogue=False,
         spoken_commands=False,
@@ -421,6 +426,7 @@ class Adventure:
         self.avoid_retrace = avoid_retrace and self.resume_walk
         self.stopped_walk = None
         self.spoken_targets = spoken_targets and (self.stair_walk or self.gold_walk)
+        self.pickup_settings = pickup_settings
         self.letter_edits = letter_edits
         self.gear_dialogue = gear_dialogue or letter_edits
         self.spoken_commands = spoken_commands or action_filter is not None
@@ -478,6 +484,7 @@ class Adventure:
         self.start()
 
     def start(self):
+        self.setting_focus = None
         self.letter_conflict = None
         self.recent_armor = self.armor_receipt = None
         self.stock_focus = self.stock_info = self.last_transfer = None
@@ -540,6 +547,7 @@ class Adventure:
         )
 
     def press(self, key, *, cursor=False):
+        self.setting_focus = None
         self.letter_conflict = None
         self.recent_armor = self.armor_receipt = None
         self.key_tip = None
@@ -751,6 +759,8 @@ class Adventure:
             "resume_cap": saved.cap if saved and not saved.only_back else 0,
             "back_steps": saved.back_steps if saved else 0,
             "door_walk": self.door_walk,
+            "setting_summary": panel.get("setting_summary", ""),
+            "setting_shortcut": pickup_setting.shortcut(self),
             "gear_summary": panel.get("gear_summary", ""),
             "letter_choices": letter_choice.buttons(self),
             "armor_shortcut": kit.shortcut(self),
@@ -772,6 +782,7 @@ class Adventure:
             "actions": [
                 a for a in actions.ACTIONS
                 if (self.gear_dialogue or a["op"] != "adjust")
+                and (self.pickup_settings or a["op"] != "autopickup")
                 and (self.reserves or a["op"] not in actions.RESERVES)
                 and (self.ground_pickups or a["op"] != "pickup_some")
                 and (self.route_steps or a["op"] != "route_step")
@@ -943,6 +954,8 @@ class Adventure:
         return None
 
     def understand(self, text, clock):
+        if self.pickup_settings and (plan := pickup_setting.recognize(self, text, clock)):
+            return plan, "模型" if plan.get("setting_model") else "指代" if plan.get("setting_reference") else "中文"
         if self.gear_dialogue and (plan := clock.measure("parse_ms", kit.recognize, self, text)):
             return plan, "指代" if plan.get("anchor") or plan.get("armor_reference") else "中文"
         prior, source = self._understand(text, clock)
@@ -1259,7 +1272,7 @@ class Adventure:
             arrival_amount=intent.get("arrival_amount"),
             walk_stairs=intent.get("stairs") if intent.get("direct") else None,
             walk_limit=intent.get("limit") if intent.get("op") == "route_walk" else None,
-            followup=any(intent.get(k) for k in ("armor_reference", "anchor", "followup", "floor_reference", "door_reference", "door_implicit")),
+            followup=any(intent.get(k) for k in ("setting_reference", "armor_reference", "anchor", "followup", "floor_reference", "door_reference", "door_implicit")),
             prediction=actions.normalize(intent),
             timing=timing,
             source=source,
@@ -1272,6 +1285,7 @@ class Adventure:
         prior_transfer = self.last_transfer
         previous_walk = self.stopped_walk
         conflict = self.letter_conflict
+        prior_setting = self.setting_focus
         prior_armor = self.recent_armor
         prior_arrival = self.gold_arrival
         cache = None
@@ -1345,7 +1359,7 @@ class Adventure:
         elif kind == "sync":
             self.intent = {"op": "sync"}
             if self.frame.mode == "play":
-                if self.dialogue_mode or self.meal_review or self.door_review:
+                if self.dialogue_mode or self.meal_review or self.door_review or self.pickup_settings:
                     self.pending = None
                 self.refresh()
             reply = self.hint() or "已返回中文输入。"
@@ -1372,6 +1386,10 @@ class Adventure:
             self.ground_snapshot = None
         if self.letter_conflict is conflict:
             self.letter_conflict = None
+        if self.setting_focus is prior_setting:
+            self.setting_focus = None
+        if self.intent.get("setting_reference"):
+            context = None
         if self.recent_armor is prior_armor:
             self.recent_armor = None
         if self.intent.get("armor_reference") or self.intent.get("anchor"):
@@ -1436,6 +1454,8 @@ class Adventure:
             self.pending = None
             if self.frame.fingerprint != question["at"]:
                 return "画面有变化，请重新选择。"
+            if self.pickup_settings and question["intent"].get("op") == "autopickup":
+                return pickup_setting.confirm(self, question, text)
             if self.gear_dialogue and question["intent"].get("op") == "adjust":
                 return kit.confirm(self, question, text, KEYS["adjust"])
             if self.gear_dialogue and question["intent"].get("armor_reference"):
@@ -1606,6 +1626,10 @@ class Adventure:
             self.native_menu = False
         if self.frame.mode != "play":
             return self.answer(text, op, intent)
+        if self.pickup_settings and intent.get("setting_error"):
+            return intent["setting_error"]
+        if op == "autopickup":
+            return pickup_setting.offer(self, intent) if self.pickup_settings else pickup_setting.HINT
         if self.gear_dialogue and intent.get("gear_error"):
             return intent["gear_error"]
         if op == "adjust":
@@ -1762,6 +1786,8 @@ class Adventure:
         direction = intent.get("direction", "")
         target = intent.get("target", "")
         count = intent.get("count", 1)
+        if op == "autopickup":
+            return pickup_setting.HINT
         if op == "adjust":
             return kit.HINT
         if self.door_review and op in ("open", "close"):

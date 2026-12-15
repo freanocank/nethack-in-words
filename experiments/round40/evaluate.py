@@ -20,10 +20,11 @@ from nhtty import DIRECTIONS, OFFSET, Frame
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "holdout": "f96c4d540021fefbe1f1b16221d5fe9d419ae122cd79137b2be6868ea999c6c5",
     "field": "995f7d7e52b77d75c688cc7af661ba33b30b4f38cfaf5b62900ad9b83a20c71f",
     "collect": "d3a188fb407d3392b59b323a108cdd63b6bbb2bd9b9a9e32d46071d515a2f837",
 }
-SIZES = {"collect": 48, "field": 40}
+SIZES = {"collect": 48, "field": 40, "holdout": 40}
 MODES = (
     "previous",
     "previous_off",
@@ -36,6 +37,10 @@ MODES = (
     "new_char",
     "new_cues",
     "new_mini",
+    "safe_char",
+    "safe_cues",
+    "safe_mini",
+    "safe_loose",
 )
 VECTORS = dict(L="w", R="e", U="n", S="s", A="nw", B="ne", C="sw", D="se")
 DELTAS = {DIRECTIONS[name]: delta for name, delta in OFFSET.items()}
@@ -80,7 +85,15 @@ def suites():
 STRICT = collect_gold.parse
 
 
-def extended(text, model):
+# These cues were selected after the second set. Do not accept arbitrary
+# prefaces that could encode a denial, quote, condition or a prior action.
+PREFACE = re.compile(
+    r"不|没|别|勿|莫|甭|无|并非|无需|说|问|叫|让|听|告诉|话|刚|曾|前|过去|已经|原本|昨日|昨天|上次|早|他|她|人|朋友"
+    r"|好像|大概|可能|也许|似乎|或许|看起来|可以|怕|会|若|如|假|要是|等|再|待|稍|以后|明天|下次|晚|例|引用|翻译|记|建议|能|谁|哪|怎么|该|是否|吗|呢|难道"
+)
+
+
+def extended(text, model, guarded=False):
     """Offline only. Test transfer to requests containing an unfamiliar preface."""
     proposal = STRICT(text)
     if not proposal or proposal["op"] == "route_walk":
@@ -89,6 +102,8 @@ def extended(text, model):
         r"([^上下左右去走零一二三四五六七八九十两0-9]{1,8}?)(去.+|过去.+|走到.+)", text
     )
     if not m:
+        return proposal
+    if guarded and (PREFACE.search(m[1]) or not re.fullmatch(r"[一-鿿，,]+", m[1])):
         return proposal
     relaxed = STRICT(m[2])
     if not relaxed or relaxed["op"] != "route_walk":
@@ -117,9 +132,9 @@ def trial(row, mode, adviser, interrupted, models):
 
         if mode in models:
             score.threshold = models[mode].threshold
-            return extended(text, score)
-        if mode == "loose":
-            return extended(text, None)
+            return extended(text, score, mode.startswith("safe_"))
+        if mode in ("loose", "safe_loose"):
+            return extended(text, None, mode == "safe_loose")
         return STRICT(text)
 
     def read(game, x, y):
@@ -266,6 +281,9 @@ def main():
             new_char=HEAD.load_light(OUT / "char.json"),
             new_cues=HEAD.load_light(OUT / "char_cues.json"),
             new_mini=HEAD.load(load_model(LEGACY, BASE).requires_grad_(False).eval()),
+        )
+        models.update(
+            {"safe_" + k: models["new_" + k] for k in ("char", "cues", "mini")}
         )
         with (
             patch("adventure.Clock", Meter),

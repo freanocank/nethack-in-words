@@ -68,6 +68,7 @@ def candidate(text, stop):
     # Leave questions, quotations and commentary visible to the scorer.
     rest = (
         masked.replace("地标边上", "地标边")
+        .replace("地标那里", "地标那儿")
         .replace("停一下", "停")
         .replace("停下", "停")
     )

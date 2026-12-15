@@ -32,6 +32,7 @@ class SpokenWalk(unittest.TestCase):
             "走到门后",
             "往门内走",
             "去门里",
+            "我想去门里面站着",
             "你带我去过门前了",
             "去门右侧",
             "挪到门边，最多二十一步",
@@ -104,6 +105,9 @@ class SpokenWalk(unittest.TestCase):
         ):
             t.say(text)
             self.assertFalse(t.game.pending or t.keys, text)
+        t.say("我想去门那里站着")
+        self.assertEqual(t.game.pending["plan"].goal, point("L", 4))
+        t.say("取消")
         t.say("往门边靠，先不要开")
         self.assertEqual(t.game.pending["plan"].goal, point("L", 4))
         t.say("取消")

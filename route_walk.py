@@ -92,7 +92,10 @@ def blocked(game, request):
             or frame.cell(*plan.goal) != wanted
         ):
             return "预览终点与指定楼梯不符。请重新预览。"
+    pets = set(map(tuple, frame.pets or ()))
     for point in plan.points[: request["limit"]]:
+        if point in pets:
+            return f"宠物挡在路线上的 ({point[0]},{point[1]})，请重新预览。"
         tile = frame.cell(*point)
         if tile not in _TILES or (tile in "<>" and point != plan.goal):
             return "这段路线包含物品或无法核对的地形。请缩短步数或重新选点。"
@@ -174,7 +177,15 @@ def confirm(game, question, text):
         summary += "已到目标旁。" if plan.adjacent else "已到达目标。"
     elif not reason:
         summary += "已到步数上限。"
-    if not reason and done < len(plan.points):
+        # A pet can cross the preview exactly on the last authorized turn.
+        remaining = plan.points[done:]
+        pets = set(map(tuple, game.frame.pets or ()))
+        if point := next((p for p in remaining if p in pets), None):
+            return summary + f"宠物挡在剩余路线的 ({point[0]},{point[1]})，请重新预览。"
+        if issue := route_guard.before(
+            game.frame, remaining[0], terrain=initial.cell(*remaining[0])
+        ):
+            return summary + issue + "请重新预览。"
         game.path_info = plan.display(skip=done)
         summary += f"余下 {len(plan.points) - done} 步，继续前需重新确认。"
     return summary + reason

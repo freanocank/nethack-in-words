@@ -47,6 +47,21 @@ class Walk(unittest.TestCase):
         t.say("确定")
         self.assertEqual(self.look.call_count, 4)
 
+    def test_pet_arrives_exactly_at_cap(self):
+        for square in ((10, 4), (11, 4)):
+            t = preview()
+            t.say(LIMIT)
+            pet = screen(
+                (9, 4), 3, tiles={(11, 4): ">", square: "d"}, pets=[list(square)]
+            )
+            t.expect(("l", scene(1)), ("l", pet))
+            reply = t.say("确定")
+            self.assertIn("已到步数上限", reply)
+            self.assertIn("宠物", reply)
+            self.assertFalse(t.game.walk_plan or t.game.path_info)
+            t.say(WALK)
+            self.assertFalse(t.game.pending)
+
     def test_no_stale_path_or_impersonated_goal(self):
         for text in ("确定，再走一步", "取消", "确认", "不", "改成一步", "好"):
             t = preview()

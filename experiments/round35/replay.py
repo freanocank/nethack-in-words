@@ -158,9 +158,12 @@ def trial(g, row):
         return outcome
     back = event["path"]
     check(g.frame.cell(*back["goal"]) == "<", "not_stairs")
-    state, event = quiet(g, row, "up_offer", BACK)
+    capped = row["index"] % 2 == 1
+    request = "顺着这条路径走到上楼梯，遇怪就停，最多两步" if capped else BACK
+    row["return_request"] = request
+    state, event = quiet(g, row, "up_offer", request)
     if state["pending"] == "route_walk":
-        row["back"] = confirm(g, row, back, 20)
+        row["back"] = confirm(g, row, back, 2 if capped else 20)
     else:
         row["back"] = "refused"
     return outcome

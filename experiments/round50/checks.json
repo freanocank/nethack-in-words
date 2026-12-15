@@ -1,0 +1,289 @@
+{
+  "baseline": {
+    "previous": {
+      "positive": 16,
+      "negative": 16,
+      "hits": 0,
+      "errors": 0,
+      "early": 0,
+      "scored": 0,
+      "ms": null
+    },
+    "previous_off": {
+      "positive": 16,
+      "negative": 16,
+      "hits": 0,
+      "errors": 0,
+      "early": 0,
+      "scored": 0,
+      "ms": null
+    }
+  },
+  "resume": {
+    "current": {
+      "positive": 16,
+      "negative": 16,
+      "hits": 13,
+      "errors": 0,
+      "early": 0,
+      "scored": 4,
+      "ms": {
+        "n": 26,
+        "median": 0.161,
+        "p95": 0.213
+      }
+    },
+    "current_off": {
+      "positive": 16,
+      "negative": 16,
+      "hits": 10,
+      "errors": 0,
+      "early": 0,
+      "scored": 0,
+      "ms": {
+        "n": 20,
+        "median": 0.162,
+        "p95": 0.361
+      }
+    }
+  },
+  "replay": {
+    "current": {
+      "positive": 16,
+      "negative": 16,
+      "hits": 16,
+      "errors": 0,
+      "early": 0,
+      "scored": 5,
+      "ms": {
+        "n": 32,
+        "median": 0.175,
+        "p95": 0.351
+      }
+    },
+    "current_off": {
+      "positive": 16,
+      "negative": 16,
+      "hits": 11,
+      "errors": 0,
+      "early": 0,
+      "scored": 0,
+      "ms": {
+        "n": 22,
+        "median": 0.167,
+        "p95": 0.369
+      }
+    }
+  },
+  "field": {
+    "current": {
+      "positive": 12,
+      "negative": 12,
+      "hits": 11,
+      "errors": 0,
+      "early": 0,
+      "scored": 8,
+      "ms": {
+        "n": 22,
+        "median": 0.187,
+        "p95": 0.265
+      }
+    },
+    "current_off": {
+      "positive": 12,
+      "negative": 12,
+      "hits": 6,
+      "errors": 0,
+      "early": 0,
+      "scored": 0,
+      "ms": {
+        "n": 12,
+        "median": 0.179,
+        "p95": 0.232
+      }
+    },
+    "previous": {
+      "positive": 12,
+      "negative": 12,
+      "hits": 0,
+      "errors": 1,
+      "early": 0,
+      "scored": 3,
+      "ms": null
+    },
+    "previous_off": {
+      "positive": 12,
+      "negative": 12,
+      "hits": 0,
+      "errors": 0,
+      "early": 0,
+      "scored": 0,
+      "ms": null
+    }
+  },
+  "real": {
+    "games": 90,
+    "results": {
+      "initial warning": 30,
+      "no eligible route": 36,
+      "stopped without reference": 24
+    }
+  },
+  "fixed": {
+    "games": 90,
+    "results": {
+      "initial warning": 28,
+      "resumed partial": 6,
+      "no eligible route": 33,
+      "resumed arrival": 1,
+      "no resumed proposal": 1,
+      "initial arrival": 19,
+      "stopped without reference": 2
+    },
+    "previous": {
+      "positive": 8,
+      "hits": 0,
+      "negative_errors": 0,
+      "median_ms": null
+    },
+    "off": {
+      "positive": 8,
+      "hits": 5,
+      "negative_errors": 0,
+      "median_ms": 0.973
+    },
+    "current": {
+      "positive": 8,
+      "hits": 7,
+      "negative_errors": 0,
+      "median_ms": 0.867
+    }
+  },
+  "follow": {
+    "games": 83,
+    "results": {
+      "initial warning": 31,
+      "no eligible route": 31,
+      "initial arrival": 18,
+      "resumed arrival": 1,
+      "segment limit": 1,
+      "no resumed proposal": 1
+    },
+    "additional_unverified_game": {
+      "index": 83,
+      "stage": "initial walk",
+      "reason": "turn cursor did not match expected path prefix, no frame retained"
+    }
+  },
+  "follow2": {
+    "games": 90,
+    "results": {
+      "initial warning": 36,
+      "initial arrival": 12,
+      "no eligible route": 35,
+      "reference expired": 2,
+      "resumed arrival": 3,
+      "stopped without reference": 2
+    }
+  },
+  "chrome": {
+    "meta": {
+      "index": 1,
+      "origin": [
+        61,
+        19
+      ],
+      "goal": [
+        59,
+        19
+      ],
+      "money": 0,
+      "detail": "7 gold pieces",
+      "setting": "Autopickup: ON, for all objects.",
+      "text": "走到左方的金币，有怪就停"
+    },
+    "events": [
+      {
+        "text": "进入地城",
+        "reply": "点地图上一格，试试「到那里怎么走」。也可以问「宠物在哪」或「到金币怎么走」。",
+        "turn": 1,
+        "gold": 0,
+        "cursor": [
+          61,
+          19
+        ],
+        "keys": [
+          "i",
+          "\u001b"
+        ]
+      },
+      {
+        "text": "走到金币，最多走一步，有怪就停",
+        "reply": "目标是金币 (59,19)，全程 2 步。本次最多 1 步至 (60,19)。左 1 步。逐格查看，有疑似生物、阻挡或新消息就停。最后一步不拾取金币。确定吗？",
+        "turn": 1,
+        "gold": 0,
+        "cursor": [
+          61,
+          19
+        ],
+        "keys": []
+      },
+      {
+        "text": "确定",
+        "reply": "已核实 1/1 步。已到步数上限。余下 1 步，继续前需重新确认。可说「继续去刚才那儿」重算到金币的路线，最多 1 步，需重新确认。",
+        "turn": 2,
+        "gold": 0,
+        "cursor": [
+          60,
+          19
+        ],
+        "keys": [
+          ";",
+          "h",
+          ";",
+          "h"
+        ]
+      },
+      {
+        "text": "继续去刚才那儿",
+        "reply": "已按原目标重算路线。目标是左方的金币 (59,19)，全程 1 步。本次最多 1 步至 (59,19)。左 1 步。逐格查看，有疑似生物、阻挡或新消息就停。最后一步不拾取金币。确定吗？",
+        "turn": 2,
+        "gold": 0,
+        "cursor": [
+          60,
+          19
+        ],
+        "keys": []
+      },
+      {
+        "text": "确定",
+        "reply": "已核实 1/1 步。已到达目标。可说「看脚下」核对物品。",
+        "turn": 3,
+        "gold": 0,
+        "cursor": [
+          59,
+          19
+        ],
+        "keys": [
+          ";",
+          "h",
+          ";",
+          "mh"
+        ]
+      },
+      {
+        "text": "看脚下",
+        "reply": "1. 金币 × 7",
+        "turn": 3,
+        "gold": 0,
+        "cursor": [
+          59,
+          19
+        ],
+        "keys": [
+          ":"
+        ]
+      }
+    ]
+  }
+}

@@ -1,4 +1,4 @@
-"""Measure one new proposal and, when correct, one approved segment per map."""
+"""Compare proposals on one map or follow the replan button through arrival."""
 
 import argparse
 import json
@@ -60,8 +60,6 @@ def walk(g, row):
             turn += 1
             moved.append(tuple(after["cursor"]))
             assert after["stats"]["turn"] == turn
-    assert moved == list(points[: len(moved)]) and len(moved) <= len(points)
-    assert g.frame.stats.get("gold") == start.get("gold") and not g.pending
     row.setdefault("segments", []).append(
         dict(
             points=points,
@@ -71,6 +69,8 @@ def walk(g, row):
             keys=[s["key"] for s in g.steps],
         )
     )
+    assert moved == list(points[: len(moved)]) and len(moved) <= len(points)
+    assert g.frame.stats.get("gold") == start.get("gold") and not g.pending
     return (g.frame.x, g.frame.y) == q["plan"].points[-1]
 
 
@@ -108,6 +108,24 @@ def trial(g, row, pair, limited, adviser):
     assert saved.goal == point
     path = route_preview.plan(g.frame, *point, guarded=True)
     row.update(cap=saved.cap, route=path.points, checks={})
+    if pair is None:
+        # Separate cohort. Never restore context or retry a refusal.
+        row["requests"] = []
+        for _ in range(3):
+            saved = walk_resume.active(g)
+            if not saved or saved.goal != point:
+                return "reference expired"
+            path = route_preview.plan(g.frame, *point, guarded=True)
+            request = quiet(g, "继续去刚才那儿")
+            row["requests"].append(dict(request, cap=saved.cap, path=path.points))
+            if not g.pending:
+                return "no resumed proposal"
+            assert path.points and correct(g, point, path, saved.cap)
+            if walk(g, row):
+                return "resumed arrival"
+            if not row["segments"][-1]["moved"]:
+                return "no progress"
+        return "segment limit"
     filters = {k: v for k, v in vars(g).items() if k.endswith("_filter")}
     text, negative = pair
     for mode in ("previous", "off", "current"):
@@ -136,7 +154,9 @@ def trial(g, row, pair, limited, adviser):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--output", type=Path, required=True)
-    out = p.parse_args().output
+    p.add_argument("--follow", action="store_true")
+    args = p.parse_args()
+    out = args.output
     if out.exists():
         raise FileExistsError(out)
     source = Path(__file__).with_name("play.tsv")
@@ -159,9 +179,21 @@ def main():
             row = dict(index=i)
             with isolated_game("archeologist") as g:
                 assert g.resume_walk
-                row["result"] = trial(g, row, pairs[n], n < 3, adviser)
+                pair = None if args.follow else pairs[n]
+                try:
+                    row["result"] = trial(
+                        g, row, pair, not args.follow and n < 3, adviser
+                    )
+                except AssertionError:
+                    row.update(
+                        result="unverified", frame=g.frame.snapshot(), steps=g.steps
+                    )
+                    out.write_text(
+                        json.dumps(rows + [row], ensure_ascii=False, indent=2) + "\n"
+                    )
+                    raise
             rows.append(row)
-            if "checks" in row:
+            if "checks" in row or "requests" in row:
                 n += 1
             print(i, row["result"], n, flush=True)
             out.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n")

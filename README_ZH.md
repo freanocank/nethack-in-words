@@ -95,6 +95,8 @@ cd nethack-in-words
 
 同一个模型也能听懂「带我走到下楼梯那里，先不下楼」和「挪到金币那儿就行，别捡」。[确认路线](experiments/round49/README.md)后走到目标格，不会换层或拾取金币。
 
+途中停下后，目标仍可核实时，可以说「继续去刚才那儿」或点「重算到原目标的路线」。[核对新路线和步数上限](experiments/round50/README.md)后再确认。先前的拾取请求会失效。
+
 详见[定位测试](experiments/round13/README.md)、[路线预览](experiments/round14/README.md)、[单步检查](experiments/round15/README.md)、[指定拾取](experiments/round16/README.md)和[拾取改量](experiments/round17/README.md)。下面的例句也适用于常规试玩局。
 
 金色的 `@` 是自己。点地图符号可以查看中文解释，点「全图」查看整层已知地图。背包里的字母是本局原版物品编号。点物品可以查看原名和操作。中文输入框按回车发送，↑ 和 ↓ 翻阅本页输入历史。

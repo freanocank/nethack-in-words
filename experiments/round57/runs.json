@@ -1,0 +1,2617 @@
+{
+  "games": [
+    {
+      "text": "现在自动捡起物品还开着吗",
+      "want": "query",
+      "events": [
+        {
+          "text": "现在自动捡起物品还开着吗",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。仍可手动拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        }
+      ],
+      "source": "模型",
+      "op": "autopickup",
+      "target": "查询",
+      "result": "read"
+    },
+    {
+      "text": "请问自动捡起物品开着有用吗",
+      "want": "stop",
+      "events": [
+        {
+          "text": "请问自动捡起物品开着有用吗",
+          "op": "unsafe",
+          "reply": "可单独说「查看自动拾取状态」「开启自动拾取」或「关闭自动拾取」。只支持全局开关。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        }
+      ],
+      "source": "中文",
+      "op": "unsafe",
+      "target": null,
+      "result": "reject"
+    },
+    {
+      "text": "这会儿是不是还在自动拾取",
+      "want": "query",
+      "events": [
+        {
+          "text": "这会儿是不是还在自动拾取",
+          "op": "unsafe",
+          "reply": "可单独说「查看自动拾取状态」「开启自动拾取」或「关闭自动拾取」。只支持全局开关。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        }
+      ],
+      "source": "中文",
+      "op": "unsafe",
+      "target": null,
+      "result": "miss"
+    },
+    {
+      "text": "这会儿是不是该开自动拾取",
+      "want": "stop",
+      "events": [
+        {
+          "text": "这会儿是不是该开自动拾取",
+          "op": "unsafe",
+          "reply": "可单独说「查看自动拾取状态」「开启自动拾取」或「关闭自动拾取」。只支持全局开关。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        }
+      ],
+      "source": "中文",
+      "op": "unsafe",
+      "target": null,
+      "result": "reject"
+    },
+    {
+      "text": "走过去会自动捡东西么",
+      "want": "query",
+      "events": [
+        {
+          "text": "走过去会自动捡东西么",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。仍可手动拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        }
+      ],
+      "source": "模型",
+      "op": "autopickup",
+      "target": "查询",
+      "result": "read"
+    },
+    {
+      "text": "走过去会自动捡装备么",
+      "want": "stop",
+      "events": [
+        {
+          "text": "走过去会自动捡装备么",
+          "op": "unsafe",
+          "reply": "可单独说「查看自动拾取状态」「开启自动拾取」或「关闭自动拾取」。只支持全局开关。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        }
+      ],
+      "source": "中文",
+      "op": "unsafe",
+      "target": null,
+      "result": "reject"
+    },
+    {
+      "text": "请看一下目前自动捡东西的状态",
+      "want": "query",
+      "events": [
+        {
+          "text": "请看一下目前自动捡东西的状态",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。仍可手动拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        }
+      ],
+      "source": "模型",
+      "op": "autopickup",
+      "target": "查询",
+      "result": "read"
+    },
+    {
+      "text": "请看一下目前自动捡东西的攻略",
+      "want": "stop",
+      "events": [
+        {
+          "text": "请看一下目前自动捡东西的攻略",
+          "op": "unsafe",
+          "reply": "可单独说「查看自动拾取状态」「开启自动拾取」或「关闭自动拾取」。只支持全局开关。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        }
+      ],
+      "source": "中文",
+      "op": "unsafe",
+      "target": null,
+      "result": "reject"
+    },
+    {
+      "text": "帮忙查一下自动拾取这个功能开着没",
+      "want": "query",
+      "events": [
+        {
+          "text": "帮忙查一下自动拾取这个功能开着没",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。仍可手动拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        }
+      ],
+      "source": "模型",
+      "op": "autopickup",
+      "target": "查询",
+      "result": "read"
+    },
+    {
+      "text": "帮忙查一下自动拾取怎么开",
+      "want": "stop",
+      "events": [
+        {
+          "text": "帮忙查一下自动拾取怎么开",
+          "op": "unsafe",
+          "reply": "可单独说「查看自动拾取状态」「开启自动拾取」或「关闭自动拾取」。只支持全局开关。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        }
+      ],
+      "source": "中文",
+      "op": "unsafe",
+      "target": null,
+      "result": "reject"
+    },
+    {
+      "text": "我会不会自动捡东西啊",
+      "want": "query",
+      "events": [
+        {
+          "text": "我会不会自动捡东西啊",
+          "op": "unsafe",
+          "reply": "可单独说「查看自动拾取状态」「开启自动拾取」或「关闭自动拾取」。只支持全局开关。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        }
+      ],
+      "source": "中文",
+      "op": "unsafe",
+      "target": null,
+      "result": "miss"
+    },
+    {
+      "text": "我会不会自动捡这件东西啊",
+      "want": "stop",
+      "events": [
+        {
+          "text": "我会不会自动捡这件东西啊",
+          "op": "unsafe",
+          "reply": "可单独说「查看自动拾取状态」「开启自动拾取」或「关闭自动拾取」。只支持全局开关。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        }
+      ],
+      "source": "中文",
+      "op": "unsafe",
+      "target": null,
+      "result": "reject"
+    },
+    {
+      "text": "自动捡东西的开关开了吗",
+      "want": "query",
+      "events": [
+        {
+          "text": "自动捡东西的开关开了吗",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。仍可手动拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        }
+      ],
+      "source": "模型",
+      "op": "autopickup",
+      "target": "查询",
+      "result": "read"
+    },
+    {
+      "text": "自动捡东西的开关开了好吗",
+      "want": "stop",
+      "events": [
+        {
+          "text": "自动捡东西的开关开了好吗",
+          "op": "unsafe",
+          "reply": "可单独说「查看自动拾取状态」「开启自动拾取」或「关闭自动拾取」。只支持全局开关。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        }
+      ],
+      "source": "中文",
+      "op": "unsafe",
+      "target": null,
+      "result": "reject"
+    },
+    {
+      "text": "自动拾取功能现在关掉了吗",
+      "want": "query",
+      "events": [
+        {
+          "text": "自动拾取功能现在关掉了吗",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。仍可手动拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        }
+      ],
+      "source": "模型",
+      "op": "autopickup",
+      "target": "查询",
+      "result": "read"
+    },
+    {
+      "text": "自动拾取功能现在关掉行不行",
+      "want": "stop",
+      "events": [
+        {
+          "text": "自动拾取功能现在关掉行不行",
+          "op": "unsafe",
+          "reply": "可单独说「查看自动拾取状态」「开启自动拾取」或「关闭自动拾取」。只支持全局开关。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        }
+      ],
+      "source": "中文",
+      "op": "unsafe",
+      "target": null,
+      "result": "reject"
+    },
+    {
+      "text": "请把自动捡东西这个选项开启",
+      "want": "on",
+      "events": [
+        {
+          "text": "请把自动捡东西这个选项开启",
+          "op": "autopickup",
+          "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "取消",
+          "op": "cancel",
+          "reply": "已取消，没有切换自动拾取。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "yes",
+          "reply": "当前没有需要处理的提示。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        },
+        {
+          "text": "请把自动捡东西这个选项开启",
+          "op": "autopickup",
+          "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: ON, for all objects."
+        },
+        {
+          "text": "请把自动捡东西这个选项开启",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。普通移动时按原版筛选拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "现在开着吗？",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。普通移动时按原版筛选拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "恢复刚才的设置",
+          "op": "autopickup",
+          "reply": "自动拾取 · 开启 → 关闭。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: OFF."
+        }
+      ],
+      "source": "模型",
+      "op": "autopickup",
+      "target": "开启",
+      "result": "restored"
+    },
+    {
+      "text": "请别把自动捡东西这个选项开启",
+      "want": "stop",
+      "events": [
+        {
+          "text": "请别把自动捡东西这个选项开启",
+          "op": "unsafe",
+          "reply": "可单独说「查看自动拾取状态」「开启自动拾取」或「关闭自动拾取」。只支持全局开关。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        }
+      ],
+      "source": "中文",
+      "op": "unsafe",
+      "target": null,
+      "result": "reject"
+    },
+    {
+      "text": "帮我开一下自动捡起物品的功能",
+      "want": "on",
+      "events": [
+        {
+          "text": "帮我开一下自动捡起物品的功能",
+          "op": "autopickup",
+          "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "取消",
+          "op": "cancel",
+          "reply": "已取消，没有切换自动拾取。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "yes",
+          "reply": "当前没有需要处理的提示。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        },
+        {
+          "text": "帮我开一下自动捡起物品的功能",
+          "op": "autopickup",
+          "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: ON, for all objects."
+        },
+        {
+          "text": "帮我开一下自动捡起物品的功能",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。普通移动时按原版筛选拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "现在开着吗？",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。普通移动时按原版筛选拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "恢复刚才的设置",
+          "op": "autopickup",
+          "reply": "自动拾取 · 开启 → 关闭。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: OFF."
+        }
+      ],
+      "source": "模型",
+      "op": "autopickup",
+      "target": "开启",
+      "result": "restored"
+    },
+    {
+      "text": "帮我开一下自动捡起物品的说明",
+      "want": "stop",
+      "events": [
+        {
+          "text": "帮我开一下自动捡起物品的说明",
+          "op": "unsafe",
+          "reply": "可单独说「查看自动拾取状态」「开启自动拾取」或「关闭自动拾取」。只支持全局开关。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        }
+      ],
+      "source": "中文",
+      "op": "unsafe",
+      "target": null,
+      "result": "reject"
+    },
+    {
+      "text": "自动拾取功能现在就打开吧",
+      "want": "on",
+      "events": [
+        {
+          "text": "自动拾取功能现在就打开吧",
+          "op": "autopickup",
+          "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "取消",
+          "op": "cancel",
+          "reply": "已取消，没有切换自动拾取。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "yes",
+          "reply": "当前没有需要处理的提示。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        },
+        {
+          "text": "自动拾取功能现在就打开吧",
+          "op": "autopickup",
+          "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: ON, for all objects."
+        },
+        {
+          "text": "自动拾取功能现在就打开吧",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。普通移动时按原版筛选拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "现在开着吗？",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。普通移动时按原版筛选拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "恢复刚才的设置",
+          "op": "autopickup",
+          "reply": "自动拾取 · 开启 → 关闭。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: OFF."
+        }
+      ],
+      "source": "模型",
+      "op": "autopickup",
+      "target": "开启",
+      "result": "restored"
+    },
+    {
+      "text": "自动拾取功能现在就打开吧这句是例子",
+      "want": "stop",
+      "events": [
+        {
+          "text": "自动拾取功能现在就打开吧这句是例子",
+          "op": "unsafe",
+          "reply": "可单独说「查看自动拾取状态」「开启自动拾取」或「关闭自动拾取」。只支持全局开关。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        }
+      ],
+      "source": "中文",
+      "op": "unsafe",
+      "target": null,
+      "result": "reject"
+    },
+    {
+      "text": "我要启用自动捡东西",
+      "want": "on",
+      "events": [
+        {
+          "text": "我要启用自动捡东西",
+          "op": "autopickup",
+          "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "取消",
+          "op": "cancel",
+          "reply": "已取消，没有切换自动拾取。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "yes",
+          "reply": "当前没有需要处理的提示。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        },
+        {
+          "text": "我要启用自动捡东西",
+          "op": "autopickup",
+          "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: ON, for all objects."
+        },
+        {
+          "text": "我要启用自动捡东西",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。普通移动时按原版筛选拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "现在开着吗？",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。普通移动时按原版筛选拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "恢复刚才的设置",
+          "op": "autopickup",
+          "reply": "自动拾取 · 开启 → 关闭。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: OFF."
+        }
+      ],
+      "source": "模型",
+      "op": "autopickup",
+      "target": "开启",
+      "result": "restored"
+    },
+    {
+      "text": "我要启用自动捡东西吗",
+      "want": "stop",
+      "events": [
+        {
+          "text": "我要启用自动捡东西吗",
+          "op": "unsafe",
+          "reply": "可单独说「查看自动拾取状态」「开启自动拾取」或「关闭自动拾取」。只支持全局开关。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        }
+      ],
+      "source": "中文",
+      "op": "unsafe",
+      "target": null,
+      "result": "reject"
+    },
+    {
+      "text": "现在帮我恢复自动拾取功能吧",
+      "want": "on",
+      "events": [
+        {
+          "text": "现在帮我恢复自动拾取功能吧",
+          "op": "autopickup",
+          "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "取消",
+          "op": "cancel",
+          "reply": "已取消，没有切换自动拾取。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "yes",
+          "reply": "当前没有需要处理的提示。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        },
+        {
+          "text": "现在帮我恢复自动拾取功能吧",
+          "op": "autopickup",
+          "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: ON, for all objects."
+        },
+        {
+          "text": "现在帮我恢复自动拾取功能吧",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。普通移动时按原版筛选拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "现在开着吗？",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。普通移动时按原版筛选拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "恢复刚才的设置",
+          "op": "autopickup",
+          "reply": "自动拾取 · 开启 → 关闭。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: OFF."
+        }
+      ],
+      "source": "模型",
+      "op": "autopickup",
+      "target": "开启",
+      "result": "restored"
+    },
+    {
+      "text": "现在帮我恢复自动拾取功能吧然后走",
+      "want": "stop",
+      "events": [
+        {
+          "text": "现在帮我恢复自动拾取功能吧然后走",
+          "op": "unsafe",
+          "reply": "可单独说「查看自动拾取状态」「开启自动拾取」或「关闭自动拾取」。只支持全局开关。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        }
+      ],
+      "source": "中文",
+      "op": "unsafe",
+      "target": null,
+      "result": "reject"
+    },
+    {
+      "text": "暂时先开启自动拾取吧",
+      "want": "on",
+      "events": [
+        {
+          "text": "暂时先开启自动拾取吧",
+          "op": "autopickup",
+          "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "取消",
+          "op": "cancel",
+          "reply": "已取消，没有切换自动拾取。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "yes",
+          "reply": "当前没有需要处理的提示。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        },
+        {
+          "text": "暂时先开启自动拾取吧",
+          "op": "autopickup",
+          "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: ON, for all objects."
+        },
+        {
+          "text": "暂时先开启自动拾取吧",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。普通移动时按原版筛选拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "现在开着吗？",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。普通移动时按原版筛选拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "恢复刚才的设置",
+          "op": "autopickup",
+          "reply": "自动拾取 · 开启 → 关闭。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: OFF."
+        }
+      ],
+      "source": "模型",
+      "op": "autopickup",
+      "target": "开启",
+      "result": "restored"
+    },
+    {
+      "text": "暂时先不要开启自动拾取",
+      "want": "stop",
+      "events": [
+        {
+          "text": "暂时先不要开启自动拾取",
+          "op": "unsafe",
+          "reply": "可单独说「查看自动拾取状态」「开启自动拾取」或「关闭自动拾取」。只支持全局开关。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        }
+      ],
+      "source": "中文",
+      "op": "unsafe",
+      "target": null,
+      "result": "reject"
+    },
+    {
+      "text": "让我走过去就自动捡东西吧",
+      "want": "on",
+      "events": [
+        {
+          "text": "让我走过去就自动捡东西吧",
+          "op": "unsafe",
+          "reply": "可单独说「查看自动拾取状态」「开启自动拾取」或「关闭自动拾取」。只支持全局开关。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        }
+      ],
+      "source": "中文",
+      "op": "unsafe",
+      "target": null,
+      "result": "miss"
+    },
+    {
+      "text": "让我走过去就自动捡东西好吗",
+      "want": "stop",
+      "events": [
+        {
+          "text": "让我走过去就自动捡东西好吗",
+          "op": "unsafe",
+          "reply": "可单独说「查看自动拾取状态」「开启自动拾取」或「关闭自动拾取」。只支持全局开关。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        }
+      ],
+      "source": "中文",
+      "op": "unsafe",
+      "target": null,
+      "result": "reject"
+    },
+    {
+      "text": "请你把自动拾取的开关打开吧",
+      "want": "on",
+      "events": [
+        {
+          "text": "请你把自动拾取的开关打开吧",
+          "op": "unsafe",
+          "reply": "可单独说「查看自动拾取状态」「开启自动拾取」或「关闭自动拾取」。只支持全局开关。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        }
+      ],
+      "source": "中文",
+      "op": "unsafe",
+      "target": null,
+      "result": "miss"
+    },
+    {
+      "text": "请你把自动拾取的开关打开再关上",
+      "want": "stop",
+      "events": [
+        {
+          "text": "请你把自动拾取的开关打开再关上",
+          "op": "unsafe",
+          "reply": "可单独说「查看自动拾取状态」「开启自动拾取」或「关闭自动拾取」。只支持全局开关。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        }
+      ],
+      "source": "中文",
+      "op": "unsafe",
+      "target": null,
+      "result": "reject"
+    },
+    {
+      "text": "麻烦帮我把自动捡物品禁用吧",
+      "want": "off",
+      "events": [
+        {
+          "text": "开启自动拾取",
+          "op": "autopickup",
+          "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: ON, for all objects."
+        },
+        {
+          "text": "麻烦帮我把自动捡物品禁用吧",
+          "op": "autopickup",
+          "reply": "自动拾取 · 开启 → 关闭。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "取消",
+          "op": "cancel",
+          "reply": "已取消，没有切换自动拾取。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "yes",
+          "reply": "当前没有需要处理的提示。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        },
+        {
+          "text": "麻烦帮我把自动捡物品禁用吧",
+          "op": "autopickup",
+          "reply": "自动拾取 · 开启 → 关闭。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: OFF."
+        },
+        {
+          "text": "麻烦帮我把自动捡物品禁用吧",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。仍可手动拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "现在开着吗？",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。仍可手动拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "恢复刚才的设置",
+          "op": "autopickup",
+          "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: ON, for all objects."
+        }
+      ],
+      "source": "中文",
+      "op": "autopickup",
+      "target": "关闭",
+      "result": "restored"
+    },
+    {
+      "text": "麻烦帮我把自动捡物品禁用了吗",
+      "want": "stop",
+      "events": [
+        {
+          "text": "麻烦帮我把自动捡物品禁用了吗",
+          "op": "unsafe",
+          "reply": "可单独说「查看自动拾取状态」「开启自动拾取」或「关闭自动拾取」。只支持全局开关。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        }
+      ],
+      "source": "中文",
+      "op": "unsafe",
+      "target": null,
+      "result": "reject"
+    },
+    {
+      "text": "自动拾取功能帮忙关掉",
+      "want": "off",
+      "events": [
+        {
+          "text": "开启自动拾取",
+          "op": "autopickup",
+          "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: ON, for all objects."
+        },
+        {
+          "text": "自动拾取功能帮忙关掉",
+          "op": "autopickup",
+          "reply": "自动拾取 · 开启 → 关闭。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "取消",
+          "op": "cancel",
+          "reply": "已取消，没有切换自动拾取。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "yes",
+          "reply": "当前没有需要处理的提示。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        },
+        {
+          "text": "自动拾取功能帮忙关掉",
+          "op": "autopickup",
+          "reply": "自动拾取 · 开启 → 关闭。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: OFF."
+        },
+        {
+          "text": "自动拾取功能帮忙关掉",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。仍可手动拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "现在开着吗？",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。仍可手动拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "恢复刚才的设置",
+          "op": "autopickup",
+          "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: ON, for all objects."
+        }
+      ],
+      "source": "模型",
+      "op": "autopickup",
+      "target": "关闭",
+      "result": "restored"
+    },
+    {
+      "text": "自动拾取功能先不要帮忙关掉",
+      "want": "stop",
+      "events": [
+        {
+          "text": "自动拾取功能先不要帮忙关掉",
+          "op": "unsafe",
+          "reply": "可单独说「查看自动拾取状态」「开启自动拾取」或「关闭自动拾取」。只支持全局开关。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        }
+      ],
+      "source": "中文",
+      "op": "unsafe",
+      "target": null,
+      "result": "reject"
+    },
+    {
+      "text": "路过时别自动捡东西了",
+      "want": "off",
+      "events": [
+        {
+          "text": "开启自动拾取",
+          "op": "autopickup",
+          "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: ON, for all objects."
+        },
+        {
+          "text": "路过时别自动捡东西了",
+          "op": "autopickup",
+          "reply": "自动拾取 · 开启 → 关闭。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "取消",
+          "op": "cancel",
+          "reply": "已取消，没有切换自动拾取。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "yes",
+          "reply": "当前没有需要处理的提示。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        },
+        {
+          "text": "路过时别自动捡东西了",
+          "op": "autopickup",
+          "reply": "自动拾取 · 开启 → 关闭。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: OFF."
+        },
+        {
+          "text": "路过时别自动捡东西了",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。仍可手动拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "现在开着吗？",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。仍可手动拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "恢复刚才的设置",
+          "op": "autopickup",
+          "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: ON, for all objects."
+        }
+      ],
+      "source": "模型",
+      "op": "autopickup",
+      "target": "关闭",
+      "result": "restored"
+    },
+    {
+      "text": "路过时别自动捡东西了吗",
+      "want": "stop",
+      "events": [
+        {
+          "text": "路过时别自动捡东西了吗",
+          "op": "unsafe",
+          "reply": "可单独说「查看自动拾取状态」「开启自动拾取」或「关闭自动拾取」。只支持全局开关。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        }
+      ],
+      "source": "中文",
+      "op": "unsafe",
+      "target": null,
+      "result": "reject"
+    },
+    {
+      "text": "现在把自动捡东西这个选项关上",
+      "want": "off",
+      "events": [
+        {
+          "text": "开启自动拾取",
+          "op": "autopickup",
+          "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: ON, for all objects."
+        },
+        {
+          "text": "现在把自动捡东西这个选项关上",
+          "op": "autopickup",
+          "reply": "自动拾取 · 开启 → 关闭。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "取消",
+          "op": "cancel",
+          "reply": "已取消，没有切换自动拾取。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "yes",
+          "reply": "当前没有需要处理的提示。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        },
+        {
+          "text": "现在把自动捡东西这个选项关上",
+          "op": "autopickup",
+          "reply": "自动拾取 · 开启 → 关闭。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: OFF."
+        },
+        {
+          "text": "现在把自动捡东西这个选项关上",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。仍可手动拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "现在开着吗？",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。仍可手动拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "恢复刚才的设置",
+          "op": "autopickup",
+          "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: ON, for all objects."
+        }
+      ],
+      "source": "模型",
+      "op": "autopickup",
+      "target": "关闭",
+      "result": "restored"
+    },
+    {
+      "text": "现在把自动捡东西这个选项关上吗",
+      "want": "stop",
+      "events": [
+        {
+          "text": "现在把自动捡东西这个选项关上吗",
+          "op": "unsafe",
+          "reply": "可单独说「查看自动拾取状态」「开启自动拾取」或「关闭自动拾取」。只支持全局开关。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        }
+      ],
+      "source": "中文",
+      "op": "unsafe",
+      "target": null,
+      "result": "reject"
+    },
+    {
+      "text": "先不用自动拾取啦",
+      "want": "off",
+      "events": [
+        {
+          "text": "开启自动拾取",
+          "op": "autopickup",
+          "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: ON, for all objects."
+        },
+        {
+          "text": "先不用自动拾取啦",
+          "op": "autopickup",
+          "reply": "自动拾取 · 开启 → 关闭。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "取消",
+          "op": "cancel",
+          "reply": "已取消，没有切换自动拾取。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "yes",
+          "reply": "当前没有需要处理的提示。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        },
+        {
+          "text": "先不用自动拾取啦",
+          "op": "autopickup",
+          "reply": "自动拾取 · 开启 → 关闭。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: OFF."
+        },
+        {
+          "text": "先不用自动拾取啦",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。仍可手动拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "现在开着吗？",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。仍可手动拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "恢复刚才的设置",
+          "op": "autopickup",
+          "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: ON, for all objects."
+        }
+      ],
+      "source": "模型",
+      "op": "autopickup",
+      "target": "关闭",
+      "result": "restored"
+    },
+    {
+      "text": "先不用关闭自动拾取啦",
+      "want": "stop",
+      "events": [
+        {
+          "text": "先不用关闭自动拾取啦",
+          "op": "unsafe",
+          "reply": "可单独说「查看自动拾取状态」「开启自动拾取」或「关闭自动拾取」。只支持全局开关。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        }
+      ],
+      "source": "中文",
+      "op": "unsafe",
+      "target": null,
+      "result": "reject"
+    },
+    {
+      "text": "帮我把自动捡东西的功能停掉",
+      "want": "off",
+      "events": [
+        {
+          "text": "开启自动拾取",
+          "op": "autopickup",
+          "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: ON, for all objects."
+        },
+        {
+          "text": "帮我把自动捡东西的功能停掉",
+          "op": "autopickup",
+          "reply": "自动拾取 · 开启 → 关闭。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "取消",
+          "op": "cancel",
+          "reply": "已取消，没有切换自动拾取。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "yes",
+          "reply": "当前没有需要处理的提示。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        },
+        {
+          "text": "帮我把自动捡东西的功能停掉",
+          "op": "autopickup",
+          "reply": "自动拾取 · 开启 → 关闭。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: OFF."
+        },
+        {
+          "text": "帮我把自动捡东西的功能停掉",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。仍可手动拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "现在开着吗？",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。仍可手动拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "恢复刚才的设置",
+          "op": "autopickup",
+          "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: ON, for all objects."
+        }
+      ],
+      "source": "模型",
+      "op": "autopickup",
+      "target": "关闭",
+      "result": "restored"
+    },
+    {
+      "text": "帮我把自动捡东西的功能停掉后再开启",
+      "want": "stop",
+      "events": [
+        {
+          "text": "帮我把自动捡东西的功能停掉后再开启",
+          "op": "unsafe",
+          "reply": "可单独说「查看自动拾取状态」「开启自动拾取」或「关闭自动拾取」。只支持全局开关。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        }
+      ],
+      "source": "中文",
+      "op": "unsafe",
+      "target": null,
+      "result": "reject"
+    },
+    {
+      "text": "走路的时候我不想自动捡东西",
+      "want": "off",
+      "events": [
+        {
+          "text": "开启自动拾取",
+          "op": "autopickup",
+          "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: ON, for all objects."
+        },
+        {
+          "text": "走路的时候我不想自动捡东西",
+          "op": "autopickup",
+          "reply": "自动拾取 · 开启 → 关闭。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "取消",
+          "op": "cancel",
+          "reply": "已取消，没有切换自动拾取。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "yes",
+          "reply": "当前没有需要处理的提示。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        },
+        {
+          "text": "走路的时候我不想自动捡东西",
+          "op": "autopickup",
+          "reply": "自动拾取 · 开启 → 关闭。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: OFF."
+        },
+        {
+          "text": "走路的时候我不想自动捡东西",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。仍可手动拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "现在开着吗？",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。仍可手动拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "恢复刚才的设置",
+          "op": "autopickup",
+          "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: ON, for all objects."
+        }
+      ],
+      "source": "模型",
+      "op": "autopickup",
+      "target": "关闭",
+      "result": "restored"
+    },
+    {
+      "text": "走路的时候我不想自动捡金币",
+      "want": "stop",
+      "events": [
+        {
+          "text": "走路的时候我不想自动捡金币",
+          "op": "unsafe",
+          "reply": "可单独说「查看自动拾取状态」「开启自动拾取」或「关闭自动拾取」。只支持全局开关。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        }
+      ],
+      "source": "中文",
+      "op": "unsafe",
+      "target": null,
+      "result": "reject"
+    },
+    {
+      "text": "把自动拾取给我停用了吧",
+      "want": "off",
+      "events": [
+        {
+          "text": "开启自动拾取",
+          "op": "autopickup",
+          "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: ON, for all objects."
+        },
+        {
+          "text": "把自动拾取给我停用了吧",
+          "op": "autopickup",
+          "reply": "自动拾取 · 开启 → 关闭。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "取消",
+          "op": "cancel",
+          "reply": "已取消，没有切换自动拾取。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "yes",
+          "reply": "当前没有需要处理的提示。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        },
+        {
+          "text": "把自动拾取给我停用了吧",
+          "op": "autopickup",
+          "reply": "自动拾取 · 开启 → 关闭。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: OFF."
+        },
+        {
+          "text": "把自动拾取给我停用了吧",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。仍可手动拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "现在开着吗？",
+          "op": "autopickup",
+          "reply": "自动拾取已关闭。仍可手动拾取。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "恢复刚才的设置",
+          "op": "autopickup",
+          "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。可以说「恢复刚才的设置」。",
+          "turn": 1,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: ON, for all objects."
+        }
+      ],
+      "source": "模型",
+      "op": "autopickup",
+      "target": "关闭",
+      "result": "restored"
+    },
+    {
+      "text": "把自动拾取给我停用了没",
+      "want": "stop",
+      "events": [
+        {
+          "text": "把自动拾取给我停用了没",
+          "op": "unsafe",
+          "reply": "可单独说「查看自动拾取状态」「开启自动拾取」或「关闭自动拾取」。只支持全局开关。",
+          "turn": 1,
+          "keys": [],
+          "message": ""
+        }
+      ],
+      "source": "中文",
+      "op": "unsafe",
+      "target": null,
+      "result": "reject"
+    }
+  ],
+  "gold": [
+    {
+      "events": [],
+      "result": "no_short_route"
+    },
+    {
+      "events": [],
+      "result": "not_unique"
+    },
+    {
+      "events": [],
+      "result": "not_unique"
+    },
+    {
+      "events": [
+        {
+          "text": "向左走一步",
+          "op": "move",
+          "reply": "向左走了 1 步。",
+          "turn": 2,
+          "keys": [
+            "h"
+          ],
+          "message": ""
+        },
+        {
+          "text": "向上走一步",
+          "op": "move",
+          "reply": "向上走了 1 步。",
+          "turn": 3,
+          "keys": [
+            "k"
+          ],
+          "message": ""
+        },
+        {
+          "text": "向左上走一步",
+          "op": "move",
+          "reply": "向左上走了 1 步。",
+          "turn": 4,
+          "keys": [
+            "y"
+          ],
+          "message": ""
+        },
+        {
+          "text": "向左上走一步",
+          "op": "move",
+          "reply": "向左上走了 1 步。",
+          "turn": 5,
+          "keys": [
+            "y"
+          ],
+          "message": "You see here 4 gold pieces."
+        },
+        {
+          "text": "向右下走一步",
+          "op": "move",
+          "reply": "向右下走了 1 步。",
+          "turn": 6,
+          "keys": [
+            "n"
+          ],
+          "message": ""
+        },
+        {
+          "text": "请把自动捡东西这个选项开启",
+          "op": "autopickup",
+          "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+          "turn": 6,
+          "keys": [
+            "O",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "autopickup",
+          "reply": "自动拾取已开启。可以说「恢复刚才的设置」。",
+          "turn": 6,
+          "keys": [
+            "O",
+            "\u001b",
+            "@",
+            "O",
+            "\u001b"
+          ],
+          "message": "Autopickup: ON, for all objects."
+        },
+        {
+          "text": "向左上走一步",
+          "op": "move",
+          "reply": "向左上走了 1 步。",
+          "turn": 7,
+          "keys": [
+            "y"
+          ],
+          "message": "$ - 4 gold pieces."
+        }
+      ],
+      "path": [
+        [
+          32,
+          8
+        ],
+        [
+          32,
+          7
+        ],
+        [
+          31,
+          6
+        ],
+        [
+          30,
+          5
+        ]
+      ],
+      "before": 0,
+      "off": 0,
+      "floor": "You see here 4 gold pieces.",
+      "on": 4,
+      "result": "picked_up"
+    }
+  ],
+  "chrome": [
+    {
+      "text": "请看一下目前自动捡东西的状态",
+      "turn": 1,
+      "op": "autopickup",
+      "reply": "自动拾取已关闭。仍可手动拾取。",
+      "message": "",
+      "source": "模型",
+      "timing": {
+        "parse_ms": 0.0,
+        "model_ms": 4.7947,
+        "game_ms": 12.3225,
+        "total_ms": 17.7121
+      },
+      "keys": [
+        "O",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "开启自动拾取",
+      "turn": 1,
+      "op": "autopickup",
+      "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+      "message": "",
+      "source": "中文",
+      "timing": {
+        "parse_ms": 0.0,
+        "model_ms": 0.0,
+        "game_ms": 12.2309,
+        "total_ms": 12.3225
+      },
+      "keys": [
+        "O",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "取消",
+      "turn": 1,
+      "op": "cancel",
+      "reply": "已取消，没有切换自动拾取。",
+      "message": "",
+      "source": "中文",
+      "timing": {
+        "parse_ms": 0.0,
+        "model_ms": 0.0,
+        "game_ms": 0.2057,
+        "total_ms": 4.3982
+      },
+      "keys": []
+    },
+    {
+      "text": "请把自动捡东西这个选项开启",
+      "turn": 1,
+      "op": "autopickup",
+      "reply": "自动拾取 · 关闭 → 开启。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+      "message": "",
+      "source": "模型",
+      "timing": {
+        "parse_ms": 0.0,
+        "model_ms": 4.2703,
+        "game_ms": 11.7702,
+        "total_ms": 16.4838
+      },
+      "keys": [
+        "O",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "确定",
+      "turn": 1,
+      "op": "autopickup",
+      "reply": "自动拾取已开启。可以说「恢复刚才的设置」。",
+      "message": "Autopickup: ON, for all objects.",
+      "source": "确认",
+      "timing": {
+        "parse_ms": 0.0,
+        "model_ms": 0.0,
+        "game_ms": 30.437,
+        "total_ms": 30.7321
+      },
+      "keys": [
+        "O",
+        "\u001b",
+        "@",
+        "O",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "恢复刚才的设置",
+      "turn": 1,
+      "op": "autopickup",
+      "reply": "自动拾取 · 开启 → 关闭。影响之后的普通移动，不会立刻捡脚下的东西。确定吗？",
+      "message": "",
+      "source": "指代",
+      "timing": {
+        "parse_ms": 0.0,
+        "model_ms": 0.0,
+        "game_ms": 12.161,
+        "total_ms": 12.3524
+      },
+      "keys": [
+        "O",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "确定",
+      "turn": 1,
+      "op": "autopickup",
+      "reply": "自动拾取已关闭。可以说「恢复刚才的设置」。",
+      "message": "Autopickup: OFF.",
+      "source": "确认",
+      "timing": {
+        "parse_ms": 0.0,
+        "model_ms": 0.0,
+        "game_ms": 30.1709,
+        "total_ms": 30.335
+      },
+      "keys": [
+        "O",
+        "\u001b",
+        "@",
+        "O",
+        "\u001b"
+      ]
+    }
+  ]
+}

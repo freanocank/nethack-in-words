@@ -174,6 +174,15 @@ class Adviser:
             return "仅规则"
         return "就绪"
 
+    def pickup_classifier(self):
+        loaded = self.pool.submit(lambda: self.loader.result().build_pickup_settings())
+
+        def classify(text):
+            return self.pool.submit(lambda: loaded.result()(text)).result(timeout=5)
+
+        classify.threshold = 0.995
+        return classify
+
     def suggest(self, text):
         return self.pool.submit(lambda: self.loader.result()(text)).result(timeout=35)
 
@@ -380,6 +389,7 @@ class Adventure:
         door_review=False,
         door_filter=None,
         pickup_settings=False,
+        tuned_settings=False,
         letter_edits=False,
         gear_dialogue=False,
         spoken_commands=False,
@@ -473,6 +483,8 @@ class Adventure:
             datetime.now().strftime("%Y%m%d-%H%M%S-") + secrets.token_hex(2) + ".jsonl"
         )
         self.adviser = Adviser(model, collect_gold=self.collect_gold) if ai else None
+        if tuned_settings and self.adviser and self.pickup_settings:
+            self.setting_filter = self.adviser.pickup_classifier()
         self.study = Study(self.tty.home)
         self.revision = secrets.token_hex(8)
         self.pending = None

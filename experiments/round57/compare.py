@@ -17,6 +17,7 @@ from experiments.round57.train import load
 from test_real import isolated_game
 
 HASHES = {
+    "final": "1bfff5dcab2d3cb9331ea0306c31f0f716a8988446542279894dc045f11efad5",
     "transfer": "2562fe326e8ec74e5a1deed81a0c206eec2be934fd96b921095b05f1b178f415",
     "commands": "1f6030ec469854316e0dede3aefb183c370d63eaf5809d9eb82087166e37c519",
     "field": "c4fdceb828defb6990a5a674e1f6fade00fcd523542b99aee96b34b9651e6523",

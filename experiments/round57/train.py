@@ -3,6 +3,7 @@
 import argparse
 import json
 import random
+from copy import deepcopy
 from pathlib import Path
 from time import perf_counter
 
@@ -167,12 +168,20 @@ def fit(out, mode, enc, train, dev):
     )
 
 
-def load(out, mode):
+def load(out, mode, shared=None):
     info = json.loads((out / "training.json").read_text())
     path = out / (mode + ".safetensors")
-    assert info["base"] == digest(LEGACY) and digest(path) == info[mode]["sha256"]
+    if info["base"] != digest(LEGACY) or digest(path) != info[mode]["sha256"]:
+        raise ValueError("Incompatible automatic pickup checkpoint")
     weights = load_file(path)
-    enc = load_model(LEGACY, BASE)
+    # Only the last two transformer layers belong to this task. Keep mini14 intact.
+    enc = (
+        load_model(LEGACY, BASE)
+        if shared is None
+        else deepcopy(
+            shared, {id(shared.bottom): shared.bottom, id(shared.tokens): shared.tokens}
+        )
+    )
     if mode == "tuned":
         enc.top.load_state_dict(
             {k[4:]: weights.pop(k) for k in list(weights) if k.startswith("top.")}

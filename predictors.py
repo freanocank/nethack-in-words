@@ -78,6 +78,11 @@ def build(name, *, checkpoint=None, collect_gold=False):
     if name in ("mini14", "mini15"):
         from experiments.round14.head import load
 
+        def build_pickup_settings():
+            from experiments.round57.train import load as settings
+            return settings(RUN / "round57/extra", "tuned", shared=encoder)
+
+        suggest.build_pickup_settings = build_pickup_settings
         suggest.path = load(encoder)
         suggest.path("到金币怎么走")
         if collect_gold and (RUN / "round40/model/fetch.safetensors").is_file():

@@ -19,6 +19,9 @@ if [[ -x "$py" && -f .local/round2/candidate/fluent/frozen.safetensors ]]; then
                 if [[ -f .local/round48/contrast/char_cues.json && -f .local/round48/contrast/coverage.json ]]; then
                     args+=(--light-approach)
                 fi
+                if [[ -f .local/round57/extra/tuned.safetensors && -f .local/round57/extra/training.json ]]; then
+                    args+=(--tuned-settings)
+                fi
                 exec "$py" -B "${args[@]}" --model mini14
             fi
             exec "$py" -B "${args[@]}" --model mini7

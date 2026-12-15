@@ -226,6 +226,7 @@ def main():
     p.add_argument("--resume-walk", action="store_true", help="Remember an interrupted destination until the next request")
     p.add_argument("--spoken-targets", action="store_true", help="Recognize a walk onto visible stairs or gold without changing floors or collecting")
     p.add_argument("--letter-edits", action="store_true", help="Revise occupied inventory letters before confirming")
+    p.add_argument("--tuned-settings", action="store_true", help="Use the local MiniLM pickup classifier with mini14")
     p.add_argument("--pickup-settings", action="store_true", help="Check and confirm automatic pickup settings")
     p.add_argument("--gear-dialogue", action="store_true", help="Review inventory letter changes and follow up on armor")
     p.add_argument("--spoken-commands", action="store_true", help="Bind explicit arguments in conversational opening commands")
@@ -238,6 +239,8 @@ def main():
     p.add_argument("--watch-turns", action="store_true", help="Confirm bounded searches and waits with a visible creature stop condition")
     p.add_argument("--open", action="store_true")
     args = p.parse_args()
+    if args.tuned_settings and (not args.pickup_settings or args.no_ai or args.model != "mini14"):
+        p.error("--tuned-settings requires --pickup-settings and --model mini14 with AI enabled")
     if args.recount:
         args.stock_counts = True
     if args.stock_take:
@@ -430,6 +433,7 @@ def main():
         arrival_gold=args.arrival_gold,
         door_filter=door_filter,
         pickup_settings=args.pickup_settings,
+        tuned_settings=args.tuned_settings,
         letter_edits=args.letter_edits,
         gear_dialogue=args.gear_dialogue,
         spoken_commands=args.spoken_commands,

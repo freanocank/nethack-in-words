@@ -91,6 +91,8 @@ cd nethack-in-words
 
 说「走到门边，有怪就停」可以[预览到门旁的路线](experiments/round47/README.md)。确认后先核实 `+` 是关着的门，才会移动。到达后开门需另行确认。
 
+安装[靠近目标分类器](experiments/round48/README.md)后，可以说「先帮我往门边挪过去」。模型只判断你是否想移动。客户端从原话中读取方向和步数上限，确认后才走。
+
 详见[定位测试](experiments/round13/README.md)、[路线预览](experiments/round14/README.md)、[单步检查](experiments/round15/README.md)、[指定拾取](experiments/round16/README.md)和[拾取改量](experiments/round17/README.md)。下面的例句也适用于常规试玩局。
 
 金色的 `@` 是自己。点地图符号可以查看中文解释，点「全图」查看整层已知地图。背包里的字母是本局原版物品编号。点物品可以查看原名和操作。中文输入框按回车发送，↑ 和 ↓ 翻阅本页输入历史。

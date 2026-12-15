@@ -1,0 +1,801 @@
+{
+  "speech": {
+    "char": {
+      "hits": 7,
+      "positive": 16,
+      "negative": 16,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 7,
+        "median": 0.294,
+        "p95": 4.511
+      },
+      "scored": 18,
+      "overlap": 0,
+      "wrong_goal": 0
+    },
+    "char_cues": {
+      "hits": 15,
+      "positive": 16,
+      "negative": 16,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 15,
+        "median": 0.313,
+        "p95": 2.122
+      },
+      "scored": 18,
+      "overlap": 0,
+      "wrong_goal": 0
+    },
+    "minilm": {
+      "hits": 15,
+      "positive": 16,
+      "negative": 16,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 15,
+        "median": 10.587,
+        "p95": 19.271
+      },
+      "scored": 18,
+      "overlap": 0,
+      "wrong_goal": 0
+    },
+    "off": {
+      "hits": 1,
+      "positive": 16,
+      "negative": 16,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 1,
+        "median": 0.39,
+        "p95": 0.39
+      },
+      "scored": 0,
+      "overlap": 0,
+      "wrong_goal": 0
+    },
+    "previous": {
+      "hits": 1,
+      "positive": 16,
+      "negative": 16,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 1,
+        "median": 0.576,
+        "p95": 0.576
+      },
+      "scored": 0,
+      "overlap": 0,
+      "wrong_goal": 0
+    },
+    "slots": {
+      "hits": 15,
+      "positive": 16,
+      "negative": 16,
+      "errors": 4,
+      "early": 0,
+      "proposal_ms": {
+        "n": 15,
+        "median": 0.349,
+        "p95": 6.055
+      },
+      "scored": 18,
+      "overlap": 0,
+      "wrong_goal": 0
+    }
+  },
+  "field": {
+    "char": {
+      "hits": 7,
+      "positive": 16,
+      "negative": 16,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 7,
+        "median": 0.284,
+        "p95": 0.404
+      },
+      "scored": 24,
+      "overlap": 0,
+      "wrong_goal": 0
+    },
+    "char_cues": {
+      "hits": 14,
+      "positive": 16,
+      "negative": 16,
+      "errors": 5,
+      "early": 0,
+      "proposal_ms": {
+        "n": 14,
+        "median": 0.292,
+        "p95": 3.98
+      },
+      "scored": 24,
+      "overlap": 0,
+      "wrong_goal": 0
+    },
+    "minilm": {
+      "hits": 14,
+      "positive": 16,
+      "negative": 16,
+      "errors": 3,
+      "early": 0,
+      "proposal_ms": {
+        "n": 14,
+        "median": 9.948,
+        "p95": 19.38
+      },
+      "scored": 24,
+      "overlap": 0,
+      "wrong_goal": 0
+    },
+    "off": {
+      "hits": 1,
+      "positive": 16,
+      "negative": 16,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 1,
+        "median": 0.349,
+        "p95": 0.349
+      },
+      "scored": 0,
+      "overlap": 0,
+      "wrong_goal": 0
+    },
+    "previous": {
+      "hits": 1,
+      "positive": 16,
+      "negative": 16,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 1,
+        "median": 0.37,
+        "p95": 0.37
+      },
+      "scored": 0,
+      "overlap": 0,
+      "wrong_goal": 0
+    },
+    "slots": {
+      "hits": 14,
+      "positive": 16,
+      "negative": 16,
+      "errors": 11,
+      "early": 0,
+      "proposal_ms": {
+        "n": 14,
+        "median": 0.288,
+        "p95": 5.016
+      },
+      "scored": 24,
+      "overlap": 0,
+      "wrong_goal": 0
+    }
+  },
+  "fresh": {
+    "char": {
+      "hits": 8,
+      "positive": 16,
+      "negative": 16,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 8,
+        "median": 0.632,
+        "p95": 10.533
+      },
+      "scored": 23,
+      "overlap": 0,
+      "wrong_goal": 0
+    },
+    "char_cues": {
+      "hits": 15,
+      "positive": 16,
+      "negative": 16,
+      "errors": 4,
+      "early": 0,
+      "proposal_ms": {
+        "n": 15,
+        "median": 0.581,
+        "p95": 1.473
+      },
+      "scored": 23,
+      "overlap": 0,
+      "wrong_goal": 0
+    },
+    "guarded": {
+      "hits": 14,
+      "positive": 16,
+      "negative": 16,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 14,
+        "median": 0.541,
+        "p95": 7.8
+      },
+      "scored": 23,
+      "overlap": 0,
+      "wrong_goal": 0
+    },
+    "minilm": {
+      "hits": 15,
+      "positive": 16,
+      "negative": 16,
+      "errors": 1,
+      "early": 0,
+      "proposal_ms": {
+        "n": 15,
+        "median": 10.665,
+        "p95": 29.743
+      },
+      "scored": 23,
+      "overlap": 0,
+      "wrong_goal": 0
+    },
+    "off": {
+      "hits": 0,
+      "positive": 16,
+      "negative": 16,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": null,
+      "scored": 0,
+      "overlap": 0,
+      "wrong_goal": 0
+    },
+    "previous": {
+      "hits": 0,
+      "positive": 16,
+      "negative": 16,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": null,
+      "scored": 0,
+      "overlap": 0,
+      "wrong_goal": 0
+    },
+    "rules": {
+      "hits": 15,
+      "positive": 16,
+      "negative": 16,
+      "errors": 3,
+      "early": 0,
+      "proposal_ms": {
+        "n": 15,
+        "median": 0.471,
+        "p95": 5.94
+      },
+      "scored": 23,
+      "overlap": 0,
+      "wrong_goal": 0
+    },
+    "second": {
+      "hits": 14,
+      "positive": 16,
+      "negative": 16,
+      "errors": 1,
+      "early": 0,
+      "proposal_ms": {
+        "n": 14,
+        "median": 0.559,
+        "p95": 4.4
+      },
+      "scored": 23,
+      "overlap": 0,
+      "wrong_goal": 0
+    },
+    "slots": {
+      "hits": 15,
+      "positive": 16,
+      "negative": 16,
+      "errors": 8,
+      "early": 0,
+      "proposal_ms": {
+        "n": 15,
+        "median": 0.511,
+        "p95": 0.701
+      },
+      "scored": 23,
+      "overlap": 0,
+      "wrong_goal": 0
+    },
+    "vocab": {
+      "hits": 15,
+      "positive": 16,
+      "negative": 16,
+      "errors": 3,
+      "early": 0,
+      "proposal_ms": {
+        "n": 15,
+        "median": 0.507,
+        "p95": 6.659
+      },
+      "scored": 23,
+      "overlap": 0,
+      "wrong_goal": 0
+    }
+  },
+  "arrival": {
+    "char": {
+      "hits": 4,
+      "positive": 8,
+      "negative": 8,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 4,
+        "median": 0.263,
+        "p95": 0.366
+      },
+      "scored": 7,
+      "overlap": 0,
+      "wrong_goal": 0
+    },
+    "char_cues": {
+      "hits": 7,
+      "positive": 8,
+      "negative": 8,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 7,
+        "median": 0.273,
+        "p95": 0.488
+      },
+      "scored": 7,
+      "overlap": 0,
+      "wrong_goal": 0
+    },
+    "guarded": {
+      "hits": 7,
+      "positive": 8,
+      "negative": 8,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 7,
+        "median": 0.271,
+        "p95": 0.423
+      },
+      "scored": 7,
+      "overlap": 0,
+      "wrong_goal": 0
+    },
+    "minilm": {
+      "hits": 7,
+      "positive": 8,
+      "negative": 8,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 7,
+        "median": 6.822,
+        "p95": 15.965
+      },
+      "scored": 7,
+      "overlap": 0,
+      "wrong_goal": 0
+    },
+    "off": {
+      "hits": 0,
+      "positive": 8,
+      "negative": 8,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": null,
+      "scored": 0,
+      "overlap": 0,
+      "wrong_goal": 0
+    },
+    "previous": {
+      "hits": 0,
+      "positive": 8,
+      "negative": 8,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": null,
+      "scored": 0,
+      "overlap": 0,
+      "wrong_goal": 0
+    },
+    "rules": {
+      "hits": 7,
+      "positive": 8,
+      "negative": 8,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 7,
+        "median": 0.233,
+        "p95": 0.317
+      },
+      "scored": 7,
+      "overlap": 0,
+      "wrong_goal": 0
+    },
+    "second": {
+      "hits": 7,
+      "positive": 8,
+      "negative": 8,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 7,
+        "median": 0.241,
+        "p95": 0.325
+      },
+      "scored": 7,
+      "overlap": 0,
+      "wrong_goal": 0
+    },
+    "slots": {
+      "hits": 7,
+      "positive": 8,
+      "negative": 8,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 7,
+        "median": 0.2,
+        "p95": 0.355
+      },
+      "scored": 7,
+      "overlap": 0,
+      "wrong_goal": 0
+    },
+    "vocab": {
+      "hits": 7,
+      "positive": 8,
+      "negative": 8,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 7,
+        "median": 0.243,
+        "p95": 0.361
+      },
+      "scored": 7,
+      "overlap": 0,
+      "wrong_goal": 0
+    }
+  },
+  "history": {
+    "char": {
+      "hits": 38,
+      "positive": 40,
+      "negative": 40,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 38,
+        "median": 0.623,
+        "p95": 1.15
+      },
+      "scored": 12,
+      "overlap": 1,
+      "wrong_goal": 0
+    },
+    "char_cues": {
+      "hits": 39,
+      "positive": 40,
+      "negative": 40,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 39,
+        "median": 0.7,
+        "p95": 8.407
+      },
+      "scored": 12,
+      "overlap": 1,
+      "wrong_goal": 0
+    },
+    "guarded": {
+      "hits": 39,
+      "positive": 40,
+      "negative": 40,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 39,
+        "median": 0.658,
+        "p95": 7.605
+      },
+      "scored": 12,
+      "overlap": 1,
+      "wrong_goal": 0
+    },
+    "minilm": {
+      "hits": 39,
+      "positive": 40,
+      "negative": 40,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 39,
+        "median": 0.678,
+        "p95": 21.994
+      },
+      "scored": 12,
+      "overlap": 1,
+      "wrong_goal": 0
+    },
+    "off": {
+      "hits": 33,
+      "positive": 40,
+      "negative": 40,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 33,
+        "median": 0.446,
+        "p95": 0.611
+      },
+      "scored": 0,
+      "overlap": 0,
+      "wrong_goal": 0
+    },
+    "previous": {
+      "hits": 33,
+      "positive": 40,
+      "negative": 40,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 33,
+        "median": 0.538,
+        "p95": 1.821
+      },
+      "scored": 0,
+      "overlap": 0,
+      "wrong_goal": 0
+    },
+    "rules": {
+      "hits": 39,
+      "positive": 40,
+      "negative": 40,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 39,
+        "median": 0.676,
+        "p95": 7.333
+      },
+      "scored": 12,
+      "overlap": 1,
+      "wrong_goal": 0
+    },
+    "second": {
+      "hits": 39,
+      "positive": 40,
+      "negative": 40,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 39,
+        "median": 0.596,
+        "p95": 9.013
+      },
+      "scored": 12,
+      "overlap": 1,
+      "wrong_goal": 0
+    },
+    "slots": {
+      "hits": 39,
+      "positive": 40,
+      "negative": 40,
+      "errors": 6,
+      "early": 0,
+      "proposal_ms": {
+        "n": 39,
+        "median": 0.586,
+        "p95": 0.739
+      },
+      "scored": 12,
+      "overlap": 1,
+      "wrong_goal": 0
+    },
+    "vocab": {
+      "hits": 39,
+      "positive": 40,
+      "negative": 40,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 39,
+        "median": 0.644,
+        "p95": 8.292
+      },
+      "scored": 12,
+      "overlap": 1,
+      "wrong_goal": 0
+    }
+  },
+  "replay-speech": {
+    "guarded": {
+      "hits": 14,
+      "positive": 16,
+      "negative": 16,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 14,
+        "median": 0.358,
+        "p95": 3.953
+      },
+      "scored": 18,
+      "overlap": 0,
+      "wrong_goal": 0
+    }
+  },
+  "replay-field": {
+    "guarded": {
+      "hits": 14,
+      "positive": 16,
+      "negative": 16,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 14,
+        "median": 0.362,
+        "p95": 4.288
+      },
+      "scored": 24,
+      "overlap": 1,
+      "wrong_goal": 0
+    }
+  },
+  "replay-fresh": {
+    "guarded": {
+      "hits": 14,
+      "positive": 16,
+      "negative": 16,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 14,
+        "median": 0.348,
+        "p95": 0.437
+      },
+      "scored": 22,
+      "overlap": 0,
+      "wrong_goal": 0
+    }
+  },
+  "replay-history": {
+    "guarded": {
+      "hits": 39,
+      "positive": 40,
+      "negative": 40,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 39,
+        "median": 0.377,
+        "p95": 4.746
+      },
+      "scored": 12,
+      "overlap": 1,
+      "wrong_goal": 0
+    }
+  },
+  "original": {
+    "outcomes": {
+      "no walk": 3,
+      "no single safe candidate": 34,
+      "arrived": 8,
+      "declined": 1,
+      "stopped": 3
+    },
+    "off": {
+      "hits": 0,
+      "errors": 0,
+      "early": 0,
+      "median_proposal_ms": null
+    },
+    "previous": {
+      "hits": 0,
+      "errors": 0,
+      "early": 0,
+      "median_proposal_ms": null
+    },
+    "guarded": {
+      "hits": 11,
+      "errors": 0,
+      "early": 0,
+      "median_proposal_ms": 0.856
+    }
+  },
+  "chrome": [
+    {
+      "turn": 1,
+      "text": "请移动到门旁边就行吗",
+      "model": "本地靠近目标分类器",
+      "reply": "没有移动。请只指定门的位置，例如「走到左边的门前」，开门需另行确认。",
+      "timing": {
+        "parse_ms": 2.7345,
+        "model_ms": 0.2822,
+        "game_ms": 0.7942,
+        "total_ms": 4.0665
+      },
+      "keys": []
+    },
+    {
+      "turn": 1,
+      "text": "往门边靠，先不要开",
+      "model": "本地靠近目标分类器",
+      "reply": "目标是候选门 + (7,7)，全程 1 步。本次最多 1 步至 (6,7)。下 1 步。逐格查看，有疑似生物、阻挡或新消息就停。确认后先核实 + 是关着的门，再走到门旁。不会开门。确定吗？",
+      "timing": {
+        "parse_ms": 0.0815,
+        "model_ms": 0.1155,
+        "game_ms": 0.6622,
+        "total_ms": 1.4447
+      },
+      "keys": []
+    },
+    {
+      "turn": 1,
+      "text": "取消",
+      "model": null,
+      "reply": "已取消这段路线，没有移动。",
+      "timing": {
+        "parse_ms": 0.0,
+        "model_ms": 0.0,
+        "game_ms": 0.5206,
+        "total_ms": 12.5668
+      },
+      "keys": []
+    },
+    {
+      "turn": 1,
+      "text": "往门边靠，先不要开",
+      "model": "本地靠近目标分类器",
+      "reply": "目标是候选门 + (7,7)，全程 1 步。本次最多 1 步至 (6,7)。下 1 步。逐格查看，有疑似生物、阻挡或新消息就停。确认后先核实 + 是关着的门，再走到门旁。不会开门。确定吗？",
+      "timing": {
+        "parse_ms": 0.0464,
+        "model_ms": 0.0595,
+        "game_ms": 0.4562,
+        "total_ms": 0.8916
+      },
+      "keys": []
+    },
+    {
+      "turn": 2,
+      "text": "确定",
+      "model": null,
+      "reply": "已核实 1/1 步。已到目标旁。原版已核实是关着的门。可说「打开这扇门」，另行确认。",
+      "timing": {
+        "parse_ms": 0.0,
+        "model_ms": 0.0,
+        "game_ms": 70.404,
+        "total_ms": 71.5293
+      },
+      "keys": [
+        ";",
+        " ",
+        " ",
+        "n",
+        ";",
+        ";",
+        "j",
+        ";",
+        "j",
+        ";",
+        "l",
+        ";"
+      ]
+    }
+  ]
+}

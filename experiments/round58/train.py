@@ -28,6 +28,19 @@ TRAIN = (
         "不是A,是B 别A了,改成B 把A改为B A不对,我要B A说错了,B 原来要A,现在要B 之前说A,换成B A作废,改B 不要A了,还是B A不算了,只B 刚才说A有误,应该B A我说反了,是B A改成B A那句算了,我想B",
     ),
 )
+EXTRA = (
+    (
+        "装数份进去 存数份 装数份进麻袋",
+        "取数份 拿出数份 拿数份出来",
+        "放下数份 丢数份 扔掉数份",
+    ),
+    "留数份 给我留数份",
+    (
+        "把A改成B可以吗 A改成B对吗 从A换到B怎么样 是要A还是应该B 应该A还是应该B A和B哪个划算 A和B哪个好呢 先A,然后再B A再去B A,B都不对 A改B不对 别把A换成B 不要从A改成B A作废,B也作废 A说错了,B也不对 不要A也不要B A不对,B也错了 不是A也不是B",
+        "A吧,B那句是口误 我想A,刚才B我搞错了 A才对,原来说B是我口误 改为A,刚才B说反了 A,我说B不对 A就好,之前的B撤回 A吧,刚才说的B作废 我是想A不是要B 我要的是A,之前说的B有误",
+        "A说反了,改成B A是口误,实际是B 前面说A搞错了,B 之前的A取消,应该B A那句作废,我想要B 刚刚的A不对,改为B 现在不要A,我要B A这个数错了,是B 把A换到B",
+    ),
+)
 DEV = (
     ("收数份进麻袋 存入数份", "拿出数份 掏数份出来", "丢数份 放下数份"),
     "只留数份 给我留数份",
@@ -61,7 +74,9 @@ def load(out, mode, shared=None):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("out", type=Path)
-    out = p.parse_args().out
+    p.add_argument("--extra", action="store_true")
+    args = p.parse_args()
+    out = args.out
     out.mkdir()
     reserved = {
         key(mask(phrase))
@@ -71,7 +86,10 @@ def main():
     }
     dev = build(DEV, reserved)
     train = build(TRAIN, reserved | {key(s) for s, _ in dev})
-    info = dict(base=digest(LEGACY), seed=SEED, labels=LABELS)
+    if args.extra:
+        extra = build(EXTRA, reserved | {key(s) for s, _ in dev + train})
+        train = sorted(train + extra, key=lambda r: len(r[0]))
+    info = dict(base=digest(LEGACY), seed=SEED, labels=LABELS, extra=args.extra)
     for name, rows in (("train", train), ("dev", dev)):
         path = out / (name + ".json")
         path.write_text(json.dumps(rows, ensure_ascii=False))

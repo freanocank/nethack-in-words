@@ -35,7 +35,7 @@ PHRASE = {d: pattern(d) for d in MOVE}
 # Closed set of discourse markers. All action words, places and item names
 # must already have been accounted for in the two grounded requests.
 WORDS = """不是 不要 别 不 对 不对 应该 应该是 要 该 说 的 是 指 我要 我想 我 我说 我是 我想要 我说的是
-刚才 之前 刚刚 刚 原来 原先 先前 现在 这次 这回 已经 那句 这句 这话 那话 这个数 那个数 这次
+刚才 之前 刚刚 刚 原来 原先 先前 现在 这次 这回 已经 那句 这句 这话 那话 这个数 那个数 还
 错了 错 说错了 讲错了 报错了 说反了 讲反了 搞错了 搞反了 数错了 口误 有误 算了 作废 撤回 不算 取消
 改成 改为 换成 换为 改 换 把 将 改口 改一下 更正 给我 给自己 替我 帮我 就 只 请 了 来 算 按 照
 而 而是 才 才是 就好 就行 就够了 才对 吧 啊 啦 呀 哦 好了 呢 , A B""".split()
@@ -44,7 +44,10 @@ SHIFT = re.compile(
     r"(?:的?(?:数量|份数|数目)?)?(?:从|由)?Q(?:改成|改为|调成|改到|换成|变成|换为)Q"
 )
 FIRST = re.compile(r"(?:只|是|我要|我说的是)?A(?:才对|吧)?,?(?:而)?不是(?:要)?B")
-LAST = re.compile(r"不是(?:要)?A,?(?:我)?是(?:说)?B|把?A(?:改成|改为|换成)B")
+LAST = re.compile(
+    r"不是(?:要)?A,?(?:我)?是(?:说)?B|把?A(?:改成|改为|换成)B(?:吧|就好)?"
+    r"|不A了,?B(?:吧|才对)?|A(?:我)?(?:说错了|口误|不对),改?B"
+)
 
 
 def mask(text):
@@ -127,9 +130,21 @@ def resolve(g, text, prior):
         return
     if re.search("还是|也|都|或者|呢|要不|都不|不要了|不用|不想|没有|取消", s):
         return
+    active = "A" if choice == "first" else "B"
+    if re.search(r"(?:不是|别|不要|不该|不)(?:按|照|要|给我)?" + active, s):
+        return
     if re.search(
-        r"(?:不是|别|不要)(?:按|照|要)?" + ("A" if choice == "first" else "B"), s
+        active
+        + r"(?:那句|这句|是|说|我说|我报|这个数)?(?:口误|错|撤回|不算|作废|不对|算了)",
+        s,
     ):
+        return
+    if re.search(
+        "别把|不要把|别改|别换|不改|不换|不是要改|不是要换|不应该|不该改|不该换|说的不是",
+        s,
+    ):
+        return
+    if "A" == active and re.search("A,?(?:改成|换成|改为|换为)B", s):
         return
     try:
         guess, p = g.clock.measure("model_ms", g.pair_filter, mask(text))

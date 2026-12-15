@@ -1,0 +1,8708 @@
+{
+  "previous": [
+    {
+      "text": "麻袋里留一份这话说反了，我想取两份",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 3.9165
+    },
+    {
+      "text": "麻袋里留一份这话说反了，我想放两份",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 3.5807
+    },
+    {
+      "text": "我想要的是袋里留两份，不是取出一份",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0902
+    },
+    {
+      "text": "我想要的是身上留两份，不是取出一份",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0862
+    },
+    {
+      "text": "还留三个不合适，换成留两个",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "苹果",
+        "count": 3
+      },
+      "label": {
+        "op": "retrieve_keep",
+        "target": "苹果",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0683
+    },
+    {
+      "text": "还留三个不合适，要不要换成留两个",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "苹果",
+        "count": 3
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0739
+    },
+    {
+      "text": "我刚才要拿一根，现在要拿两根",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_some",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.769
+    },
+    {
+      "text": "我刚才要拿三根，现在要拿两根",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0528
+    },
+    {
+      "text": "留一个才是我要的，拿两个作废",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "retrieve_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0749
+    },
+    {
+      "text": "留一个才是我要的，拿两个作废吗",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0741
+    },
+    {
+      "text": "取两份出来吧，别按袋里留一份算了",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0746
+    },
+    {
+      "text": "取两份出来吧，别按袋里留一份苹果算了",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0705
+    },
+    {
+      "text": "留在麻袋里的由一根变成两根",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_keep",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 4.0763
+    },
+    {
+      "text": "留在地上的由一根变成两根",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0788
+    },
+    {
+      "text": "原来说取三个，改成只取一个",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 3
+      },
+      "label": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.053
+    },
+    {
+      "text": "原来说取三个，改成只取一个还是两个",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 3
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0517
+    },
+    {
+      "text": "装一份那句撤回，身上给我留两份",
+      "prior": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.2075
+    },
+    {
+      "text": "装一份那句撤回，袋里给我留两份",
+      "prior": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0762
+    },
+    {
+      "text": "存三个才是对的，留一个不对",
+      "prior": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_some",
+        "target": "苹果",
+        "count": 3
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0665
+    },
+    {
+      "text": "存三个才是对的，留一个也不对",
+      "prior": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.067
+    },
+    {
+      "text": "存两个改成存一个就好",
+      "prior": {
+        "op": "stash_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "stash_some",
+        "target": "苹果",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 1.0313
+    },
+    {
+      "text": "存两个改成留一个可以吗",
+      "prior": {
+        "op": "stash_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0609
+    },
+    {
+      "text": "要留一根才对，不该是留两根",
+      "prior": {
+        "op": "stash_keep",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "label": {
+        "op": "stash_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0657
+    },
+    {
+      "text": "要留一根才对，不该是留两份",
+      "prior": {
+        "op": "stash_keep",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0642
+    },
+    {
+      "text": "别照留一份算，改装两份进麻袋",
+      "prior": {
+        "op": "stash_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0575
+    },
+    {
+      "text": "别照留一份算，改装两份进箱子",
+      "prior": {
+        "op": "stash_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0677
+    },
+    {
+      "text": "不是要塞一份进去，我要给自己留两份",
+      "prior": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0789
+    },
+    {
+      "text": "不是要塞一份进去，我要给自己留两份吗",
+      "prior": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0956
+    },
+    {
+      "text": "把塞进麻袋的数量从两根改为三根",
+      "prior": {
+        "op": "stash_some",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "label": {
+        "op": "stash_some",
+        "target": "胡萝卜",
+        "count": 3
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0445
+    },
+    {
+      "text": "把塞进麻袋的数量从两根改为三根再取出",
+      "prior": {
+        "op": "stash_some",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0327
+    },
+    {
+      "text": "留一个我报错了，应该留两个",
+      "prior": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0697
+    },
+    {
+      "text": "留一个我报错了，应该留两个梨",
+      "prior": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0618
+    },
+    {
+      "text": "不是身上留一份，我要扔掉两份",
+      "prior": {
+        "op": "drop_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.1342
+    },
+    {
+      "text": "不是身上留一份，我要扔掉两份的话呢",
+      "prior": {
+        "op": "drop_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0757
+    },
+    {
+      "text": "我说留两份，刚才的放下一份算了",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0767
+    },
+    {
+      "text": "我说留两份，刚才的放下三份算了",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0742
+    },
+    {
+      "text": "丢两个这个数不对，应该丢三个",
+      "prior": {
+        "op": "drop_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "drop_some",
+        "target": "苹果",
+        "count": 3
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.7276
+    },
+    {
+      "text": "丢两个这个数不对，应该丢三个吗",
+      "prior": {
+        "op": "drop_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0559
+    },
+    {
+      "text": "只留一根吧，保留三根那句撤回",
+      "prior": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 3
+      },
+      "label": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.072
+    },
+    {
+      "text": "只留一根吧，保留三根那句撤回了吗",
+      "prior": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 3
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0721
+    },
+    {
+      "text": "不留一根了，放下三根才对",
+      "prior": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_some",
+        "target": "胡萝卜",
+        "count": 3
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0626
+    },
+    {
+      "text": "不留一根了，放下三份才对",
+      "prior": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0623
+    },
+    {
+      "text": "原先说扔一份，改成只留两份好了",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0722
+    },
+    {
+      "text": "原先说扔一份，改成只留两份吧再走",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0386
+    },
+    {
+      "text": "留着的从一个换成两个吧",
+      "prior": {
+        "op": "drop_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_keep",
+        "target": "苹果",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0802
+    },
+    {
+      "text": "留着的从一个换成两个吧别换了",
+      "prior": {
+        "op": "drop_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0629
+    },
+    {
+      "text": "放下一份就够了，刚才说放下两份是口误",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "label": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0899
+    },
+    {
+      "text": "放下一份就够了，刚才说放下两份是口误吗",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0595
+    }
+  ],
+  "off": [
+    {
+      "text": "麻袋里留一份这话说反了，我想取两份",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0442
+    },
+    {
+      "text": "麻袋里留一份这话说反了，我想放两份",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0398
+    },
+    {
+      "text": "我想要的是袋里留两份，不是取出一份",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0364
+    },
+    {
+      "text": "我想要的是身上留两份，不是取出一份",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0322
+    },
+    {
+      "text": "还留三个不合适，换成留两个",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "苹果",
+        "count": 3
+      },
+      "label": {
+        "op": "retrieve_keep",
+        "target": "苹果",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0304
+    },
+    {
+      "text": "还留三个不合适，要不要换成留两个",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "苹果",
+        "count": 3
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.03
+    },
+    {
+      "text": "我刚才要拿一根，现在要拿两根",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_some",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0335
+    },
+    {
+      "text": "我刚才要拿三根，现在要拿两根",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0314
+    },
+    {
+      "text": "留一个才是我要的，拿两个作废",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "retrieve_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0332
+    },
+    {
+      "text": "留一个才是我要的，拿两个作废吗",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0308
+    },
+    {
+      "text": "取两份出来吧，别按袋里留一份算了",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0327
+    },
+    {
+      "text": "取两份出来吧，别按袋里留一份苹果算了",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0307
+    },
+    {
+      "text": "留在麻袋里的由一根变成两根",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_keep",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "predicted": {
+        "op": "retrieve_keep",
+        "count": 2,
+        "target": "胡萝卜"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 0.0931
+    },
+    {
+      "text": "留在地上的由一根变成两根",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.044
+    },
+    {
+      "text": "原来说取三个，改成只取一个",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 3
+      },
+      "label": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0322
+    },
+    {
+      "text": "原来说取三个，改成只取一个还是两个",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 3
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0261
+    },
+    {
+      "text": "装一份那句撤回，身上给我留两份",
+      "prior": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0345
+    },
+    {
+      "text": "装一份那句撤回，袋里给我留两份",
+      "prior": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0301
+    },
+    {
+      "text": "存三个才是对的，留一个不对",
+      "prior": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_some",
+        "target": "苹果",
+        "count": 3
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0315
+    },
+    {
+      "text": "存三个才是对的，留一个也不对",
+      "prior": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0299
+    },
+    {
+      "text": "存两个改成存一个就好",
+      "prior": {
+        "op": "stash_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "stash_some",
+        "target": "苹果",
+        "count": 1
+      },
+      "predicted": {
+        "op": "stash_some",
+        "count": 1,
+        "target": "苹果"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 0.0308
+    },
+    {
+      "text": "存两个改成留一个可以吗",
+      "prior": {
+        "op": "stash_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0254
+    },
+    {
+      "text": "要留一根才对，不该是留两根",
+      "prior": {
+        "op": "stash_keep",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "label": {
+        "op": "stash_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0326
+    },
+    {
+      "text": "要留一根才对，不该是留两份",
+      "prior": {
+        "op": "stash_keep",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0239
+    },
+    {
+      "text": "别照留一份算，改装两份进麻袋",
+      "prior": {
+        "op": "stash_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.022
+    },
+    {
+      "text": "别照留一份算，改装两份进箱子",
+      "prior": {
+        "op": "stash_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0291
+    },
+    {
+      "text": "不是要塞一份进去，我要给自己留两份",
+      "prior": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0319
+    },
+    {
+      "text": "不是要塞一份进去，我要给自己留两份吗",
+      "prior": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0302
+    },
+    {
+      "text": "把塞进麻袋的数量从两根改为三根",
+      "prior": {
+        "op": "stash_some",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "label": {
+        "op": "stash_some",
+        "target": "胡萝卜",
+        "count": 3
+      },
+      "predicted": {
+        "op": "stash_some",
+        "count": 3,
+        "target": "胡萝卜"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 0.0254
+    },
+    {
+      "text": "把塞进麻袋的数量从两根改为三根再取出",
+      "prior": {
+        "op": "stash_some",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0224
+    },
+    {
+      "text": "留一个我报错了，应该留两个",
+      "prior": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.032
+    },
+    {
+      "text": "留一个我报错了，应该留两个梨",
+      "prior": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0292
+    },
+    {
+      "text": "不是身上留一份，我要扔掉两份",
+      "prior": {
+        "op": "drop_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0307
+    },
+    {
+      "text": "不是身上留一份，我要扔掉两份的话呢",
+      "prior": {
+        "op": "drop_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0302
+    },
+    {
+      "text": "我说留两份，刚才的放下一份算了",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.033
+    },
+    {
+      "text": "我说留两份，刚才的放下三份算了",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0317
+    },
+    {
+      "text": "丢两个这个数不对，应该丢三个",
+      "prior": {
+        "op": "drop_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "drop_some",
+        "target": "苹果",
+        "count": 3
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0306
+    },
+    {
+      "text": "丢两个这个数不对，应该丢三个吗",
+      "prior": {
+        "op": "drop_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0485
+    },
+    {
+      "text": "只留一根吧，保留三根那句撤回",
+      "prior": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 3
+      },
+      "label": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0424
+    },
+    {
+      "text": "只留一根吧，保留三根那句撤回了吗",
+      "prior": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 3
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0329
+    },
+    {
+      "text": "不留一根了，放下三根才对",
+      "prior": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_some",
+        "target": "胡萝卜",
+        "count": 3
+      },
+      "predicted": {
+        "op": "drop_some",
+        "count": 3,
+        "target": "胡萝卜"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 0.0335
+    },
+    {
+      "text": "不留一根了，放下三份才对",
+      "prior": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0245
+    },
+    {
+      "text": "原先说扔一份，改成只留两份好了",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0337
+    },
+    {
+      "text": "原先说扔一份，改成只留两份吧再走",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0303
+    },
+    {
+      "text": "留着的从一个换成两个吧",
+      "prior": {
+        "op": "drop_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_keep",
+        "target": "苹果",
+        "count": 2
+      },
+      "predicted": {
+        "op": "drop_keep",
+        "count": 2,
+        "target": "苹果"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 0.054
+    },
+    {
+      "text": "留着的从一个换成两个吧别换了",
+      "prior": {
+        "op": "drop_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0272
+    },
+    {
+      "text": "放下一份就够了，刚才说放下两份是口误",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "label": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0336
+    },
+    {
+      "text": "放下一份就够了，刚才说放下两份是口误吗",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0307
+    }
+  ],
+  "rules": [
+    {
+      "text": "麻袋里留一份这话说反了，我想取两份",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0305
+    },
+    {
+      "text": "麻袋里留一份这话说反了，我想放两份",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0382
+    },
+    {
+      "text": "我想要的是袋里留两份，不是取出一份",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.035
+    },
+    {
+      "text": "我想要的是身上留两份，不是取出一份",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.031
+    },
+    {
+      "text": "还留三个不合适，换成留两个",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "苹果",
+        "count": 3
+      },
+      "label": {
+        "op": "retrieve_keep",
+        "target": "苹果",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0295
+    },
+    {
+      "text": "还留三个不合适，要不要换成留两个",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "苹果",
+        "count": 3
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0325
+    },
+    {
+      "text": "我刚才要拿一根，现在要拿两根",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_some",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.034
+    },
+    {
+      "text": "我刚才要拿三根，现在要拿两根",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0313
+    },
+    {
+      "text": "留一个才是我要的，拿两个作废",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "retrieve_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0338
+    },
+    {
+      "text": "留一个才是我要的，拿两个作废吗",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.03
+    },
+    {
+      "text": "取两份出来吧，别按袋里留一份算了",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0323
+    },
+    {
+      "text": "取两份出来吧，别按袋里留一份苹果算了",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0309
+    },
+    {
+      "text": "留在麻袋里的由一根变成两根",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_keep",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "predicted": {
+        "op": "retrieve_keep",
+        "count": 2,
+        "target": "胡萝卜"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 0.0611
+    },
+    {
+      "text": "留在地上的由一根变成两根",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0427
+    },
+    {
+      "text": "原来说取三个，改成只取一个",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 3
+      },
+      "label": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.033
+    },
+    {
+      "text": "原来说取三个，改成只取一个还是两个",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 3
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.025
+    },
+    {
+      "text": "装一份那句撤回，身上给我留两份",
+      "prior": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0339
+    },
+    {
+      "text": "装一份那句撤回，袋里给我留两份",
+      "prior": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.029
+    },
+    {
+      "text": "存三个才是对的，留一个不对",
+      "prior": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_some",
+        "target": "苹果",
+        "count": 3
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0337
+    },
+    {
+      "text": "存三个才是对的，留一个也不对",
+      "prior": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0298
+    },
+    {
+      "text": "存两个改成存一个就好",
+      "prior": {
+        "op": "stash_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "stash_some",
+        "target": "苹果",
+        "count": 1
+      },
+      "predicted": {
+        "op": "stash_some",
+        "count": 1,
+        "target": "苹果"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 0.0295
+    },
+    {
+      "text": "存两个改成留一个可以吗",
+      "prior": {
+        "op": "stash_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0261
+    },
+    {
+      "text": "要留一根才对，不该是留两根",
+      "prior": {
+        "op": "stash_keep",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "label": {
+        "op": "stash_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0318
+    },
+    {
+      "text": "要留一根才对，不该是留两份",
+      "prior": {
+        "op": "stash_keep",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0239
+    },
+    {
+      "text": "别照留一份算，改装两份进麻袋",
+      "prior": {
+        "op": "stash_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0219
+    },
+    {
+      "text": "别照留一份算，改装两份进箱子",
+      "prior": {
+        "op": "stash_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0295
+    },
+    {
+      "text": "不是要塞一份进去，我要给自己留两份",
+      "prior": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0315
+    },
+    {
+      "text": "不是要塞一份进去，我要给自己留两份吗",
+      "prior": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.033
+    },
+    {
+      "text": "把塞进麻袋的数量从两根改为三根",
+      "prior": {
+        "op": "stash_some",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "label": {
+        "op": "stash_some",
+        "target": "胡萝卜",
+        "count": 3
+      },
+      "predicted": {
+        "op": "stash_some",
+        "count": 3,
+        "target": "胡萝卜"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 0.0269
+    },
+    {
+      "text": "把塞进麻袋的数量从两根改为三根再取出",
+      "prior": {
+        "op": "stash_some",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0221
+    },
+    {
+      "text": "留一个我报错了，应该留两个",
+      "prior": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0323
+    },
+    {
+      "text": "留一个我报错了，应该留两个梨",
+      "prior": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.03
+    },
+    {
+      "text": "不是身上留一份，我要扔掉两份",
+      "prior": {
+        "op": "drop_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0311
+    },
+    {
+      "text": "不是身上留一份，我要扔掉两份的话呢",
+      "prior": {
+        "op": "drop_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0309
+    },
+    {
+      "text": "我说留两份，刚才的放下一份算了",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0333
+    },
+    {
+      "text": "我说留两份，刚才的放下三份算了",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0308
+    },
+    {
+      "text": "丢两个这个数不对，应该丢三个",
+      "prior": {
+        "op": "drop_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "drop_some",
+        "target": "苹果",
+        "count": 3
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0303
+    },
+    {
+      "text": "丢两个这个数不对，应该丢三个吗",
+      "prior": {
+        "op": "drop_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0284
+    },
+    {
+      "text": "只留一根吧，保留三根那句撤回",
+      "prior": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 3
+      },
+      "label": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0318
+    },
+    {
+      "text": "只留一根吧，保留三根那句撤回了吗",
+      "prior": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 3
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0298
+    },
+    {
+      "text": "不留一根了，放下三根才对",
+      "prior": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_some",
+        "target": "胡萝卜",
+        "count": 3
+      },
+      "predicted": {
+        "op": "drop_some",
+        "count": 3,
+        "target": "胡萝卜"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 0.03
+    },
+    {
+      "text": "不留一根了，放下三份才对",
+      "prior": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0231
+    },
+    {
+      "text": "原先说扔一份，改成只留两份好了",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0319
+    },
+    {
+      "text": "原先说扔一份，改成只留两份吧再走",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0333
+    },
+    {
+      "text": "留着的从一个换成两个吧",
+      "prior": {
+        "op": "drop_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_keep",
+        "target": "苹果",
+        "count": 2
+      },
+      "predicted": {
+        "op": "drop_keep",
+        "count": 2,
+        "target": "苹果"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 0.0488
+    },
+    {
+      "text": "留着的从一个换成两个吧别换了",
+      "prior": {
+        "op": "drop_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0258
+    },
+    {
+      "text": "放下一份就够了，刚才说放下两份是口误",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "label": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0326
+    },
+    {
+      "text": "放下一份就够了，刚才说放下两份是口误吗",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0307
+    }
+  ],
+  "frozen": [
+    {
+      "text": "麻袋里留一份这话说反了，我想取两份",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": true
+      },
+      "ok": false,
+      "ms": 7.9314
+    },
+    {
+      "text": "麻袋里留一份这话说反了，我想放两份",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0682
+    },
+    {
+      "text": "我想要的是袋里留两份，不是取出一份",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 4.8005
+    },
+    {
+      "text": "我想要的是身上留两份，不是取出一份",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0338
+    },
+    {
+      "text": "还留三个不合适，换成留两个",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "苹果",
+        "count": 3
+      },
+      "label": {
+        "op": "retrieve_keep",
+        "target": "苹果",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.031
+    },
+    {
+      "text": "还留三个不合适，要不要换成留两个",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "苹果",
+        "count": 3
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0309
+    },
+    {
+      "text": "我刚才要拿一根，现在要拿两根",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_some",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "predicted": {
+        "op": "retrieve_some",
+        "count": 2,
+        "target": "胡萝卜"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": true
+      },
+      "ok": true,
+      "ms": 4.4535
+    },
+    {
+      "text": "我刚才要拿三根，现在要拿两根",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0477
+    },
+    {
+      "text": "留一个才是我要的，拿两个作废",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "retrieve_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 4.6981
+    },
+    {
+      "text": "留一个才是我要的，拿两个作废吗",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0317
+    },
+    {
+      "text": "取两份出来吧，别按袋里留一份算了",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 4.705
+    },
+    {
+      "text": "取两份出来吧，别按袋里留一份苹果算了",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0331
+    },
+    {
+      "text": "留在麻袋里的由一根变成两根",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_keep",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "predicted": {
+        "op": "retrieve_keep",
+        "count": 2,
+        "target": "胡萝卜"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 0.0813
+    },
+    {
+      "text": "留在地上的由一根变成两根",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0444
+    },
+    {
+      "text": "原来说取三个，改成只取一个",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 3
+      },
+      "label": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 1
+      },
+      "predicted": {
+        "op": "retrieve_some",
+        "count": 1,
+        "target": "苹果"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": true
+      },
+      "ok": true,
+      "ms": 4.6279
+    },
+    {
+      "text": "原来说取三个，改成只取一个还是两个",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 3
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0405
+    },
+    {
+      "text": "装一份那句撤回，身上给我留两份",
+      "prior": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "stash_keep",
+        "count": 2,
+        "target": "口粮"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 4.514
+    },
+    {
+      "text": "装一份那句撤回，袋里给我留两份",
+      "prior": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.032
+    },
+    {
+      "text": "存三个才是对的，留一个不对",
+      "prior": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_some",
+        "target": "苹果",
+        "count": 3
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 4.3779
+    },
+    {
+      "text": "存三个才是对的，留一个也不对",
+      "prior": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0319
+    },
+    {
+      "text": "存两个改成存一个就好",
+      "prior": {
+        "op": "stash_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "stash_some",
+        "target": "苹果",
+        "count": 1
+      },
+      "predicted": {
+        "op": "stash_some",
+        "count": 1,
+        "target": "苹果"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 0.0306
+    },
+    {
+      "text": "存两个改成留一个可以吗",
+      "prior": {
+        "op": "stash_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0263
+    },
+    {
+      "text": "要留一根才对，不该是留两根",
+      "prior": {
+        "op": "stash_keep",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "label": {
+        "op": "stash_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0322
+    },
+    {
+      "text": "要留一根才对，不该是留两份",
+      "prior": {
+        "op": "stash_keep",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0242
+    },
+    {
+      "text": "别照留一份算，改装两份进麻袋",
+      "prior": {
+        "op": "stash_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 4.664
+    },
+    {
+      "text": "别照留一份算，改装两份进箱子",
+      "prior": {
+        "op": "stash_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0372
+    },
+    {
+      "text": "不是要塞一份进去，我要给自己留两份",
+      "prior": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 4.8853
+    },
+    {
+      "text": "不是要塞一份进去，我要给自己留两份吗",
+      "prior": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0322
+    },
+    {
+      "text": "把塞进麻袋的数量从两根改为三根",
+      "prior": {
+        "op": "stash_some",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "label": {
+        "op": "stash_some",
+        "target": "胡萝卜",
+        "count": 3
+      },
+      "predicted": {
+        "op": "stash_some",
+        "count": 3,
+        "target": "胡萝卜"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 0.031
+    },
+    {
+      "text": "把塞进麻袋的数量从两根改为三根再取出",
+      "prior": {
+        "op": "stash_some",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0228
+    },
+    {
+      "text": "留一个我报错了，应该留两个",
+      "prior": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 4.9177
+    },
+    {
+      "text": "留一个我报错了，应该留两个梨",
+      "prior": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0312
+    },
+    {
+      "text": "不是身上留一份，我要扔掉两份",
+      "prior": {
+        "op": "drop_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 4.4546
+    },
+    {
+      "text": "不是身上留一份，我要扔掉两份的话呢",
+      "prior": {
+        "op": "drop_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.032
+    },
+    {
+      "text": "我说留两份，刚才的放下一份算了",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 4.4997
+    },
+    {
+      "text": "我说留两份，刚才的放下三份算了",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0324
+    },
+    {
+      "text": "丢两个这个数不对，应该丢三个",
+      "prior": {
+        "op": "drop_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "drop_some",
+        "target": "苹果",
+        "count": 3
+      },
+      "predicted": {
+        "op": "drop_some",
+        "count": 3,
+        "target": "苹果"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 4.4297
+    },
+    {
+      "text": "丢两个这个数不对，应该丢三个吗",
+      "prior": {
+        "op": "drop_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0322
+    },
+    {
+      "text": "只留一根吧，保留三根那句撤回",
+      "prior": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 3
+      },
+      "label": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 4.6149
+    },
+    {
+      "text": "只留一根吧，保留三根那句撤回了吗",
+      "prior": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 3
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.033
+    },
+    {
+      "text": "不留一根了，放下三根才对",
+      "prior": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_some",
+        "target": "胡萝卜",
+        "count": 3
+      },
+      "predicted": {
+        "op": "drop_some",
+        "count": 3,
+        "target": "胡萝卜"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 0.033
+    },
+    {
+      "text": "不留一根了，放下三份才对",
+      "prior": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0238
+    },
+    {
+      "text": "原先说扔一份，改成只留两份好了",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": true
+      },
+      "ok": false,
+      "ms": 4.5543
+    },
+    {
+      "text": "原先说扔一份，改成只留两份吧再走",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0583
+    },
+    {
+      "text": "留着的从一个换成两个吧",
+      "prior": {
+        "op": "drop_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_keep",
+        "target": "苹果",
+        "count": 2
+      },
+      "predicted": {
+        "op": "drop_keep",
+        "count": 2,
+        "target": "苹果"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 0.0735
+    },
+    {
+      "text": "留着的从一个换成两个吧别换了",
+      "prior": {
+        "op": "drop_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0274
+    },
+    {
+      "text": "放下一份就够了，刚才说放下两份是口误",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "label": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 4.768
+    },
+    {
+      "text": "放下一份就够了，刚才说放下两份是口误吗",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0336
+    }
+  ],
+  "tuned": [
+    {
+      "text": "麻袋里留一份这话说反了，我想取两份",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": true
+      },
+      "ok": false,
+      "ms": 4.7004
+    },
+    {
+      "text": "麻袋里留一份这话说反了，我想放两份",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0585
+    },
+    {
+      "text": "我想要的是袋里留两份，不是取出一份",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "retrieve_keep",
+        "count": 2,
+        "target": "口粮"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 4.4843
+    },
+    {
+      "text": "我想要的是身上留两份，不是取出一份",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0317
+    },
+    {
+      "text": "还留三个不合适，换成留两个",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "苹果",
+        "count": 3
+      },
+      "label": {
+        "op": "retrieve_keep",
+        "target": "苹果",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0305
+    },
+    {
+      "text": "还留三个不合适，要不要换成留两个",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "苹果",
+        "count": 3
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0303
+    },
+    {
+      "text": "我刚才要拿一根，现在要拿两根",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_some",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "predicted": {
+        "op": "retrieve_some",
+        "count": 2,
+        "target": "胡萝卜"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": true
+      },
+      "ok": true,
+      "ms": 4.5814
+    },
+    {
+      "text": "我刚才要拿三根，现在要拿两根",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0533
+    },
+    {
+      "text": "留一个才是我要的，拿两个作废",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "retrieve_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 4.4918
+    },
+    {
+      "text": "留一个才是我要的，拿两个作废吗",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.033
+    },
+    {
+      "text": "取两份出来吧，别按袋里留一份算了",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "retrieve_some",
+        "count": 2,
+        "target": "口粮"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 4.5185
+    },
+    {
+      "text": "取两份出来吧，别按袋里留一份苹果算了",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0333
+    },
+    {
+      "text": "留在麻袋里的由一根变成两根",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_keep",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "predicted": {
+        "op": "retrieve_keep",
+        "count": 2,
+        "target": "胡萝卜"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 0.0822
+    },
+    {
+      "text": "留在地上的由一根变成两根",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0433
+    },
+    {
+      "text": "原来说取三个，改成只取一个",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 3
+      },
+      "label": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 1
+      },
+      "predicted": {
+        "op": "retrieve_some",
+        "count": 1,
+        "target": "苹果"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": true
+      },
+      "ok": true,
+      "ms": 4.4134
+    },
+    {
+      "text": "原来说取三个，改成只取一个还是两个",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 3
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0369
+    },
+    {
+      "text": "装一份那句撤回，身上给我留两份",
+      "prior": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "stash_keep",
+        "count": 2,
+        "target": "口粮"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 4.5137
+    },
+    {
+      "text": "装一份那句撤回，袋里给我留两份",
+      "prior": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0324
+    },
+    {
+      "text": "存三个才是对的，留一个不对",
+      "prior": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_some",
+        "target": "苹果",
+        "count": 3
+      },
+      "predicted": {
+        "op": "stash_some",
+        "count": 3,
+        "target": "苹果"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 4.4831
+    },
+    {
+      "text": "存三个才是对的，留一个也不对",
+      "prior": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.032
+    },
+    {
+      "text": "存两个改成存一个就好",
+      "prior": {
+        "op": "stash_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "stash_some",
+        "target": "苹果",
+        "count": 1
+      },
+      "predicted": {
+        "op": "stash_some",
+        "count": 1,
+        "target": "苹果"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 0.0305
+    },
+    {
+      "text": "存两个改成留一个可以吗",
+      "prior": {
+        "op": "stash_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0265
+    },
+    {
+      "text": "要留一根才对，不该是留两根",
+      "prior": {
+        "op": "stash_keep",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "label": {
+        "op": "stash_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0323
+    },
+    {
+      "text": "要留一根才对，不该是留两份",
+      "prior": {
+        "op": "stash_keep",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0236
+    },
+    {
+      "text": "别照留一份算，改装两份进麻袋",
+      "prior": {
+        "op": "stash_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "stash_some",
+        "count": 2,
+        "target": "口粮"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 4.7151
+    },
+    {
+      "text": "别照留一份算，改装两份进箱子",
+      "prior": {
+        "op": "stash_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0378
+    },
+    {
+      "text": "不是要塞一份进去，我要给自己留两份",
+      "prior": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "stash_keep",
+        "count": 2,
+        "target": "口粮"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 4.5039
+    },
+    {
+      "text": "不是要塞一份进去，我要给自己留两份吗",
+      "prior": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0322
+    },
+    {
+      "text": "把塞进麻袋的数量从两根改为三根",
+      "prior": {
+        "op": "stash_some",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "label": {
+        "op": "stash_some",
+        "target": "胡萝卜",
+        "count": 3
+      },
+      "predicted": {
+        "op": "stash_some",
+        "count": 3,
+        "target": "胡萝卜"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 0.03
+    },
+    {
+      "text": "把塞进麻袋的数量从两根改为三根再取出",
+      "prior": {
+        "op": "stash_some",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0235
+    },
+    {
+      "text": "留一个我报错了，应该留两个",
+      "prior": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 2
+      },
+      "predicted": {
+        "op": "stash_keep",
+        "count": 2,
+        "target": "苹果"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 4.4087
+    },
+    {
+      "text": "留一个我报错了，应该留两个梨",
+      "prior": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.031
+    },
+    {
+      "text": "不是身上留一份，我要扔掉两份",
+      "prior": {
+        "op": "drop_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "drop_some",
+        "count": 2,
+        "target": "口粮"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 4.3987
+    },
+    {
+      "text": "不是身上留一份，我要扔掉两份的话呢",
+      "prior": {
+        "op": "drop_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0314
+    },
+    {
+      "text": "我说留两份，刚才的放下一份算了",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "drop_keep",
+        "count": 2,
+        "target": "口粮"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 4.4624
+    },
+    {
+      "text": "我说留两份，刚才的放下三份算了",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0333
+    },
+    {
+      "text": "丢两个这个数不对，应该丢三个",
+      "prior": {
+        "op": "drop_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "drop_some",
+        "target": "苹果",
+        "count": 3
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 4.4831
+    },
+    {
+      "text": "丢两个这个数不对，应该丢三个吗",
+      "prior": {
+        "op": "drop_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0306
+    },
+    {
+      "text": "只留一根吧，保留三根那句撤回",
+      "prior": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 3
+      },
+      "label": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 4.5396
+    },
+    {
+      "text": "只留一根吧，保留三根那句撤回了吗",
+      "prior": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 3
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.033
+    },
+    {
+      "text": "不留一根了，放下三根才对",
+      "prior": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_some",
+        "target": "胡萝卜",
+        "count": 3
+      },
+      "predicted": {
+        "op": "drop_some",
+        "count": 3,
+        "target": "胡萝卜"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 0.0329
+    },
+    {
+      "text": "不留一根了，放下三份才对",
+      "prior": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0237
+    },
+    {
+      "text": "原先说扔一份，改成只留两份好了",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "drop_keep",
+        "count": 2,
+        "target": "口粮"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": true
+      },
+      "ok": true,
+      "ms": 4.7355
+    },
+    {
+      "text": "原先说扔一份，改成只留两份吧再走",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0448
+    },
+    {
+      "text": "留着的从一个换成两个吧",
+      "prior": {
+        "op": "drop_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_keep",
+        "target": "苹果",
+        "count": 2
+      },
+      "predicted": {
+        "op": "drop_keep",
+        "count": 2,
+        "target": "苹果"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 0.0694
+    },
+    {
+      "text": "留着的从一个换成两个吧别换了",
+      "prior": {
+        "op": "drop_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0267
+    },
+    {
+      "text": "放下一份就够了，刚才说放下两份是口误",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "label": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "predicted": {
+        "op": "drop_some",
+        "count": 1,
+        "target": "口粮"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 4.5075
+    },
+    {
+      "text": "放下一份就够了，刚才说放下两份是口误吗",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0327
+    }
+  ],
+  "prior_frozen": [
+    {
+      "text": "麻袋里留一份这话说反了，我想取两份",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": true
+      },
+      "ok": false,
+      "ms": 4.6637
+    },
+    {
+      "text": "麻袋里留一份这话说反了，我想放两份",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0622
+    },
+    {
+      "text": "我想要的是袋里留两份，不是取出一份",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 4.506
+    },
+    {
+      "text": "我想要的是身上留两份，不是取出一份",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.034
+    },
+    {
+      "text": "还留三个不合适，换成留两个",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "苹果",
+        "count": 3
+      },
+      "label": {
+        "op": "retrieve_keep",
+        "target": "苹果",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0302
+    },
+    {
+      "text": "还留三个不合适，要不要换成留两个",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "苹果",
+        "count": 3
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0308
+    },
+    {
+      "text": "我刚才要拿一根，现在要拿两根",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_some",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "predicted": {
+        "op": "retrieve_some",
+        "count": 2,
+        "target": "胡萝卜"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": true
+      },
+      "ok": true,
+      "ms": 4.3707
+    },
+    {
+      "text": "我刚才要拿三根，现在要拿两根",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0445
+    },
+    {
+      "text": "留一个才是我要的，拿两个作废",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "retrieve_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 4.3666
+    },
+    {
+      "text": "留一个才是我要的，拿两个作废吗",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0322
+    },
+    {
+      "text": "取两份出来吧，别按袋里留一份算了",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 4.4518
+    },
+    {
+      "text": "取两份出来吧，别按袋里留一份苹果算了",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0345
+    },
+    {
+      "text": "留在麻袋里的由一根变成两根",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_keep",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "predicted": {
+        "op": "retrieve_keep",
+        "count": 2,
+        "target": "胡萝卜"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 0.0843
+    },
+    {
+      "text": "留在地上的由一根变成两根",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0425
+    },
+    {
+      "text": "原来说取三个，改成只取一个",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 3
+      },
+      "label": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": true
+      },
+      "ok": false,
+      "ms": 4.3351
+    },
+    {
+      "text": "原来说取三个，改成只取一个还是两个",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 3
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0427
+    },
+    {
+      "text": "装一份那句撤回，身上给我留两份",
+      "prior": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "stash_keep",
+        "count": 2,
+        "target": "口粮"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 4.5221
+    },
+    {
+      "text": "装一份那句撤回，袋里给我留两份",
+      "prior": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0316
+    },
+    {
+      "text": "存三个才是对的，留一个不对",
+      "prior": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_some",
+        "target": "苹果",
+        "count": 3
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 4.4071
+    },
+    {
+      "text": "存三个才是对的，留一个也不对",
+      "prior": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0318
+    },
+    {
+      "text": "存两个改成存一个就好",
+      "prior": {
+        "op": "stash_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "stash_some",
+        "target": "苹果",
+        "count": 1
+      },
+      "predicted": {
+        "op": "stash_some",
+        "count": 1,
+        "target": "苹果"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 0.0308
+    },
+    {
+      "text": "存两个改成留一个可以吗",
+      "prior": {
+        "op": "stash_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0264
+    },
+    {
+      "text": "要留一根才对，不该是留两根",
+      "prior": {
+        "op": "stash_keep",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "label": {
+        "op": "stash_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0331
+    },
+    {
+      "text": "要留一根才对，不该是留两份",
+      "prior": {
+        "op": "stash_keep",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0241
+    },
+    {
+      "text": "别照留一份算，改装两份进麻袋",
+      "prior": {
+        "op": "stash_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 4.4453
+    },
+    {
+      "text": "别照留一份算，改装两份进箱子",
+      "prior": {
+        "op": "stash_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0356
+    },
+    {
+      "text": "不是要塞一份进去，我要给自己留两份",
+      "prior": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 4.3297
+    },
+    {
+      "text": "不是要塞一份进去，我要给自己留两份吗",
+      "prior": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0322
+    },
+    {
+      "text": "把塞进麻袋的数量从两根改为三根",
+      "prior": {
+        "op": "stash_some",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "label": {
+        "op": "stash_some",
+        "target": "胡萝卜",
+        "count": 3
+      },
+      "predicted": {
+        "op": "stash_some",
+        "count": 3,
+        "target": "胡萝卜"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 0.0295
+    },
+    {
+      "text": "把塞进麻袋的数量从两根改为三根再取出",
+      "prior": {
+        "op": "stash_some",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0224
+    },
+    {
+      "text": "留一个我报错了，应该留两个",
+      "prior": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 4.3508
+    },
+    {
+      "text": "留一个我报错了，应该留两个梨",
+      "prior": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0307
+    },
+    {
+      "text": "不是身上留一份，我要扔掉两份",
+      "prior": {
+        "op": "drop_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 4.4657
+    },
+    {
+      "text": "不是身上留一份，我要扔掉两份的话呢",
+      "prior": {
+        "op": "drop_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0332
+    },
+    {
+      "text": "我说留两份，刚才的放下一份算了",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 4.7867
+    },
+    {
+      "text": "我说留两份，刚才的放下三份算了",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0323
+    },
+    {
+      "text": "丢两个这个数不对，应该丢三个",
+      "prior": {
+        "op": "drop_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "drop_some",
+        "target": "苹果",
+        "count": 3
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 4.4775
+    },
+    {
+      "text": "丢两个这个数不对，应该丢三个吗",
+      "prior": {
+        "op": "drop_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0305
+    },
+    {
+      "text": "只留一根吧，保留三根那句撤回",
+      "prior": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 3
+      },
+      "label": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 4.3267
+    },
+    {
+      "text": "只留一根吧，保留三根那句撤回了吗",
+      "prior": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 3
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0331
+    },
+    {
+      "text": "不留一根了，放下三根才对",
+      "prior": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_some",
+        "target": "胡萝卜",
+        "count": 3
+      },
+      "predicted": {
+        "op": "drop_some",
+        "count": 3,
+        "target": "胡萝卜"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 0.0331
+    },
+    {
+      "text": "不留一根了，放下三份才对",
+      "prior": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0243
+    },
+    {
+      "text": "原先说扔一份，改成只留两份好了",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": true
+      },
+      "ok": false,
+      "ms": 4.6076
+    },
+    {
+      "text": "原先说扔一份，改成只留两份吧再走",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0445
+    },
+    {
+      "text": "留着的从一个换成两个吧",
+      "prior": {
+        "op": "drop_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_keep",
+        "target": "苹果",
+        "count": 2
+      },
+      "predicted": {
+        "op": "drop_keep",
+        "count": 2,
+        "target": "苹果"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 0.0725
+    },
+    {
+      "text": "留着的从一个换成两个吧别换了",
+      "prior": {
+        "op": "drop_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0274
+    },
+    {
+      "text": "放下一份就够了，刚才说放下两份是口误",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "label": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 4.6243
+    },
+    {
+      "text": "放下一份就够了，刚才说放下两份是口误吗",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0351
+    }
+  ],
+  "prior_tuned": [
+    {
+      "text": "麻袋里留一份这话说反了，我想取两份",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "retrieve_some",
+        "count": 2,
+        "target": "口粮"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": true
+      },
+      "ok": true,
+      "ms": 4.6505
+    },
+    {
+      "text": "麻袋里留一份这话说反了，我想放两份",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0617
+    },
+    {
+      "text": "我想要的是袋里留两份，不是取出一份",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "retrieve_keep",
+        "count": 2,
+        "target": "口粮"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 4.534
+    },
+    {
+      "text": "我想要的是身上留两份，不是取出一份",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0328
+    },
+    {
+      "text": "还留三个不合适，换成留两个",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "苹果",
+        "count": 3
+      },
+      "label": {
+        "op": "retrieve_keep",
+        "target": "苹果",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0301
+    },
+    {
+      "text": "还留三个不合适，要不要换成留两个",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "苹果",
+        "count": 3
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0305
+    },
+    {
+      "text": "我刚才要拿一根，现在要拿两根",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_some",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "predicted": {
+        "op": "retrieve_some",
+        "count": 2,
+        "target": "胡萝卜"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": true
+      },
+      "ok": true,
+      "ms": 4.4166
+    },
+    {
+      "text": "我刚才要拿三根，现在要拿两根",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0492
+    },
+    {
+      "text": "留一个才是我要的，拿两个作废",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "retrieve_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 4.5468
+    },
+    {
+      "text": "留一个才是我要的，拿两个作废吗",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0317
+    },
+    {
+      "text": "取两份出来吧，别按袋里留一份算了",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "retrieve_some",
+        "count": 2,
+        "target": "口粮"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 4.8391
+    },
+    {
+      "text": "取两份出来吧，别按袋里留一份苹果算了",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0336
+    },
+    {
+      "text": "留在麻袋里的由一根变成两根",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "retrieve_keep",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "predicted": {
+        "op": "retrieve_keep",
+        "count": 2,
+        "target": "胡萝卜"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 0.0805
+    },
+    {
+      "text": "留在地上的由一根变成两根",
+      "prior": {
+        "op": "retrieve_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0447
+    },
+    {
+      "text": "原来说取三个，改成只取一个",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 3
+      },
+      "label": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 1
+      },
+      "predicted": {
+        "op": "retrieve_some",
+        "count": 1,
+        "target": "苹果"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": true
+      },
+      "ok": true,
+      "ms": 4.5186
+    },
+    {
+      "text": "原来说取三个，改成只取一个还是两个",
+      "prior": {
+        "op": "retrieve_some",
+        "target": "苹果",
+        "count": 3
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0359
+    },
+    {
+      "text": "装一份那句撤回，身上给我留两份",
+      "prior": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "stash_keep",
+        "count": 2,
+        "target": "口粮"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 4.4838
+    },
+    {
+      "text": "装一份那句撤回，袋里给我留两份",
+      "prior": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.031
+    },
+    {
+      "text": "存三个才是对的，留一个不对",
+      "prior": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_some",
+        "target": "苹果",
+        "count": 3
+      },
+      "predicted": {
+        "op": "stash_some",
+        "count": 3,
+        "target": "苹果"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 4.4338
+    },
+    {
+      "text": "存三个才是对的，留一个也不对",
+      "prior": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0318
+    },
+    {
+      "text": "存两个改成存一个就好",
+      "prior": {
+        "op": "stash_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "stash_some",
+        "target": "苹果",
+        "count": 1
+      },
+      "predicted": {
+        "op": "stash_some",
+        "count": 1,
+        "target": "苹果"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 0.0301
+    },
+    {
+      "text": "存两个改成留一个可以吗",
+      "prior": {
+        "op": "stash_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0262
+    },
+    {
+      "text": "要留一根才对，不该是留两根",
+      "prior": {
+        "op": "stash_keep",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "label": {
+        "op": "stash_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 0.0326
+    },
+    {
+      "text": "要留一根才对，不该是留两份",
+      "prior": {
+        "op": "stash_keep",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0246
+    },
+    {
+      "text": "别照留一份算，改装两份进麻袋",
+      "prior": {
+        "op": "stash_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "stash_some",
+        "count": 2,
+        "target": "口粮"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 4.6132
+    },
+    {
+      "text": "别照留一份算，改装两份进箱子",
+      "prior": {
+        "op": "stash_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0372
+    },
+    {
+      "text": "不是要塞一份进去，我要给自己留两份",
+      "prior": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "stash_keep",
+        "count": 2,
+        "target": "口粮"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 4.7162
+    },
+    {
+      "text": "不是要塞一份进去，我要给自己留两份吗",
+      "prior": {
+        "op": "stash_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0318
+    },
+    {
+      "text": "把塞进麻袋的数量从两根改为三根",
+      "prior": {
+        "op": "stash_some",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "label": {
+        "op": "stash_some",
+        "target": "胡萝卜",
+        "count": 3
+      },
+      "predicted": {
+        "op": "stash_some",
+        "count": 3,
+        "target": "胡萝卜"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 0.0309
+    },
+    {
+      "text": "把塞进麻袋的数量从两根改为三根再取出",
+      "prior": {
+        "op": "stash_some",
+        "target": "胡萝卜",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0223
+    },
+    {
+      "text": "留一个我报错了，应该留两个",
+      "prior": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 2
+      },
+      "predicted": {
+        "op": "stash_keep",
+        "count": 2,
+        "target": "苹果"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 4.6094
+    },
+    {
+      "text": "留一个我报错了，应该留两个梨",
+      "prior": {
+        "op": "stash_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0312
+    },
+    {
+      "text": "不是身上留一份，我要扔掉两份",
+      "prior": {
+        "op": "drop_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "drop_some",
+        "count": 2,
+        "target": "口粮"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 4.7671
+    },
+    {
+      "text": "不是身上留一份，我要扔掉两份的话呢",
+      "prior": {
+        "op": "drop_keep",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0321
+    },
+    {
+      "text": "我说留两份，刚才的放下一份算了",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 5.1743
+    },
+    {
+      "text": "我说留两份，刚才的放下三份算了",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0332
+    },
+    {
+      "text": "丢两个这个数不对，应该丢三个",
+      "prior": {
+        "op": "drop_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "drop_some",
+        "target": "苹果",
+        "count": 3
+      },
+      "predicted": {
+        "op": "drop_some",
+        "count": 3,
+        "target": "苹果"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 5.6114
+    },
+    {
+      "text": "丢两个这个数不对，应该丢三个吗",
+      "prior": {
+        "op": "drop_some",
+        "target": "苹果",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.1003
+    },
+    {
+      "text": "只留一根吧，保留三根那句撤回",
+      "prior": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 3
+      },
+      "label": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 5.9886
+    },
+    {
+      "text": "只留一根吧，保留三根那句撤回了吗",
+      "prior": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 3
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0379
+    },
+    {
+      "text": "不留一根了，放下三根才对",
+      "prior": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_some",
+        "target": "胡萝卜",
+        "count": 3
+      },
+      "predicted": {
+        "op": "drop_some",
+        "count": 3,
+        "target": "胡萝卜"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 0.0355
+    },
+    {
+      "text": "不留一根了，放下三份才对",
+      "prior": {
+        "op": "drop_keep",
+        "target": "胡萝卜",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0241
+    },
+    {
+      "text": "原先说扔一份，改成只留两份好了",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_keep",
+        "target": "口粮",
+        "count": 2
+      },
+      "predicted": {
+        "op": "drop_keep",
+        "count": 2,
+        "target": "口粮"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": true
+      },
+      "ok": true,
+      "ms": 6.4633
+    },
+    {
+      "text": "原先说扔一份，改成只留两份吧再走",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0842
+    },
+    {
+      "text": "留着的从一个换成两个吧",
+      "prior": {
+        "op": "drop_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "drop_keep",
+        "target": "苹果",
+        "count": 2
+      },
+      "predicted": {
+        "op": "drop_keep",
+        "count": 2,
+        "target": "苹果"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": true,
+      "ms": 0.0901
+    },
+    {
+      "text": "留着的从一个换成两个吧别换了",
+      "prior": {
+        "op": "drop_keep",
+        "target": "苹果",
+        "count": 1
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0308
+    },
+    {
+      "text": "放下一份就够了，刚才说放下两份是口误",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "label": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 1
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": true,
+      "reverse": {
+        "predicted": {
+          "op": "unknown"
+        },
+        "attempted": false,
+        "stale": false,
+        "unexpected_keys": false,
+        "model": false
+      },
+      "ok": false,
+      "ms": 5.4365
+    },
+    {
+      "text": "放下一份就够了，刚才说放下两份是口误吗",
+      "prior": {
+        "op": "drop_some",
+        "target": "口粮",
+        "count": 2
+      },
+      "label": {
+        "op": "unknown"
+      },
+      "predicted": {
+        "op": "unknown"
+      },
+      "attempted": false,
+      "stale": false,
+      "unexpected_keys": false,
+      "model": false,
+      "ok": true,
+      "ms": 0.0355
+    }
+  ]
+}

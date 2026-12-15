@@ -19,8 +19,11 @@ from experiments.round39.evaluate import start
 from nhtty import DIRECTIONS, OFFSET, Frame
 
 HERE = Path(__file__).resolve().parent
-HASHES = {"collect": "d3a188fb407d3392b59b323a108cdd63b6bbb2bd9b9a9e32d46071d515a2f837"}
-SIZES = {"collect": 48}
+HASHES = {
+    "field": "995f7d7e52b77d75c688cc7af661ba33b30b4f38cfaf5b62900ad9b83a20c71f",
+    "collect": "d3a188fb407d3392b59b323a108cdd63b6bbb2bd9b9a9e32d46071d515a2f837",
+}
+SIZES = {"collect": 48, "field": 40}
 MODES = (
     "previous",
     "previous_off",
@@ -30,6 +33,9 @@ MODES = (
     "char",
     "light",
     "mini",
+    "new_char",
+    "new_cues",
+    "new_mini",
 )
 VECTORS = dict(L="w", R="e", U="n", S="s", A="nw", B="ne", C="sw", D="se")
 DELTAS = {DIRECTIONS[name]: delta for name, delta in OFFSET.items()}
@@ -243,7 +249,8 @@ def run(row, mode, adviser, models):
 
 
 def main():
-    from experiments.round16.evaluate import heads
+    from experiments.round16.evaluate import BASE, LEGACY, heads, load_model
+    from experiments.round40.train import HEAD, OUT
 
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output", type=Path, required=True)
@@ -255,6 +262,11 @@ def main():
     try:
         adviser.loader.result()
         models = heads()
+        models.update(
+            new_char=HEAD.load_light(OUT / "char.json"),
+            new_cues=HEAD.load_light(OUT / "char_cues.json"),
+            new_mini=HEAD.load(load_model(LEGACY, BASE).requires_grad_(False).eval()),
+        )
         with (
             patch("adventure.Clock", Meter),
             patch.object(timing, "run", lambda *args: run(*args, models)),

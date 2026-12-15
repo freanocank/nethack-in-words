@@ -1,0 +1,262 @@
+{
+  "approach": {
+    "current": {
+      "hits": 14,
+      "positive": 16,
+      "negative": 16,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 14,
+        "median": 0.18,
+        "p95": 0.184
+      }
+    },
+    "current_off": {
+      "hits": 14,
+      "positive": 16,
+      "negative": 16,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 14,
+        "median": 0.173,
+        "p95": 1.014
+      }
+    },
+    "previous": {
+      "hits": 0,
+      "positive": 16,
+      "negative": 16,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": null
+    },
+    "previous_off": {
+      "hits": 0,
+      "positive": 16,
+      "negative": 16,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": null
+    }
+  },
+  "replay-approach": {
+    "current": {
+      "hits": 16,
+      "positive": 16,
+      "negative": 16,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 16,
+        "median": 0.181,
+        "p95": 0.191
+      }
+    },
+    "current_off": {
+      "hits": 16,
+      "positive": 16,
+      "negative": 16,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 16,
+        "median": 0.174,
+        "p95": 0.776
+      }
+    }
+  },
+  "field": {
+    "current": {
+      "hits": 10,
+      "positive": 12,
+      "negative": 12,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 10,
+        "median": 0.183,
+        "p95": 2.904
+      }
+    },
+    "current_off": {
+      "hits": 10,
+      "positive": 12,
+      "negative": 12,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 10,
+        "median": 0.174,
+        "p95": 0.825
+      }
+    },
+    "previous": {
+      "hits": 0,
+      "positive": 12,
+      "negative": 12,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": null
+    },
+    "previous_off": {
+      "hits": 0,
+      "positive": 12,
+      "negative": 12,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": null
+    }
+  },
+  "replay-field": {
+    "current": {
+      "hits": 11,
+      "positive": 12,
+      "negative": 12,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 11,
+        "median": 0.181,
+        "p95": 0.211
+      }
+    },
+    "current_off": {
+      "hits": 11,
+      "positive": 12,
+      "negative": 12,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 11,
+        "median": 0.179,
+        "p95": 0.747
+      }
+    }
+  },
+  "fresh": {
+    "current": {
+      "hits": 6,
+      "positive": 12,
+      "negative": 12,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 6,
+        "median": 0.392,
+        "p95": 1.215
+      }
+    },
+    "current_off": {
+      "hits": 6,
+      "positive": 12,
+      "negative": 12,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": {
+        "n": 6,
+        "median": 0.308,
+        "p95": 0.438
+      }
+    },
+    "previous": {
+      "hits": 0,
+      "positive": 12,
+      "negative": 12,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": null
+    },
+    "previous_off": {
+      "hits": 0,
+      "positive": 12,
+      "negative": 12,
+      "errors": 0,
+      "early": 0,
+      "proposal_ms": null
+    }
+  },
+  "original": {
+    "outcomes": {
+      "initial warning": 4,
+      "arrived": 6,
+      "no candidate": 12,
+      "stopped": 2
+    },
+    "first_single_proposal_ms": [
+      1.484,
+      0.852,
+      0.784,
+      1.113,
+      0.757,
+      0.94,
+      1.144
+    ],
+    "first_single_median_ms": 0.94,
+    "completed_ms": [
+      211.965,
+      216.068,
+      333.183,
+      188.312,
+      162.96,
+      87.758
+    ],
+    "completed_median_ms": 200.13850000000002
+  },
+  "chrome": [
+    {
+      "text": "走到门边，有怪就停",
+      "turn": 1,
+      "reply": "目标是候选门 + (57,5)，全程 3 步。本次最多 3 步至 (58,5)。左上 2 步 → 上 1 步。逐格查看，有疑似生物、阻挡或新消息就停。确认后先核实 + 是关着的门，再走到门旁。不会开门。确定吗？",
+      "keys": []
+    },
+    {
+      "text": "确定",
+      "turn": 4,
+      "reply": "已核实 3/3 步。已到目标旁。原版已核实是关着的门。可说「打开这扇门」，另行确认。",
+      "keys": [
+        ";",
+        " ",
+        " ",
+        "y",
+        "y",
+        "y",
+        ";",
+        ";",
+        "y",
+        ";",
+        "y",
+        ";",
+        "y",
+        ";",
+        "y",
+        ";",
+        "k",
+        ";",
+        "k",
+        ";",
+        "h",
+        ";"
+      ]
+    },
+    {
+      "text": "打开这扇门",
+      "turn": 4,
+      "reply": "打开左边的门（57,5）。只尝试一次，可能消耗回合。确定吗？",
+      "keys": []
+    },
+    {
+      "text": "确定",
+      "turn": 5,
+      "reply": "左边的门已打开。",
+      "keys": [
+        ";",
+        "h",
+        ";",
+        "o",
+        "h"
+      ]
+    }
+  ]
+}

@@ -951,19 +951,20 @@ function renderChoices(f) {
     button(box, "用原版按键", toggleRaw);
   } else if (f.mode === "play") {
     const event = data.events.at(-1);
+    if (data.resume_cap && !data.pending && event === reviewEvent()) {
+      const again = button(box, "重算到原目标的路线");
+      again.title = "最多 " + data.resume_cap + " 步，重新确认后才会移动";
+      onReviewClick(again, (current) => {
+        if (event === current && data.resume_cap && !say.value && !composing && !hasDraftInHistory())
+          void send("继续去刚才那儿");
+      });
+    }
     if (data.can_wait_pet && !data.pending && event === reviewEvent()) {
       const wait = button(box, "等宠物一回合，再重算路线");
       wait.title = "确认后只等待，走路需另行确认";
       onReviewClick(wait, (current) => {
         if (event === current && data.can_wait_pet && !say.value && !composing && !hasDraftInHistory())
           void send("等宠物一回合，再重算路线");
-      });
-    }
-    if (data.resume_cap && !data.pending && event === reviewEvent()) {
-      const again = button(box, "重算到原目标的路线");
-      again.title = "最多 " + data.resume_cap + " 步，重新确认后才会移动";
-      onReviewClick(again, (current) => {
-        if (event === current && data.resume_cap) void send("继续去刚才那儿");
       });
     }
     if (data.ground_pickups && event.ground && !data.pending) {

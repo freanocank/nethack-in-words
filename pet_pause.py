@@ -100,7 +100,9 @@ def confirm(game, question, text):
     if saved.goal in route_words.stamp(now)[1] or now.cell(*saved.goal) != saved.glyph:
         return summary + walk_resume.CHANGED
     # Rebind only for this proposal. No stale approval, follow-up wait or pickup.
-    game.stopped_walk = replace(saved, at=route_words.stamp(now), pet_blocked=False)
+    game.stopped_walk = replace(
+        saved, at=route_words.stamp(now), pet_blocked=False, detour_steps=None
+    )
     try:
         return summary + route_walk.begin(game, game.intent["next_walk"])
     finally:

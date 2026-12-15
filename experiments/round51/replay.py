@@ -114,10 +114,44 @@ def resume(g, row, saved):
     return "resumed arrival" if walk(g, row) else "resumed partial"
 
 
+def follow(g, row):
+    """Prefer an available detour. Allow at most one wait in three requests."""
+    row["requests"] = []
+    point = tuple(row["goal"])
+    for _ in range(3):
+        saved = walk_resume.active(g) or walk_resume.active(g, waiting=True)
+        if not saved:
+            return "reference expired"
+        assert saved.goal == point
+        path = route_preview.plan(g.frame, *point, guarded=True)
+        if path.points:
+            e = quiet(g, "继续去刚才那儿")
+            row["requests"].append(dict(e, cap=saved.cap, path=path.points))
+            if not g.pending:
+                return "no proposal"
+            assert correct(g, point, path, saved.cap)
+            if walk(g, row):
+                return "detour arrival"
+        elif "wait" not in row and walk_resume.active(g, waiting=True):
+            e = quiet(g, "等宠物一回合，再重算路线")
+            row["requests"].append(dict(e, cap=saved.cap, path=[]))
+            assert g.pending["type"] == "pet_wait" and g.pending["destination"] == saved
+            result = resume(g, row, saved)
+            if result != "resumed partial":
+                return result
+        else:
+            return "unreachable"
+        if not row["segments"][-1]["moved"]:
+            return "no progress"
+    return "segment limit"
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--output", type=Path, required=True)
-    out = p.parse_args().output
+    p.add_argument("--follow", action="store_true")
+    args = p.parse_args()
+    out = args.output
     if out.exists():
         raise FileExistsError(out)
     source = Path(__file__).with_name("play.tsv")
@@ -142,8 +176,10 @@ def main():
             with isolated_game("archeologist") as g:
                 assert g.pet_wait
                 try:
-                    row["result"] = setup(g, row, adviser) or compare(
-                        g, row, pairs[n], adviser
+                    row["result"] = setup(g, row, adviser) or (
+                        follow(g, row)
+                        if args.follow
+                        else compare(g, row, pairs[n], adviser)
                     )
                 except AssertionError:
                     row.update(
@@ -154,7 +190,7 @@ def main():
                     )
                     raise
             rows.append(row)
-            if "checks" in row:
+            if "checks" in row or "requests" in row:
                 n += 1
             print(i, row["result"], n, flush=True)
             out.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n")

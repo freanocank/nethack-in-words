@@ -4,6 +4,7 @@ import re
 from dataclasses import dataclass
 
 import approach_words
+import route_preview
 import route_steps
 import route_words
 import turn_watch
@@ -34,6 +35,7 @@ class Destination:
     glyph: str
     cap: int
     pet_blocked: bool = False
+    detour_steps: int | None = None
 
 
 def save(game, request, plan, initial, done, allowed):
@@ -66,16 +68,21 @@ def save(game, request, plan, initial, done, allowed):
     # An interrupted segment retains its unused steps. After a complete short
     # segment, another explicit request can propose at most the same length.
     cap = allowed - done or allowed
+    detour = None
+    if blocked and not covered:
+        detour = len(route_preview.plan(current, *plan.goal, guarded=True).points)
     game.stopped_walk = Destination(
-        route_words.stamp(current), plan.goal, glyph, cap, blocked
+        route_words.stamp(current), plan.goal, glyph, cap, blocked, detour
     )
-    hint = "可说「等宠物一回合，再重算路线」。" if blocked else ""
+    wait = "可说「等宠物一回合，再重算路线」。"
     if covered:
-        return "宠物遮住了原目标。" + hint
-    return (
-        hint
-        + f"可说「继续去刚才那儿」重算到{_TITLES[glyph]}的路线，最多 {cap} 步，需重新确认。"
-    )
+        return "宠物遮住了原目标。" + wait
+    if detour == 0:
+        return "暂时找不到绕行路线。" + wait
+    hint = f"可说「继续去刚才那儿」重算到{_TITLES[glyph]}的路线，最多 {cap} 步，需重新确认。"
+    if detour:
+        return f"绕行预计 {detour} 步。" + hint + wait
+    return hint
 
 
 def active(game, *, waiting=False):
@@ -88,7 +95,7 @@ def active(game, *, waiting=False):
         or saved.at != route_words.stamp(game.frame)
         or turn_watch.reason(game.frame)
         or (waiting and not (game.pet_wait and saved.pet_blocked))
-        or (saved.goal in saved.at[1] and not waiting)
+        or (not waiting and (saved.goal in saved.at[1] or saved.detour_steps == 0))
         or (
             saved.goal not in saved.at[1]
             and game.frame.cell(*saved.goal) != saved.glyph

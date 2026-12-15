@@ -75,6 +75,21 @@ class PetWait(unittest.TestCase):
         r.t.say("确定")
         self.assertFalse(r.keys or r.looks or r.g.pending)
 
+    def test_detour_or_only_wait(self):
+        self.assertEqual(walk_resume.active(self.room().g).detour_steps, 4)
+        r = Blocked("$", "clear")
+        for y in range(5, 14):
+            if y != 9:
+                r.t.tiles[12, y] = " "
+        with patch("farlook.inspect_cell", r.inspect):
+            self.assertIn("找不到绕行路线", r.interrupt())
+            self.assertIsNone(walk_resume.active(r.g))
+            self.assertEqual(walk_resume.active(r.g, waiting=True).detour_steps, 0)
+            r.t.say(WAIT)
+            r.t.say("确定")
+            self.assertEqual(r.g.pending["plan"].goal, r.goal)
+            self.assertEqual(r.keys, ["."])
+
     def test_unrelated_stop(self):
         r = Blocked("$", "clear")
         r.scene = "message"

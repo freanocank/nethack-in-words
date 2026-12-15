@@ -16,15 +16,17 @@ from experiments.round24.data import key
 from experiments.round33 import evaluate as timing
 from experiments.round35 import evaluate as walk
 from experiments.round39.evaluate import start
+from experiments.round40.train import TRAIN, DEV
 from nhtty import DIRECTIONS, OFFSET, Frame
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "stress": "dce76dffcfb2a18142e621f028bee623aecd59e8e74588b8b89076796d9a2e85",
     "holdout": "f96c4d540021fefbe1f1b16221d5fe9d419ae122cd79137b2be6868ea999c6c5",
     "field": "995f7d7e52b77d75c688cc7af661ba33b30b4f38cfaf5b62900ad9b83a20c71f",
     "collect": "d3a188fb407d3392b59b323a108cdd63b6bbb2bd9b9a9e32d46071d515a2f837",
 }
-SIZES = {"collect": 48, "field": 40, "holdout": 40}
+SIZES = {"stress": 32, "collect": 48, "field": 40, "holdout": 40}
 MODES = (
     "previous",
     "previous_off",
@@ -41,6 +43,8 @@ MODES = (
     "safe_cues",
     "safe_mini",
     "safe_loose",
+    "words",
+    "words_off",
 )
 VECTORS = dict(L="w", R="e", U="n", S="s", A="nw", B="ne", C="sw", D="se")
 DELTAS = {DIRECTIONS[name]: delta for name, delta in OFFSET.items()}
@@ -93,6 +97,10 @@ PREFACE = re.compile(
 )
 
 
+LEADS = sorted(set((TRAIN[0] + " " + DEV[0]).split()) - {"让我来", "顺手"})
+KNOWN = re.compile("(?:" + "|".join(LEADS) + ")[,，]?")
+
+
 def extended(text, model, guarded=False):
     """Offline only. Test transfer to requests containing an unfamiliar preface."""
     proposal = STRICT(text)
@@ -130,6 +138,14 @@ def trial(row, mode, adviser, interrupted, models):
             scored += 1
             return models[mode](s)
 
+        if mode.startswith("words"):
+            proposal = STRICT(text)
+            if proposal and proposal["op"] != "route_walk":
+                if match := KNOWN.match(text):
+                    relaxed = STRICT(text[match.end() :])
+                    if relaxed and relaxed["op"] == "route_walk":
+                        return relaxed
+            return proposal
         if mode in models:
             score.threshold = models[mode].threshold
             return extended(text, score, mode.startswith("safe_"))

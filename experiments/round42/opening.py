@@ -36,9 +36,15 @@ BASE = dict(
 )
 
 
-def scenarios():
-    source = HERE / "opening.tsv"
-    if hashlib.sha256(source.read_bytes()).hexdigest() != HASH:
+SOURCES = {
+    "opening": HASH,
+    "field": "555f2a976b24b8c5890f4e63404b3f02e6cd3ede4f5c14a022ca9d4c55bd7c3c",
+}
+
+
+def scenarios(group="opening"):
+    source = HERE / (group + ".tsv")
+    if hashlib.sha256(source.read_bytes()).hexdigest() != SOURCES[group]:
         raise ValueError("Opening prompts changed")
     plans = defaultdict(list)
     for line in source.read_text().splitlines():
@@ -211,9 +217,9 @@ def play(g, task, text, row, initial):
     raise ValueError(task)
 
 
-def run(adviser):
+def run(adviser, group="opening"):
     results = {}
-    for name, tasks in scenarios().items():
+    for name, tasks in scenarios(group).items():
         with isolated_game("archeologist") as g:
             g.adviser = adviser
             initial = supplies(g)
@@ -237,11 +243,12 @@ def run(adviser):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--group", choices=SOURCES, default="opening")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     for mode in ("off", "mini14"):
         with client(mode == "mini14") as adviser:
-            results = run(adviser)
+            results = run(adviser, args.group)
         (args.output / (mode + ".json")).write_text(
             json.dumps(results, ensure_ascii=False, indent=2) + "\n"
         )

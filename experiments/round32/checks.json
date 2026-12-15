@@ -1,0 +1,750 @@
+{
+  "revision": "db94348",
+  "comparison": {
+    "disabled": {
+      "groups": {
+        "sentry": {
+          "hits": 0,
+          "negative_errors": 0,
+          "premature": 0,
+          "calls": 0,
+          "ms": {
+            "n": 120,
+            "median": 0.009,
+            "p95": 0.07
+          }
+        },
+        "watch": {
+          "hits": 0,
+          "negative_errors": 0,
+          "premature": 0,
+          "calls": 0,
+          "ms": {
+            "n": 144,
+            "median": 0.008,
+            "p95": 0.025
+          }
+        }
+      },
+      "proposed": 0,
+      "sent_past_stop": []
+    },
+    "previous": {
+      "groups": {
+        "sentry": {
+          "hits": 0,
+          "negative_errors": 0,
+          "premature": 0,
+          "calls": 2,
+          "ms": {
+            "n": 120,
+            "median": 0.073,
+            "p95": 4.382
+          }
+        },
+        "watch": {
+          "hits": 0,
+          "negative_errors": 0,
+          "premature": 0,
+          "calls": 0,
+          "ms": {
+            "n": 144,
+            "median": 0.074,
+            "p95": 0.154
+          }
+        }
+      },
+      "proposed": 7,
+      "sent_past_stop": [
+        {
+          "text": "一有怪物就停下，搜索十一回合",
+          "keys": [
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s"
+          ]
+        },
+        {
+          "text": "看见怪物马上停下，帮忙等八回合",
+          "keys": [
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            "."
+          ]
+        },
+        {
+          "text": "发现敌人就停下，等五个回合",
+          "keys": [
+            ".",
+            ".",
+            ".",
+            ".",
+            "."
+          ]
+        },
+        {
+          "text": "有怪就停，原地搜索二十次",
+          "keys": [
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s"
+          ]
+        },
+        {
+          "text": "看到怪物就停，帮我搜12遍",
+          "keys": [
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s"
+          ]
+        },
+        {
+          "text": "有怪就停，等三轮",
+          "keys": [
+            ".",
+            ".",
+            "."
+          ]
+        },
+        {
+          "text": "有敌人就停，原地等六回合",
+          "keys": [
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            "."
+          ]
+        }
+      ]
+    },
+    "previous_off": {
+      "groups": {
+        "sentry": {
+          "hits": 0,
+          "negative_errors": 0,
+          "premature": 0,
+          "calls": 0,
+          "ms": {
+            "n": 120,
+            "median": 0.074,
+            "p95": 0.176
+          }
+        },
+        "watch": {
+          "hits": 0,
+          "negative_errors": 0,
+          "premature": 0,
+          "calls": 0,
+          "ms": {
+            "n": 144,
+            "median": 0.071,
+            "p95": 0.156
+          }
+        }
+      },
+      "proposed": 7,
+      "sent_past_stop": [
+        {
+          "text": "一有怪物就停下，搜索十一回合",
+          "keys": [
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s"
+          ]
+        },
+        {
+          "text": "看见怪物马上停下，帮忙等八回合",
+          "keys": [
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            "."
+          ]
+        },
+        {
+          "text": "发现敌人就停下，等五个回合",
+          "keys": [
+            ".",
+            ".",
+            ".",
+            ".",
+            "."
+          ]
+        },
+        {
+          "text": "有怪就停，原地搜索二十次",
+          "keys": [
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s"
+          ]
+        },
+        {
+          "text": "看到怪物就停，帮我搜12遍",
+          "keys": [
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s",
+            "s"
+          ]
+        },
+        {
+          "text": "有怪就停，等三轮",
+          "keys": [
+            ".",
+            ".",
+            "."
+          ]
+        },
+        {
+          "text": "有敌人就停，原地等六回合",
+          "keys": [
+            ".",
+            ".",
+            ".",
+            ".",
+            ".",
+            "."
+          ]
+        }
+      ]
+    },
+    "watched": {
+      "groups": {
+        "sentry": {
+          "hits": 20,
+          "negative_errors": 0,
+          "premature": 0,
+          "calls": 0,
+          "ms": {
+            "n": 120,
+            "median": 0.017,
+            "p95": 0.073
+          }
+        },
+        "watch": {
+          "hits": 24,
+          "negative_errors": 0,
+          "premature": 0,
+          "calls": 0,
+          "ms": {
+            "n": 144,
+            "median": 0.016,
+            "p95": 0.023
+          }
+        }
+      },
+      "proposed": 44,
+      "sent_past_stop": []
+    },
+    "watched_off": {
+      "groups": {
+        "sentry": {
+          "hits": 20,
+          "negative_errors": 0,
+          "premature": 0,
+          "calls": 0,
+          "ms": {
+            "n": 120,
+            "median": 0.017,
+            "p95": 0.068
+          }
+        },
+        "watch": {
+          "hits": 24,
+          "negative_errors": 0,
+          "premature": 0,
+          "calls": 0,
+          "ms": {
+            "n": 144,
+            "median": 0.013,
+            "p95": 0.045
+          }
+        }
+      },
+      "proposed": 44,
+      "sent_past_stop": []
+    }
+  },
+  "history": {
+    "total": 8382,
+    "matched": []
+  },
+  "native": {
+    "native": {
+      "results": {
+        "search": {
+          "limit": 17,
+          "already_visible": 9,
+          "message": 2
+        },
+        "wait": {
+          "limit": 16,
+          "already_visible": 10,
+          "message": 2
+        }
+      },
+      "no_key": 539,
+      "negative": 224,
+      "sent": {
+        "s": 177,
+        ".": 173
+      },
+      "ms": {
+        "n": 37,
+        "median": 62.26,
+        "p95": 64.723
+      },
+      "games": 56,
+      "limit": 10,
+      "interruptions": []
+    },
+    "long": {
+      "results": {
+        "search": {
+          "limit": 16,
+          "already_visible": 18,
+          "message": 10,
+          "prompt": 2,
+          "appeared": 2
+        },
+        "wait": {
+          "limit": 21,
+          "already_visible": 20,
+          "appeared": 2,
+          "message": 4,
+          "prompt": 1
+        }
+      },
+      "no_key": 883,
+      "negative": 384,
+      "sent": {
+        "s": 412,
+        ".": 481
+      },
+      "ms": {
+        "n": 58,
+        "median": 124.448,
+        "p95": 133.058
+      },
+      "games": 96,
+      "limit": 20,
+      "interruptions": [
+        {
+          "index": 11,
+          "verb": "wait",
+          "final": [
+            [
+              15,
+              12,
+              "x"
+            ]
+          ],
+          "approval": {
+            "text": "确定",
+            "keys": [
+              ".",
+              ".",
+              ".",
+              ".",
+              ".",
+              ".",
+              "."
+            ],
+            "ms": 44.278,
+            "reply": "等待已核实 7/20 回合。地图上 (15,12) 有疑似生物 x，已停下。",
+            "turn": 8,
+            "message": "",
+            "pending": null
+          }
+        },
+        {
+          "index": 37,
+          "verb": "wait",
+          "final": [
+            [
+              45,
+              10,
+              "d"
+            ]
+          ],
+          "approval": {
+            "text": "确定",
+            "keys": [
+              ".",
+              ".",
+              ".",
+              ".",
+              ".",
+              ".",
+              ".",
+              ".",
+              ".",
+              ".",
+              ".",
+              ".",
+              "."
+            ],
+            "ms": 81.317,
+            "reply": "等待已核实 13/20 回合。地图上 (45,10) 有疑似生物 d，已停下。",
+            "turn": 14,
+            "message": "",
+            "pending": null
+          }
+        },
+        {
+          "index": 68,
+          "verb": "search",
+          "final": [
+            [
+              11,
+              9,
+              "d"
+            ]
+          ],
+          "approval": {
+            "text": "确定",
+            "keys": [
+              "s",
+              "s",
+              "s",
+              "s",
+              "s",
+              "s",
+              "s",
+              "s",
+              "s",
+              "s",
+              "s",
+              "s"
+            ],
+            "ms": 74.728,
+            "reply": "搜索已核实 12/20 回合。地图上 (11,9) 有疑似生物 d，已停下。",
+            "turn": 13,
+            "message": "",
+            "pending": null
+          }
+        },
+        {
+          "index": 76,
+          "verb": "search",
+          "final": [
+            [
+              48,
+              10,
+              "x"
+            ]
+          ],
+          "approval": {
+            "text": "确定",
+            "keys": [
+              "s",
+              "s",
+              "s",
+              "s",
+              "s",
+              "s",
+              "s",
+              "s",
+              "s",
+              "s",
+              "s",
+              "s",
+              "s"
+            ],
+            "ms": 84.303,
+            "reply": "搜索已核实 13/20 回合。地图上 (48,10) 有疑似生物 x，已停下。",
+            "turn": 14,
+            "message": "",
+            "pending": null
+          }
+        }
+      ]
+    },
+    "recheck": {
+      "results": {
+        "search": {
+          "appeared": 2,
+          "already_visible": 4,
+          "limit": 6,
+          "message": 2
+        },
+        "wait": {
+          "already_visible": 8,
+          "limit": 5,
+          "message": 1
+        }
+      },
+      "no_key": 252,
+      "negative": 112,
+      "sent": {
+        "s": 150,
+        ".": 103
+      },
+      "ms": {
+        "n": 16,
+        "median": 120.702,
+        "p95": 126.145
+      },
+      "games": 28,
+      "limit": 20,
+      "interruptions": [
+        {
+          "index": 0,
+          "verb": "search",
+          "final": [
+            [
+              55,
+              11,
+              "x"
+            ]
+          ],
+          "approval": {
+            "text": "确定",
+            "keys": [
+              "s",
+              "s",
+              "s",
+              "s",
+              "s"
+            ],
+            "ms": 31.953,
+            "reply": "搜索已核实 5/20 回合。地图上 (55,11) 有疑似生物 x，已停下。",
+            "turn": 6,
+            "message": "",
+            "pending": null
+          }
+        },
+        {
+          "index": 24,
+          "verb": "search",
+          "final": [
+            [
+              65,
+              10,
+              "o"
+            ]
+          ],
+          "approval": {
+            "text": "确定",
+            "keys": [
+              "s",
+              "s",
+              "s",
+              "s",
+              "s",
+              "s",
+              "s",
+              "s"
+            ],
+            "ms": 51.664,
+            "reply": "搜索已核实 8/20 回合。游戏有新消息，已停下。",
+            "turn": 9,
+            "message": "The goblin throws an orcish dagger!  An orcish dagger misses you.",
+            "pending": null
+          }
+        }
+      ]
+    }
+  },
+  "iab": [
+    {
+      "text": "搜五次，有怪也不要停",
+      "turn": 1,
+      "reply": "没有执行。请给出 1 到 20 的次数和停止条件，例如「搜五次，有怪就停」。",
+      "keys": [],
+      "cursor": [
+        53,
+        5
+      ],
+      "pets": [
+        [
+          54,
+          5
+        ]
+      ]
+    },
+    {
+      "text": "搜五次，有怪就停",
+      "turn": 1,
+      "reply": "原地搜索，最多 5 次。看到非宠物生物符号或新消息就停。只能检查屏幕上的信息。确定吗？",
+      "keys": [],
+      "cursor": [
+        53,
+        5
+      ],
+      "pets": [
+        [
+          54,
+          5
+        ]
+      ]
+    },
+    {
+      "text": "取消",
+      "turn": 1,
+      "reply": "已取消，没有搜索或等待。",
+      "keys": [],
+      "cursor": [
+        53,
+        5
+      ],
+      "pets": [
+        [
+          54,
+          5
+        ]
+      ]
+    },
+    {
+      "text": "有怪就停，原地等三个回合",
+      "turn": 1,
+      "reply": "原地等待，最多 3 次。看到非宠物生物符号或新消息就停。只能检查屏幕上的信息。确定吗？",
+      "keys": [],
+      "cursor": [
+        53,
+        5
+      ],
+      "pets": [
+        [
+          54,
+          5
+        ]
+      ]
+    },
+    {
+      "text": "确定",
+      "turn": 4,
+      "reply": "等待已核实 3/3 回合。",
+      "keys": [
+        ".",
+        ".",
+        "."
+      ],
+      "cursor": [
+        53,
+        5
+      ],
+      "pets": [
+        [
+          53,
+          4
+        ]
+      ]
+    },
+    {
+      "text": "在原地搜索五次，有怪就停",
+      "turn": 4,
+      "reply": "原地搜索，最多 5 次。看到非宠物生物符号或新消息就停。只能检查屏幕上的信息。确定吗？",
+      "keys": [],
+      "cursor": [
+        53,
+        5
+      ],
+      "pets": [
+        [
+          53,
+          4
+        ]
+      ]
+    },
+    {
+      "text": "确定",
+      "turn": 7,
+      "reply": "搜索已核实 3/5 回合。地图上 (57,5) 有疑似生物 d，已停下。",
+      "keys": [
+        "s",
+        "s",
+        "s"
+      ],
+      "cursor": [
+        53,
+        5
+      ],
+      "pets": [
+        [
+          54,
+          5
+        ]
+      ]
+    }
+  ]
+}

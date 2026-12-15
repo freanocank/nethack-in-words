@@ -16,11 +16,9 @@ NO_LEVEL = re.compile(r"(?:先)?(?:别|不要|不)(?:上下楼|换层|[上下](?
 PLACE = re.compile(
     r"(?:所在的?(?:位置|那一?格|格子)|那一?格|那里|那儿|那边|所在格|上(?!面|方|边|楼|去))"
 )
-TRAVEL = re.compile(
-    r"走到|走去|走回|挪|移动|去|送我|领我|带我|前往|到达|回到|靠近|抵达|往|朝|停在|到[上下]楼梯"
-)
+TRAVEL = re.compile(r"到|走去|走回|挪|移动|去|送我|领我|带我|前往|靠近|抵达|往|朝|停在")
 OTHER = re.compile(
-    r"旁|附近|边|靠|跟前|地标前|地标后|之前|之后|相邻|附近|爬|穿|过了|层|地标的|走过地标|去地标了|往地标挪过了|枚|块|堆|拣|收起|踩|地标口"
+    r"旁|附近|边|靠|跟前|地标前|地标后|之前|之后|相邻|爬|穿|过了|层|地标的|枚|块|堆|拣|收起|踩|地标口"
 )
 # Keep the no-model fallback intentionally narrow. Old forms with an explicit
 # monster stop are handled by the original parser before this adapter.

@@ -1049,6 +1049,11 @@ class Adventure:
 
     def _recognize(self, text, clock):
         intent, source = self._fallback(text, clock)
+        if (self.spoken_targets and self.stair_walk and "楼梯" in text
+                and intent["op"] in ("ascend", "descend")
+                and intents.parse(text)["op"] != intent["op"]):
+            # A mention of stairs is not sufficient permission to change levels.
+            return stepping.rejected(target_words.HINT), "中文"
         if self.meal_review and intent["op"] == "eat":
             if not meals.permits(text, intent, model=source == "模型"):
                 return {"op": "unsafe", "meal_error": True}, source

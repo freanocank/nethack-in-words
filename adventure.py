@@ -139,7 +139,7 @@ PROFILE = Path(__file__).resolve().parent / ".local" / "中文游玩"
 
 class Adviser:
     # Keep all MLX calls on one thread. The game and its item letters never enter the prompt.
-    def __init__(self, model, *, checkpoint=None):
+    def __init__(self, model, *, checkpoint=None, collect_gold=False):
         self.model = predictors.NAMES[model]
         self.extended = model in ("mini5", "mini6", "mini7", "mini7fast", "mini9", "mini11", "mini13", "mini14", "mini15")
         self.replies = model in ("mini7", "mini7fast", "mini9", "mini11", "mini13", "mini14", "mini15")
@@ -151,7 +151,7 @@ class Adviser:
         self.fast_replies = model == "mini7fast"
         self.context = model in ("context-mini", "context-qwen", "hybrid")
         self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="nl")
-        self.loader = self.pool.submit(predictors.build, model, checkpoint=checkpoint)
+        self.loader = self.pool.submit(predictors.build, model, checkpoint=checkpoint, collect_gold=collect_gold)
 
     def status(self):
         if not self.loader.done():
@@ -170,6 +170,16 @@ class Adviser:
         def classify():
             head = self.loader.result().step
             return head(text) >= head.threshold
+
+        return self.pool.submit(classify).result(timeout=5)
+
+    def has_fetch(self):
+        return self.status() == "就绪" and hasattr(self.loader.result(), "fetch")
+
+    def fetch(self, text):
+        def classify():
+            head = self.loader.result().fetch
+            return head.threshold <= head(text) <= 1
 
         return self.pool.submit(classify).result(timeout=5)
 
@@ -383,7 +393,7 @@ class Adventure:
         self.path = self.logs / (
             datetime.now().strftime("%Y%m%d-%H%M%S-") + secrets.token_hex(2) + ".jsonl"
         )
-        self.adviser = Adviser(model) if ai else None
+        self.adviser = Adviser(model, collect_gold=self.collect_gold) if ai else None
         self.study = Study(self.tty.home)
         self.revision = secrets.token_hex(8)
         self.pending = None
@@ -533,7 +543,8 @@ class Adventure:
             label=None,
             timing=self.clock.snapshot(),
             model=(
-                "本地操作求助分类器" if intent.get("guide_model") and self.clock.ms["model_ms"]
+                "本地金币拾取分类器" if intent.get("fetch_model") and self.clock.ms["model_ms"]
+                else "本地操作求助分类器" if intent.get("guide_model") and self.clock.ms["model_ms"]
                 else "本地门指令分类器" if intent.get("door_model") and self.clock.ms["model_ms"]
                 else "本地进食分类器" if (intent.get("meal_model") or meal_only) and self.clock.ms["model_ms"]
                 else "本地数量角色分类器" if intent.get("slot_model") and self.clock.ms["model_ms"]
@@ -852,8 +863,8 @@ class Adventure:
         if self.collect_gold:
             if text == "确认拾取":
                 return stepping.rejected("当前没有待确认的拾取。"), "中文"
-            if plan := clock.measure("parse_ms", collect_gold.parse, text):
-                return plan, "中文"
+            if plan := collect_gold.recognize(text, clock, self.adviser):
+                return plan, "模型" if plan.get("fetch_model") else "中文"
         if self.gold_walk and (plan := clock.measure("parse_ms", route_walk.gold_request, text)):
             return plan, "中文"
         if self.stair_walk and (plan := clock.measure("parse_ms", route_walk.stair_request, text)):

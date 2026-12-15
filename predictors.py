@@ -27,7 +27,7 @@ NAMES = {
 }
 
 
-def build(name, *, checkpoint=None):
+def build(name, *, checkpoint=None, collect_gold=False):
     if name == "qwen":
         return local_ai.build_parser()
     context = name in ("context-mini", "context-qwen", "hybrid")
@@ -80,6 +80,10 @@ def build(name, *, checkpoint=None):
 
         suggest.path = load(encoder)
         suggest.path("到金币怎么走")
+        if collect_gold and (RUN / "round40/model/fetch.safetensors").is_file():
+            from experiments.round40.train import HEAD
+
+            suggest.fetch = HEAD.load(encoder)
     if name == "mini13":
         from experiments.round13.head import load
 

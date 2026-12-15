@@ -3,6 +3,7 @@
 import argparse
 import json
 import re
+from contextlib import nullcontext
 from pathlib import Path
 from time import perf_counter
 from unittest.mock import patch
@@ -16,17 +17,18 @@ from experiments.round24.data import key
 from experiments.round33 import evaluate as timing
 from experiments.round35 import evaluate as walk
 from experiments.round39.evaluate import start
-from experiments.round40.train import TRAIN, DEV
+from experiments.round40.train import DEV, TRAIN
 from nhtty import DIRECTIONS, OFFSET, Frame
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "client": "7c2fd593e1e3d106c46a087bcc201f0026f7fb041bfc2976f48859f8f8d556e4",
     "stress": "dce76dffcfb2a18142e621f028bee623aecd59e8e74588b8b89076796d9a2e85",
     "holdout": "f96c4d540021fefbe1f1b16221d5fe9d419ae122cd79137b2be6868ea999c6c5",
     "field": "995f7d7e52b77d75c688cc7af661ba33b30b4f38cfaf5b62900ad9b83a20c71f",
     "collect": "d3a188fb407d3392b59b323a108cdd63b6bbb2bd9b9a9e32d46071d515a2f837",
 }
-SIZES = {"stress": 32, "collect": 48, "field": 40, "holdout": 40}
+SIZES = {"client": 24, "stress": 32, "collect": 48, "field": 40, "holdout": 40}
 MODES = (
     "previous",
     "previous_off",
@@ -45,6 +47,8 @@ MODES = (
     "safe_loose",
     "words",
     "words_off",
+    "live",
+    "live_off",
 )
 VECTORS = dict(L="w", R="e", U="n", S="s", A="nw", B="ne", C="sw", D="se")
 DELTAS = {DIRECTIONS[name]: delta for name, delta in OFFSET.items()}
@@ -205,7 +209,16 @@ def trial(row, mode, adviser, interrupted, models):
             return ""
 
     g.tty.send = send
-    with patch("farlook.inspect_cell", read), patch("collect_gold.parse", parse):
+    # The live modes take the complete application path with no parser patches.
+    override = (
+        nullcontext()
+        if mode.startswith("live")
+        else patch(
+            "collect_gold.recognize",
+            lambda text, clock, _: clock.measure("parse_ms", parse, text),
+        )
+    )
+    with patch("farlook.inspect_cell", read), override:
         begin = perf_counter()
         say(row["text"])
         ms = (perf_counter() - begin) * 1000
@@ -289,9 +302,11 @@ def main():
     args = p.parse_args()
     tests = suites()
     args.output.mkdir(parents=True, exist_ok=False)
-    adviser = Adviser("mini14")
+    adviser = Adviser("mini14", collect_gold=True)
     try:
         adviser.loader.result()
+        if not adviser.has_fetch():
+            raise RuntimeError("Local fetch weights required")
         models = heads()
         models.update(
             new_char=HEAD.load_light(OUT / "char.json"),

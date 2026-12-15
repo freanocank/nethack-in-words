@@ -74,3 +74,44 @@ def parse(text):
                 collect_count=amount,
             )
     return denied
+
+
+# A recognised lead can only qualify a complete movement-and-pickup command.
+# A classifier never sees the map and never supplies a target or a number.
+_KNOWN = re.compile(
+    r"(?:先|劳驾|咱们|好啊|好嘞|好的|带我|帮帮我|帮我|干脆|快|快些|快点|我们|我想|拜托|替我|有劳了|"
+    r"现在|直接|立刻|立马|给我|请|请你|请帮忙|请替我|赶忙|赶快|这回|这就|马上|马上就|麻烦|麻烦帮忙|麻烦您)[,，]?"
+)
+# Keep the extra lead short. Exclude directions, quantities, negation, reports,
+# past or delayed actions and additional game verbs before calling MiniLM.
+_EXTRA = re.compile(
+    r"([那就这次回现在先好呀啊嘞嗯行吧咱们我想决定干脆快点赶忙紧马立刻直接请您你麻烦辛苦替给帮劳驾有拜托还带，,]{1,8}?)"
+    r"(去.+|过去.+|走到.+)"
+)
+
+
+def recognize(text, clock, adviser):
+    plan = clock.measure("parse_ms", parse, text)
+    if (
+        not plan
+        or plan["op"] == "route_walk"
+        or len(text) > 80
+        or not text.isprintable()
+    ):
+        return plan
+    if lead := _KNOWN.match(text):
+        known = clock.measure("parse_ms", parse, text[lead.end() :])
+        if known and known["op"] == "route_walk":
+            return known
+    fetch = getattr(adviser, "fetch", None)
+    if not fetch or not (match := _EXTRA.fullmatch(text)):
+        return plan
+    candidate = clock.measure("parse_ms", parse, match[2])
+    if not candidate or candidate["op"] != "route_walk" or not adviser.has_fetch():
+        return plan
+    try:
+        if clock.measure("model_ms", fetch, text) is True:
+            return dict(candidate, fetch_model=True)
+    except Exception:
+        return plan
+    return plan

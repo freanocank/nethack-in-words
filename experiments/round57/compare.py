@@ -17,6 +17,7 @@ from experiments.round57.train import load
 from test_real import isolated_game
 
 HASHES = {
+    "transfer": "2562fe326e8ec74e5a1deed81a0c206eec2be934fd96b921095b05f1b178f415",
     "commands": "1f6030ec469854316e0dede3aefb183c370d63eaf5809d9eb82087166e37c519",
     "field": "c4fdceb828defb6990a5a674e1f6fade00fcd523542b99aee96b34b9651e6523",
     "dialogue": "b8264b27eef002a75c1219d391fc88adeab08206985b9f36c0f273de2caf8cbd",
@@ -97,9 +98,12 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("model", type=Path)
     p.add_argument("output", type=Path)
+    p.add_argument("--prior", type=Path)
     args = p.parse_args()
     torch.set_num_threads(1)
     heads = {k: load(args.model, k) for k in ("frozen", "tuned")}
+    if args.prior:
+        heads.update({"prior_" + k: load(args.prior, k) for k in ("frozen", "tuned")})
     with session() as adviser, isolated_game("archeologist") as g:
         data = dict(setup={"events": []}, checks={})
         for name in HASHES:

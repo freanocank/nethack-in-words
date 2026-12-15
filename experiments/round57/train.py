@@ -55,6 +55,18 @@ DEV = (
 )
 
 
+EXTRA = (
+    "自动捡起来 自动拾取 自动捡东西 自动拾起 自动捡起物品 自动捡物品",
+    (
+        "{}这功能现在开着吗 {}这项开没开 现在还有没有{} 看一下{}这个选项开了吗 走过时会{}么 目前{}还有效吗 {}开启没有啊 查看一下{}的状态 现在还会不会{}啊",
+        "把{}这个选项启用一下 把{}功能开起来 路过时请{} 开一下{}的功能吧 经过地上的东西时就{} 让它走过去的时候{} {}的选项打开吧 重新开启{} 给我恢复{}吧",
+        "把{}这个功能禁用 这个{}选项关掉 走过的时候别{}了 过路时不想再{} 现在不需要{}了 别再{}了 先把{}停掉 暂时关闭{} {}的开关关上",
+        "不要把{}开起来 我不想关闭{} 打开{}好不好 暂时不要启用{} 把{}关了没有必要 {}这个功能要不要关 想开启{}吗 现在要{}吗 走到那里不要{} 取消关闭{} 我说过打开{} 如果还开着就关掉{} 说一下{}的用处 {}的开关在哪儿 有必要{}吗",
+    ),
+    ("", "你先", "就", "现在帮忙", "劳烦", "这回", "麻烦你", "今天", "拜托"),
+)
+
+
 def corpus(spec, objects):
     names, patterns, starters = spec
     rows = {}
@@ -182,21 +194,29 @@ def load(out, mode):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("out", type=Path)
-    out = p.parse_args().out
+    p.add_argument("--extra", action="store_true")
+    args = p.parse_args()
+    out = args.out
     out.mkdir()
     torch.set_num_threads(2)
     train = corpus(TRAIN, "钱 宝石 书 水果 这个 苹果 食物 帽子 地上的钱 卷轴")
+    if args.extra:
+        more = corpus(
+            EXTRA, "金币 石头 这一堆 干粮 烂苹果 这件东西 这格的物品 地上的卷轴"
+        )
+        assert all(dict(train).get(s, y) == y for s, y in more)
+        train = sorted(dict(train + more).items(), key=lambda r: len(r[0]))
     dev = corpus(DEV, "石块 这些 面包 袋子 治疗药水")
     reserved = {
         key(t)
-        for name in ("commands", "field", "dialogue")
+        for name in ("commands", "field", "dialogue", "transfer")
         for line in Path(__file__).with_name(name + ".tsv").read_text().splitlines()
         for t in line.split("\t")[1:]
     }
     train = [(s, y) for s, y in train if key(s) not in reserved]
     dev = [(s, y) for s, y in dev if key(s) not in reserved]
     assert {key(s) for s, y in train}.isdisjoint(key(s) for s, y in dev)
-    info = dict(seed=SEED, base=digest(LEGACY))
+    info = dict(seed=SEED, base=digest(LEGACY), extra=args.extra)
     for name, data in (("train", train), ("dev", dev)):
         path = out / (name + ".json")
         path.write_text(json.dumps(data, ensure_ascii=False))

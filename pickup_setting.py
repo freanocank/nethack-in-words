@@ -30,9 +30,8 @@ DIRECT = {
 SHORT = {k: re.compile(rf"{LEAD}{v}(?:一下)?(?:吧|啦)?") for k, v in VERBS.items()}
 ROW = re.compile(r"\s*[a-zA-Z] - autopickup\s+\[([ X])\]\s*")
 # Experimental fallback. Limit word fragments to global settings vocabulary.
-VOCAB = re.compile(
-    r"(?:我|帮忙|请|麻烦|帮我|给我|这|那个|个|的|现在|目前|一下|再|了|啊|呢|啦|吧|路过|地上|经过|走路|走过|时|东西|物品|功能|选项|开关|开|打开|关|关掉|关上|启用|禁用|开启|关闭|停用|恢复|停|掉|自动|拾取|捡起|拾起|捡|起来|起|来|去|看|查|看下|查看|有没有|还|着|是|生效|没|吗|就|先|让|它|能|想|知道|会|把|别|不想|不需要|不要|不)"
-)
+WORDS = "你|我|帮忙|请|麻烦|帮我|给我|这|那个|个|的|现在|目前|一下|再|了|啊|呢|啦|吧|路过|地上|经过|走路|走过|时|东西|物品|功能|选项|开关|开|打开|关|关掉|关上|启用|禁用|开启|关闭|停用|恢复|停|掉|自动|拾取|捡起|拾起|捡|起来|起|来|去|看|查|看下|查看|有没有|还|着|是|生效|没|吗|就|先|让|它|能|想|知道|会|把|别|不想|不需要|不要|不|走|过|路|时候|给|在|次|项|呀|么|停掉|用|需要|是否|瞅|下|什么|状态|重新|有效|踩|到|上|以后|有|没有|自己|想要|候|启|闭"
+VOCAB = re.compile("|".join(sorted(WORDS.split("|"), key=len, reverse=True)))
 
 
 def fallback(g, s, clock):
@@ -45,11 +44,25 @@ def fallback(g, s, clock):
         return
     if not (classify.threshold <= score <= 1):
         return
-    if mode == "query" and re.search(
-        r"吗|开没|没开|开了没|有没有|是开是关|查|看|会不会", s
+    if (
+        mode == "query"
+        and re.search(
+            r"吗|么|开没|没开|没[有呀啊?？]*$|是否|有没有|是开是关|查|看|会不会|状态", s
+        )
+        and not re.search("别|不要|不想|不需要", s)
     ):
         return mode
-    if re.search(r"[?？吗呢]|不|别|没|查|看|知道|会|能|是|再", s):
+    if re.search(r"[?？吗呢么]|没|查|看|知道|会|是|状态|能不能|是否", s):
+        return
+    if "别" in s or "不" in s:
+        if mode == "off" and re.fullmatch(
+            rf"(?:我|先|请|这次|帮我|走路|路过|物品|时|的时候|现在)*(?:别|不用|不想|不需要|不要)再?(?:给我)?{NAME}(?:了|啦|吧)?",
+            s,
+        ):
+            return mode
+        return
+    s = s.replace("开关", "")
+    if "再" in s:
         return
     if mode == "on" and re.search("开|启用|恢复", s) and not re.search("关|停|禁", s):
         return mode
@@ -83,7 +96,7 @@ def recognize(g, text, clock):
     mode = None
     relative = False
     model = False
-    if re.search(r"自动(?:捡|拾)", s):
+    if re.search(r"(?:自动(?:捡|拾)|自己捡起)", s):
         if len(s) <= 64 and QUERY.fullmatch(s.rstrip("?？")):
             mode = "query"
         elif len(s) <= 64 and re.fullmatch(

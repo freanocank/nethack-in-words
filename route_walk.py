@@ -4,6 +4,7 @@ import re
 import unicodedata
 
 import farlook
+import gold_choice
 import ground_pickup
 import intents
 import locate
@@ -139,16 +140,38 @@ def _piles(frame, side):
     return [p for p in locate.cells(frame, "gold") if matches(*p)]
 
 
+def choose(game, question, text):
+    game.intent = dict(op="cancel")
+    if not game.gold_choice or text in ("取消", "不"):
+        return "已取消选堆，没有移动或拾取。"
+    cells = _piles(game.frame, question["intent"]["gold_side"])
+    selected = game.clock.measure(
+        "parse_ms", gold_choice.select, game.frame, question, cells, text
+    )
+    if not selected:
+        return "没能选定唯一一堆，已取消。请重新指定金币。没有移动或拾取。"
+    game.intent, game.source = selected, "选择金币"
+    return begin(game, selected)
+
+
+def _targets(game, request):
+    cells = _piles(game.frame, request["gold_side"])
+    if "gold_at" not in request:
+        return cells
+    return [p for p in cells if game.gold_choice and tuple(p) == request["gold_at"]]
+
+
 def _gold_route(game, request):
-    side = request["gold_side"]
     game.path_info = None
     if game.native_menu or game.pending or game.frame.mode != "play":
         return route_steps.LOST
-    found = _piles(game.frame, side)
+    found = _targets(game, request)
     if not found:
         return "指定范围内没有显示金币。没有移动。"
     if len(found) != 1:
         game.locate_info = {"target": "gold", "cells": found}
+        if game.gold_choice:
+            return gold_choice.ask(game, request, found)
         if "collect_count" in request:
             amount = request["collect_count"]
             noun = f"{amount}枚金币" if amount else "那堆金币"
@@ -229,7 +252,7 @@ def blocked(game, request):
         or request["stairs"]
         or plan.adjacent
         or plan.points[-1] != plan.goal
-        or _piles(frame, request["gold_side"]) != [list(plan.goal)]
+        or _targets(game, request) != [list(plan.goal)]
     ):
         return GOLD_HINT
     if request["stairs"]:
@@ -296,6 +319,8 @@ def offer(game, request):
             target = (
                 request["gold_side"] + "方的金币" if request["gold_side"] else "金币"
             )
+            if "gold_at" in request:
+                target = gold_choice.side(game.frame, plan.goal) + "方的金币"
             caution = "最后一步不拾取金币。"
             if "collect_count" in request:
                 n = request["collect_count"]

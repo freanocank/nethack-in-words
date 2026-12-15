@@ -116,6 +116,9 @@ function walkPending() {
 function stepPending() {
   return data?.route_steps === true && data.pending === "route_step";
 }
+function choosingGold() {
+  return data?.gold_choice === true && data.pending === "gold_choice";
+}
 function pickupPending() {
   return data?.ground_pickups === true && data.pending === "ground_pickup";
 }
@@ -161,7 +164,7 @@ function reviewPending() {
 // Choosing a meal or checking a clause can lead to a new proposal. Keep the
 // same input guards, but never expose the fixed approval button in those states.
 function guardedReply() {
-  return reviewPending() || data?.meal_pending === true;
+  return reviewPending() || choosingGold() || data?.meal_pending === true;
 }
 function reviewEvent() {
   const current = data?.events.at(-1);
@@ -307,6 +310,7 @@ function instruction() {
         box.append(el("p", "也可以说「先走一格看看」或「先走一半吧」。减半按当前显示的步数计算，奇数无法平分，会取消这次提议。"));
       if (data.gold_walk) {
         box.append(el("p", "可以走到金币所在格，最后一步不自动拾取。方位以角色为准。同一方向有多堆时请细分到左上、右下等方向。"));
+        if (data.gold_choice) box.append(el("p", "多堆符合时，点选坐标或说「右上那堆」「第二堆」。选好后还要确认路线。"));
         example("走到金币，有怪就停", true);
         example("走到左边那堆金币，有怪就停", true);
         if (data.collect_gold) {
@@ -531,7 +535,7 @@ function markPath(g, path, origin, sx, sy, size, width, height) {
 }
 function markLocations(g, rows, sx, sy, size, width, height) {
   const result =
-    data.locates === true && !raw && !data.pending && data.frame.mode === "play"
+    data.locates === true && !raw && (!data.pending || choosingGold()) && data.frame.mode === "play"
       ? data.events.at(-1)?.locate
       : null;
   if (!result?.cells?.length || !Object.hasOwn(locateTargets, result.target)) return locationHint();
@@ -839,6 +843,19 @@ function renderChoices(f) {
     return;
   }
   if (reviewPending()) return;
+  if (choosingGold()) {
+    const event = reviewEvent();
+    const choice = (label, text) => {
+      const b = button(box, label);
+      onReviewClick(b, (current) => {
+        if (event === current && choosingGold()) void send(text);
+      });
+    };
+    for (const [i, p] of data.choices.entries())
+      choice((i + 1) + " · " + p.side + " (" + p.x + "," + p.y + ")", "第" + (i + 1) + "堆");
+    choice("取消", "取消");
+    return;
+  }
   if (data.meal_question) {
     option("取消");
     button(box, "用原版按键", toggleRaw);
@@ -1268,6 +1285,7 @@ function showModel() {
 }
 function feedbackBadge(ev) {
   if (raw) return "键盘";
+  if (choosingGold()) return "选金币";
   if (data.pending === "keep_destination") return "选位置";
   if (data.pending) return "请确认";
   if (data.frame.mode !== "play") return "提示";
@@ -1365,6 +1383,9 @@ function render() {
             : "想做什么？试试「往右走两步」"
         : data.hint;
   if (data.door_blocked && !raw) say.placeholder = "方向提示已变化，请取消或用原版按键";
+  else if (choosingGold() && !raw) say.placeholder = "点选坐标，或说「第二堆」";
+  else if (pickupPending() && data.arrival_pickup && !raw)
+    say.placeholder = canEditPickup() ? "可说「地上留一枚」，再点「确认拾取」" : "输入「确认拾取」或「取消」";
   else if (canEditPickup() && !raw)
     say.placeholder = data.ground_count === 1 ? "可说「多拿一个」，核对后确定" : "可说「只拿一个」，核对后确定";
   else if (pickupPending() && !raw) say.placeholder = "输入「确定」拾取，或「取消」";
@@ -1432,7 +1453,7 @@ function updateSendButton() {
   for (const b of $("doorPick").querySelectorAll("button")) b.disabled = !mapReady() || !doorAction();
   for (const b of $("keyTip").querySelectorAll("button")) b.disabled = !mapReady() || !reviewEvent();
   for (const b of $("mealPicks").querySelectorAll("button")) b.disabled = !b.value || !mapIdle();
-  if (data?.meal_pending)
+  if (data?.meal_pending || choosingGold())
     for (const b of $("replies").querySelectorAll("button")) b.disabled = !mapIdle();
   $("walkAdjust").hidden = !canEditWalk();
   for (const [id, , allowed] of walkEdits) $(id).disabled = !mapIdle() || !canEditWalk(allowed);

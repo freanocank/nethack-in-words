@@ -248,6 +248,7 @@ class Adventure:
     spoken_walk = False
     stair_walk = False
     gold_walk = False
+    gold_choice = False
     collect_gold = False
     watch_turns = False
     review_context = False
@@ -344,6 +345,7 @@ class Adventure:
         spoken_walk=False,
         stair_walk=False,
         gold_walk=False,
+        gold_choice=False,
         collect_gold=False,
     ):
         self.watch_turns = watch_turns
@@ -351,6 +353,7 @@ class Adventure:
         self.spoken_walk = self.walk_edits and spoken_walk
         self.stair_walk = stair_walk and route_steps and watch_turns
         self.gold_walk = gold_walk and route_steps and watch_turns
+        self.gold_choice = gold_choice and self.gold_walk
         self.guide = guide
         self.key_help = key_help or guide is not None
         self.door_review = door_review
@@ -656,6 +659,7 @@ class Adventure:
             "spoken_walk": self.spoken_walk,
             "stair_walk": self.stair_walk,
             "gold_walk": self.gold_walk,
+            "gold_choice": self.gold_choice,
             "collect_gold": self.collect_gold,
             "arrival_pickup": panel.get("type") == "ground_pickup" and panel["intent"].get("after_walk", False),
             "walk_length": panel.get("length", 0) if panel.get("type") == "route_walk" else 0,
@@ -1282,6 +1286,8 @@ class Adventure:
                 return ground_pickup.confirm(self, question, text) if self.ground_pickups else "没有拾取。"
             if question["type"] == "door":
                 return doors.confirm(self, question, text) if self.door_review else doors.HINT
+            if question["type"] == "gold_choice":
+                return route_walk.choose(self, question, text)
             if question["type"] == "route_walk":
                 return route_walk.confirm(self, question, text)
             if question["type"] == "route_step":

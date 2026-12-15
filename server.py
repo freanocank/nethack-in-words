@@ -214,6 +214,7 @@ def main():
     p.add_argument("--model", choices=(*predictors.NAMES, "light"), default="qwen")
     p.add_argument("--fast-tty", action="store_true")
     p.add_argument("--collect-gold", action="store_true", help="Offer a separate gold pickup after walking to a named pile")
+    p.add_argument("--gold-choice", action="store_true", help="Choose a pile by direction or displayed number before proposing a walk")
     p.add_argument("--gold-walk", action="store_true", help="Propose a watched walk onto visible gold without picking it up")
     p.add_argument("--stair-walk", action="store_true", help="Draw and propose a watched route to unique visible stairs")
     p.add_argument("--spoken-walk", action="store_true", help="Allow conversational revisions to a pending walk")
@@ -221,6 +222,8 @@ def main():
     p.add_argument("--watch-turns", action="store_true", help="Confirm bounded searches and waits with a visible creature stop condition")
     p.add_argument("--open", action="store_true")
     args = p.parse_args()
+    if args.gold_choice and not args.gold_walk:
+        p.error("--gold-choice requires --gold-walk")
     if args.gold_walk and not (args.route_steps and args.watch_turns):
         p.error("--gold-walk requires --route-steps and --watch-turns")
     if args.stair_walk and not (args.route_steps and args.watch_turns):
@@ -360,6 +363,7 @@ def main():
         spoken_walk=args.spoken_walk,
         stair_walk=args.stair_walk,
         gold_walk=args.gold_walk,
+        gold_choice=args.gold_choice,
         collect_gold=args.collect_gold,
         door_filter=door_filter,
         meal_filter=meal_filter,

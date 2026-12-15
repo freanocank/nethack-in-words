@@ -65,6 +65,8 @@ You can also say `原地喘口气，把血养满吧` (catch your breath here unt
 
 After previewing a route, try `沿路线走到下楼梯，最多四步，有怪就停` (follow the route toward the downstairs for up to four steps, stopping if a creature appears). [Each square is inspected](experiments/round35/README.md) before moving. One confirmation covers at most 20 steps and never changes floors intentionally.
 
+While the walk is awaiting confirmation, say `改成两步` (set the total to two steps) or `少走一步` (take one fewer step). The [revised endpoint](experiments/round36/README.md) appears on the map. You stay put until you confirm.
+
 See the [location tests](experiments/round13/README.md), [route previews](experiments/round14/README.md), [single-step checks](experiments/round15/README.md), [picking from a pile](experiments/round16/README.md) and [changing the count](experiments/round17/README.md). The examples below also work in the standard client.
 
 The gold `@` marks your character. Click a symbol for its Chinese description or select **全图** for the explored map. Click an inventory item for its original name and available actions. Press Enter to submit a command and ↑ or ↓ to recall earlier inputs.

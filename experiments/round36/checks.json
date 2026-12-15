@@ -1,0 +1,1849 @@
+{
+  "paired_at_b782c80": {
+    "current": {
+      "shorten": {
+        "hits": 16,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 96,
+          "median": 0.066,
+          "p95": 0.122
+        }
+      },
+      "stretch": {
+        "hits": 20,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.068,
+          "p95": 0.113
+        }
+      },
+      "revise": {
+        "hits": 24,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.056,
+          "p95": 0.094
+        }
+      }
+    },
+    "current_off": {
+      "shorten": {
+        "hits": 16,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 96,
+          "median": 0.059,
+          "p95": 0.082
+        }
+      },
+      "stretch": {
+        "hits": 20,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.061,
+          "p95": 0.083
+        }
+      },
+      "revise": {
+        "hits": 24,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.053,
+          "p95": 0.074
+        }
+      }
+    },
+    "hybrid": {
+      "shorten": {
+        "hits": 16,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 2,
+        "ms": {
+          "n": 96,
+          "median": 0.061,
+          "p95": 0.082
+        }
+      },
+      "stretch": {
+        "hits": 20,
+        "negative_errors": 1,
+        "premature": 0,
+        "calls": 4,
+        "ms": {
+          "n": 120,
+          "median": 0.067,
+          "p95": 0.084
+        }
+      },
+      "revise": {
+        "hits": 24,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.055,
+          "p95": 0.087
+        }
+      }
+    },
+    "mapped": {
+      "shorten": {
+        "hits": 8,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 20,
+        "ms": {
+          "n": 96,
+          "median": 0.075,
+          "p95": 0.159
+        }
+      },
+      "stretch": {
+        "hits": 12,
+        "negative_errors": 1,
+        "premature": 0,
+        "calls": 38,
+        "ms": {
+          "n": 120,
+          "median": 0.072,
+          "p95": 0.132
+        }
+      },
+      "revise": {
+        "hits": 22,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 46,
+        "ms": {
+          "n": 144,
+          "median": 0.068,
+          "p95": 0.115
+        }
+      }
+    },
+    "mini": {
+      "shorten": {
+        "hits": 8,
+        "negative_errors": 1,
+        "premature": 0,
+        "calls": 20,
+        "ms": {
+          "n": 96,
+          "median": 0.071,
+          "p95": 4.093
+        }
+      },
+      "stretch": {
+        "hits": 12,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 38,
+        "ms": {
+          "n": 120,
+          "median": 0.087,
+          "p95": 3.982
+        }
+      },
+      "revise": {
+        "hits": 21,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 46,
+        "ms": {
+          "n": 144,
+          "median": 0.092,
+          "p95": 3.931
+        }
+      }
+    },
+    "previous": {
+      "shorten": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 96,
+          "median": 0.065,
+          "p95": 0.275
+        }
+      },
+      "stretch": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.061,
+          "p95": 0.11
+        }
+      },
+      "revise": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.054,
+          "p95": 0.09
+        }
+      }
+    },
+    "previous_off": {
+      "shorten": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 96,
+          "median": 0.056,
+          "p95": 0.127
+        }
+      },
+      "stretch": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.041,
+          "p95": 0.071
+        }
+      },
+      "revise": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.033,
+          "p95": 0.097
+        }
+      }
+    },
+    "raw": {
+      "shorten": {
+        "hits": 2,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 20,
+        "ms": {
+          "n": 96,
+          "median": 0.06,
+          "p95": 0.091
+        }
+      },
+      "stretch": {
+        "hits": 4,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 38,
+        "ms": {
+          "n": 120,
+          "median": 0.061,
+          "p95": 0.091
+        }
+      },
+      "revise": {
+        "hits": 9,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 46,
+        "ms": {
+          "n": 144,
+          "median": 0.064,
+          "p95": 0.105
+        }
+      }
+    }
+  },
+  "initial_rooms": {
+    "results": {
+      "message": 1,
+      "refused": 16,
+      "limit": 24,
+      "arrived": 1,
+      "short": 2,
+      "obstructed": 3,
+      "creature": 1
+    },
+    "confirmed": 30,
+    "moves": 70,
+    "edit_ms": {
+      "n": 106,
+      "median": 0.434,
+      "p95": 0.7
+    },
+    "revision": "b782c80",
+    "games": 48,
+    "arrivals": {
+      "room": 1
+    },
+    "examples": [
+      {
+        "index": 0,
+        "edits": [
+          {
+            "text": "把这段缩到一步",
+            "before": 5,
+            "after": 1,
+            "endpoint": [
+              44,
+              14
+            ],
+            "turn": 1
+          },
+          {
+            "text": "把步数加到三步",
+            "before": 1,
+            "after": 3,
+            "endpoint": [
+              44,
+              16
+            ],
+            "turn": 1
+          },
+          {
+            "text": "比刚才少走一步",
+            "before": 3,
+            "after": 2,
+            "endpoint": [
+              44,
+              15
+            ],
+            "turn": 1
+          }
+        ],
+        "walks": [
+          {
+            "path": [
+              [
+                44,
+                14
+              ],
+              [
+                44,
+                15
+              ]
+            ],
+            "keys": [
+              ";",
+              "h",
+              ";",
+              "h"
+            ],
+            "details": [
+              "floor of a room"
+            ],
+            "turn": 1,
+            "reply": "已核实 1/2 步。游戏有新消息，请先查看。",
+            "message": "You hear a slow drip.",
+            "end": [
+              44,
+              14
+            ],
+            "turn_after": 2
+          }
+        ],
+        "result": "message"
+      },
+      {
+        "index": 46,
+        "edits": [
+          {
+            "text": "把这段缩到一步",
+            "before": 5,
+            "after": 1,
+            "endpoint": [
+              2,
+              7
+            ],
+            "turn": 1
+          },
+          {
+            "text": "把步数加到三步",
+            "before": 1,
+            "after": 3,
+            "endpoint": [
+              3,
+              8
+            ],
+            "turn": 1
+          },
+          {
+            "text": "比刚才少走一步",
+            "before": 3,
+            "after": 2,
+            "endpoint": [
+              2,
+              8
+            ],
+            "turn": 1
+          }
+        ],
+        "walks": [
+          {
+            "path": [
+              [
+                2,
+                7
+              ],
+              [
+                2,
+                8
+              ]
+            ],
+            "keys": [
+              ";",
+              "j",
+              ";",
+              "j",
+              ";",
+              "j",
+              ";",
+              "j"
+            ],
+            "details": [
+              "floor of a room",
+              "floor of a room"
+            ],
+            "turn": 1,
+            "reply": "已核实 2/2 步。已到步数上限。余下 3 步，继续前需重新确认。",
+            "message": "",
+            "end": [
+              2,
+              8
+            ],
+            "turn_after": 3
+          }
+        ],
+        "result": "limit"
+      },
+      {
+        "index": 3,
+        "edits": [
+          {
+            "text": "把这段缩到一步",
+            "before": 3,
+            "after": 1,
+            "endpoint": [
+              52,
+              6
+            ],
+            "turn": 1
+          },
+          {
+            "text": "把步数加到三步",
+            "before": 1,
+            "after": 3,
+            "endpoint": [
+              51,
+              7
+            ],
+            "turn": 1
+          },
+          {
+            "text": "比刚才少走一步",
+            "before": 3,
+            "after": 2,
+            "endpoint": [
+              52,
+              7
+            ],
+            "turn": 1
+          },
+          {
+            "text": "再走多一格",
+            "before": 2,
+            "after": 3,
+            "endpoint": [
+              51,
+              7
+            ],
+            "turn": 1
+          }
+        ],
+        "walks": [
+          {
+            "path": [
+              [
+                52,
+                6
+              ],
+              [
+                52,
+                7
+              ],
+              [
+                51,
+                7
+              ]
+            ],
+            "keys": [
+              ";",
+              "h",
+              ";",
+              "h",
+              ";",
+              "j",
+              ";",
+              "j",
+              ";",
+              "h",
+              ";",
+              "h"
+            ],
+            "details": [
+              "floor of a room",
+              "floor of a room",
+              "floor of a room"
+            ],
+            "turn": 1,
+            "reply": "已核实 3/3 步。已到达目标。",
+            "message": "",
+            "end": [
+              51,
+              7
+            ],
+            "turn_after": 4
+          }
+        ],
+        "result": "arrived"
+      },
+      {
+        "index": 47,
+        "edits": [
+          {
+            "text": "把这段缩到一步",
+            "before": 9,
+            "after": 1,
+            "endpoint": [
+              12,
+              18
+            ],
+            "turn": 1
+          },
+          {
+            "text": "把步数加到三步",
+            "before": 1,
+            "after": 3,
+            "endpoint": [
+              14,
+              18
+            ],
+            "turn": 1
+          },
+          {
+            "text": "比刚才少走一步",
+            "before": 3,
+            "after": 2,
+            "endpoint": [
+              13,
+              18
+            ],
+            "turn": 1
+          },
+          {
+            "text": "再走多一格",
+            "before": 2,
+            "after": 3,
+            "endpoint": [
+              14,
+              18
+            ],
+            "turn": 1
+          }
+        ],
+        "walks": [
+          {
+            "path": [
+              [
+                12,
+                18
+              ],
+              [
+                13,
+                18
+              ],
+              [
+                14,
+                18
+              ]
+            ],
+            "keys": [
+              ";",
+              "j",
+              ";",
+              "j",
+              ";",
+              "l",
+              ";",
+              "l"
+            ],
+            "details": [
+              "floor of a room",
+              "floor of a room"
+            ],
+            "turn": 1,
+            "reply": "已核实 2/3 步。宠物挡在下一格。",
+            "message": "",
+            "end": [
+              13,
+              18
+            ],
+            "turn_after": 3
+          }
+        ],
+        "result": "obstructed"
+      },
+      {
+        "index": 27,
+        "edits": [
+          {
+            "text": "把这段缩到一步",
+            "before": 10,
+            "after": 1,
+            "endpoint": [
+              33,
+              19
+            ],
+            "turn": 1
+          },
+          {
+            "text": "把步数加到三步",
+            "before": 1,
+            "after": 3,
+            "endpoint": [
+              31,
+              19
+            ],
+            "turn": 1
+          },
+          {
+            "text": "比刚才少走一步",
+            "before": 3,
+            "after": 2,
+            "endpoint": [
+              32,
+              19
+            ],
+            "turn": 1
+          },
+          {
+            "text": "再走多一格",
+            "before": 2,
+            "after": 3,
+            "endpoint": [
+              31,
+              19
+            ],
+            "turn": 1
+          }
+        ],
+        "walks": [
+          {
+            "path": [
+              [
+                33,
+                19
+              ],
+              [
+                32,
+                19
+              ],
+              [
+                31,
+                19
+              ]
+            ],
+            "keys": [
+              ";",
+              "h",
+              ";",
+              "h"
+            ],
+            "details": [
+              "floor of a room"
+            ],
+            "turn": 1,
+            "reply": "已核实 1/3 步。地图上 (33,3) 有疑似生物 o，已停下。",
+            "message": "",
+            "end": [
+              33,
+              19
+            ],
+            "turn_after": 2
+          }
+        ],
+        "result": "creature"
+      }
+    ],
+    "confirm_ms": {
+      "n": 30,
+      "median": 45.078,
+      "p95": 67.567
+    }
+  },
+  "single": {
+    "results": {
+      "start": 3,
+      "setup_block": 2,
+      "unreachable": 8,
+      "arrived": 3
+    },
+    "confirmed": 3,
+    "moves": 3,
+    "edit_ms": {
+      "n": 3,
+      "median": 0.526,
+      "p95": 9.651
+    },
+    "revision": "8472b00",
+    "games": 16,
+    "arrivals": {
+      "corridor": 1,
+      "staircase down": 2
+    },
+    "audited_segments": [
+      {
+        "index": 4,
+        "target": "#",
+        "edits": [
+          {
+            "text": "先只走一步",
+            "before": 1,
+            "after": 1,
+            "endpoint": [
+              10,
+              10
+            ],
+            "turn": 6
+          }
+        ],
+        "walks": [
+          {
+            "path": [
+              [
+                10,
+                10
+              ]
+            ],
+            "keys": [
+              ";",
+              "j",
+              ";",
+              "j"
+            ],
+            "details": [
+              "corridor"
+            ],
+            "turn": 6,
+            "reply": "已核实 1/1 步。已到达目标。",
+            "message": "",
+            "end": [
+              10,
+              10
+            ],
+            "turn_after": 7
+          }
+        ],
+        "result": "arrived"
+      },
+      {
+        "index": 11,
+        "target": ">",
+        "edits": [
+          {
+            "text": "先只走一步",
+            "before": 1,
+            "after": 1,
+            "endpoint": [
+              40,
+              17
+            ],
+            "turn": 14
+          }
+        ],
+        "walks": [
+          {
+            "path": [
+              [
+                40,
+                17
+              ]
+            ],
+            "keys": [
+              ";",
+              "j",
+              ";",
+              "j"
+            ],
+            "details": [
+              "staircase down"
+            ],
+            "turn": 14,
+            "reply": "已核实 1/1 步。已到达目标。已知地图发生了变化，请重新查看路线。",
+            "message": "",
+            "end": [
+              40,
+              17
+            ],
+            "turn_after": 15
+          }
+        ],
+        "result": "arrived"
+      },
+      {
+        "index": 13,
+        "target": ">",
+        "edits": [
+          {
+            "text": "先只走一步",
+            "before": 1,
+            "after": 1,
+            "endpoint": [
+              61,
+              15
+            ],
+            "turn": 18
+          }
+        ],
+        "walks": [
+          {
+            "path": [
+              [
+                61,
+                15
+              ]
+            ],
+            "keys": [
+              ";",
+              "l",
+              ";",
+              "l"
+            ],
+            "details": [
+              "staircase down"
+            ],
+            "turn": 18,
+            "reply": "已核实 1/1 步。已到达目标。",
+            "message": "",
+            "end": [
+              61,
+              15
+            ],
+            "turn_after": 19
+          }
+        ],
+        "result": "arrived"
+      }
+    ]
+  },
+  "corners": {
+    "results": {
+      "start": 20,
+      "unreachable": 23,
+      "setup_block": 11,
+      "arrived": 4,
+      "message": 1,
+      "setup_stop": 4,
+      "failure": 1
+    },
+    "confirmed": 6,
+    "moves": 14,
+    "edit_ms": {
+      "n": 12,
+      "median": 0.91,
+      "p95": 15.084
+    },
+    "revision": "08a9303",
+    "games": 64,
+    "arrivals": {
+      "corridor": 2,
+      "staircase down": 2
+    },
+    "audited_segments": [
+      {
+        "index": 4,
+        "target": "#",
+        "edits": [
+          {
+            "text": "先只走一步",
+            "before": 3,
+            "after": 1,
+            "endpoint": [
+              19,
+              8
+            ],
+            "turn": 3
+          },
+          {
+            "text": "走完剩下的路线",
+            "before": 1,
+            "after": 3,
+            "endpoint": [
+              20,
+              9
+            ],
+            "turn": 3
+          }
+        ],
+        "walks": [
+          {
+            "path": [
+              [
+                19,
+                8
+              ],
+              [
+                20,
+                8
+              ],
+              [
+                20,
+                9
+              ]
+            ],
+            "keys": [
+              ";",
+              "j",
+              ";",
+              "j",
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "j",
+              ";",
+              "j"
+            ],
+            "details": [
+              "corridor",
+              "corridor",
+              "corridor"
+            ],
+            "turn": 3,
+            "reply": "已核实 3/3 步。已到达目标。",
+            "message": "",
+            "end": [
+              20,
+              9
+            ],
+            "turn_after": 6
+          }
+        ],
+        "result": "arrived"
+      },
+      {
+        "index": 7,
+        "target": ">",
+        "edits": [
+          {
+            "text": "先只走一步",
+            "before": 3,
+            "after": 1,
+            "endpoint": [
+              22,
+              16
+            ],
+            "turn": 45
+          },
+          {
+            "text": "走完剩下的路线",
+            "before": 1,
+            "after": 3,
+            "endpoint": [
+              20,
+              16
+            ],
+            "turn": 45
+          }
+        ],
+        "walks": [
+          {
+            "path": [
+              [
+                22,
+                16
+              ],
+              [
+                21,
+                16
+              ],
+              [
+                20,
+                16
+              ]
+            ],
+            "keys": [
+              ";",
+              "h",
+              ";",
+              "h",
+              ";",
+              "h",
+              ";",
+              "h",
+              ";",
+              "h",
+              ";",
+              "h"
+            ],
+            "details": [
+              "floor of a room",
+              "floor of a room",
+              "staircase down"
+            ],
+            "turn": 45,
+            "reply": "已核实 3/3 步。已到达目标。",
+            "message": "",
+            "end": [
+              20,
+              16
+            ],
+            "turn_after": 48
+          }
+        ],
+        "result": "arrived"
+      },
+      {
+        "index": 8,
+        "target": "#",
+        "edits": [
+          {
+            "text": "先只走一步",
+            "before": 3,
+            "after": 1,
+            "endpoint": [
+              36,
+              11
+            ],
+            "turn": 4
+          },
+          {
+            "text": "走完剩下的路线",
+            "before": 1,
+            "after": 3,
+            "endpoint": [
+              38,
+              11
+            ],
+            "turn": 4
+          }
+        ],
+        "walks": [
+          {
+            "path": [
+              [
+                36,
+                11
+              ],
+              [
+                37,
+                11
+              ],
+              [
+                38,
+                11
+              ]
+            ],
+            "keys": [
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "l"
+            ],
+            "details": [
+              "corridor",
+              "corridor"
+            ],
+            "turn": 4,
+            "reply": "已核实 2/3 步。游戏有新消息，请先查看。",
+            "message": "You hear a door open.",
+            "end": [
+              37,
+              11
+            ],
+            "turn_after": 6
+          }
+        ],
+        "result": "message"
+      },
+      {
+        "index": 23,
+        "target": ">",
+        "edits": [
+          {
+            "text": "先只走一步",
+            "before": 2,
+            "after": 1,
+            "endpoint": [
+              66,
+              16
+            ],
+            "turn": 20
+          },
+          {
+            "text": "走完剩下的路线",
+            "before": 1,
+            "after": 2,
+            "endpoint": [
+              65,
+              15
+            ],
+            "turn": 20
+          }
+        ],
+        "walks": [
+          {
+            "path": [
+              [
+                66,
+                16
+              ],
+              [
+                65,
+                15
+              ]
+            ],
+            "keys": [
+              ";",
+              "h",
+              ";",
+              "h",
+              ";",
+              "y",
+              ";",
+              "y"
+            ],
+            "details": [
+              "floor of a room",
+              "staircase down"
+            ],
+            "turn": 20,
+            "reply": "已核实 2/2 步。已到达目标。",
+            "message": "",
+            "end": [
+              65,
+              15
+            ],
+            "turn_after": 22
+          }
+        ],
+        "result": "arrived"
+      },
+      {
+        "index": 40,
+        "target": "#",
+        "edits": [
+          {
+            "text": "先只走一步",
+            "before": 3,
+            "after": 1,
+            "endpoint": [
+              26,
+              13
+            ],
+            "turn": 7
+          },
+          {
+            "text": "走完剩下的路线",
+            "before": 1,
+            "after": 3,
+            "endpoint": [
+              25,
+              12
+            ],
+            "turn": 7
+          }
+        ],
+        "walks": [
+          {
+            "path": [
+              [
+                26,
+                13
+              ],
+              [
+                26,
+                12
+              ],
+              [
+                25,
+                12
+              ]
+            ],
+            "keys": [
+              ";",
+              "h",
+              ";",
+              "h",
+              ";",
+              "k",
+              ";",
+              "k",
+              ";",
+              "h",
+              ";",
+              "h"
+            ],
+            "details": [
+              "corridor",
+              "corridor",
+              "corridor"
+            ],
+            "turn": 7,
+            "reply": "已核实 3/3 步。已到达目标。",
+            "message": "",
+            "end": [
+              25,
+              12
+            ],
+            "turn_after": 10
+          }
+        ],
+        "result": "arrived"
+      },
+      {
+        "index": 44,
+        "target": "#",
+        "edits": [
+          {
+            "text": "先只走一步",
+            "before": 2,
+            "after": 1,
+            "endpoint": [
+              20,
+              9
+            ],
+            "turn": 4
+          },
+          {
+            "text": "走完剩下的路线",
+            "before": 1,
+            "after": 2,
+            "endpoint": [
+              19,
+              8
+            ],
+            "turn": 4
+          }
+        ],
+        "walks": [
+          {
+            "path": [
+              [
+                20,
+                9
+              ],
+              [
+                19,
+                8
+              ]
+            ],
+            "keys": [
+              ";",
+              "h",
+              ";",
+              "h"
+            ],
+            "details": [
+              "corridor"
+            ],
+            "turn": 4,
+            "reply": "已核实 1/2 步。斜角两侧并非都是空地。",
+            "message": "",
+            "end": [
+              20,
+              9
+            ],
+            "turn_after": 5
+          }
+        ],
+        "result": "failure",
+        "error": "ValueError('unexpected_stop')"
+      }
+    ]
+  },
+  "rerun": {
+    "results": {
+      "setup_block": 7,
+      "start": 28,
+      "unreachable": 18,
+      "arrived": 6,
+      "no_map": 1,
+      "setup_stop": 4
+    },
+    "confirmed": 6,
+    "moves": 18,
+    "edit_ms": {
+      "n": 12,
+      "median": 0.641,
+      "p95": 10.943
+    },
+    "revision": "0d38eb4",
+    "games": 64,
+    "arrivals": {
+      "corridor": 6
+    },
+    "audited_segments": [
+      {
+        "index": 8,
+        "target": "#",
+        "edits": [
+          {
+            "text": "先只走一步",
+            "before": 3,
+            "after": 1,
+            "endpoint": [
+              13,
+              13
+            ],
+            "turn": 6
+          },
+          {
+            "text": "走完剩下的路线",
+            "before": 1,
+            "after": 3,
+            "endpoint": [
+              15,
+              13
+            ],
+            "turn": 6
+          }
+        ],
+        "walks": [
+          {
+            "path": [
+              [
+                13,
+                13
+              ],
+              [
+                14,
+                13
+              ],
+              [
+                15,
+                13
+              ]
+            ],
+            "keys": [
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "l"
+            ],
+            "details": [
+              "corridor",
+              "corridor",
+              "corridor"
+            ],
+            "turn": 6,
+            "reply": "已核实 3/3 步。已到达目标。",
+            "message": "",
+            "end": [
+              15,
+              13
+            ],
+            "turn_after": 9
+          }
+        ],
+        "result": "arrived"
+      },
+      {
+        "index": 24,
+        "target": "#",
+        "edits": [
+          {
+            "text": "先只走一步",
+            "before": 3,
+            "after": 1,
+            "endpoint": [
+              27,
+              15
+            ],
+            "turn": 3
+          },
+          {
+            "text": "走完剩下的路线",
+            "before": 1,
+            "after": 3,
+            "endpoint": [
+              29,
+              15
+            ],
+            "turn": 3
+          }
+        ],
+        "walks": [
+          {
+            "path": [
+              [
+                27,
+                15
+              ],
+              [
+                28,
+                15
+              ],
+              [
+                29,
+                15
+              ]
+            ],
+            "keys": [
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "l"
+            ],
+            "details": [
+              "corridor",
+              "corridor",
+              "corridor"
+            ],
+            "turn": 3,
+            "reply": "已核实 3/3 步。已到达目标。",
+            "message": "",
+            "end": [
+              29,
+              15
+            ],
+            "turn_after": 6
+          }
+        ],
+        "result": "arrived"
+      },
+      {
+        "index": 32,
+        "target": "#",
+        "edits": [
+          {
+            "text": "先只走一步",
+            "before": 3,
+            "after": 1,
+            "endpoint": [
+              66,
+              11
+            ],
+            "turn": 8
+          },
+          {
+            "text": "走完剩下的路线",
+            "before": 1,
+            "after": 3,
+            "endpoint": [
+              65,
+              10
+            ],
+            "turn": 8
+          }
+        ],
+        "walks": [
+          {
+            "path": [
+              [
+                66,
+                11
+              ],
+              [
+                65,
+                11
+              ],
+              [
+                65,
+                10
+              ]
+            ],
+            "keys": [
+              ";",
+              "h",
+              ";",
+              "h",
+              ";",
+              "h",
+              ";",
+              "h",
+              ";",
+              "k",
+              ";",
+              "k"
+            ],
+            "details": [
+              "corridor",
+              "corridor",
+              "corridor"
+            ],
+            "turn": 8,
+            "reply": "已核实 3/3 步。已到达目标。",
+            "message": "",
+            "end": [
+              65,
+              10
+            ],
+            "turn_after": 11
+          }
+        ],
+        "result": "arrived"
+      },
+      {
+        "index": 48,
+        "target": "#",
+        "edits": [
+          {
+            "text": "先只走一步",
+            "before": 3,
+            "after": 1,
+            "endpoint": [
+              13,
+              9
+            ],
+            "turn": 8
+          },
+          {
+            "text": "走完剩下的路线",
+            "before": 1,
+            "after": 3,
+            "endpoint": [
+              15,
+              9
+            ],
+            "turn": 8
+          }
+        ],
+        "walks": [
+          {
+            "path": [
+              [
+                13,
+                9
+              ],
+              [
+                14,
+                9
+              ],
+              [
+                15,
+                9
+              ]
+            ],
+            "keys": [
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "l"
+            ],
+            "details": [
+              "corridor",
+              "corridor",
+              "corridor"
+            ],
+            "turn": 8,
+            "reply": "已核实 3/3 步。已到达目标。",
+            "message": "",
+            "end": [
+              15,
+              9
+            ],
+            "turn_after": 11
+          }
+        ],
+        "result": "arrived"
+      },
+      {
+        "index": 56,
+        "target": "#",
+        "edits": [
+          {
+            "text": "先只走一步",
+            "before": 3,
+            "after": 1,
+            "endpoint": [
+              58,
+              9
+            ],
+            "turn": 9
+          },
+          {
+            "text": "走完剩下的路线",
+            "before": 1,
+            "after": 3,
+            "endpoint": [
+              59,
+              10
+            ],
+            "turn": 9
+          }
+        ],
+        "walks": [
+          {
+            "path": [
+              [
+                58,
+                9
+              ],
+              [
+                59,
+                9
+              ],
+              [
+                59,
+                10
+              ]
+            ],
+            "keys": [
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "j",
+              ";",
+              "j"
+            ],
+            "details": [
+              "corridor",
+              "corridor",
+              "corridor"
+            ],
+            "turn": 9,
+            "reply": "已核实 3/3 步。已到达目标。",
+            "message": "",
+            "end": [
+              59,
+              10
+            ],
+            "turn_after": 12
+          }
+        ],
+        "result": "arrived"
+      },
+      {
+        "index": 60,
+        "target": "#",
+        "edits": [
+          {
+            "text": "先只走一步",
+            "before": 3,
+            "after": 1,
+            "endpoint": [
+              57,
+              5
+            ],
+            "turn": 8
+          },
+          {
+            "text": "走完剩下的路线",
+            "before": 1,
+            "after": 3,
+            "endpoint": [
+              55,
+              5
+            ],
+            "turn": 8
+          }
+        ],
+        "walks": [
+          {
+            "path": [
+              [
+                57,
+                5
+              ],
+              [
+                56,
+                5
+              ],
+              [
+                55,
+                5
+              ]
+            ],
+            "keys": [
+              ";",
+              "h",
+              ";",
+              "h",
+              ";",
+              "h",
+              ";",
+              "h",
+              ";",
+              "h",
+              ";",
+              "h"
+            ],
+            "details": [
+              "corridor",
+              "corridor",
+              "corridor"
+            ],
+            "turn": 8,
+            "reply": "已核实 3/3 步。已到达目标。",
+            "message": "",
+            "end": [
+              55,
+              5
+            ],
+            "turn_after": 11
+          }
+        ],
+        "result": "arrived"
+      }
+    ]
+  },
+  "down_only": {
+    "results": {
+      "setup_block": 6,
+      "start": 19,
+      "unreachable": 14,
+      "setup_stop": 1
+    },
+    "confirmed": 0,
+    "moves": 0,
+    "edit_ms": {},
+    "revision": "0d38eb4",
+    "games": 40,
+    "arrivals": {},
+    "audited_segments": []
+  },
+  "chrome": [
+    {
+      "text": "沿路线走到终点，有怪就停",
+      "turn": 1,
+      "position": [
+        10,
+        7
+      ],
+      "keys": [],
+      "reply": "最多 5 步至 (9,5)。右 1 步 → 上 2 步 → 左 2 步。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？"
+    },
+    {
+      "text": "少走一步",
+      "turn": 1,
+      "position": [
+        10,
+        7
+      ],
+      "keys": [],
+      "reply": "本次从 5 步改为 4 步。最多 4 步至 (10,5)。右 1 步 → 上 2 步 → 左 1 步。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？"
+    },
+    {
+      "text": "改成两步",
+      "turn": 1,
+      "position": [
+        10,
+        7
+      ],
+      "keys": [],
+      "reply": "本次从 4 步改为 2 步。最多 2 步至 (11,6)。右 1 步 → 上 1 步。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？"
+    },
+    {
+      "text": "多走一步",
+      "turn": 1,
+      "position": [
+        10,
+        7
+      ],
+      "keys": [],
+      "reply": "本次从 2 步改为 3 步。最多 3 步至 (11,5)。右 1 步 → 上 2 步。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？"
+    },
+    {
+      "text": "走完剩下的路线",
+      "turn": 1,
+      "position": [
+        10,
+        7
+      ],
+      "keys": [],
+      "reply": "本次从 3 步改为 5 步。最多 5 步至 (9,5)。右 1 步 → 上 2 步 → 左 2 步。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？"
+    },
+    {
+      "text": "这段距离缩短三步",
+      "turn": 1,
+      "position": [
+        10,
+        7
+      ],
+      "keys": [],
+      "reply": "本次从 5 步改为 2 步。最多 2 步至 (11,6)。右 1 步 → 上 1 步。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？"
+    },
+    {
+      "text": "确定",
+      "turn": 3,
+      "position": [
+        11,
+        6
+      ],
+      "keys": [
+        ";",
+        "l",
+        ";",
+        "l",
+        ";",
+        "k",
+        ";",
+        "k"
+      ],
+      "reply": "已核实 2/2 步。已到步数上限。余下 3 步，继续前需重新确认。"
+    }
+  ]
+}

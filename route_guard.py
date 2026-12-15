@@ -40,7 +40,7 @@ def _danger(frame, center, pets):
     return False
 
 
-def before(frame: Frame | None, point) -> str:
+def before(frame: Frame | None, point, *, terrain=".") -> str:
     """An empty reason still requires an independent native floor inspection."""
     if reason := status(frame):
         return reason
@@ -53,7 +53,7 @@ def before(frame: Frame | None, point) -> str:
     pets = {tuple(p) for p in frame.pets or ()}
     if (x, y) in pets:
         return "宠物挡在下一格。"
-    if frame.cell(x, y) != ".":
+    if terrain not in (".", "#", "<", ">") or frame.cell(x, y) != terrain:
         return "下一格没有显示为空地。"
     if x != frame.x and y != frame.y:
         sides = {(frame.x, y), (x, frame.y)}
@@ -66,9 +66,9 @@ def before(frame: Frame | None, point) -> str:
     return ""
 
 
-def after(old: Frame, new: Frame | None, point) -> str:
+def after(old: Frame, new: Frame | None, point, *, terrain=".") -> str:
     """Check the observed outcome. A subsequent step needs its own fresh checks."""
-    if reason := before(old, point) or status(new):
+    if reason := before(old, point, terrain=terrain) or status(new):
         return reason
     if (new.x, new.y) != tuple(point):
         return "角色没有到达预计的位置。"

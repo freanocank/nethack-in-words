@@ -1,0 +1,168 @@
+"""One confirmed, bounded walk over a previously displayed path. Never replan."""
+
+import re
+import unicodedata
+
+import farlook
+import intents
+import route_guard
+import route_steps
+import turn_watch
+from nhtty import DIRECTIONS, OFFSET
+from route_words import directions, stamp
+
+HINT = "没有移动。预览路线后可以说「沿路线走三步，有怪就停」。"
+DISABLED = "此局未开启逐格行走。请在「最新试玩」中先预览路线。没有移动。"
+_REF = r"(?:这条|那条|预览的?|刚才的)?(?:路线|虚线|路径|路)"
+_LIMIT = rf"(?:最多|至多)?(?:走|前进|移动)(?P<number>{intents._NUM})[格步]"
+_END = r"走(?:完|到(?:头|终点|目标|(?P<stairs>[上下])楼梯))"
+_MOVE = (
+    rf"(?:请|帮我|请帮我|先)?(?:(?:沿|按|照|顺)着?{_REF}(?:{_LIMIT}|{_END})|走完{_REF})"
+)
+_STOP = r"(?:有|遇到|发现|看[到见]|见到|碰到)(?:怪物?|敌人)就(?:停(?:下来?)?|停止)"
+_PATTERNS = tuple(re.compile(s) for s in (_MOVE + ",?" + _STOP, _STOP + ",?" + _MOVE))
+_ROUTE = re.compile("路线|路径|虚线|这条路|那条路|沿路")
+_DIRECTION = {delta: DIRECTIONS[name] for name, delta in OFFSET.items()}
+_TILES = {
+    ".": {"floor of a room"},
+    "#": {"corridor", "lit corridor", "dark corridor"},
+    "<": {"staircase up", "branch staircase up"},
+    ">": {"staircase down", "branch staircase down"},
+}
+
+
+def parse(text):
+    if not (
+        _ROUTE.search(text)
+        and ("怪" in text or "敌人" in text)
+        and ("走" in text or "前进" in text or "移动" in text)
+    ):
+        return None
+    if "停" not in text:
+        return None
+    denied = route_steps.rejected(HINT)
+    if len(text) > 80 or not text.isprintable():
+        return denied
+    line = unicodedata.normalize("NFKC", text).rstrip("。!")
+    if re.search(r"[0-9一二两三四五六七八九十] +[0-9一二两三四五六七八九十]", line):
+        return denied
+    for form in _PATTERNS:
+        match = form.fullmatch(line.replace(" ", ""))
+        if match:
+            n = match["number"] or "20"
+            if "两" in n and n != "两":
+                return denied
+            count = intents._repeat("move", n).get("count")
+            if count:
+                return dict(op="route_walk", limit=count, stairs=match["stairs"] or "")
+    return denied
+
+
+def blocked(game, request):
+    plan, frame = game.walk_plan, game.frame
+    if not game.route_steps or not game.watch_turns:
+        return DISABLED
+    if not plan or not plan.points or game.native_menu or plan.at != stamp(frame):
+        return route_steps.LOST
+    if (
+        type(request.get("limit")) is not int
+        or not 1 <= request["limit"] <= 20
+        or request.get("stairs") not in ("", "上", "下")
+    ):
+        return HINT
+    if reason := turn_watch.reason(frame):
+        return reason
+    if request["stairs"]:
+        wanted = "<" if request["stairs"] == "上" else ">"
+        if (
+            plan.adjacent
+            or plan.points[-1] != plan.goal
+            or frame.cell(*plan.goal) != wanted
+        ):
+            return "预览终点与指定楼梯不符。请重新预览。"
+    for point in plan.points[: request["limit"]]:
+        tile = frame.cell(*point)
+        if tile not in _TILES or (tile in "<>" and point != plan.goal):
+            return "这段路线包含物品或无法核对的地形。请缩短步数或重新选点。"
+    return route_guard.before(
+        frame, plan.points[0], terrain=frame.cell(*plan.points[0])
+    )
+
+
+def offer(game, request):
+    if reason := blocked(game, request):
+        return reason
+    plan = game.walk_plan
+    segment = plan.points[: request["limit"]]
+    x, y = segment[-1]
+    game.ask("route_walk", request)
+    summary = f"最多 {len(segment)} 步至 ({x},{y})"
+    game.pending.update(plan=plan, summary=summary)
+    game.path_info = plan.display()
+    guide = directions((game.frame.x, game.frame.y), segment)
+    return f"{summary}。{guide}。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？"
+
+
+def advance(game, point, glyph):
+    start = game.frame
+    if why := turn_watch.reason(start) or route_guard.before(
+        start, point, terrain=glyph
+    ):
+        return False, why
+    look = farlook.inspect_cell(game, *point)
+    game.native = game.frame.message
+    if not look.ok or look.glyph != glyph or look.detail not in _TILES[glyph]:
+        return False, "原版未确认下一格地形，没有发送移动键。" + game.hint()
+    current = game.clock.measure("game_ms", game.tty.read)
+    if (
+        stamp(current) != stamp(game.frame)
+        or current.rows[1:] != start.rows[1:]
+        or current.pets != start.pets
+        or (current.x, current.y) != (start.x, start.y)
+        or turn_watch.reason(current)
+        or route_guard.before(current, point, terrain=glyph)
+    ):
+        game.frame = current
+        return False, "查看后画面变化，没有发送移动键。"
+    key = _DIRECTION[point[0] - start.x, point[1] - start.y]
+    new = game.press(key)
+    game.native = new.message
+    moved = (
+        new.mode == "play"
+        and not new.dead
+        and (new.x, new.y) == point
+        and new.stats.get("turn") == start.stats["turn"] + 1
+    )
+    why = route_guard.after(start, new, point, terrain=glyph) or turn_watch.reason(new)
+    if not moved:
+        return False, "未核实最后一步。" + why + game.hint()
+    return True, why
+
+
+def confirm(game, question, text):
+    if text != "确定":
+        return "已取消这段路线，没有移动。"
+    request, plan = question["intent"], game.walk_plan
+    if not plan or question.get("plan") != plan:
+        return route_steps.LOST
+    if reason := blocked(game, request):
+        return reason
+    game.intent, game.source = request, "确认"
+    game.walk_plan = None
+    segment = plan.points[: request["limit"]]
+    initial = game.frame
+    done = 0
+    for point in segment:
+        moved, reason = advance(game, point, initial.cell(*point))
+        done += int(moved)
+        if reason:
+            break
+    summary = f"已核实 {done}/{len(segment)} 步。"
+    if done == len(plan.points):
+        summary += "已到目标旁。" if plan.adjacent else "已到达目标。"
+    elif not reason:
+        summary += "已到步数上限。"
+    if not reason and done < len(plan.points):
+        game.path_info = plan.display(skip=done)
+        summary += f"余下 {len(plan.points) - done} 步，继续前需重新确认。"
+    return summary + reason

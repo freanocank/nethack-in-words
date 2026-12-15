@@ -31,6 +31,7 @@ import quantity_edit
 import queries
 import reserve
 import route_steps as stepping
+import route_walk
 import route_words
 import sacks
 import surroundings
@@ -623,6 +624,8 @@ class Adventure:
             "ground_pickups": self.ground_pickups,
             "ground_summary": f"{panel['item'].name} × {panel['count']}" if panel.get("type") == "ground_pickup" else "",
             "route_steps": self.route_steps,
+            "route_walk": self.route_steps and self.watch_turns,
+            "walk_summary": panel.get("summary", "") if panel.get("type") == "route_walk" else "",
             "light_steps": self.step_filter is not None,
             "step_direction": stepping.direction(self),
             "routes": self.routes,
@@ -823,6 +826,10 @@ class Adventure:
         if self.guide and clock.measure("parse_ms", howto.live_candidate, text):
             request = howto.resolve(text, self.guide, clock)
             return request, "模型" if self.guide is not howto.rules else "中文"
+        if plan := clock.measure("parse_ms", route_walk.parse, text):
+            if not (self.route_steps and self.watch_turns):
+                return stepping.rejected(route_walk.DISABLED), "中文"
+            return plan, "中文"
         if plan := (clock.measure("parse_ms", rest_until.parse, text)
                     or clock.measure("parse_ms", turn_watch.parse, text)):
             if not self.watch_turns:
@@ -1056,6 +1063,7 @@ class Adventure:
             door=bool(intent.get("door")),
             watch=bool(intent.get("watch")),
             hp_goal=intent.get("hp_goal"),
+            walk_limit=intent.get("limit") if intent.get("op") == "route_walk" else None,
             followup=any(intent.get(k) for k in ("followup", "floor_reference", "door_reference", "door_implicit")),
             prediction=actions.normalize(intent),
             timing=timing,
@@ -1142,7 +1150,8 @@ class Adventure:
         elif kind == "say":
             if typed and not self.pending and before.mode == "play" and actions.is_utterance(text.strip()):
                 context = compact_context(before, self.items)
-            if cache and (review_only or actions.normalize(cache["intent"])["op"] == "unknown"):
+            if cache and (review_only or (cache["intent"]["op"] != "route_walk"
+                                         and actions.normalize(cache["intent"])["op"] == "unknown")):
                 self.intent, self.source = cache["intent"], cache["source"]
                 reply = "仅记录识别结果，没有执行。"
             else:
@@ -1170,7 +1179,7 @@ class Adventure:
                 _, reason = stepping.check(self)
                 if reason:
                     reply += reason
-            if self.intent.get("op") == "route_step" or self.intent.get("step_error"):
+            if self.intent.get("op") in ("route_step", "route_walk") or self.intent.get("step_error"):
                 context = None
         if self.intent.get("followup") or (self.intent.get("op") == "path" and self.intent.get("target") == "last"):
             context = None
@@ -1219,6 +1228,8 @@ class Adventure:
                 return ground_pickup.confirm(self, question, text) if self.ground_pickups else "没有拾取。"
             if question["type"] == "door":
                 return doors.confirm(self, question, text) if self.door_review else doors.HINT
+            if question["type"] == "route_walk":
+                return route_walk.confirm(self, question, text)
             if question["type"] == "route_step":
                 if not self.route_steps:
                     return "未开启路线单步。"
@@ -1360,6 +1371,8 @@ class Adventure:
             self.native_menu = False
         if self.frame.mode != "play":
             return self.answer(text, op, intent)
+        if op == "route_walk":
+            return route_walk.offer(self, intent)
         if intent.get("rest_error"):
             return rest_until.HINT
         if intent.get("watch_error"):

@@ -110,6 +110,9 @@ function hasDraftInHistory() {
 function mapReady() {
   return mapIdle() && !data.pending;
 }
+function walkPending() {
+  return data?.route_walk === true && data.pending === "route_walk";
+}
 function stepPending() {
   return data?.route_steps === true && data.pending === "route_step";
 }
@@ -143,7 +146,7 @@ function canEditPickup(allowed) {
   );
 }
 function reviewPending() {
-  return pickupPending() || stepPending() || mealPending() || doorPending();
+  return walkPending() || pickupPending() || stepPending() || mealPending() || doorPending();
 }
 // Choosing a meal or checking a clause can lead to a new proposal. Keep the
 // same input guards, but never expose the fixed approval button in those states.
@@ -164,6 +167,7 @@ function currentSummary(summary) {
   );
 }
 function canApprove() {
+  if (walkPending()) return currentSummary(data.walk_summary) && !!reviewEvent()?.path?.points?.length;
   if (doorPending()) return data.door_review === true && currentSummary(data.door_summary);
   if (data?.meal_pending) {
     if (data.meal_index || data.meal_rows?.length) {
@@ -177,6 +181,7 @@ function canApprove() {
 function reviewSummary(step) {
   if (hasDraftInHistory()) return "按 ↓ 取回草稿";
   if (say.value || composing) return "回车发送，Esc 清空";
+  if (walkPending()) return canApprove() ? data.walk_summary : "路线已变化，请取消";
   if (doorPending()) return canApprove() ? data.door_summary : "无法核对门，请取消";
   if (mealPending()) return canApprove() ? data.meal_summary : "无法核对食物，请取消";
   if (pickupPending()) return "只捡" + data.ground_summary;
@@ -280,6 +285,12 @@ function instruction() {
       el("small", "输入「取消」或其他指令会放弃这一步。想改做别的事，请取消后重新输入。"),
     );
     example("沿路线走一步", true);
+    if (data.route_walk) {
+      box.append(el("h3", "沿预览路线走一段"),
+        el("p", "确认一次，最多走 20 格。每格先查看，遇到疑似生物、阻挡、状态变化或新消息就停。隐藏陷阱仍可能造成伤害。走到楼梯不会自动换层。"));
+      example("沿路线走三步，有怪就停", true);
+      example("沿路线走到下楼梯，遇到怪就停", true);
+    }
   }
   if (data?.locates === true) {
     box.append(
@@ -468,7 +479,7 @@ function markPath(g, path, origin, sx, sy, size, width, height) {
   g.shadowColor = "#e9bb6a";
   g.strokeStyle = "#ffcf7c";
   g.strokeRect(gx - r, gy - r, r * 2, r * 2);
-  const title = next
+  const title = walkPending() ? "待确认 · " + data.walk_summary : next
     ? "待确认 · 向" + next + "走一步"
     : points.length
       ? "预计 " + points.length + " 步到目标" + (adjacent ? "旁" : "")
@@ -651,7 +662,7 @@ function draw() {
     }
   }
   const path =
-    data.routes === true && !raw && (!data.pending || stepPending()) && data.frame.mode === "play"
+    data.routes === true && !raw && (!data.pending || stepPending() || walkPending()) && data.frame.mode === "play"
       ? data.events.at(-1)?.path
       : null;
   if (path?.goal && Array.isArray(path.points)) markPath(g, path, f.cursor, sx, sy, size, w, mapHeight);
@@ -1081,7 +1092,7 @@ function correct(entry) {
   status.setAttribute("role", "status");
   box.append(
     el("p", "「" + entry.text + "」", "utterance"),
-    el("small", "识别为 " + describe(entry.prediction)),
+    el("small", "识别为 " + (entry.op === "route_walk" ? "沿预览路线走一段" : describe(entry.prediction))),
     form,
   );
   function field(title, tag) {
@@ -1178,7 +1189,7 @@ function logLine(entry) {
   if (entry.message) line.append(el("small", entry.message));
   if (!entry.reviewable || !data.actions?.length) return line;
   const details = el("details");
-  details.append(el("summary", "识别为 " + describe(entry.prediction)));
+  details.append(el("summary", "识别为 " + (entry.op === "route_walk" ? "沿预览路线走一段" : describe(entry.prediction))));
   for (const [key, name] of stages) {
     const value = entry.timing?.[key];
     const txt = key === "model_ms" && !value ? "未调用" : ms(value) + " ms";
@@ -1326,7 +1337,8 @@ function render() {
   else if (data.meal_rows?.length && !raw && !data.pending) {
     const first = data.meal_rows.find((row, i) => selectableMeal(row, i + 1));
     say.placeholder = first ? "点选食物，或说「" + first.request + "」" : "这些食物无法核对";
-  } else if (stepPending() && !raw) say.placeholder = "输入「确定」试走一步，或「取消」";
+  } else if (walkPending() && !raw) say.placeholder = "核对路线后输入「确定」或「取消」";
+  else if (stepPending() && !raw) say.placeholder = "输入「确定」试走一步，或「取消」";
   else if (data.ground_pickups && ev.ground?.some((item) => item.request) && !raw)
     say.placeholder = data.ground_followups ? "试试「捡第一项」，或说出物品名" : "说出物品和数量，或点选上方物品";
   else if (stepDirection()) say.placeholder = "试试「沿路线走一步」";
@@ -1437,6 +1449,7 @@ async function pollModel() {
 }
 const keyQueue = [];
 function previewHint(p, unknown) {
+  if (p.walk_limit) return "只走已预览的路线，最多 " + p.walk_limit + " 步。确认后逐格核对，有怪就停。";
   if (p.hp_goal) {
     const target = p.hp_goal === "full" ? "满血" : `${p.hp_goal} 点生命值`;
     return `等到${target}，最多 ${p.prediction.count} 回合。受伤、看到疑似生物或有新消息就停。`;
@@ -1461,10 +1474,10 @@ async function preview(text) {
     if (!r.ok || !p.preview_id || p.revision !== data.revision)
       throw new Error(p.error || "预览已失效，请检查游戏画面。");
     const box = showDialog("识别预览");
-    const unknown = !p.prediction?.op || p.prediction.op === "unknown";
+    const unknown = !p.walk_limit && (!p.prediction?.op || p.prediction.op === "unknown");
     box.append(
       el("p", "「" + text + "」", "utterance"),
-      el("h3", describe(p.prediction)),
+      el("h3", p.walk_limit ? "沿预览路线走一段" : describe(p.prediction)),
       el(
         "small",
         sourceName(p.source, data.model) +
@@ -1488,8 +1501,8 @@ async function preview(text) {
       });
     }
     const controls = [];
-    if (!p.followup && !p.watch) controls.push(button(box, "纠错，不执行", () => submit(true)));
-    const action = p.watch ? "核对停止条件" : p.door === true ? "核对相邻门" : p.followup ? "核对物品" : unknown ? "记入记录" : "继续执行";
+    if (!p.followup && !p.watch && !p.walk_limit) controls.push(button(box, "纠错，不执行", () => submit(true)));
+    const action = p.walk_limit ? "核对路线" : p.watch ? "核对停止条件" : p.door === true ? "核对相邻门" : p.followup ? "核对物品" : unknown ? "记入记录" : "继续执行";
     controls.push(button(box, action, () => submit(false), "primary"));
     for (const b of controls) b.disabled = true;
     requestAnimationFrame(() => {

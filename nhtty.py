@@ -13,6 +13,7 @@ from tty_channel import Channel
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / ".local/NetHack-5.0.0"
+FARLOOK_PICK = "Pick a monster, object or location."
 ROLES = {"valkyrie": "-val-dwa-fem-law", "archeologist": "-arc-hum-fem-law"}
 OPT = (
     "windowtype:tty,!tutorial,!legacy,!news,!autopickup,!autoopen,"
@@ -284,6 +285,12 @@ class Tty:
             else:
                 changed = now.fingerprint != previous.fingerprint
             identity = (now.fingerprint, now.pets) if cursor else now.fingerprint
+            if cursor and getattr(now, "message", None) == FARLOOK_PICK:
+                # tmux may already show the new cursor with the original
+                # selection prompt. Wait for the description, never resend.
+                last = None
+                delay = confirm
+                continue
             if changed and last == identity:
                 return now
             delay = confirm if changed else min(delay * 2, 0.030)

@@ -2,9 +2,9 @@
 
 from dataclasses import dataclass
 
-from nhtty import DIRECTIONS, OFFSET
+from nhtty import DIRECTIONS, FARLOOK_PICK, OFFSET
 
-_PICK = "Pick a monster, object or location."
+_PICK = FARLOOK_PICK
 _MOVE = "Move cursor to a monster, object or location:"
 _TIP = "Tip: Farlooking or selecting a map location"
 _KEY = {delta: DIRECTIONS[d] for d, delta in OFFSET.items()}

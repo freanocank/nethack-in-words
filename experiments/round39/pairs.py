@@ -14,7 +14,7 @@ from experiments.round36 import replay
 from experiments.round39.replay import CLIENT
 
 
-def trial(g, row):
+def prepare(g, row):
     f = g.frame
     cells = locate.cells(f, "gold")
     if len(cells) != 1 or turn_watch.reason(f):
@@ -44,9 +44,11 @@ def trial(g, row):
         "drop_prompt",
     )
     floor = g.press("$")
+    row["drop_message"] = floor.message
+    amount = "a gold piece" if row["amount"] == 1 else f"{row['amount']} gold pieces"
     check(
         floor.mode == "play"
-        and floor.message == f"You drop {row['amount']} gold pieces."
+        and floor.message == f"You drop {amount}."
         and floor.stats["gold"] == 0,
         "drop",
     )
@@ -66,13 +68,22 @@ def trial(g, row):
         return "setup_interrupted"
     if sorted(locate.cells(g.frame, "gold")) != sorted([natural, dropped]):
         return "hidden"
+    row["origin"] = [g.frame.x, g.frame.y]
+    row["axis"] = axis
+    return ""
+
+
+def trial(g, row):
+    if reason := prepare(g, row):
+        return reason
+    natural, dropped, axis = row["natural"], row["dropped"], row["axis"]
     state, event = quiet(g, row, "ambiguous", "走到金币，有怪就停")
     check(
         not state["pending"] and not g.walk_plan and "2 堆" in event["reply"], "guessed"
     )
     row["rejection"] = event["reply"]
     check(not quiet(g, row, "stale", "确定")[0]["pending"], "stale")
-    origin = row["origin"] = [g.frame.x, g.frame.y]
+    origin = row["origin"]
     side = ("左右", "上下")[axis][int(natural[axis] > origin[axis])]
     row["text"] = f"走到{side}边那堆金币，有怪就停"
     state, event = quiet(g, row, "request", row["text"])

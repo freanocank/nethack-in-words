@@ -13,8 +13,11 @@ from experiments.round39.evaluate import start
 from experiments.round40 import evaluate as previous
 
 HERE = Path(__file__).resolve().parent
-HASHES = {"piles": "a329f9bdb5549848c40c2a539a51ecbf9a069226a62d8a54880cabea1b1b3246"}
-SIZES = {"piles": 48}
+HASHES = {
+    "replies": "b1ffaa7a98c99c24891c5e945e66965813ebf8a0b133bdb7a7a53b379458bf71",
+    "piles": "a329f9bdb5549848c40c2a539a51ecbf9a069226a62d8a54880cabea1b1b3246",
+}
+SIZES = {"piles": 48, "replies": 24}
 MODES = ("previous", "previous_off", "current", "current_off")
 
 

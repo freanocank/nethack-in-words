@@ -22,10 +22,11 @@ from experiments.round37.train import skeleton
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "live": "4ddefe8792079e25af5eeb6fe8849936c5a96ebe25dee2ee1146fb23127078d3",
     "talk": "0f7b24b7d47a57f7c05e08e1a4db0715282cf4a245f17c1b52d6abf474e38203",
     "contrast": "d605ee361e9fbe3589061639721940d587febc57c73136a151eaaf4f5bad76d3",
 }
-SIZES = dict(talk=40, contrast=32)
+SIZES = dict(live=40, talk=40, contrast=32)
 MODES = (
     "base",
     "base_off",

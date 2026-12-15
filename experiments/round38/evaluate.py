@@ -13,10 +13,11 @@ from experiments.round35 import evaluate as walk
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "turn": "14178be8f84f1009530843d466beff564d7eea281977ca2f18b400a0058d4694",
     "field": "c07409cfe262c6a6d80db42e3e8d642de0265ecc2c07ec1d1d56e4e14d3de904",
     "stairs": "b109cc4e403dc503e60261ce07232cf0ba8352d794db1f60c5678327e23bc853",
 }
-SIZES = {"stairs": 40, "field": 32}
+SIZES = {"turn": 24, "stairs": 40, "field": 32}
 MODES = ("previous", "previous_off", "current", "current_off", "disabled")
 
 

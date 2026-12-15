@@ -38,6 +38,7 @@ import route_steps as stepping
 import route_walk
 import route_words
 import sacks
+import spoken_actions
 import stock_count
 import stock_question
 import stock_take as taking_stock
@@ -284,6 +285,7 @@ class Adventure:
     guide = None
     key_tip = None
     door_filter = None
+    action_filter = None
     approach_filter = None
     door_review = False
     door_focus = None
@@ -364,6 +366,7 @@ class Adventure:
         meal_list=False,
         door_review=False,
         door_filter=None,
+        action_filter=None,
         approach_filter=None,
         key_help=False,
         guide=None,
@@ -406,6 +409,7 @@ class Adventure:
         self.avoid_retrace = avoid_retrace and self.resume_walk
         self.stopped_walk = None
         self.spoken_targets = spoken_targets and (self.stair_walk or self.gold_walk)
+        self.action_filter = action_filter
         self.approach_filter = approach_filter if self.door_walk or self.spoken_targets else None
         self.meal_review = meal_review or meal_list
         self.meal_list = meal_list
@@ -667,7 +671,7 @@ class Adventure:
                 and panel["intent"].get("count", 1) == 1 and food in self.items
                 and meals.ready(frame) and meals.supported(food)):
             meal_summary = f"只吃背包 {item_label(food)} × 1，跳过地上的食物"
-        light = any((self.approach_filter, self.stock_filter, self.guide and self.guide is not howto.rules, self.door_filter, self.meal_filter, self.ground_edit_filter, self.ground_slot_filter,
+        light = any((self.action_filter, self.approach_filter, self.stock_filter, self.guide and self.guide is not howto.rules, self.door_filter, self.meal_filter, self.ground_edit_filter, self.ground_slot_filter,
                      self.pickup_filter, self.step_filter, self.edit_filter))
         symbols = set("".join(self.map_frame.rows[1:22])) if self.map_frame else set()
         return {
@@ -728,6 +732,7 @@ class Adventure:
             "resume_cap": saved.cap if saved and not saved.only_back else 0,
             "back_steps": saved.back_steps if saved else 0,
             "door_walk": self.door_walk,
+            "light_actions": self.action_filter is not None,
             "light_approach": self.approach_filter is not None,
             "gold_walk": self.gold_walk,
             "gold_choice": self.gold_choice,
@@ -915,6 +920,14 @@ class Adventure:
         return None
 
     def understand(self, text, clock):
+        prior, source = self._understand(text, clock)
+        if self.action_filter and not self.pending and self.frame.mode == "play":
+            plan = spoken_actions.recover(text, prior, clock, self.action_filter)
+            if plan:
+                return plan, "模型"
+        return prior, source
+
+    def _understand(self, text, clock):
         """Only the live game can bind a reference. Practice uses recognize directly."""
         if self.stock_counts and (plan := clock.measure("parse_ms", stock_count.recognize, self, text)):
             return plan, "指代" if plan.get("stock_reference") else "中文"

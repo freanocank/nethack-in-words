@@ -1,0 +1,69 @@
+{
+  "train": 6760,
+  "dev": 1248,
+  "positives": 624,
+  "features": 6366,
+  "steps": 67,
+  "trials": [
+    {
+      "threshold": 0.5,
+      "good": 544,
+      "bad": 18,
+      "utility": 94
+    },
+    {
+      "threshold": 0.65,
+      "good": 503,
+      "bad": 7,
+      "utility": 328
+    },
+    {
+      "threshold": 0.75,
+      "good": 480,
+      "bad": 2,
+      "utility": 430
+    },
+    {
+      "threshold": 0.85,
+      "good": 443,
+      "bad": 0,
+      "utility": 443
+    },
+    {
+      "threshold": 0.9,
+      "good": 399,
+      "bad": 0,
+      "utility": 399
+    },
+    {
+      "threshold": 0.95,
+      "good": 317,
+      "bad": 0,
+      "utility": 317
+    },
+    {
+      "threshold": 0.98,
+      "good": 222,
+      "bad": 0,
+      "utility": 222
+    },
+    {
+      "threshold": 0.99,
+      "good": 112,
+      "bad": 0,
+      "utility": 112
+    },
+    {
+      "threshold": 0.995,
+      "good": 96,
+      "bad": 0,
+      "utility": 96
+    }
+  ],
+  "choice": {
+    "threshold": 0.85,
+    "good": 443,
+    "bad": 0,
+    "utility": 443
+  }
+}

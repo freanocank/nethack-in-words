@@ -168,7 +168,7 @@ function reviewEvent() {
   return data?.revision && current?.id === data.revision ? current : undefined;
 }
 function isApproval(text) {
-  return text === "确定" || text === "确认";
+  return text === "确定" || text === "确认" || text === "确认拾取";
 }
 function currentSummary(summary) {
   return (
@@ -309,6 +309,11 @@ function instruction() {
         box.append(el("p", "可以走到金币所在格，最后一步不自动拾取。方位以角色为准。同一方向有多堆时请细分到左上、右下等方向。"));
         example("走到金币，有怪就停", true);
         example("走到左边那堆金币，有怪就停", true);
+        if (data.collect_gold) {
+          box.append(el("p", "也可以直接要求去捡金币。先确认路线，安全抵达后会查看脚下。核对数量再点「确认拾取」。"));
+          example("去捡右边那堆金币", true);
+          example("去捡两枚金币", true);
+        }
       }
       if (data.stair_walk) {
         box.append(el("p", "地图上只有一处目标楼梯时，可以直接要求走过去。先看虚线，核对本次终点后再确认。"));
@@ -1435,6 +1440,11 @@ function updateSendButton() {
   for (const [id, , allowed] of pickupEdits) $(id).disabled = !mapIdle() || !canEditPickup(allowed);
   $("stepDecision").hidden = !reviewPending() || raw || data.frame.mode !== "play";
   if (reviewPending()) $("stepSummary").textContent = reviewSummary(step);
+  const arrived = pickupPending() && data.arrival_pickup === true;
+  $("confirmStep").hidden = arrived;
+  $("confirmPickup").hidden = !arrived;
+  $("confirmPickup").disabled = !arrived || !canApprove() || !mapIdle();
+  $("confirmPickup").title = $("stepSummary").textContent;
   $("confirmStep").title = $("stepSummary").textContent;
   $("confirmStep").disabled = !reviewPending() || !canApprove() || !mapIdle();
   $("cancelStep").disabled = !reviewPending() || !mapIdle();
@@ -1490,6 +1500,7 @@ async function pollModel() {
 }
 const keyQueue = [];
 function previewHint(p, unknown) {
+  if (p.collect_gold) return "先确认路线，抵达后查看脚下，拾取数量需另行确认。";
   if (p.walk_gold) return `先画出到金币的路线，最多 ${p.walk_limit} 步。确认后才移动，最后一步不拾取。`;
   if (p.walk_stairs) return `将先画出到${p.walk_stairs}楼梯的路线，最多 ${p.walk_limit} 步。再次确认后才会移动，不会上下楼。`;
   if (p.walk_limit) return "只走已预览的路线，最多 " + p.walk_limit + " 步。确认后逐格核对，有怪就停。";
@@ -1687,11 +1698,12 @@ function bindReviewButton(id, text, pending, editAllowed) {
     if (pending !== reviewPending() || (!pending && data.pending)) return;
     if (editAllowed && !editAllowed()) return;
     if (text !== "取消" && !(pending ? canApprove() : stepDirection())) return;
-    void send(text, "say", { approvalEvent: text === "确定" ? current : undefined });
+    void send(text, "say", { approvalEvent: isApproval(text) ? current : undefined });
   });
 }
 bindReviewButton("routeStep", "沿路线走一步", false);
 bindReviewButton("confirmStep", "确定", true);
+bindReviewButton("confirmPickup", "确认拾取", true, () => pickupPending() && data.arrival_pickup);
 bindReviewButton("cancelStep", "取消", true);
 for (const [id, text, allowed] of pickupEdits) bindReviewButton(id, text, true, () => canEditPickup(allowed));
 for (const [id, text, allowed] of walkEdits) bindReviewButton(id, text, true, () => canEditWalk(allowed));
@@ -1725,7 +1737,7 @@ $("commands").onsubmit = (e) => {
   const text = say.value.trim();
   if (guardedReply() && isApproval(text)) {
     if (!approvalInput || approvalInput !== reviewEvent() || say.value !== text) {
-      notify("请清空输入框，重新输入「确定」或点击本次的确定按钮。");
+      notify("请清空输入框，按当前提示重新确认。");
       return;
     }
     return void send(text, "say", { approvalEvent: approvalInput });

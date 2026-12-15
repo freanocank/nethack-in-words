@@ -213,6 +213,7 @@ def main():
     p.add_argument("--practice", action="store_true", help="Open the optional practice dialog")
     p.add_argument("--model", choices=(*predictors.NAMES, "light"), default="qwen")
     p.add_argument("--fast-tty", action="store_true")
+    p.add_argument("--collect-gold", action="store_true", help="Offer a separate gold pickup after walking to a named pile")
     p.add_argument("--gold-walk", action="store_true", help="Propose a watched walk onto visible gold without picking it up")
     p.add_argument("--stair-walk", action="store_true", help="Draw and propose a watched route to unique visible stairs")
     p.add_argument("--spoken-walk", action="store_true", help="Allow conversational revisions to a pending walk")
@@ -282,6 +283,8 @@ def main():
         args.ground_followups = True
     if args.ground_followups:
         args.ground_pickups = True
+    if args.collect_gold and not (args.gold_walk and args.ground_pickups):
+        p.error("--collect-gold requires --gold-walk and --ground-pickups")
     if args.light_ground_edits:
         if args.no_ai or not args.ground_followups:
             p.error("--light-ground-edits requires --ground-followups and cannot be used with --no-ai")
@@ -357,6 +360,7 @@ def main():
         spoken_walk=args.spoken_walk,
         stair_walk=args.stair_walk,
         gold_walk=args.gold_walk,
+        collect_gold=args.collect_gold,
         door_filter=door_filter,
         meal_filter=meal_filter,
         fast_meals=meal_filter is not None,

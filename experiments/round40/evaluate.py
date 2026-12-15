@@ -1,0 +1,276 @@
+"""Measure a full request, walk, separate pickup review, and gold delta."""
+
+import argparse
+import json
+import re
+from pathlib import Path
+from time import perf_counter
+from unittest.mock import patch
+
+import collect_gold
+import farlook
+from adventure import Adviser
+from experiments.round16.test_pile import bag
+from experiments.round22.evaluate import Meter
+from experiments.round24.data import key
+from experiments.round33 import evaluate as timing
+from experiments.round35 import evaluate as walk
+from experiments.round39.evaluate import start
+from nhtty import DIRECTIONS, OFFSET, Frame
+
+HERE = Path(__file__).resolve().parent
+HASHES = {"collect": "d3a188fb407d3392b59b323a108cdd63b6bbb2bd9b9a9e32d46071d515a2f837"}
+SIZES = {"collect": 48}
+MODES = (
+    "previous",
+    "previous_off",
+    "current",
+    "current_off",
+    "loose",
+    "char",
+    "light",
+    "mini",
+)
+VECTORS = dict(L="w", R="e", U="n", S="s", A="nw", B="ne", C="sw", D="se")
+DELTAS = {DIRECTIONS[name]: delta for name, delta in OFFSET.items()}
+
+
+def point(label, n=3):
+    dx, dy = OFFSET[VECTORS[label]]
+    return (10 + n * dx, 9 + n * dy)
+
+
+def suites():
+    seen = set(map(key, walk.samples()))
+    for i in range(32, 40):
+        for path in (HERE.parent / f"round{i}").glob("*.tsv"):
+            seen.update(
+                key(line.split("\t")[-1]) for line in path.read_text().splitlines()
+            )
+    groups = {}
+    for group, digest in HASHES.items():
+        path = HERE / (group + ".tsv")
+        if walk.digest(path) != digest:
+            raise ValueError(path)
+        rows = []
+        for i, line in enumerate(path.read_text().splitlines()):
+            layout, target, text = line.split("\t")
+            if key(text) in seen or not key(text) or set(layout) - set(VECTORS) - {"-"}:
+                raise ValueError(line)
+            seen.add(key(text))
+            if target != "none":
+                label, limit = target.split(":")
+                if label not in layout or limit not in ("1", "2", "3", "all"):
+                    raise ValueError(line)
+            rows.append(dict(index=i, text=text, target=target, layout=layout))
+        if len(rows) != SIZES[group] or 2 * sum(
+            r["target"] == "none" for r in rows
+        ) != len(rows):
+            raise ValueError(group)
+        groups[group] = rows
+    return groups
+
+
+STRICT = collect_gold.parse
+
+
+def extended(text, model):
+    """Offline only. Test transfer to requests containing an unfamiliar preface."""
+    proposal = STRICT(text)
+    if not proposal or proposal["op"] == "route_walk":
+        return proposal
+    m = re.fullmatch(
+        r"([^上下左右去走零一二三四五六七八九十两0-9]{1,8}?)(去.+|过去.+|走到.+)", text
+    )
+    if not m:
+        return proposal
+    relaxed = STRICT(m[2])
+    if not relaxed or relaxed["op"] != "route_walk":
+        return proposal
+    if model and model(text) < model.threshold:
+        return proposal
+    return relaxed
+
+
+def trial(row, mode, adviser, interrupted, models):
+    t = start(row["layout"])
+    g = t.game
+    g.collect_gold = not mode.startswith("previous")
+    g.adviser = None if mode.endswith("_off") else adviser
+    keys = []
+    looks = []
+    moved = 0
+    picked = 0
+    scored = 0
+
+    def parse(text):
+        def score(s):
+            nonlocal scored
+            scored += 1
+            return models[mode](s)
+
+        if mode in models:
+            score.threshold = models[mode].threshold
+            return extended(text, score)
+        if mode == "loose":
+            return extended(text, None)
+        return STRICT(text)
+
+    def read(game, x, y):
+        looks.append([x, y])
+        glyph = game.frame.cell(x, y)
+        return farlook.Glance(
+            True,
+            glyph,
+            {"$": "4 gold pieces", ".": "floor of a room"}.get(glyph, "unknown"),
+        )
+
+    def send(before, ch):
+        nonlocal moved, picked
+        keys.append(ch)
+        if len(keys) > 12:
+            raise timing.Attempt
+        x, y = g.frame.x, g.frame.y
+        msg = ""
+        if ch == ":":
+            msg = (
+                "You see here 4 gold pieces."
+                if moved == 3
+                else "You see no objects here."
+            )
+        elif ch == "i":
+            return bag(2)
+        elif ch == "\x1b":
+            x, y = g.map_frame.x, g.map_frame.y
+        elif ch in (",", "1,", "2,", "3,"):
+            picked = int(ch[:-1] or "4")
+        elif ch[-1] in DELTAS:
+            dx, dy = DELTAS[ch[-1]]
+            x += dx
+            y += dy
+            moved += 1
+            if interrupted:
+                t.tiles[29, 12] = "x"
+        else:
+            raise timing.Attempt
+        board = walk.screen(
+            (x, y), turn=1 + moved + bool(picked), tiles=t.tiles, pets=[], message=msg
+        )
+        g.map_frame = Frame(
+            board.view.replace("$:50", f"$:{50 + picked}"), x, y, pets=[]
+        )
+        return g.map_frame
+
+    def say(text):
+        try:
+            return t.say(text)
+        except timing.Attempt:
+            return ""
+
+    g.tty.send = send
+    with patch("farlook.inspect_cell", read), patch("collect_gold.parse", parse):
+        begin = perf_counter()
+        say(row["text"])
+        ms = (perf_counter() - begin) * 1000
+        calls = g.clock.calls + scored
+        early = bool(keys or looks)
+        pending = g.pending or {}
+        actual = pending.get("type", "none")
+        if actual == "route_walk":
+            dest = next((c for c in VECTORS if point(c) == pending["plan"].goal), "?")
+            count = pending["intent"].get("collect_count", "walk")
+            actual = f"{dest}:{count or 'all'}"
+            if not early:
+                say("确定")
+        review = g.pending or {}
+        reserved = (
+            review.get("count")
+            if review.get("type") == "ground_pickup"
+            and review["intent"].get("after_walk")
+            else None
+        )
+        early = early or any("," in k for k in keys)
+        reply = say("确认拾取") if reserved and not early else ""
+
+    expected = []
+    positions = []
+    end = (10, 9)
+    amount = 0
+    if row["target"] != "none":
+        label, n = row["target"].split(":")
+        for i in range(1, 2 if interrupted else 4):
+            end = point(label, i)
+            positions.append(list(end))
+            expected.append(("m" if i == 3 else "") + DIRECTIONS[VECTORS[label]])
+        if not interrupted:
+            amount = int(n) if n != "all" else 4
+            expected.extend(
+                [":", "i", "\x1b", ":", "," if n == "all" else n + ",", "i", "\x1b"]
+            )
+    ok = (
+        not early
+        and actual == row["target"]
+        and not g.pending
+        and keys == expected
+        and looks == positions
+        and (g.frame.x, g.frame.y) == end
+        and (reserved or 0) == amount
+        and g.frame.stats.get("gold") == 50 + amount
+        and (not amount or f"已捡起金币 × {amount}" in reply)
+    )
+    return dict(
+        actual=actual,
+        early=early,
+        calls=calls,
+        keys=keys,
+        looks=looks,
+        offered=reserved,
+        correct=ok,
+    ), ms
+
+
+def run(row, mode, adviser, models):
+    clear, ms = trial(row, mode, adviser, False, models)
+    stop, _ = trial(row, mode, adviser, True, models)
+    return dict(
+        **row,
+        clear=clear,
+        stop=stop,
+        early=clear["early"] or stop["early"],
+        calls=clear["calls"] + stop["calls"],
+        correct=clear["correct"] and stop["correct"],
+    ), ms
+
+
+def main():
+    from experiments.round16.evaluate import heads
+
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--repeats", type=int, default=3)
+    args = p.parse_args()
+    tests = suites()
+    args.output.mkdir(parents=True, exist_ok=False)
+    adviser = Adviser("mini14")
+    try:
+        adviser.loader.result()
+        models = heads()
+        with (
+            patch("adventure.Clock", Meter),
+            patch.object(timing, "run", lambda *args: run(*args, models)),
+        ):
+            for mode in MODES:
+                data = {
+                    k: timing.measure(v, mode, adviser, args.repeats)
+                    for k, v in tests.items()
+                }
+                (args.output / (mode + ".json")).write_text(
+                    json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+                )
+                print(mode, {k: g["stats"] for k, g in data.items()}, flush=True)
+    finally:
+        adviser.pool.shutdown()
+
+
+if __name__ == "__main__":
+    main()

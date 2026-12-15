@@ -490,7 +490,8 @@ aside {
   border: 1px solid #456264;
   color: var(--jade);
 }
-#stepDecision #confirmStep {
+#stepDecision #confirmStep,
+#stepDecision #confirmPickup {
   background: var(--jade);
   color: #132428;
 }

@@ -452,6 +452,8 @@ def change(game, question, text):
         edit=kind,
         ground_edit_model=learned,
     )
+    if prior.get("after_walk"):
+        plan["after_walk"] = True
     if kind != "all":
         plan.update(op="pickup_some", count=moved)
     if game.intent.get("slot_model"):

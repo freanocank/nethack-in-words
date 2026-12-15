@@ -9,6 +9,7 @@ from pathlib import Path
 from time import monotonic
 
 import actions
+import collect_gold
 import contextual
 import dialogue
 import door_position
@@ -237,6 +238,7 @@ class Adventure:
     spoken_walk = False
     stair_walk = False
     gold_walk = False
+    collect_gold = False
     watch_turns = False
     review_context = False
     dialogue_mode = False
@@ -332,6 +334,7 @@ class Adventure:
         spoken_walk=False,
         stair_walk=False,
         gold_walk=False,
+        collect_gold=False,
     ):
         self.watch_turns = watch_turns
         self.walk_edits = walk_edits and watch_turns and route_steps
@@ -353,6 +356,7 @@ class Adventure:
         self.ground_followups = ground_followups or reuse_floor or ground_roles
         self.ground_edit_filter = ground_edit_filter
         self.ground_pickups = ground_pickups or self.ground_followups
+        self.collect_gold = collect_gold and self.gold_walk and self.ground_pickups
         self.pickup_filter = pickup_filter
         self.route_steps = route_steps
         self.step_filter = step_filter
@@ -641,6 +645,8 @@ class Adventure:
             "spoken_walk": self.spoken_walk,
             "stair_walk": self.stair_walk,
             "gold_walk": self.gold_walk,
+            "collect_gold": self.collect_gold,
+            "arrival_pickup": panel.get("type") == "ground_pickup" and panel["intent"].get("after_walk", False),
             "walk_length": panel.get("length", 0) if panel.get("type") == "route_walk" else 0,
             "walk_summary": panel.get("summary", "") if panel.get("type") == "route_walk" else "",
             "light_steps": self.step_filter is not None,
@@ -843,6 +849,11 @@ class Adventure:
         if self.guide and clock.measure("parse_ms", howto.live_candidate, text):
             request = howto.resolve(text, self.guide, clock)
             return request, "模型" if self.guide is not howto.rules else "中文"
+        if self.collect_gold:
+            if text == "确认拾取":
+                return stepping.rejected("当前没有待确认的拾取。"), "中文"
+            if plan := clock.measure("parse_ms", collect_gold.parse, text):
+                return plan, "中文"
         if self.gold_walk and (plan := clock.measure("parse_ms", route_walk.gold_request, text)):
             return plan, "中文"
         if self.stair_walk and (plan := clock.measure("parse_ms", route_walk.stair_request, text)):
@@ -1085,6 +1096,7 @@ class Adventure:
             watch=bool(intent.get("watch")),
             hp_goal=intent.get("hp_goal"),
             walk_gold="gold_side" in intent,
+            collect_gold="collect_count" in intent,
             walk_stairs=intent.get("stairs") if intent.get("direct") else None,
             walk_limit=intent.get("limit") if intent.get("op") == "route_walk" else None,
             followup=any(intent.get(k) for k in ("followup", "floor_reference", "door_reference", "door_implicit")),
@@ -1246,6 +1258,14 @@ class Adventure:
             if question.get("intent", {}).get("watch"):
                 return turn_watch.confirm(self, question, text) if self.watch_turns else turn_watch.HINT
             if question["type"] == "ground_pickup":
+                if question["intent"].get("after_walk"):
+                    if not self.collect_gold:
+                        return "已取消，没有拾取。"
+                    if text in ("确定", "确认"):
+                        self.pending = question
+                        return f"还没有拾取。只拿金币 × {question['count']}，请单独点「确认拾取」或「取消」。"
+                    if text == "确认拾取":
+                        return ground_pickup.confirm(self, question, "确定")
                 if self.ground_followups and self.ground_pickups and text not in ("确定", "取消", "不"):
                     return ground_dialogue.change(self, question, text)
                 return ground_pickup.confirm(self, question, text) if self.ground_pickups else "没有拾取。"

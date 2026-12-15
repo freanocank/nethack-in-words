@@ -4,6 +4,7 @@ import re
 import unicodedata
 
 import farlook
+import ground_pickup
 import intents
 import locate
 import route_guard
@@ -192,6 +193,15 @@ def blocked(game, request):
     if reason := turn_watch.reason(frame):
         return reason
     gold = "gold_side" in request
+    if "collect_count" in request:
+        n = request["collect_count"]
+        if (
+            not gold
+            or not game.collect_gold
+            or not game.ground_pickups
+            or (n is not None and (type(n) is not int or not 1 <= n <= 20))
+        ):
+            return GOLD_HINT
     if gold and (
         not game.gold_walk
         or not request.get("direct")
@@ -266,6 +276,10 @@ def offer(game, request):
                 request["gold_side"] + "方的金币" if request["gold_side"] else "金币"
             )
             caution = "最后一步不拾取金币。"
+            if "collect_count" in request:
+                n = request["collect_count"]
+                amount = f"{n} 枚" if n else "整堆"
+                caution = f"这次只走路。抵达后核对{amount}金币，拾取另行确认。"
         else:
             target = request["stairs"] + "楼梯"
         summary = (
@@ -355,6 +369,17 @@ def confirm(game, question, text):
     summary = f"已核实 {done}/{len(segment)} 步。"
     if done == len(plan.points):
         summary += "已到目标旁。" if plan.adjacent else "已到达目标。"
+        if "collect_count" in request and not reason:
+            # A fresh read after the last move closes the gap before inspecting
+            # the floor. No automatic pickup, even for one known stack.
+            current = game.clock.measure("game_ms", game.tty.read)
+            if stamp(current) != stamp(game.frame):
+                game.frame = current
+                return summary + "画面已变化，没有拾取。"
+            pickup = dict(op="pickup", target="金币", ground=True, after_walk=True)
+            if request["collect_count"] is not None:
+                pickup.update(op="pickup_some", count=request["collect_count"])
+            return summary + ground_pickup.offer(game, pickup)
         if "gold_side" in request and not reason:
             summary += "可说「看脚下」核对物品。"
     elif not reason:
@@ -369,5 +394,7 @@ def confirm(game, question, text):
         ):
             return summary + issue + "请重新预览。"
         game.path_info = plan.display(skip=done)
+        if "collect_count" in request:
+            return summary + "未到金币所在格，拾取已取消。请重新指定目标。"
         summary += f"余下 {len(plan.points) - done} 步，继续前需重新确认。"
     return summary + reason

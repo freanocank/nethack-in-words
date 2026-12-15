@@ -178,6 +178,11 @@ def offer(game, intent):
     item = resolve(rows, target)
     if not item:
         return f"脚下找不到唯一能核对的「{target}」。没有拾取。"
+    if intent.get("after_walk") and (
+        item.noun != "金币"
+        or not re.fullmatch(r"a gold piece|[1-9][0-9]* gold pieces", item.raw)
+    ):
+        return LOST
     if "list_index" in intent:
         index = intent["list_index"]
         if (
@@ -199,6 +204,8 @@ def ask(game, intent, rows, item):
         rows=rows, item=item, count=count, pets=tuple(map(tuple, game.frame.pets or ()))
     )
     mode = "整组" if "count" not in intent and count > 1 else f"地上有 {item.count}"
+    if intent.get("after_walk"):
+        return f"脚下有 {item.count} 枚金币，准备拿 {count} 枚，留下 {item.count - count} 枚。点「确认拾取」或「取消」。"
     if game.ground_followups:
         if item.count == 1:
             return f"只拿{item.name} × 1。点「确定」拾取，或「取消」。"

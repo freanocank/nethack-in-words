@@ -14,6 +14,7 @@ from test_real import isolated_game
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "field": "bd61fc62bbe1c01a0b42d8ce383297fc9748b93fda6548a50040ff2b04a1ed56",
     "open": "2672a02c912ff5b7ca33445952f3769efff304d5394b2ef6a6183bfae90a6fa9",
 }
 

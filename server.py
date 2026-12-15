@@ -214,6 +214,7 @@ def main():
     p.add_argument("--model", choices=(*predictors.NAMES, "light"), default="qwen")
     p.add_argument("--fast-tty", action="store_true")
     p.add_argument("--stock-take", action="store_true", help="Propose taking one counted stack from a named source")
+    p.add_argument("--light-stock", action="store_true", help="Recognize extra read-only stock questions with a local character classifier")
     p.add_argument("--stock-counts", action="store_true", help="Read counts for carried items, sack contents and the ground separately")
     p.add_argument("--pack-counts", action="store_true", help="Count a named item in the current inventory")
     p.add_argument("--collect-gold", action="store_true", help="Offer a separate gold pickup after walking to a named pile")
@@ -241,6 +242,16 @@ def main():
         args.meal_review = True
     meal_filter = None
     door_filter = None
+    stock_filter = None
+    if args.light_stock:
+        if args.no_ai or not args.stock_counts:
+            p.error("--light-stock requires --stock-counts or --stock-take and cannot be used with --no-ai")
+        from experiments.round45.data import HEAD
+
+        try:
+            stock_filter = HEAD.load_light()
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            p.error(f"Invalid or missing count classifier ({error}). See experiments/round45/README.md")
     guide = None
     if args.dual_guide or args.context_guide:
         version = "round29" if args.context_guide else "round28"
@@ -320,7 +331,7 @@ def main():
         from experiments.round10.micro import load
 
         edit_filter = load()
-    if args.model == "light" and not any((guide, door_filter, meal_filter, ground_edit_filter, ground_slot_filter, pickup_filter, step_filter, edit_filter)):
+    if args.model == "light" and not any((guide, stock_filter, door_filter, meal_filter, ground_edit_filter, ground_slot_filter, pickup_filter, step_filter, edit_filter)):
         p.error("--model light requires a local classifier such as --light-doors")
     os.umask(0o077)
     if not shutil.which("tmux"):
@@ -372,6 +383,7 @@ def main():
         pack_counts=args.pack_counts,
         stock_counts=args.stock_counts,
         stock_take=args.stock_take,
+        stock_filter=stock_filter,
         collect_gold=args.collect_gold,
         door_filter=door_filter,
         meal_filter=meal_filter,

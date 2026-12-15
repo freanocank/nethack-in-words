@@ -285,6 +285,10 @@ def feedback(game, item, n, carried, turn):
         and game.refresh()
         and _amount(game, item) - carried == n
     ):
+        if getattr(game, "recount", False):
+            import stock_count
+
+            stock_count.transferred(game, item.raw)
         return f"已捡起{item.name} × {n}。"
     return "未能核实拾取数量，请查看背包和原版消息。" + game.hint()
 

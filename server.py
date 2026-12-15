@@ -213,6 +213,7 @@ def main():
     p.add_argument("--practice", action="store_true", help="Open the optional practice dialog")
     p.add_argument("--model", choices=(*predictors.NAMES, "light"), default="qwen")
     p.add_argument("--fast-tty", action="store_true")
+    p.add_argument("--recount", action="store_true", help="Allow one count question after a verified transfer (includes --stock-counts)")
     p.add_argument("--stock-take", action="store_true", help="Propose taking one counted stack from a named source")
     p.add_argument("--light-stock", action="store_true", help="Recognize extra read-only stock questions with a local character classifier")
     p.add_argument("--stock-counts", action="store_true", help="Read counts for carried items, sack contents and the ground separately")
@@ -226,6 +227,8 @@ def main():
     p.add_argument("--watch-turns", action="store_true", help="Confirm bounded searches and waits with a visible creature stop condition")
     p.add_argument("--open", action="store_true")
     args = p.parse_args()
+    if args.recount:
+        args.stock_counts = True
     if args.stock_take:
         args.stock_counts = args.ground_followups = args.portions = True
     if args.gold_choice and not args.gold_walk:
@@ -383,6 +386,7 @@ def main():
         pack_counts=args.pack_counts,
         stock_counts=args.stock_counts,
         stock_take=args.stock_take,
+        recount=args.recount,
         stock_filter=stock_filter,
         collect_gold=args.collect_gold,
         door_filter=door_filter,

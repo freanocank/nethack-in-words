@@ -100,7 +100,58 @@ def request(text, focus=None):
     )
 
 
+def transferred(game, raw):
+    """Only the noun survives a verified delta. No counts, letters or pickup permission."""
+    item = ground_pickup.stack(raw)
+    if (
+        game.frame.mode == "play"
+        and not game.pending
+        and item
+        and not ground_pickup.RISK.search(raw)
+        and item.noun in _ITEMS
+        and item.noun not in ("麻袋", "袋子")
+    ):
+        game.last_transfer = ground_dialogue.stamp(game.frame), item.noun
+
+
+def recent(game):
+    saved = getattr(game, "last_transfer", None)
+    if saved and game.recount and saved[0] == ground_dialogue.stamp(game.frame):
+        return saved[1]
+
+
+_AFTER = re.compile(
+    rf"(?:那|那我)?(?:现在|目前|这下)?(?:一共|总共|合计)?(?:还有|还剩下?|剩下?|共有|有)?{queries._HOW_MANY}(?:了|呢|呀|啊)?"
+)
+
+
+def after_transfer(text, target):
+    if len(text) > 80 or not text.isprintable():
+        return None
+    line = unicodedata.normalize("NFKC", text).replace(" ", "").rstrip("。?!")
+    plan = request(text, target)
+    if plan and not plan.get("stock_reference"):
+        return plan
+    if not plan and _AFTER.fullmatch(line):
+        plan = dict(
+            op="inspect", stock_sources="PSF", target=target, stock_reference=True
+        )
+    if plan:
+        unit = ground_dialogue.UNITS.get(target)
+        if unit and re.search(
+            rf"(?:几|多少)(?![{unit}个件])[把只瓶卷张块份枚条双根面顶颗本柄支套盏袋粒盒副包]",
+            line,
+        ):
+            return dict(
+                op="unsafe",
+                stock_error=f"刚才移动的是「{target}」。请说清要查的物品名。",
+            )
+    return plan
+
+
 def recognize(game, text):
+    if target := recent(game):
+        return after_transfer(text, target)
     last = game.stock_focus
     focus = last[1] if last and last[0] == ground_dialogue.stamp(game.frame) else None
     return request(text, focus)
@@ -117,6 +168,10 @@ def title(sources):
 def panel(game):
     if game.frame.mode != "play" or game.pending:
         return None
+    if target := recent(game):
+        return dict(
+            summary=f"重新清点 · {target}", examples=["现在还剩多少", "背包里还有多少"]
+        )
     if draft := getattr(game, "intent", {}).get("stock_draft"):
         return dict(summary="查询当前数量", examples=[draft])
     info = game.stock_info

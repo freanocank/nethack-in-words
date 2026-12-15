@@ -178,6 +178,10 @@ def _finish(game, item, change):
         return game.hint()
     if _amount(game.items, item) - previous != change * item["count"]:
         return "没有核实物品数量的变化，请查看游戏消息。"
+    if getattr(game, "recount", False):
+        import stock_count
+
+        stock_count.transferred(game, item["raw"])
     return ("已放进麻袋" if change < 0 else "已从麻袋取出") + " " + _description(item) + "。"
 
 

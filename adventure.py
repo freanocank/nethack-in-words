@@ -292,6 +292,8 @@ class Adventure:
     broad_steps = True
     routes = False
     stock_take = False
+    recount = False
+    last_transfer = None
     stock_filter = None
     stock_counts = False
     stock_focus = None
@@ -358,6 +360,7 @@ class Adventure:
         pack_counts=False,
         stock_counts=False,
         stock_take=False,
+        recount=False,
         stock_filter=None,
         collect_gold=False,
     ):
@@ -368,6 +371,7 @@ class Adventure:
         self.gold_walk = gold_walk and route_steps and watch_turns
         self.gold_choice = gold_choice and self.gold_walk
         self.stock_counts = stock_counts
+        self.recount = recount and stock_counts
         self.stock_filter = stock_filter if stock_counts else None
         self.pack_counts = pack_counts or stock_counts
         self.guide = guide
@@ -425,7 +429,7 @@ class Adventure:
         self.start()
 
     def start(self):
-        self.stock_focus = self.stock_info = None
+        self.stock_focus = self.stock_info = self.last_transfer = None
         self.key_tip = None
         self.door_focus = None
         self.door_blocked = False
@@ -1157,6 +1161,7 @@ class Adventure:
         before = self.frame
         listing = self.meal_snapshot
         prior_stock = self.stock_focus
+        prior_transfer = self.last_transfer
         cache = None
         if review_only and not preview_id:
             raise ValueError("仅标注需要先预览。")
@@ -1253,6 +1258,8 @@ class Adventure:
                 context = None
         if self.ground_followups and not self.ground_info:
             self.ground_snapshot = None
+        if self.last_transfer is prior_transfer:
+            self.last_transfer = None
         if self.stock_focus is prior_stock:
             self.stock_focus = None
         if self.intent.get("floor_reference") or self.intent.get("stock_sources") or self.intent.get("stock_from") or self.intent.get("stock_error"):
@@ -1856,6 +1863,8 @@ class Adventure:
                 count = item["count"] - count
             remaining = next((i["count"] for i in self.items if i["letter"] == item["letter"]), 0)
             if item["count"] - remaining == count:
+                if self.recount:
+                    stock_count.transferred(self, item['raw'])
                 return f"已放下{item['name']} × {count}，该组还剩 {remaining}。"
             return "未核实放下的数量，请查看背包和原版消息。"
         if op in ("pickup", "eat", "drink", "read", "throw"):

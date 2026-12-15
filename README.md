@@ -59,6 +59,8 @@ The [local door classifier](experiments/round31/README.md) also handles `有一�
 
 In [最新试玩.command](最新试玩.command), try `搜五次，有怪就停` (search up to five times, stop if a creature appears). After confirmation, [each turn is checked](experiments/round32/README.md) for visible creature symbols, messages and status changes. Hidden creatures can still hurt you.
 
+To [rest until you recover](experiments/round33/README.md), say `等到满血` or `最多等八回合，血量回到15就停` (wait up to eight turns for 15 HP). The default limit is 20 turns. Losing HP stops the wait.
+
 See the [location tests](experiments/round13/README.md), [route previews](experiments/round14/README.md), [single-step checks](experiments/round15/README.md), [picking from a pile](experiments/round16/README.md) and [changing the count](experiments/round17/README.md). The examples below also work in the standard client.
 
 The gold `@` marks your character. Click a symbol for its Chinese description or select **全图** for the explored map. Click an inventory item for its original name and available actions. Press Enter to submit a command and ↑ or ↓ to recall earlier inputs.

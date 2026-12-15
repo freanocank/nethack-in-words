@@ -61,6 +61,8 @@ cd nethack-in-words
 
 在 [最新试玩.command](最新试玩.command) 里可以说「搜五次，有怪就停」或「有怪就停，原地等三个回合」。确认后会[逐回合检查](experiments/round32/README.md)地图上的生物符号、新消息和状态变化。隐藏的生物仍可能造成伤害。
 
+受伤后可以说「等到满血」或「最多等八回合，血量回到15就停」。[按生命值休息](experiments/round33/README.md)默认最多等 20 回合，掉血就停。
+
 详见[定位测试](experiments/round13/README.md)、[路线预览](experiments/round14/README.md)、[单步检查](experiments/round15/README.md)、[指定拾取](experiments/round16/README.md)和[拾取改量](experiments/round17/README.md)。下面的例句也适用于常规试玩局。
 
 金色的 `@` 是自己。点地图符号可以查看中文解释，点「全图」查看整层已知地图。背包里的字母是本局原版物品编号。点物品可以查看原名和操作。中文输入框按回车发送，↑ 和 ↓ 翻阅本页输入历史。

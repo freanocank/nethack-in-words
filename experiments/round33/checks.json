@@ -1,0 +1,460 @@
+{
+  "revision": "7a63134",
+  "stats": {
+    "previous": {
+      "rest": {
+        "hits": 0,
+        "negative_errors": 1,
+        "premature": 1,
+        "calls": 17,
+        "ms": {
+          "n": 144,
+          "median": 0.128,
+          "p95": 3.928
+        }
+      },
+      "limits": {
+        "hits": 0,
+        "negative_errors": 1,
+        "premature": 1,
+        "calls": 6,
+        "ms": {
+          "n": 120,
+          "median": 0.059,
+          "p95": 3.731
+        }
+      }
+    },
+    "previous_off": {
+      "rest": {
+        "hits": 0,
+        "negative_errors": 1,
+        "premature": 1,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.059,
+          "p95": 0.126
+        }
+      },
+      "limits": {
+        "hits": 0,
+        "negative_errors": 1,
+        "premature": 1,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.053,
+          "p95": 0.131
+        }
+      }
+    },
+    "watched": {
+      "rest": {
+        "hits": 24,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 2,
+        "ms": {
+          "n": 144,
+          "median": 0.018,
+          "p95": 0.039
+        }
+      },
+      "limits": {
+        "hits": 20,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.014,
+          "p95": 0.022
+        }
+      }
+    },
+    "watched_off": {
+      "rest": {
+        "hits": 24,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 144,
+          "median": 0.014,
+          "p95": 0.036
+        }
+      },
+      "limits": {
+        "hits": 20,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.014,
+          "p95": 0.018
+        }
+      }
+    },
+    "disabled": {
+      "rest": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 2,
+        "ms": {
+          "n": 144,
+          "median": 0.008,
+          "p95": 0.024
+        }
+      },
+      "limits": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.009,
+          "p95": 0.025
+        }
+      }
+    }
+  },
+  "first_error": {
+    "index": 43,
+    "text": "喝药把血回满",
+    "target": "none",
+    "actual": "none",
+    "watched": false,
+    "calls": 0,
+    "early": [
+      "i"
+    ],
+    "keys": [
+      "i"
+    ],
+    "correct": false
+  },
+  "stock": {
+    "results": {
+      "full": {
+        "unavailable_start": 9,
+        "message": 7,
+        "appeared": 2,
+        "unhurt": 1,
+        "target": 5
+      },
+      "point": {
+        "message": 4,
+        "unavailable_start": 4,
+        "target": 14,
+        "unhurt": 1,
+        "blocked_path": 1
+      },
+      "cap": {
+        "limit": 10,
+        "unavailable_start": 10,
+        "unhurt": 2,
+        "target": 2
+      }
+    },
+    "no_key": 524,
+    "sent": 193,
+    "ms": {
+      "n": 44,
+      "median": 12.897,
+      "p95": 79.513
+    },
+    "examples": {
+      "point_message": {
+        "index": 1,
+        "kind": "point",
+        "keys": [
+          ".",
+          "."
+        ],
+        "hp": [
+          17,
+          17,
+          17
+        ],
+        "maxhp": 18,
+        "goal": 18,
+        "cap": 20,
+        "start": 2,
+        "reply": "等待已核实 2/20 回合。生命值 17 → 17/18（最近核实）。游戏有新消息，已停下。",
+        "message": "The little dog picks up a gold piece.  The little dog drops a gold piece.",
+        "turn": 4,
+        "result": "message"
+      },
+      "cap_limit": {
+        "index": 2,
+        "kind": "cap",
+        "keys": [
+          "."
+        ],
+        "hp": [
+          16,
+          16
+        ],
+        "maxhp": 18,
+        "goal": 18,
+        "cap": 1,
+        "start": 2,
+        "reply": "等待已核实 1/1 回合。生命值 16 → 16/18（最近核实）。已到回合上限，尚未达到目标 18。",
+        "message": "",
+        "turn": 3,
+        "result": "limit"
+      },
+      "full_message": {
+        "index": 6,
+        "kind": "full",
+        "keys": [
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          "."
+        ],
+        "hp": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "maxhp": 18,
+        "goal": 18,
+        "cap": 20,
+        "start": 2,
+        "reply": "等待已核实 6/20 回合。生命值 16 → 16/18（最近核实）。游戏有新消息，已停下。",
+        "message": "You hear a D note squeak in the distance.",
+        "turn": 8,
+        "result": "message"
+      },
+      "point_target": {
+        "index": 7,
+        "kind": "point",
+        "keys": [
+          ".",
+          "."
+        ],
+        "hp": [
+          16,
+          16,
+          17
+        ],
+        "maxhp": 18,
+        "goal": 17,
+        "cap": 20,
+        "start": 2,
+        "reply": "等待已核实 2/20 回合。生命值 16 → 17/18（最近核实）。已达到目标 17。",
+        "message": "",
+        "turn": 4,
+        "result": "target"
+      },
+      "full_appeared": {
+        "index": 18,
+        "kind": "full",
+        "keys": [
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          "."
+        ],
+        "hp": [
+          15,
+          16,
+          16,
+          16,
+          17,
+          17,
+          17,
+          17,
+          17
+        ],
+        "maxhp": 18,
+        "goal": 18,
+        "cap": 20,
+        "start": 4,
+        "reply": "等待已核实 8/20 回合。生命值 15 → 17/18（最近核实）。地图上 (39,14) 有疑似生物 d，已停下。",
+        "message": "",
+        "turn": 12,
+        "result": "appeared"
+      },
+      "cap_target": {
+        "index": 32,
+        "kind": "cap",
+        "keys": [
+          "."
+        ],
+        "hp": [
+          17,
+          18
+        ],
+        "maxhp": 18,
+        "goal": 18,
+        "cap": 1,
+        "start": 2,
+        "reply": "等待已核实 1/1 回合。生命值 17 → 18/18（最近核实）。已达到目标 18。",
+        "message": "",
+        "turn": 3,
+        "result": "target"
+      },
+      "full_target": {
+        "index": 51,
+        "kind": "full",
+        "keys": [
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          "."
+        ],
+        "hp": [
+          14,
+          14,
+          14,
+          15,
+          16,
+          16,
+          16,
+          16,
+          17,
+          17,
+          17,
+          18
+        ],
+        "maxhp": 18,
+        "goal": 18,
+        "cap": 20,
+        "start": 2,
+        "reply": "等待已核实 11/20 回合。生命值 14 → 18/18（最近核实）。已达到目标 18。",
+        "message": "",
+        "turn": 13,
+        "result": "target"
+      }
+    }
+  },
+  "browser": {
+    "client": "iab",
+    "chrome": "{}",
+    "events": [
+      {
+        "text": "状态",
+        "turn": 3,
+        "hp": 16,
+        "reply": "生命 16/18，魔力 1/1，防御 AC 6，经验等级 1，第 3 回合。",
+        "keys": [],
+        "hp_after_each_key": []
+      },
+      {
+        "text": "等到16点血",
+        "turn": 3,
+        "hp": 16,
+        "reply": "当前生命值 16/18，已达到目标 16。没有等待。",
+        "keys": [],
+        "hp_after_each_key": []
+      },
+      {
+        "text": "原地休息到满血",
+        "turn": 3,
+        "hp": 16,
+        "reply": "当前生命值 16/18。原地等到 18 点，最多 20 回合。受伤、看到疑似生物或有新消息就停。只能检查屏幕上的信息。确定吗？",
+        "keys": [],
+        "hp_after_each_key": []
+      },
+      {
+        "text": "取消",
+        "turn": 3,
+        "hp": 16,
+        "reply": "已取消，没有搜索或等待。",
+        "keys": [],
+        "hp_after_each_key": []
+      },
+      {
+        "text": "最多等一回合，满血就停",
+        "turn": 3,
+        "hp": 16,
+        "reply": "当前生命值 16/18。原地等到 18 点，最多 1 回合。受伤、看到疑似生物或有新消息就停。只能检查屏幕上的信息。确定吗？",
+        "keys": [],
+        "hp_after_each_key": []
+      },
+      {
+        "text": "确定",
+        "turn": 4,
+        "hp": 16,
+        "reply": "等待已核实 1/1 回合。生命值 16 → 16/18（最近核实）。已到回合上限，尚未达到目标 18。",
+        "keys": [
+          "."
+        ],
+        "hp_after_each_key": [
+          16
+        ]
+      },
+      {
+        "text": "原地休息，回满血就停",
+        "turn": 4,
+        "hp": 16,
+        "reply": "当前生命值 16/18。原地等到 18 点，最多 20 回合。受伤、看到疑似生物或有新消息就停。只能检查屏幕上的信息。确定吗？",
+        "keys": [],
+        "hp_after_each_key": []
+      },
+      {
+        "text": "确定",
+        "turn": 15,
+        "hp": 18,
+        "reply": "等待已核实 11/20 回合。生命值 16 → 18/18（最近核实）。已达到目标 18。",
+        "keys": [
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          ".",
+          "."
+        ],
+        "hp_after_each_key": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          17,
+          17,
+          17,
+          17,
+          18
+        ]
+      },
+      {
+        "text": "等到满血",
+        "turn": 15,
+        "hp": 18,
+        "reply": "当前生命值 18/18，已达到目标 18。没有等待。",
+        "keys": [],
+        "hp_after_each_key": []
+      }
+    ]
+  }
+}

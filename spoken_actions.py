@@ -123,11 +123,19 @@ def typed(text):
     if len(text) > 48 or not re.fullmatch(r"[\u3400-\u9fff0-9]+[。！!]?", text):
         return
     text = text.rstrip("。！!")
-    if INDIRECT.search(text):
+    masked = NOUN.sub("@", text)
+    if INDIRECT.search(masked.replace("什么", "啥")) or re.search(
+        r"讨论|按键|键位|按钮|快捷|解释|举例|提议|建议|计划|估计|似乎|似的|想问|听|让你|叫你|记得|值得|只是|命令|打算|之前|刚才|过了|风险|合适|应该|安全|打听",
+        masked,
+    ):
         return
     names = NOUN.findall(text)
     nums = NUMBER.findall(text)
-    if len(names) > 1 or len(nums) > 1:
+    if (
+        len(names) > 1
+        or len(nums) > 1
+        or re.search(r"两[三四]|二三|三四|四五|五六|六七|七八|八九|九十", masked)
+    ):
         return
     if nums:
         value, unit = nums[0]
@@ -153,8 +161,12 @@ def bind(op, args):
         if name or count or not re.search(VIEWS[op], text):
             return
         if re.search(
-            r"拿|取|穿上|戴上|丢|走|扔|搬|换|搜|捡|藏|存|交|脱|摘|吃|喝|扔|锁|挪|施|扔|放下|塞|等|开门",
+            r"拿|取|穿上|戴上|丢|走|扔|搬|换|搜|捡|藏|存|交|脱|摘|吃|喝|锁|挪|施|放下|塞|等|开门",
             text,
+        ):
+            return
+        if not re.search(
+            r"看|瞄|瞅|瞧|扫|翻|查|观察|列出|有什么|有啥|有些|是什么|是啥", text
         ):
             return
         return dict(op=op)
@@ -189,21 +201,38 @@ def bind(op, args):
         return plan
 
 
+def unique(args):
+    candidates = [op for op in LABELS[1:] if bind(op, args)]
+    return candidates[0] if len(candidates) == 1 else "reject"
+
+
 def recover(text, prior, clock, model):
     old = prior["op"]
-    repair = old in ("wear", "takeoff")
+    repair = old in ("wear", "takeoff", "drop_some")
+    if old in ("wear", "takeoff") and (
+        len(NOUN.findall(text)) > 1
+        or re.search("队友|受诅咒|诅咒的|祝福的|未诅咒|挑一|任选", text)
+    ):
+        return dict(op="unsafe")
     if not repair and old not in ("unknown", "info", "unsafe"):
         return
-    if set(prior).difference({"op", "target", "ground_error", "portion_error"}):
+    if set(prior).difference(
+        {"op", "target", "count", "ground_error", "portion_error"}
+    ):
         return
     args = clock.measure("parse_ms", typed, text)
     if not args:
         return
-    try:
-        label, p = clock.measure("model_ms", model, args[0])
-    except Exception:
-        return
-    if not model.threshold <= p <= 1:
+    if model is unique:
+        label = clock.measure("parse_ms", unique, args)
+    else:
+        try:
+            label, p = clock.measure("model_ms", model, args[0])
+        except Exception:
+            return
+        if not model.threshold <= p <= 1:
+            return
+    if prior.get("count") is not None and prior["count"] != args[2]:
         return
     if repair and (old != label or args[1] == prior.get("target")):
         return

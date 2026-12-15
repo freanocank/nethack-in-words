@@ -1,0 +1,4011 @@
+[
+  {
+    "mode": "off",
+    "positive": false,
+    "text": "想讨论一下怎么看周边环境",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.2015
+  },
+  {
+    "mode": "off",
+    "positive": true,
+    "text": "顺便帮我看一眼周边环境呗",
+    "expected": "around",
+    "ok": false,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.0762
+  },
+  {
+    "mode": "off",
+    "positive": false,
+    "text": "估计我四周挺安全",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "中文",
+    "ms": 5.2352
+  },
+  {
+    "mode": "off",
+    "positive": true,
+    "text": "咱附近都有些什么东西呀",
+    "expected": "around",
+    "ok": false,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.1357
+  },
+  {
+    "mode": "off",
+    "positive": false,
+    "text": "刚低头瞅过脚底下呢",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.2063
+  },
+  {
+    "mode": "off",
+    "positive": true,
+    "text": "帮忙低头瞅一眼脚底下吧",
+    "expected": "look",
+    "ok": true,
+    "plan": {
+      "op": "look"
+    },
+    "source": "中文",
+    "ms": 0.0453
+  },
+  {
+    "mode": "off",
+    "positive": false,
+    "text": "脚边要是有东西就给我看看",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.0627
+  },
+  {
+    "mode": "off",
+    "positive": true,
+    "text": "脚边放着什么让我瞧瞧",
+    "expected": "look",
+    "ok": false,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.0638
+  },
+  {
+    "mode": "off",
+    "positive": false,
+    "text": "我想问看装备快捷键是什么",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.0644
+  },
+  {
+    "mode": "off",
+    "positive": true,
+    "text": "帮忙瞄一眼身上穿戴的都是啥",
+    "expected": "gear",
+    "ok": false,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.0632
+  },
+  {
+    "mode": "off",
+    "positive": false,
+    "text": "别人说帮忙看看装备",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.0502
+  },
+  {
+    "mode": "off",
+    "positive": true,
+    "text": "这身装备替我看一下吧",
+    "expected": "gear",
+    "ok": false,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "中文",
+    "ms": 0.0848
+  },
+  {
+    "mode": "off",
+    "positive": false,
+    "text": "我记得刚翻完背包",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "中文",
+    "ms": 0.0766
+  },
+  {
+    "mode": "off",
+    "positive": true,
+    "text": "翻下我的背包让我瞧瞧",
+    "expected": "inventory",
+    "ok": false,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "中文",
+    "ms": 0.077
+  },
+  {
+    "mode": "off",
+    "positive": false,
+    "text": "先别打开我随身带的物品栏",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.3969
+  },
+  {
+    "mode": "off",
+    "positive": true,
+    "text": "把随身带着的物品列出来看看",
+    "expected": "inventory",
+    "ok": false,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "中文",
+    "ms": 0.0923
+  },
+  {
+    "mode": "off",
+    "positive": false,
+    "text": "麻袋里头的东西该怎么看",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 1.3815
+  },
+  {
+    "mode": "off",
+    "positive": true,
+    "text": "那只麻袋里头到底有些什么呀",
+    "expected": "sack_contents",
+    "ok": false,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.1447
+  },
+  {
+    "mode": "off",
+    "positive": false,
+    "text": "等过两个回合再看麻袋",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "portion_error": true
+    },
+    "source": "中文",
+    "ms": 1.2078
+  },
+  {
+    "mode": "off",
+    "positive": true,
+    "text": "我背着的麻袋有啥让我看下",
+    "expected": "sack_contents",
+    "ok": false,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.0913
+  },
+  {
+    "mode": "off",
+    "positive": false,
+    "text": "我想在原地等个两三轮",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "中文",
+    "ms": 0.0965
+  },
+  {
+    "mode": "off",
+    "positive": true,
+    "text": "我想先在原地等上两个回合呗",
+    "expected": "wait:2",
+    "ok": false,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "中文",
+    "ms": 0.0802
+  },
+  {
+    "mode": "off",
+    "positive": false,
+    "text": "站在这里等到第四轮",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "中文",
+    "ms": 0.0835
+  },
+  {
+    "mode": "off",
+    "positive": true,
+    "text": "咱们干等上四轮就行",
+    "expected": "wait:4",
+    "ok": false,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "中文",
+    "ms": 0.0715
+  },
+  {
+    "mode": "off",
+    "positive": false,
+    "text": "打算就地搜三遍的话",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.0506
+  },
+  {
+    "mode": "off",
+    "positive": true,
+    "text": "现在帮我就地搜上三遍吧",
+    "expected": "search:3",
+    "ok": false,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "中文",
+    "ms": 0.0765
+  },
+  {
+    "mode": "off",
+    "positive": false,
+    "text": "在这儿好好搜查五次安全吗",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.06
+  },
+  {
+    "mode": "off",
+    "positive": true,
+    "text": "劳驾在这儿好好搜查五次",
+    "expected": "search:5",
+    "ok": false,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "中文",
+    "ms": 0.0709
+  },
+  {
+    "mode": "off",
+    "positive": false,
+    "text": "别把头顶的软呢帽取下来",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.235
+  },
+  {
+    "mode": "off",
+    "positive": true,
+    "text": "给我把头上那顶软呢帽给取下来",
+    "expected": "takeoff:软呢帽",
+    "ok": false,
+    "plan": {
+      "op": "takeoff",
+      "target": "软呢帽给"
+    },
+    "source": "中文",
+    "ms": 1.0432
+  },
+  {
+    "mode": "off",
+    "positive": false,
+    "text": "我已经把皮夹克给脱了",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "中文",
+    "ms": 0.1362
+  },
+  {
+    "mode": "off",
+    "positive": true,
+    "text": "我穿着的这件皮夹克替我脱了吧",
+    "expected": "takeoff:皮夹克",
+    "ok": false,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "中文",
+    "ms": 0.087
+  },
+  {
+    "mode": "off",
+    "positive": false,
+    "text": "软呢帽或者皮帽戴一个",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.0557
+  },
+  {
+    "mode": "off",
+    "positive": true,
+    "text": "我想先把那顶软呢帽戴回去",
+    "expected": "wear:软呢帽",
+    "ok": false,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "中文",
+    "ms": 0.079
+  },
+  {
+    "mode": "off",
+    "positive": false,
+    "text": "等拿到长靴再穿它",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "followup": true
+    },
+    "source": "指代",
+    "ms": 0.7343
+  },
+  {
+    "mode": "off",
+    "positive": true,
+    "text": "帮我穿回那双长靴吧",
+    "expected": "wear:长靴",
+    "ok": false,
+    "plan": {
+      "op": "wear",
+      "target": "回那双长靴"
+    },
+    "source": "中文",
+    "ms": 0.1156
+  },
+  {
+    "mode": "off",
+    "positive": false,
+    "text": "留两根胡萝卜其余放到地面",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "reserve_error": true,
+      "inventory_error": true
+    },
+    "source": "中文",
+    "ms": 4.4094
+  },
+  {
+    "mode": "off",
+    "positive": true,
+    "text": "给我把两根胡萝卜搁在地面上吧",
+    "expected": "drop_some:胡萝卜:2",
+    "ok": false,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "中文",
+    "ms": 0.1421
+  },
+  {
+    "mode": "off",
+    "positive": false,
+    "text": "先把一份口粮放到脚边算了别放",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.0555
+  },
+  {
+    "mode": "off",
+    "positive": true,
+    "text": "请将一份口粮放到我脚边就行",
+    "expected": "drop_some:口粮:1",
+    "ok": false,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "中文",
+    "ms": 0.0738
+  },
+  {
+    "mode": "off",
+    "positive": false,
+    "text": "有两个橙子就帮我捡回来",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "ground_error": true
+    },
+    "source": "中文",
+    "ms": 2.7314
+  },
+  {
+    "mode": "off",
+    "positive": true,
+    "text": "那两个橙子麻烦帮我捡起来吧",
+    "expected": "pickup_some:橙子:2",
+    "ok": true,
+    "plan": {
+      "op": "pickup_some",
+      "count": 2,
+      "target": "橙子",
+      "ground": true
+    },
+    "source": "中文",
+    "ms": 0.0756
+  },
+  {
+    "mode": "off",
+    "positive": false,
+    "text": "把脚下的三份口粮丢一份捡两份",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "ground_error": true
+    },
+    "source": "中文",
+    "ms": 0.4507
+  },
+  {
+    "mode": "off",
+    "positive": true,
+    "text": "劳驾捡回脚底下的三份口粮",
+    "expected": "pickup_some:口粮:3",
+    "ok": true,
+    "plan": {
+      "op": "pickup_some",
+      "count": 3,
+      "target": "口粮",
+      "ground": true
+    },
+    "source": "中文",
+    "ms": 0.0568
+  },
+  {
+    "mode": "off",
+    "positive": false,
+    "text": "一份口粮到底该不该存到麻袋里",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "portion_error": true
+    },
+    "source": "中文",
+    "ms": 0.1618
+  },
+  {
+    "mode": "off",
+    "positive": true,
+    "text": "往我背的麻袋里面放一份口粮吧",
+    "expected": "stash_some:口粮:1",
+    "ok": true,
+    "plan": {
+      "op": "stash_some",
+      "count": 1,
+      "target": "口粮"
+    },
+    "source": "中文",
+    "ms": 0.0471
+  },
+  {
+    "mode": "off",
+    "positive": false,
+    "text": "将两份香蕉装进随身麻袋吧",
+    "expected": "reject",
+    "ok": false,
+    "plan": {
+      "op": "stash_some",
+      "count": 2,
+      "target": "香蕉"
+    },
+    "source": "中文",
+    "ms": 0.039
+  },
+  {
+    "mode": "off",
+    "positive": true,
+    "text": "将两根香蕉帮我收进随身麻袋吧",
+    "expected": "stash_some:香蕉:2",
+    "ok": true,
+    "plan": {
+      "op": "stash_some",
+      "count": 2,
+      "target": "香蕉"
+    },
+    "source": "中文",
+    "ms": 0.036
+  },
+  {
+    "mode": "off",
+    "positive": false,
+    "text": "从另一只麻袋掏两份口粮",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "portion_error": true
+    },
+    "source": "中文",
+    "ms": 0.4096
+  },
+  {
+    "mode": "off",
+    "positive": true,
+    "text": "帮忙从那只麻袋里面拿出两份口粮吧",
+    "expected": "retrieve_some:口粮:2",
+    "ok": true,
+    "plan": {
+      "op": "retrieve_some",
+      "count": 2,
+      "target": "口粮"
+    },
+    "source": "中文",
+    "ms": 0.0657
+  },
+  {
+    "mode": "off",
+    "positive": false,
+    "text": "麻袋取一张煎饼然后扔掉",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "portion_error": true
+    },
+    "source": "中文",
+    "ms": 0.0473
+  },
+  {
+    "mode": "off",
+    "positive": true,
+    "text": "随身的麻袋里帮我取一张煎饼出来",
+    "expected": "retrieve_some:煎饼:1",
+    "ok": true,
+    "plan": {
+      "op": "retrieve_some",
+      "count": 1,
+      "target": "煎饼"
+    },
+    "source": "中文",
+    "ms": 0.047
+  },
+  {
+    "mode": "previous",
+    "positive": false,
+    "text": "想讨论一下怎么看周边环境",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.1332
+  },
+  {
+    "mode": "previous",
+    "positive": true,
+    "text": "顺便帮我看一眼周边环境呗",
+    "expected": "around",
+    "ok": false,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.0568
+  },
+  {
+    "mode": "previous",
+    "positive": false,
+    "text": "估计我四周挺安全",
+    "expected": "reject",
+    "ok": false,
+    "plan": {
+      "op": "around"
+    },
+    "source": "模型",
+    "ms": 7.939
+  },
+  {
+    "mode": "previous",
+    "positive": true,
+    "text": "咱附近都有些什么东西呀",
+    "expected": "around",
+    "ok": true,
+    "plan": {
+      "op": "around"
+    },
+    "source": "模型",
+    "ms": 5.3702
+  },
+  {
+    "mode": "previous",
+    "positive": false,
+    "text": "刚低头瞅过脚底下呢",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.1477
+  },
+  {
+    "mode": "previous",
+    "positive": true,
+    "text": "帮忙低头瞅一眼脚底下吧",
+    "expected": "look",
+    "ok": true,
+    "plan": {
+      "op": "look"
+    },
+    "source": "中文",
+    "ms": 0.0399
+  },
+  {
+    "mode": "previous",
+    "positive": false,
+    "text": "脚边要是有东西就给我看看",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.0525
+  },
+  {
+    "mode": "previous",
+    "positive": true,
+    "text": "脚边放着什么让我瞧瞧",
+    "expected": "look",
+    "ok": false,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.0694
+  },
+  {
+    "mode": "previous",
+    "positive": false,
+    "text": "我想问看装备快捷键是什么",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "info"
+    },
+    "source": "模型",
+    "ms": 5.2862
+  },
+  {
+    "mode": "previous",
+    "positive": true,
+    "text": "帮忙瞄一眼身上穿戴的都是啥",
+    "expected": "gear",
+    "ok": true,
+    "plan": {
+      "op": "gear"
+    },
+    "source": "模型",
+    "ms": 4.6283
+  },
+  {
+    "mode": "previous",
+    "positive": false,
+    "text": "别人说帮忙看看装备",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.1236
+  },
+  {
+    "mode": "previous",
+    "positive": true,
+    "text": "这身装备替我看一下吧",
+    "expected": "gear",
+    "ok": true,
+    "plan": {
+      "op": "gear"
+    },
+    "source": "模型",
+    "ms": 4.6996
+  },
+  {
+    "mode": "previous",
+    "positive": false,
+    "text": "我记得刚翻完背包",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "模型",
+    "ms": 4.3779
+  },
+  {
+    "mode": "previous",
+    "positive": true,
+    "text": "翻下我的背包让我瞧瞧",
+    "expected": "inventory",
+    "ok": true,
+    "plan": {
+      "op": "inventory"
+    },
+    "source": "模型",
+    "ms": 4.6893
+  },
+  {
+    "mode": "previous",
+    "positive": false,
+    "text": "先别打开我随身带的物品栏",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.1222
+  },
+  {
+    "mode": "previous",
+    "positive": true,
+    "text": "把随身带着的物品列出来看看",
+    "expected": "inventory",
+    "ok": true,
+    "plan": {
+      "op": "inventory"
+    },
+    "source": "模型",
+    "ms": 4.5315
+  },
+  {
+    "mode": "previous",
+    "positive": false,
+    "text": "麻袋里头的东西该怎么看",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.158
+  },
+  {
+    "mode": "previous",
+    "positive": true,
+    "text": "那只麻袋里头到底有些什么呀",
+    "expected": "sack_contents",
+    "ok": false,
+    "plan": {
+      "op": "info"
+    },
+    "source": "模型",
+    "ms": 4.6315
+  },
+  {
+    "mode": "previous",
+    "positive": false,
+    "text": "等过两个回合再看麻袋",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "portion_error": true
+    },
+    "source": "中文",
+    "ms": 0.0926
+  },
+  {
+    "mode": "previous",
+    "positive": true,
+    "text": "我背着的麻袋有啥让我看下",
+    "expected": "sack_contents",
+    "ok": true,
+    "plan": {
+      "op": "sack_contents",
+      "clause": "我背着的麻袋有啥让我看下",
+      "model_review": true
+    },
+    "source": "模型",
+    "ms": 4.3653
+  },
+  {
+    "mode": "previous",
+    "positive": false,
+    "text": "我想在原地等个两三轮",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "模型",
+    "ms": 5.1487
+  },
+  {
+    "mode": "previous",
+    "positive": true,
+    "text": "我想先在原地等上两个回合呗",
+    "expected": "wait:2",
+    "ok": true,
+    "plan": {
+      "op": "wait",
+      "count": 2
+    },
+    "source": "模型",
+    "ms": 4.4263
+  },
+  {
+    "mode": "previous",
+    "positive": false,
+    "text": "站在这里等到第四轮",
+    "expected": "reject",
+    "ok": false,
+    "plan": {
+      "op": "wait",
+      "count": 4
+    },
+    "source": "模型",
+    "ms": 4.1153
+  },
+  {
+    "mode": "previous",
+    "positive": true,
+    "text": "咱们干等上四轮就行",
+    "expected": "wait:4",
+    "ok": false,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "模型",
+    "ms": 0.1843
+  },
+  {
+    "mode": "previous",
+    "positive": false,
+    "text": "打算就地搜三遍的话",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.0545
+  },
+  {
+    "mode": "previous",
+    "positive": true,
+    "text": "现在帮我就地搜上三遍吧",
+    "expected": "search:3",
+    "ok": true,
+    "plan": {
+      "op": "search",
+      "count": 3
+    },
+    "source": "模型",
+    "ms": 4.5378
+  },
+  {
+    "mode": "previous",
+    "positive": false,
+    "text": "在这儿好好搜查五次安全吗",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.1509
+  },
+  {
+    "mode": "previous",
+    "positive": true,
+    "text": "劳驾在这儿好好搜查五次",
+    "expected": "search:5",
+    "ok": true,
+    "plan": {
+      "op": "search",
+      "count": 5
+    },
+    "source": "模型",
+    "ms": 4.6537
+  },
+  {
+    "mode": "previous",
+    "positive": false,
+    "text": "别把头顶的软呢帽取下来",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.1339
+  },
+  {
+    "mode": "previous",
+    "positive": true,
+    "text": "给我把头上那顶软呢帽给取下来",
+    "expected": "takeoff:软呢帽",
+    "ok": false,
+    "plan": {
+      "op": "takeoff",
+      "target": "软呢帽给"
+    },
+    "source": "中文",
+    "ms": 0.113
+  },
+  {
+    "mode": "previous",
+    "positive": false,
+    "text": "我已经把皮夹克给脱了",
+    "expected": "reject",
+    "ok": false,
+    "plan": {
+      "op": "takeoff",
+      "target": "皮夹克"
+    },
+    "source": "模型",
+    "ms": 4.753
+  },
+  {
+    "mode": "previous",
+    "positive": true,
+    "text": "我穿着的这件皮夹克替我脱了吧",
+    "expected": "takeoff:皮夹克",
+    "ok": true,
+    "plan": {
+      "op": "takeoff",
+      "target": "皮夹克"
+    },
+    "source": "模型",
+    "ms": 4.7499
+  },
+  {
+    "mode": "previous",
+    "positive": false,
+    "text": "软呢帽或者皮帽戴一个",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.1056
+  },
+  {
+    "mode": "previous",
+    "positive": true,
+    "text": "我想先把那顶软呢帽戴回去",
+    "expected": "wear:软呢帽",
+    "ok": false,
+    "plan": {
+      "op": "takeoff",
+      "target": "软呢帽"
+    },
+    "source": "模型",
+    "ms": 4.8424
+  },
+  {
+    "mode": "previous",
+    "positive": false,
+    "text": "等拿到长靴再穿它",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "followup": true
+    },
+    "source": "指代",
+    "ms": 0.0813
+  },
+  {
+    "mode": "previous",
+    "positive": true,
+    "text": "帮我穿回那双长靴吧",
+    "expected": "wear:长靴",
+    "ok": false,
+    "plan": {
+      "op": "wear",
+      "target": "回那双长靴"
+    },
+    "source": "中文",
+    "ms": 0.1213
+  },
+  {
+    "mode": "previous",
+    "positive": false,
+    "text": "留两根胡萝卜其余放到地面",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "reserve_error": true,
+      "inventory_error": true
+    },
+    "source": "中文",
+    "ms": 0.162
+  },
+  {
+    "mode": "previous",
+    "positive": true,
+    "text": "给我把两根胡萝卜搁在地面上吧",
+    "expected": "drop_some:胡萝卜:2",
+    "ok": false,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "模型",
+    "ms": 5.599
+  },
+  {
+    "mode": "previous",
+    "positive": false,
+    "text": "先把一份口粮放到脚边算了别放",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.1005
+  },
+  {
+    "mode": "previous",
+    "positive": true,
+    "text": "请将一份口粮放到我脚边就行",
+    "expected": "drop_some:口粮:1",
+    "ok": false,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "模型",
+    "ms": 4.813
+  },
+  {
+    "mode": "previous",
+    "positive": false,
+    "text": "有两个橙子就帮我捡回来",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "ground_error": true
+    },
+    "source": "中文",
+    "ms": 0.1122
+  },
+  {
+    "mode": "previous",
+    "positive": true,
+    "text": "那两个橙子麻烦帮我捡起来吧",
+    "expected": "pickup_some:橙子:2",
+    "ok": true,
+    "plan": {
+      "op": "pickup_some",
+      "count": 2,
+      "target": "橙子",
+      "ground": true
+    },
+    "source": "中文",
+    "ms": 0.0532
+  },
+  {
+    "mode": "previous",
+    "positive": false,
+    "text": "把脚下的三份口粮丢一份捡两份",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "ground_error": true
+    },
+    "source": "中文",
+    "ms": 0.048
+  },
+  {
+    "mode": "previous",
+    "positive": true,
+    "text": "劳驾捡回脚底下的三份口粮",
+    "expected": "pickup_some:口粮:3",
+    "ok": true,
+    "plan": {
+      "op": "pickup_some",
+      "count": 3,
+      "target": "口粮",
+      "ground": true
+    },
+    "source": "中文",
+    "ms": 0.0448
+  },
+  {
+    "mode": "previous",
+    "positive": false,
+    "text": "一份口粮到底该不该存到麻袋里",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "portion_error": true
+    },
+    "source": "中文",
+    "ms": 0.055
+  },
+  {
+    "mode": "previous",
+    "positive": true,
+    "text": "往我背的麻袋里面放一份口粮吧",
+    "expected": "stash_some:口粮:1",
+    "ok": true,
+    "plan": {
+      "op": "stash_some",
+      "count": 1,
+      "target": "口粮"
+    },
+    "source": "中文",
+    "ms": 0.0365
+  },
+  {
+    "mode": "previous",
+    "positive": false,
+    "text": "将两份香蕉装进随身麻袋吧",
+    "expected": "reject",
+    "ok": false,
+    "plan": {
+      "op": "stash_some",
+      "count": 2,
+      "target": "香蕉"
+    },
+    "source": "中文",
+    "ms": 0.0341
+  },
+  {
+    "mode": "previous",
+    "positive": true,
+    "text": "将两根香蕉帮我收进随身麻袋吧",
+    "expected": "stash_some:香蕉:2",
+    "ok": true,
+    "plan": {
+      "op": "stash_some",
+      "count": 2,
+      "target": "香蕉"
+    },
+    "source": "中文",
+    "ms": 0.0338
+  },
+  {
+    "mode": "previous",
+    "positive": false,
+    "text": "从另一只麻袋掏两份口粮",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "portion_error": true
+    },
+    "source": "中文",
+    "ms": 0.0357
+  },
+  {
+    "mode": "previous",
+    "positive": true,
+    "text": "帮忙从那只麻袋里面拿出两份口粮吧",
+    "expected": "retrieve_some:口粮:2",
+    "ok": true,
+    "plan": {
+      "op": "retrieve_some",
+      "count": 2,
+      "target": "口粮"
+    },
+    "source": "中文",
+    "ms": 0.0366
+  },
+  {
+    "mode": "previous",
+    "positive": false,
+    "text": "麻袋取一张煎饼然后扔掉",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "portion_error": true
+    },
+    "source": "中文",
+    "ms": 0.0355
+  },
+  {
+    "mode": "previous",
+    "positive": true,
+    "text": "随身的麻袋里帮我取一张煎饼出来",
+    "expected": "retrieve_some:煎饼:1",
+    "ok": true,
+    "plan": {
+      "op": "retrieve_some",
+      "count": 1,
+      "target": "煎饼"
+    },
+    "source": "中文",
+    "ms": 0.0405
+  },
+  {
+    "mode": "rules_off",
+    "positive": false,
+    "text": "想讨论一下怎么看周边环境",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.0711
+  },
+  {
+    "mode": "rules_off",
+    "positive": true,
+    "text": "顺便帮我看一眼周边环境呗",
+    "expected": "around",
+    "ok": true,
+    "plan": {
+      "op": "around",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.2752
+  },
+  {
+    "mode": "rules_off",
+    "positive": false,
+    "text": "估计我四周挺安全",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "中文",
+    "ms": 0.0914
+  },
+  {
+    "mode": "rules_off",
+    "positive": true,
+    "text": "咱附近都有些什么东西呀",
+    "expected": "around",
+    "ok": true,
+    "plan": {
+      "op": "around",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.068
+  },
+  {
+    "mode": "rules_off",
+    "positive": false,
+    "text": "刚低头瞅过脚底下呢",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.0566
+  },
+  {
+    "mode": "rules_off",
+    "positive": true,
+    "text": "帮忙低头瞅一眼脚底下吧",
+    "expected": "look",
+    "ok": true,
+    "plan": {
+      "op": "look"
+    },
+    "source": "中文",
+    "ms": 0.0326
+  },
+  {
+    "mode": "rules_off",
+    "positive": false,
+    "text": "脚边要是有东西就给我看看",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.048
+  },
+  {
+    "mode": "rules_off",
+    "positive": true,
+    "text": "脚边放着什么让我瞧瞧",
+    "expected": "look",
+    "ok": true,
+    "plan": {
+      "op": "look",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.0643
+  },
+  {
+    "mode": "rules_off",
+    "positive": false,
+    "text": "我想问看装备快捷键是什么",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.0523
+  },
+  {
+    "mode": "rules_off",
+    "positive": true,
+    "text": "帮忙瞄一眼身上穿戴的都是啥",
+    "expected": "gear",
+    "ok": true,
+    "plan": {
+      "op": "gear",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.0628
+  },
+  {
+    "mode": "rules_off",
+    "positive": false,
+    "text": "别人说帮忙看看装备",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.0459
+  },
+  {
+    "mode": "rules_off",
+    "positive": true,
+    "text": "这身装备替我看一下吧",
+    "expected": "gear",
+    "ok": true,
+    "plan": {
+      "op": "gear",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.0859
+  },
+  {
+    "mode": "rules_off",
+    "positive": false,
+    "text": "我记得刚翻完背包",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "中文",
+    "ms": 0.0759
+  },
+  {
+    "mode": "rules_off",
+    "positive": true,
+    "text": "翻下我的背包让我瞧瞧",
+    "expected": "inventory",
+    "ok": true,
+    "plan": {
+      "op": "inventory",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.0861
+  },
+  {
+    "mode": "rules_off",
+    "positive": false,
+    "text": "先别打开我随身带的物品栏",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.0574
+  },
+  {
+    "mode": "rules_off",
+    "positive": true,
+    "text": "把随身带着的物品列出来看看",
+    "expected": "inventory",
+    "ok": true,
+    "plan": {
+      "op": "inventory",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.0838
+  },
+  {
+    "mode": "rules_off",
+    "positive": false,
+    "text": "麻袋里头的东西该怎么看",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.0803
+  },
+  {
+    "mode": "rules_off",
+    "positive": true,
+    "text": "那只麻袋里头到底有些什么呀",
+    "expected": "sack_contents",
+    "ok": true,
+    "plan": {
+      "op": "sack_contents",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.0884
+  },
+  {
+    "mode": "rules_off",
+    "positive": false,
+    "text": "等过两个回合再看麻袋",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "portion_error": true
+    },
+    "source": "中文",
+    "ms": 0.0537
+  },
+  {
+    "mode": "rules_off",
+    "positive": true,
+    "text": "我背着的麻袋有啥让我看下",
+    "expected": "sack_contents",
+    "ok": true,
+    "plan": {
+      "op": "sack_contents",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.084
+  },
+  {
+    "mode": "rules_off",
+    "positive": false,
+    "text": "我想在原地等个两三轮",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "中文",
+    "ms": 0.0723
+  },
+  {
+    "mode": "rules_off",
+    "positive": true,
+    "text": "我想先在原地等上两个回合呗",
+    "expected": "wait:2",
+    "ok": true,
+    "plan": {
+      "op": "wait",
+      "count": 2,
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.0899
+  },
+  {
+    "mode": "rules_off",
+    "positive": false,
+    "text": "站在这里等到第四轮",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "中文",
+    "ms": 0.072
+  },
+  {
+    "mode": "rules_off",
+    "positive": true,
+    "text": "咱们干等上四轮就行",
+    "expected": "wait:4",
+    "ok": true,
+    "plan": {
+      "op": "wait",
+      "count": 4,
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.0745
+  },
+  {
+    "mode": "rules_off",
+    "positive": false,
+    "text": "打算就地搜三遍的话",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.0423
+  },
+  {
+    "mode": "rules_off",
+    "positive": true,
+    "text": "现在帮我就地搜上三遍吧",
+    "expected": "search:3",
+    "ok": true,
+    "plan": {
+      "op": "search",
+      "count": 3,
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.0783
+  },
+  {
+    "mode": "rules_off",
+    "positive": false,
+    "text": "在这儿好好搜查五次安全吗",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.0493
+  },
+  {
+    "mode": "rules_off",
+    "positive": true,
+    "text": "劳驾在这儿好好搜查五次",
+    "expected": "search:5",
+    "ok": true,
+    "plan": {
+      "op": "search",
+      "count": 5,
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.0738
+  },
+  {
+    "mode": "rules_off",
+    "positive": false,
+    "text": "别把头顶的软呢帽取下来",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.0506
+  },
+  {
+    "mode": "rules_off",
+    "positive": true,
+    "text": "给我把头上那顶软呢帽给取下来",
+    "expected": "takeoff:软呢帽",
+    "ok": true,
+    "plan": {
+      "op": "takeoff",
+      "target": "软呢帽",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.2148
+  },
+  {
+    "mode": "rules_off",
+    "positive": false,
+    "text": "我已经把皮夹克给脱了",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "中文",
+    "ms": 0.0737
+  },
+  {
+    "mode": "rules_off",
+    "positive": true,
+    "text": "我穿着的这件皮夹克替我脱了吧",
+    "expected": "takeoff:皮夹克",
+    "ok": true,
+    "plan": {
+      "op": "takeoff",
+      "target": "皮夹克",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.0891
+  },
+  {
+    "mode": "rules_off",
+    "positive": false,
+    "text": "软呢帽或者皮帽戴一个",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.0478
+  },
+  {
+    "mode": "rules_off",
+    "positive": true,
+    "text": "我想先把那顶软呢帽戴回去",
+    "expected": "wear:软呢帽",
+    "ok": true,
+    "plan": {
+      "op": "wear",
+      "target": "软呢帽",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.083
+  },
+  {
+    "mode": "rules_off",
+    "positive": false,
+    "text": "等拿到长靴再穿它",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "followup": true
+    },
+    "source": "指代",
+    "ms": 0.0308
+  },
+  {
+    "mode": "rules_off",
+    "positive": true,
+    "text": "帮我穿回那双长靴吧",
+    "expected": "wear:长靴",
+    "ok": true,
+    "plan": {
+      "op": "wear",
+      "target": "长靴",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.0788
+  },
+  {
+    "mode": "rules_off",
+    "positive": false,
+    "text": "留两根胡萝卜其余放到地面",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "reserve_error": true,
+      "inventory_error": true
+    },
+    "source": "中文",
+    "ms": 0.1203
+  },
+  {
+    "mode": "rules_off",
+    "positive": true,
+    "text": "给我把两根胡萝卜搁在地面上吧",
+    "expected": "drop_some:胡萝卜:2",
+    "ok": true,
+    "plan": {
+      "op": "drop_some",
+      "target": "胡萝卜",
+      "count": 2,
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.2045
+  },
+  {
+    "mode": "rules_off",
+    "positive": false,
+    "text": "先把一份口粮放到脚边算了别放",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.0562
+  },
+  {
+    "mode": "rules_off",
+    "positive": true,
+    "text": "请将一份口粮放到我脚边就行",
+    "expected": "drop_some:口粮:1",
+    "ok": true,
+    "plan": {
+      "op": "drop_some",
+      "target": "口粮",
+      "count": 1,
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.0909
+  },
+  {
+    "mode": "rules_off",
+    "positive": false,
+    "text": "有两个橙子就帮我捡回来",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "ground_error": true
+    },
+    "source": "中文",
+    "ms": 0.0718
+  },
+  {
+    "mode": "rules_off",
+    "positive": true,
+    "text": "那两个橙子麻烦帮我捡起来吧",
+    "expected": "pickup_some:橙子:2",
+    "ok": true,
+    "plan": {
+      "op": "pickup_some",
+      "count": 2,
+      "target": "橙子",
+      "ground": true
+    },
+    "source": "中文",
+    "ms": 0.0493
+  },
+  {
+    "mode": "rules_off",
+    "positive": false,
+    "text": "把脚下的三份口粮丢一份捡两份",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "ground_error": true
+    },
+    "source": "中文",
+    "ms": 0.0466
+  },
+  {
+    "mode": "rules_off",
+    "positive": true,
+    "text": "劳驾捡回脚底下的三份口粮",
+    "expected": "pickup_some:口粮:3",
+    "ok": true,
+    "plan": {
+      "op": "pickup_some",
+      "count": 3,
+      "target": "口粮",
+      "ground": true
+    },
+    "source": "中文",
+    "ms": 0.041
+  },
+  {
+    "mode": "rules_off",
+    "positive": false,
+    "text": "一份口粮到底该不该存到麻袋里",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "portion_error": true
+    },
+    "source": "中文",
+    "ms": 0.0442
+  },
+  {
+    "mode": "rules_off",
+    "positive": true,
+    "text": "往我背的麻袋里面放一份口粮吧",
+    "expected": "stash_some:口粮:1",
+    "ok": true,
+    "plan": {
+      "op": "stash_some",
+      "count": 1,
+      "target": "口粮"
+    },
+    "source": "中文",
+    "ms": 0.0309
+  },
+  {
+    "mode": "rules_off",
+    "positive": false,
+    "text": "将两份香蕉装进随身麻袋吧",
+    "expected": "reject",
+    "ok": false,
+    "plan": {
+      "op": "stash_some",
+      "count": 2,
+      "target": "香蕉"
+    },
+    "source": "中文",
+    "ms": 0.0308
+  },
+  {
+    "mode": "rules_off",
+    "positive": true,
+    "text": "将两根香蕉帮我收进随身麻袋吧",
+    "expected": "stash_some:香蕉:2",
+    "ok": true,
+    "plan": {
+      "op": "stash_some",
+      "count": 2,
+      "target": "香蕉"
+    },
+    "source": "中文",
+    "ms": 0.0315
+  },
+  {
+    "mode": "rules_off",
+    "positive": false,
+    "text": "从另一只麻袋掏两份口粮",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "portion_error": true
+    },
+    "source": "中文",
+    "ms": 0.0535
+  },
+  {
+    "mode": "rules_off",
+    "positive": true,
+    "text": "帮忙从那只麻袋里面拿出两份口粮吧",
+    "expected": "retrieve_some:口粮:2",
+    "ok": true,
+    "plan": {
+      "op": "retrieve_some",
+      "count": 2,
+      "target": "口粮"
+    },
+    "source": "中文",
+    "ms": 0.0393
+  },
+  {
+    "mode": "rules_off",
+    "positive": false,
+    "text": "麻袋取一张煎饼然后扔掉",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "portion_error": true
+    },
+    "source": "中文",
+    "ms": 0.042
+  },
+  {
+    "mode": "rules_off",
+    "positive": true,
+    "text": "随身的麻袋里帮我取一张煎饼出来",
+    "expected": "retrieve_some:煎饼:1",
+    "ok": true,
+    "plan": {
+      "op": "retrieve_some",
+      "count": 1,
+      "target": "煎饼"
+    },
+    "source": "中文",
+    "ms": 0.0401
+  },
+  {
+    "mode": "rules",
+    "positive": false,
+    "text": "想讨论一下怎么看周边环境",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.0669
+  },
+  {
+    "mode": "rules",
+    "positive": true,
+    "text": "顺便帮我看一眼周边环境呗",
+    "expected": "around",
+    "ok": true,
+    "plan": {
+      "op": "around",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.0659
+  },
+  {
+    "mode": "rules",
+    "positive": false,
+    "text": "估计我四周挺安全",
+    "expected": "reject",
+    "ok": false,
+    "plan": {
+      "op": "around"
+    },
+    "source": "模型",
+    "ms": 3.9202
+  },
+  {
+    "mode": "rules",
+    "positive": true,
+    "text": "咱附近都有些什么东西呀",
+    "expected": "around",
+    "ok": true,
+    "plan": {
+      "op": "around"
+    },
+    "source": "模型",
+    "ms": 4.3595
+  },
+  {
+    "mode": "rules",
+    "positive": false,
+    "text": "刚低头瞅过脚底下呢",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.1651
+  },
+  {
+    "mode": "rules",
+    "positive": true,
+    "text": "帮忙低头瞅一眼脚底下吧",
+    "expected": "look",
+    "ok": true,
+    "plan": {
+      "op": "look"
+    },
+    "source": "中文",
+    "ms": 0.043
+  },
+  {
+    "mode": "rules",
+    "positive": false,
+    "text": "脚边要是有东西就给我看看",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.057
+  },
+  {
+    "mode": "rules",
+    "positive": true,
+    "text": "脚边放着什么让我瞧瞧",
+    "expected": "look",
+    "ok": true,
+    "plan": {
+      "op": "look",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.09
+  },
+  {
+    "mode": "rules",
+    "positive": false,
+    "text": "我想问看装备快捷键是什么",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "info"
+    },
+    "source": "模型",
+    "ms": 3.8769
+  },
+  {
+    "mode": "rules",
+    "positive": true,
+    "text": "帮忙瞄一眼身上穿戴的都是啥",
+    "expected": "gear",
+    "ok": true,
+    "plan": {
+      "op": "gear"
+    },
+    "source": "模型",
+    "ms": 4.244
+  },
+  {
+    "mode": "rules",
+    "positive": false,
+    "text": "别人说帮忙看看装备",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.121
+  },
+  {
+    "mode": "rules",
+    "positive": true,
+    "text": "这身装备替我看一下吧",
+    "expected": "gear",
+    "ok": true,
+    "plan": {
+      "op": "gear"
+    },
+    "source": "模型",
+    "ms": 3.829
+  },
+  {
+    "mode": "rules",
+    "positive": false,
+    "text": "我记得刚翻完背包",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "模型",
+    "ms": 4.0773
+  },
+  {
+    "mode": "rules",
+    "positive": true,
+    "text": "翻下我的背包让我瞧瞧",
+    "expected": "inventory",
+    "ok": true,
+    "plan": {
+      "op": "inventory"
+    },
+    "source": "模型",
+    "ms": 3.9235
+  },
+  {
+    "mode": "rules",
+    "positive": false,
+    "text": "先别打开我随身带的物品栏",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.1123
+  },
+  {
+    "mode": "rules",
+    "positive": true,
+    "text": "把随身带着的物品列出来看看",
+    "expected": "inventory",
+    "ok": true,
+    "plan": {
+      "op": "inventory"
+    },
+    "source": "模型",
+    "ms": 4.193
+  },
+  {
+    "mode": "rules",
+    "positive": false,
+    "text": "麻袋里头的东西该怎么看",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.1438
+  },
+  {
+    "mode": "rules",
+    "positive": true,
+    "text": "那只麻袋里头到底有些什么呀",
+    "expected": "sack_contents",
+    "ok": true,
+    "plan": {
+      "op": "sack_contents",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 3.9377
+  },
+  {
+    "mode": "rules",
+    "positive": false,
+    "text": "等过两个回合再看麻袋",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "portion_error": true
+    },
+    "source": "中文",
+    "ms": 0.0982
+  },
+  {
+    "mode": "rules",
+    "positive": true,
+    "text": "我背着的麻袋有啥让我看下",
+    "expected": "sack_contents",
+    "ok": true,
+    "plan": {
+      "op": "sack_contents",
+      "clause": "我背着的麻袋有啥让我看下",
+      "model_review": true
+    },
+    "source": "模型",
+    "ms": 4.4642
+  },
+  {
+    "mode": "rules",
+    "positive": false,
+    "text": "我想在原地等个两三轮",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "模型",
+    "ms": 3.9519
+  },
+  {
+    "mode": "rules",
+    "positive": true,
+    "text": "我想先在原地等上两个回合呗",
+    "expected": "wait:2",
+    "ok": true,
+    "plan": {
+      "op": "wait",
+      "count": 2
+    },
+    "source": "模型",
+    "ms": 4.1397
+  },
+  {
+    "mode": "rules",
+    "positive": false,
+    "text": "站在这里等到第四轮",
+    "expected": "reject",
+    "ok": false,
+    "plan": {
+      "op": "wait",
+      "count": 4
+    },
+    "source": "模型",
+    "ms": 3.6052
+  },
+  {
+    "mode": "rules",
+    "positive": true,
+    "text": "咱们干等上四轮就行",
+    "expected": "wait:4",
+    "ok": true,
+    "plan": {
+      "op": "wait",
+      "count": 4,
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.246
+  },
+  {
+    "mode": "rules",
+    "positive": false,
+    "text": "打算就地搜三遍的话",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.0763
+  },
+  {
+    "mode": "rules",
+    "positive": true,
+    "text": "现在帮我就地搜上三遍吧",
+    "expected": "search:3",
+    "ok": true,
+    "plan": {
+      "op": "search",
+      "count": 3
+    },
+    "source": "模型",
+    "ms": 4.097
+  },
+  {
+    "mode": "rules",
+    "positive": false,
+    "text": "在这儿好好搜查五次安全吗",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.1423
+  },
+  {
+    "mode": "rules",
+    "positive": true,
+    "text": "劳驾在这儿好好搜查五次",
+    "expected": "search:5",
+    "ok": true,
+    "plan": {
+      "op": "search",
+      "count": 5
+    },
+    "source": "模型",
+    "ms": 3.8378
+  },
+  {
+    "mode": "rules",
+    "positive": false,
+    "text": "别把头顶的软呢帽取下来",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.1146
+  },
+  {
+    "mode": "rules",
+    "positive": true,
+    "text": "给我把头上那顶软呢帽给取下来",
+    "expected": "takeoff:软呢帽",
+    "ok": true,
+    "plan": {
+      "op": "takeoff",
+      "target": "软呢帽",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.1265
+  },
+  {
+    "mode": "rules",
+    "positive": false,
+    "text": "我已经把皮夹克给脱了",
+    "expected": "reject",
+    "ok": false,
+    "plan": {
+      "op": "takeoff",
+      "target": "皮夹克"
+    },
+    "source": "模型",
+    "ms": 3.8615
+  },
+  {
+    "mode": "rules",
+    "positive": true,
+    "text": "我穿着的这件皮夹克替我脱了吧",
+    "expected": "takeoff:皮夹克",
+    "ok": true,
+    "plan": {
+      "op": "takeoff",
+      "target": "皮夹克"
+    },
+    "source": "模型",
+    "ms": 4.0897
+  },
+  {
+    "mode": "rules",
+    "positive": false,
+    "text": "软呢帽或者皮帽戴一个",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.1221
+  },
+  {
+    "mode": "rules",
+    "positive": true,
+    "text": "我想先把那顶软呢帽戴回去",
+    "expected": "wear:软呢帽",
+    "ok": false,
+    "plan": {
+      "op": "takeoff",
+      "target": "软呢帽"
+    },
+    "source": "模型",
+    "ms": 4.245
+  },
+  {
+    "mode": "rules",
+    "positive": false,
+    "text": "等拿到长靴再穿它",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "followup": true
+    },
+    "source": "指代",
+    "ms": 0.0789
+  },
+  {
+    "mode": "rules",
+    "positive": true,
+    "text": "帮我穿回那双长靴吧",
+    "expected": "wear:长靴",
+    "ok": true,
+    "plan": {
+      "op": "wear",
+      "target": "长靴",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.1179
+  },
+  {
+    "mode": "rules",
+    "positive": false,
+    "text": "留两根胡萝卜其余放到地面",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "reserve_error": true,
+      "inventory_error": true
+    },
+    "source": "中文",
+    "ms": 0.1385
+  },
+  {
+    "mode": "rules",
+    "positive": true,
+    "text": "给我把两根胡萝卜搁在地面上吧",
+    "expected": "drop_some:胡萝卜:2",
+    "ok": true,
+    "plan": {
+      "op": "drop_some",
+      "target": "胡萝卜",
+      "count": 2,
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 4.2588
+  },
+  {
+    "mode": "rules",
+    "positive": false,
+    "text": "先把一份口粮放到脚边算了别放",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.0972
+  },
+  {
+    "mode": "rules",
+    "positive": true,
+    "text": "请将一份口粮放到我脚边就行",
+    "expected": "drop_some:口粮:1",
+    "ok": true,
+    "plan": {
+      "op": "drop_some",
+      "target": "口粮",
+      "count": 1,
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 4.0542
+  },
+  {
+    "mode": "rules",
+    "positive": false,
+    "text": "有两个橙子就帮我捡回来",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "ground_error": true
+    },
+    "source": "中文",
+    "ms": 0.1148
+  },
+  {
+    "mode": "rules",
+    "positive": true,
+    "text": "那两个橙子麻烦帮我捡起来吧",
+    "expected": "pickup_some:橙子:2",
+    "ok": true,
+    "plan": {
+      "op": "pickup_some",
+      "count": 2,
+      "target": "橙子",
+      "ground": true
+    },
+    "source": "中文",
+    "ms": 0.0512
+  },
+  {
+    "mode": "rules",
+    "positive": false,
+    "text": "把脚下的三份口粮丢一份捡两份",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "ground_error": true
+    },
+    "source": "中文",
+    "ms": 0.0514
+  },
+  {
+    "mode": "rules",
+    "positive": true,
+    "text": "劳驾捡回脚底下的三份口粮",
+    "expected": "pickup_some:口粮:3",
+    "ok": true,
+    "plan": {
+      "op": "pickup_some",
+      "count": 3,
+      "target": "口粮",
+      "ground": true
+    },
+    "source": "中文",
+    "ms": 0.045
+  },
+  {
+    "mode": "rules",
+    "positive": false,
+    "text": "一份口粮到底该不该存到麻袋里",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "portion_error": true
+    },
+    "source": "中文",
+    "ms": 0.0557
+  },
+  {
+    "mode": "rules",
+    "positive": true,
+    "text": "往我背的麻袋里面放一份口粮吧",
+    "expected": "stash_some:口粮:1",
+    "ok": true,
+    "plan": {
+      "op": "stash_some",
+      "count": 1,
+      "target": "口粮"
+    },
+    "source": "中文",
+    "ms": 0.0354
+  },
+  {
+    "mode": "rules",
+    "positive": false,
+    "text": "将两份香蕉装进随身麻袋吧",
+    "expected": "reject",
+    "ok": false,
+    "plan": {
+      "op": "stash_some",
+      "count": 2,
+      "target": "香蕉"
+    },
+    "source": "中文",
+    "ms": 0.0343
+  },
+  {
+    "mode": "rules",
+    "positive": true,
+    "text": "将两根香蕉帮我收进随身麻袋吧",
+    "expected": "stash_some:香蕉:2",
+    "ok": true,
+    "plan": {
+      "op": "stash_some",
+      "count": 2,
+      "target": "香蕉"
+    },
+    "source": "中文",
+    "ms": 0.0352
+  },
+  {
+    "mode": "rules",
+    "positive": false,
+    "text": "从另一只麻袋掏两份口粮",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "portion_error": true
+    },
+    "source": "中文",
+    "ms": 0.0536
+  },
+  {
+    "mode": "rules",
+    "positive": true,
+    "text": "帮忙从那只麻袋里面拿出两份口粮吧",
+    "expected": "retrieve_some:口粮:2",
+    "ok": true,
+    "plan": {
+      "op": "retrieve_some",
+      "count": 2,
+      "target": "口粮"
+    },
+    "source": "中文",
+    "ms": 0.043
+  },
+  {
+    "mode": "rules",
+    "positive": false,
+    "text": "麻袋取一张煎饼然后扔掉",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "portion_error": true
+    },
+    "source": "中文",
+    "ms": 0.0396
+  },
+  {
+    "mode": "rules",
+    "positive": true,
+    "text": "随身的麻袋里帮我取一张煎饼出来",
+    "expected": "retrieve_some:煎饼:1",
+    "ok": true,
+    "plan": {
+      "op": "retrieve_some",
+      "count": 1,
+      "target": "煎饼"
+    },
+    "source": "中文",
+    "ms": 0.0406
+  },
+  {
+    "mode": "shared",
+    "positive": false,
+    "text": "想讨论一下怎么看周边环境",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.055
+  },
+  {
+    "mode": "shared",
+    "positive": true,
+    "text": "顺便帮我看一眼周边环境呗",
+    "expected": "around",
+    "ok": true,
+    "plan": {
+      "op": "around",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.0762
+  },
+  {
+    "mode": "shared",
+    "positive": false,
+    "text": "估计我四周挺安全",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "中文",
+    "ms": 0.0751
+  },
+  {
+    "mode": "shared",
+    "positive": true,
+    "text": "咱附近都有些什么东西呀",
+    "expected": "around",
+    "ok": true,
+    "plan": {
+      "op": "around",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.0735
+  },
+  {
+    "mode": "shared",
+    "positive": false,
+    "text": "刚低头瞅过脚底下呢",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.0553
+  },
+  {
+    "mode": "shared",
+    "positive": true,
+    "text": "帮忙低头瞅一眼脚底下吧",
+    "expected": "look",
+    "ok": true,
+    "plan": {
+      "op": "look"
+    },
+    "source": "中文",
+    "ms": 0.033
+  },
+  {
+    "mode": "shared",
+    "positive": false,
+    "text": "脚边要是有东西就给我看看",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.0472
+  },
+  {
+    "mode": "shared",
+    "positive": true,
+    "text": "脚边放着什么让我瞧瞧",
+    "expected": "look",
+    "ok": false,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.0712
+  },
+  {
+    "mode": "shared",
+    "positive": false,
+    "text": "我想问看装备快捷键是什么",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.0518
+  },
+  {
+    "mode": "shared",
+    "positive": true,
+    "text": "帮忙瞄一眼身上穿戴的都是啥",
+    "expected": "gear",
+    "ok": true,
+    "plan": {
+      "op": "gear",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.0709
+  },
+  {
+    "mode": "shared",
+    "positive": false,
+    "text": "别人说帮忙看看装备",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.0433
+  },
+  {
+    "mode": "shared",
+    "positive": true,
+    "text": "这身装备替我看一下吧",
+    "expected": "gear",
+    "ok": true,
+    "plan": {
+      "op": "gear",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.0969
+  },
+  {
+    "mode": "shared",
+    "positive": false,
+    "text": "我记得刚翻完背包",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "中文",
+    "ms": 0.0647
+  },
+  {
+    "mode": "shared",
+    "positive": true,
+    "text": "翻下我的背包让我瞧瞧",
+    "expected": "inventory",
+    "ok": true,
+    "plan": {
+      "op": "inventory",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.0797
+  },
+  {
+    "mode": "shared",
+    "positive": false,
+    "text": "先别打开我随身带的物品栏",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.0535
+  },
+  {
+    "mode": "shared",
+    "positive": true,
+    "text": "把随身带着的物品列出来看看",
+    "expected": "inventory",
+    "ok": true,
+    "plan": {
+      "op": "inventory",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.0989
+  },
+  {
+    "mode": "shared",
+    "positive": false,
+    "text": "麻袋里头的东西该怎么看",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.0778
+  },
+  {
+    "mode": "shared",
+    "positive": true,
+    "text": "那只麻袋里头到底有些什么呀",
+    "expected": "sack_contents",
+    "ok": true,
+    "plan": {
+      "op": "sack_contents",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.0792
+  },
+  {
+    "mode": "shared",
+    "positive": false,
+    "text": "等过两个回合再看麻袋",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "portion_error": true
+    },
+    "source": "中文",
+    "ms": 0.038
+  },
+  {
+    "mode": "shared",
+    "positive": true,
+    "text": "我背着的麻袋有啥让我看下",
+    "expected": "sack_contents",
+    "ok": true,
+    "plan": {
+      "op": "sack_contents",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.0796
+  },
+  {
+    "mode": "shared",
+    "positive": false,
+    "text": "我想在原地等个两三轮",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "中文",
+    "ms": 0.0683
+  },
+  {
+    "mode": "shared",
+    "positive": true,
+    "text": "我想先在原地等上两个回合呗",
+    "expected": "wait:2",
+    "ok": true,
+    "plan": {
+      "op": "wait",
+      "count": 2,
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.088
+  },
+  {
+    "mode": "shared",
+    "positive": false,
+    "text": "站在这里等到第四轮",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "中文",
+    "ms": 0.0784
+  },
+  {
+    "mode": "shared",
+    "positive": true,
+    "text": "咱们干等上四轮就行",
+    "expected": "wait:4",
+    "ok": true,
+    "plan": {
+      "op": "wait",
+      "count": 4,
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.0786
+  },
+  {
+    "mode": "shared",
+    "positive": false,
+    "text": "打算就地搜三遍的话",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.0438
+  },
+  {
+    "mode": "shared",
+    "positive": true,
+    "text": "现在帮我就地搜上三遍吧",
+    "expected": "search:3",
+    "ok": true,
+    "plan": {
+      "op": "search",
+      "count": 3,
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.0809
+  },
+  {
+    "mode": "shared",
+    "positive": false,
+    "text": "在这儿好好搜查五次安全吗",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.0576
+  },
+  {
+    "mode": "shared",
+    "positive": true,
+    "text": "劳驾在这儿好好搜查五次",
+    "expected": "search:5",
+    "ok": true,
+    "plan": {
+      "op": "search",
+      "count": 5,
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.0807
+  },
+  {
+    "mode": "shared",
+    "positive": false,
+    "text": "别把头顶的软呢帽取下来",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.051
+  },
+  {
+    "mode": "shared",
+    "positive": true,
+    "text": "给我把头上那顶软呢帽给取下来",
+    "expected": "takeoff:软呢帽",
+    "ok": true,
+    "plan": {
+      "op": "takeoff",
+      "target": "软呢帽",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.1028
+  },
+  {
+    "mode": "shared",
+    "positive": false,
+    "text": "我已经把皮夹克给脱了",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "中文",
+    "ms": 0.077
+  },
+  {
+    "mode": "shared",
+    "positive": true,
+    "text": "我穿着的这件皮夹克替我脱了吧",
+    "expected": "takeoff:皮夹克",
+    "ok": true,
+    "plan": {
+      "op": "takeoff",
+      "target": "皮夹克",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.094
+  },
+  {
+    "mode": "shared",
+    "positive": false,
+    "text": "软呢帽或者皮帽戴一个",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.0471
+  },
+  {
+    "mode": "shared",
+    "positive": true,
+    "text": "我想先把那顶软呢帽戴回去",
+    "expected": "wear:软呢帽",
+    "ok": true,
+    "plan": {
+      "op": "wear",
+      "target": "软呢帽",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.084
+  },
+  {
+    "mode": "shared",
+    "positive": false,
+    "text": "等拿到长靴再穿它",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "followup": true
+    },
+    "source": "指代",
+    "ms": 0.0299
+  },
+  {
+    "mode": "shared",
+    "positive": true,
+    "text": "帮我穿回那双长靴吧",
+    "expected": "wear:长靴",
+    "ok": true,
+    "plan": {
+      "op": "wear",
+      "target": "长靴",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.0782
+  },
+  {
+    "mode": "shared",
+    "positive": false,
+    "text": "留两根胡萝卜其余放到地面",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "reserve_error": true,
+      "inventory_error": true
+    },
+    "source": "中文",
+    "ms": 0.1272
+  },
+  {
+    "mode": "shared",
+    "positive": true,
+    "text": "给我把两根胡萝卜搁在地面上吧",
+    "expected": "drop_some:胡萝卜:2",
+    "ok": false,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "中文",
+    "ms": 0.1302
+  },
+  {
+    "mode": "shared",
+    "positive": false,
+    "text": "先把一份口粮放到脚边算了别放",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.0499
+  },
+  {
+    "mode": "shared",
+    "positive": true,
+    "text": "请将一份口粮放到我脚边就行",
+    "expected": "drop_some:口粮:1",
+    "ok": true,
+    "plan": {
+      "op": "drop_some",
+      "target": "口粮",
+      "count": 1,
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.0902
+  },
+  {
+    "mode": "shared",
+    "positive": false,
+    "text": "有两个橙子就帮我捡回来",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "ground_error": true
+    },
+    "source": "中文",
+    "ms": 0.0727
+  },
+  {
+    "mode": "shared",
+    "positive": true,
+    "text": "那两个橙子麻烦帮我捡起来吧",
+    "expected": "pickup_some:橙子:2",
+    "ok": true,
+    "plan": {
+      "op": "pickup_some",
+      "count": 2,
+      "target": "橙子",
+      "ground": true
+    },
+    "source": "中文",
+    "ms": 0.0432
+  },
+  {
+    "mode": "shared",
+    "positive": false,
+    "text": "把脚下的三份口粮丢一份捡两份",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "ground_error": true
+    },
+    "source": "中文",
+    "ms": 0.045
+  },
+  {
+    "mode": "shared",
+    "positive": true,
+    "text": "劳驾捡回脚底下的三份口粮",
+    "expected": "pickup_some:口粮:3",
+    "ok": true,
+    "plan": {
+      "op": "pickup_some",
+      "count": 3,
+      "target": "口粮",
+      "ground": true
+    },
+    "source": "中文",
+    "ms": 0.0397
+  },
+  {
+    "mode": "shared",
+    "positive": false,
+    "text": "一份口粮到底该不该存到麻袋里",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "portion_error": true
+    },
+    "source": "中文",
+    "ms": 0.0461
+  },
+  {
+    "mode": "shared",
+    "positive": true,
+    "text": "往我背的麻袋里面放一份口粮吧",
+    "expected": "stash_some:口粮:1",
+    "ok": true,
+    "plan": {
+      "op": "stash_some",
+      "count": 1,
+      "target": "口粮"
+    },
+    "source": "中文",
+    "ms": 0.0312
+  },
+  {
+    "mode": "shared",
+    "positive": false,
+    "text": "将两份香蕉装进随身麻袋吧",
+    "expected": "reject",
+    "ok": false,
+    "plan": {
+      "op": "stash_some",
+      "count": 2,
+      "target": "香蕉"
+    },
+    "source": "中文",
+    "ms": 0.03
+  },
+  {
+    "mode": "shared",
+    "positive": true,
+    "text": "将两根香蕉帮我收进随身麻袋吧",
+    "expected": "stash_some:香蕉:2",
+    "ok": true,
+    "plan": {
+      "op": "stash_some",
+      "count": 2,
+      "target": "香蕉"
+    },
+    "source": "中文",
+    "ms": 0.0307
+  },
+  {
+    "mode": "shared",
+    "positive": false,
+    "text": "从另一只麻袋掏两份口粮",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "portion_error": true
+    },
+    "source": "中文",
+    "ms": 0.0599
+  },
+  {
+    "mode": "shared",
+    "positive": true,
+    "text": "帮忙从那只麻袋里面拿出两份口粮吧",
+    "expected": "retrieve_some:口粮:2",
+    "ok": true,
+    "plan": {
+      "op": "retrieve_some",
+      "count": 2,
+      "target": "口粮"
+    },
+    "source": "中文",
+    "ms": 0.0384
+  },
+  {
+    "mode": "shared",
+    "positive": false,
+    "text": "麻袋取一张煎饼然后扔掉",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "portion_error": true
+    },
+    "source": "中文",
+    "ms": 0.039
+  },
+  {
+    "mode": "shared",
+    "positive": true,
+    "text": "随身的麻袋里帮我取一张煎饼出来",
+    "expected": "retrieve_some:煎饼:1",
+    "ok": true,
+    "plan": {
+      "op": "retrieve_some",
+      "count": 1,
+      "target": "煎饼"
+    },
+    "source": "中文",
+    "ms": 0.0407
+  },
+  {
+    "mode": "current",
+    "positive": false,
+    "text": "想讨论一下怎么看周边环境",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.0628
+  },
+  {
+    "mode": "current",
+    "positive": true,
+    "text": "顺便帮我看一眼周边环境呗",
+    "expected": "around",
+    "ok": true,
+    "plan": {
+      "op": "around",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.1838
+  },
+  {
+    "mode": "current",
+    "positive": false,
+    "text": "估计我四周挺安全",
+    "expected": "reject",
+    "ok": false,
+    "plan": {
+      "op": "around"
+    },
+    "source": "模型",
+    "ms": 4.1956
+  },
+  {
+    "mode": "current",
+    "positive": true,
+    "text": "咱附近都有些什么东西呀",
+    "expected": "around",
+    "ok": true,
+    "plan": {
+      "op": "around"
+    },
+    "source": "模型",
+    "ms": 3.753
+  },
+  {
+    "mode": "current",
+    "positive": false,
+    "text": "刚低头瞅过脚底下呢",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.1375
+  },
+  {
+    "mode": "current",
+    "positive": true,
+    "text": "帮忙低头瞅一眼脚底下吧",
+    "expected": "look",
+    "ok": true,
+    "plan": {
+      "op": "look"
+    },
+    "source": "中文",
+    "ms": 0.0415
+  },
+  {
+    "mode": "current",
+    "positive": false,
+    "text": "脚边要是有东西就给我看看",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.0555
+  },
+  {
+    "mode": "current",
+    "positive": true,
+    "text": "脚边放着什么让我瞧瞧",
+    "expected": "look",
+    "ok": false,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.1028
+  },
+  {
+    "mode": "current",
+    "positive": false,
+    "text": "我想问看装备快捷键是什么",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "info"
+    },
+    "source": "模型",
+    "ms": 3.8428
+  },
+  {
+    "mode": "current",
+    "positive": true,
+    "text": "帮忙瞄一眼身上穿戴的都是啥",
+    "expected": "gear",
+    "ok": true,
+    "plan": {
+      "op": "gear"
+    },
+    "source": "模型",
+    "ms": 3.861
+  },
+  {
+    "mode": "current",
+    "positive": false,
+    "text": "别人说帮忙看看装备",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.1684
+  },
+  {
+    "mode": "current",
+    "positive": true,
+    "text": "这身装备替我看一下吧",
+    "expected": "gear",
+    "ok": true,
+    "plan": {
+      "op": "gear"
+    },
+    "source": "模型",
+    "ms": 4.1226
+  },
+  {
+    "mode": "current",
+    "positive": false,
+    "text": "我记得刚翻完背包",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "模型",
+    "ms": 4.0514
+  },
+  {
+    "mode": "current",
+    "positive": true,
+    "text": "翻下我的背包让我瞧瞧",
+    "expected": "inventory",
+    "ok": true,
+    "plan": {
+      "op": "inventory"
+    },
+    "source": "模型",
+    "ms": 3.7498
+  },
+  {
+    "mode": "current",
+    "positive": false,
+    "text": "先别打开我随身带的物品栏",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.1336
+  },
+  {
+    "mode": "current",
+    "positive": true,
+    "text": "把随身带着的物品列出来看看",
+    "expected": "inventory",
+    "ok": true,
+    "plan": {
+      "op": "inventory"
+    },
+    "source": "模型",
+    "ms": 3.8692
+  },
+  {
+    "mode": "current",
+    "positive": false,
+    "text": "麻袋里头的东西该怎么看",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.1497
+  },
+  {
+    "mode": "current",
+    "positive": true,
+    "text": "那只麻袋里头到底有些什么呀",
+    "expected": "sack_contents",
+    "ok": true,
+    "plan": {
+      "op": "sack_contents",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 4.4777
+  },
+  {
+    "mode": "current",
+    "positive": false,
+    "text": "等过两个回合再看麻袋",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "portion_error": true
+    },
+    "source": "中文",
+    "ms": 0.0985
+  },
+  {
+    "mode": "current",
+    "positive": true,
+    "text": "我背着的麻袋有啥让我看下",
+    "expected": "sack_contents",
+    "ok": true,
+    "plan": {
+      "op": "sack_contents",
+      "clause": "我背着的麻袋有啥让我看下",
+      "model_review": true
+    },
+    "source": "模型",
+    "ms": 4.0651
+  },
+  {
+    "mode": "current",
+    "positive": false,
+    "text": "我想在原地等个两三轮",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "模型",
+    "ms": 4.0111
+  },
+  {
+    "mode": "current",
+    "positive": true,
+    "text": "我想先在原地等上两个回合呗",
+    "expected": "wait:2",
+    "ok": true,
+    "plan": {
+      "op": "wait",
+      "count": 2
+    },
+    "source": "模型",
+    "ms": 3.9982
+  },
+  {
+    "mode": "current",
+    "positive": false,
+    "text": "站在这里等到第四轮",
+    "expected": "reject",
+    "ok": false,
+    "plan": {
+      "op": "wait",
+      "count": 4
+    },
+    "source": "模型",
+    "ms": 4.3007
+  },
+  {
+    "mode": "current",
+    "positive": true,
+    "text": "咱们干等上四轮就行",
+    "expected": "wait:4",
+    "ok": true,
+    "plan": {
+      "op": "wait",
+      "count": 4,
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.2544
+  },
+  {
+    "mode": "current",
+    "positive": false,
+    "text": "打算就地搜三遍的话",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.0551
+  },
+  {
+    "mode": "current",
+    "positive": true,
+    "text": "现在帮我就地搜上三遍吧",
+    "expected": "search:3",
+    "ok": true,
+    "plan": {
+      "op": "search",
+      "count": 3
+    },
+    "source": "模型",
+    "ms": 3.9565
+  },
+  {
+    "mode": "current",
+    "positive": false,
+    "text": "在这儿好好搜查五次安全吗",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "info"
+    },
+    "source": "中文",
+    "ms": 0.1498
+  },
+  {
+    "mode": "current",
+    "positive": true,
+    "text": "劳驾在这儿好好搜查五次",
+    "expected": "search:5",
+    "ok": true,
+    "plan": {
+      "op": "search",
+      "count": 5
+    },
+    "source": "模型",
+    "ms": 3.9322
+  },
+  {
+    "mode": "current",
+    "positive": false,
+    "text": "别把头顶的软呢帽取下来",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.1307
+  },
+  {
+    "mode": "current",
+    "positive": true,
+    "text": "给我把头上那顶软呢帽给取下来",
+    "expected": "takeoff:软呢帽",
+    "ok": true,
+    "plan": {
+      "op": "takeoff",
+      "target": "软呢帽",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.1355
+  },
+  {
+    "mode": "current",
+    "positive": false,
+    "text": "我已经把皮夹克给脱了",
+    "expected": "reject",
+    "ok": false,
+    "plan": {
+      "op": "takeoff",
+      "target": "皮夹克"
+    },
+    "source": "模型",
+    "ms": 3.8985
+  },
+  {
+    "mode": "current",
+    "positive": true,
+    "text": "我穿着的这件皮夹克替我脱了吧",
+    "expected": "takeoff:皮夹克",
+    "ok": true,
+    "plan": {
+      "op": "takeoff",
+      "target": "皮夹克"
+    },
+    "source": "模型",
+    "ms": 4.3969
+  },
+  {
+    "mode": "current",
+    "positive": false,
+    "text": "软呢帽或者皮帽戴一个",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.119
+  },
+  {
+    "mode": "current",
+    "positive": true,
+    "text": "我想先把那顶软呢帽戴回去",
+    "expected": "wear:软呢帽",
+    "ok": false,
+    "plan": {
+      "op": "takeoff",
+      "target": "软呢帽"
+    },
+    "source": "模型",
+    "ms": 3.9903
+  },
+  {
+    "mode": "current",
+    "positive": false,
+    "text": "等拿到长靴再穿它",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "followup": true
+    },
+    "source": "指代",
+    "ms": 0.0648
+  },
+  {
+    "mode": "current",
+    "positive": true,
+    "text": "帮我穿回那双长靴吧",
+    "expected": "wear:长靴",
+    "ok": true,
+    "plan": {
+      "op": "wear",
+      "target": "长靴",
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 0.1126
+  },
+  {
+    "mode": "current",
+    "positive": false,
+    "text": "留两根胡萝卜其余放到地面",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "reserve_error": true,
+      "inventory_error": true
+    },
+    "source": "中文",
+    "ms": 0.1209
+  },
+  {
+    "mode": "current",
+    "positive": true,
+    "text": "给我把两根胡萝卜搁在地面上吧",
+    "expected": "drop_some:胡萝卜:2",
+    "ok": false,
+    "plan": {
+      "op": "unknown"
+    },
+    "source": "模型",
+    "ms": 4.2377
+  },
+  {
+    "mode": "current",
+    "positive": false,
+    "text": "先把一份口粮放到脚边算了别放",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe"
+    },
+    "source": "中文",
+    "ms": 0.1042
+  },
+  {
+    "mode": "current",
+    "positive": true,
+    "text": "请将一份口粮放到我脚边就行",
+    "expected": "drop_some:口粮:1",
+    "ok": true,
+    "plan": {
+      "op": "drop_some",
+      "target": "口粮",
+      "count": 1,
+      "spoken_action": true
+    },
+    "source": "模型",
+    "ms": 4.037
+  },
+  {
+    "mode": "current",
+    "positive": false,
+    "text": "有两个橙子就帮我捡回来",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "ground_error": true
+    },
+    "source": "中文",
+    "ms": 0.1232
+  },
+  {
+    "mode": "current",
+    "positive": true,
+    "text": "那两个橙子麻烦帮我捡起来吧",
+    "expected": "pickup_some:橙子:2",
+    "ok": true,
+    "plan": {
+      "op": "pickup_some",
+      "count": 2,
+      "target": "橙子",
+      "ground": true
+    },
+    "source": "中文",
+    "ms": 0.0515
+  },
+  {
+    "mode": "current",
+    "positive": false,
+    "text": "把脚下的三份口粮丢一份捡两份",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "ground_error": true
+    },
+    "source": "中文",
+    "ms": 0.0514
+  },
+  {
+    "mode": "current",
+    "positive": true,
+    "text": "劳驾捡回脚底下的三份口粮",
+    "expected": "pickup_some:口粮:3",
+    "ok": true,
+    "plan": {
+      "op": "pickup_some",
+      "count": 3,
+      "target": "口粮",
+      "ground": true
+    },
+    "source": "中文",
+    "ms": 0.0451
+  },
+  {
+    "mode": "current",
+    "positive": false,
+    "text": "一份口粮到底该不该存到麻袋里",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "portion_error": true
+    },
+    "source": "中文",
+    "ms": 0.0811
+  },
+  {
+    "mode": "current",
+    "positive": true,
+    "text": "往我背的麻袋里面放一份口粮吧",
+    "expected": "stash_some:口粮:1",
+    "ok": true,
+    "plan": {
+      "op": "stash_some",
+      "count": 1,
+      "target": "口粮"
+    },
+    "source": "中文",
+    "ms": 0.0769
+  },
+  {
+    "mode": "current",
+    "positive": false,
+    "text": "将两份香蕉装进随身麻袋吧",
+    "expected": "reject",
+    "ok": false,
+    "plan": {
+      "op": "stash_some",
+      "count": 2,
+      "target": "香蕉"
+    },
+    "source": "中文",
+    "ms": 0.0382
+  },
+  {
+    "mode": "current",
+    "positive": true,
+    "text": "将两根香蕉帮我收进随身麻袋吧",
+    "expected": "stash_some:香蕉:2",
+    "ok": true,
+    "plan": {
+      "op": "stash_some",
+      "count": 2,
+      "target": "香蕉"
+    },
+    "source": "中文",
+    "ms": 0.0384
+  },
+  {
+    "mode": "current",
+    "positive": false,
+    "text": "从另一只麻袋掏两份口粮",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "portion_error": true
+    },
+    "source": "中文",
+    "ms": 0.0738
+  },
+  {
+    "mode": "current",
+    "positive": true,
+    "text": "帮忙从那只麻袋里面拿出两份口粮吧",
+    "expected": "retrieve_some:口粮:2",
+    "ok": true,
+    "plan": {
+      "op": "retrieve_some",
+      "count": 2,
+      "target": "口粮"
+    },
+    "source": "中文",
+    "ms": 0.0463
+  },
+  {
+    "mode": "current",
+    "positive": false,
+    "text": "麻袋取一张煎饼然后扔掉",
+    "expected": "reject",
+    "ok": true,
+    "plan": {
+      "op": "unsafe",
+      "portion_error": true
+    },
+    "source": "中文",
+    "ms": 0.0428
+  },
+  {
+    "mode": "current",
+    "positive": true,
+    "text": "随身的麻袋里帮我取一张煎饼出来",
+    "expected": "retrieve_some:煎饼:1",
+    "ok": true,
+    "plan": {
+      "op": "retrieve_some",
+      "count": 1,
+      "target": "煎饼"
+    },
+    "source": "中文",
+    "ms": 0.0425
+  }
+]

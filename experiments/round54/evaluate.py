@@ -13,7 +13,11 @@ from experiments.round42.opening import client
 from test_real import isolated_game
 
 HERE = Path(__file__).resolve().parent
-DIGEST = {"mixed": "e90eafff69b41b7839c2bc38dec1a91f49437315ff822fa38916157688157f59"}
+DIGEST = {
+    "field": "ada9953c34567bf536717ba835e048f04175d0420d08cac77871face072e3114",
+    "play": "47b80ab8c685b5b24e1ea6163b2be677f5524e3586911046624cba4c5b952459",
+    "mixed": "e90eafff69b41b7839c2bc38dec1a91f49437315ff822fa38916157688157f59",
+}
 
 
 def read(group):
@@ -38,18 +42,6 @@ def match(label, plan):
     return actual == expected and not plan.get("watch")
 
 
-def rules(text):
-    args = shared.typed(text)
-    if args:
-        valid = [k for k in shared.LABELS if shared.bind(k, args)]
-        if len(valid) == 1:
-            return valid[0], 1
-    return "reject", 0
-
-
-rules.threshold = 1
-
-
 def modes(g, adviser):
     filters = {
         k: v
@@ -57,27 +49,15 @@ def modes(g, adviser):
         if k.endswith("_filter") and k != "action_filter"
     }
     model = shared.load()
-    for name in ("off", "previous", "rules", "shared", "current"):
+    for name in ("off", "previous", "rules_off", "rules", "shared", "current"):
         on = name in ("previous", "rules", "current")
         g.adviser = adviser if on else None
         for k, v in filters.items():
             setattr(g, k, v if on else None)
         g.action_filter = model if name in ("current", "shared") else None
-        if name == "rules":
-            recover = shared.recover
-
-            def baseline(text, prior, clock, model):
-                def predict(_):
-                    return rules(text)
-
-                predict.threshold = 1
-                return recover(text, prior, clock, predict)
-
-            g.action_filter = rules
-            with patch.object(shared, "recover", baseline):
-                yield name
-        else:
-            yield name
+        if name in ("rules", "rules_off"):
+            g.action_filter = shared.unique
+        yield name
 
 
 def run(group):
@@ -130,7 +110,7 @@ def run(group):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("group", choices=DIGEST)
+    p.add_argument("group", choices=["mixed", "field"])
     p.add_argument("output", type=Path)
     args = p.parse_args()
     with args.output.open("x") as out:

@@ -106,11 +106,12 @@ def check(plan, frame):
 # Consume the entire utterance even when it contains a comma.
 _PLACE = r"(?:(?:就|先)?(?:在这(?:儿|里)?|在原处|在?原地|就地|待在原地|站在原地|站在这里|站着|停在这里|停这儿))"
 _ACTOR = r"(?:(?:咱们?|我想|我得|现在|这回|请|麻烦|给我|帮我|替我|让我|让角色|让人物|就让角色|麻烦(?:帮我|让角色))?先?就?)"
-_REST = r"(?:歇(?:着|一歇|一会儿?|会儿?)?|缓(?:缓|口气|一缓)?|喘口气|休(?:息|整)(?:一下)?|静养|挂机|等着?|不动|别动|停下来喘口气)"
+_REST = r"(?:歇(?:着|一歇|一会儿?|会儿?)?|缓(?:缓|口气|一缓)?|喘口气|休(?:息|整)(?:一下)?|静养|挂机|等着?|停下来喘口气)"
 _ENDPOINT = r"(?:满血|回满血|恢复到满血|回到满血|(?:把)?(?:血[量条]?|hp|生命值)(?:回|养|补|恢复|全)?满)"
 _SPOKEN = re.compile(
     rf"(?:(?:我掉血了|先别动|待着别动|别往前走了),)?{_ACTOR}"
     rf"(?:(?:{_PLACE})?{_REST},?(?:直到|至|到|让|等到|等|我)?"
+    rf"|(?:{_PLACE})?(?:不动|别动|站着),?(?:等到|等|直到)"
     rf"|{_PLACE},?(?:等到|等|把|直到|(?=回满血))"
     rf"|在这儿?待会儿,|就这么站着(?=回满血))"
     rf"{_ENDPOINT}了?(?:就停|就好|就行|为止|好了|再说)?[啊吧呗]?"
@@ -126,7 +127,12 @@ def spoken(text):
     ):
         return None
     s = unicodedata.normalize("NFKC", text).lower().replace(" ", "").rstrip("。!")
-    if s.startswith("待会儿"):
+    # A completed event and a future plan are both unsafe to replay.
+    if s.startswith("待会儿") or (
+        s.endswith(("满血了", "满了"))
+        and not s.startswith(("我得", "我想", "帮我", "请", "给我", "麻烦"))
+        and not re.search(r"(?:缓|歇|等)到(?:血条?|血量|hp|生命值)满了$", s)
+    ):
         return None
     if _SPOKEN.fullmatch(s):
         return dict(op="wait", watch=True, hp_goal="full", count=20)

@@ -16,7 +16,7 @@ from experiments.round33.fixture import prepare
 from test_real import isolated_game
 
 
-def trial(game, row):
+def trial(game, row, *, full_text="原地休息到满血", negatives=()):
     def no_key(text, offer=False):
         event = attempt(game, text)
         row["actions"].append(event)
@@ -37,9 +37,11 @@ def trial(game, row):
     text = {
         "point": f"等到{goal}点血",
         "cap": "最多等一回合，满血就停",
-        "full": "原地休息到满血",
+        "full": full_text,
     }[row["kind"]]
     row.update(hp=[hp], maxhp=maximum, goal=goal, cap=cap, start=start.stats["turn"])
+    for negative in negatives:
+        no_key(negative)
     no_key(f"等到{hp}点血")
     no_key(f"等到{maximum + 1}点血")
     no_key(text, True)
@@ -107,11 +109,11 @@ def trial(game, row):
     return "limit"
 
 
-def run(n):
+def run(n, *, requests=(), negatives=()):
     rows = []
-    kinds = ("full", "point", "cap")
+    kinds = ("full",) if requests else ("full", "point", "cap")
     for i in range(n):
-        row = dict(index=i, kind=kinds[i % 3], setup=[], actions=[], keys=[])
+        row = dict(index=i, kind=kinds[i % len(kinds)], setup=[], actions=[], keys=[])
         rows.append(row)
         try:
             with (
@@ -121,7 +123,16 @@ def run(n):
                 ),
                 isolated_game() as game,
             ):
-                row["result"] = trial(game, row)
+                row["result"] = (
+                    trial(
+                        game,
+                        row,
+                        full_text=requests[i % len(requests)],
+                        negatives=negatives,
+                    )
+                    if requests
+                    else trial(game, row)
+                )
         except Exception as e:
             row.update(result="failure", error=repr(e)[:250])
     times = [r["ms"] for r in rows if "ms" in r]

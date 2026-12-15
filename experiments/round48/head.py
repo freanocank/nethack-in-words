@@ -26,3 +26,21 @@ PATTERNS = tuple(
 HEAD = BinaryHead(
     "approach-v1", OUT / "light.json", OUT / "intent.safetensors", PATTERNS, 5
 )
+
+SECOND = BinaryHead(
+    "approach-v2",
+    OUT.parent / "contrast" / "char_cues.json",
+    None,
+    PATTERNS
+    + tuple(
+        map(
+            re.compile,
+            (
+                r"貌似|似乎|估计|应该|好像|也许|或许|猜|该|以为|可能|觉得|看起来|大概|建议|打算|准备|应当|原来|之前",
+                r"是(?!终点|目的地)|风险|有点|冒险|容易|困难|么|有用|太|比较|好处|划算|缓|队友|主意|命令|要求|计划|想法|意思|例子|提议|朋友|有意义",
+                r"站定|停一下|就停|过去,|走过去|终点|带到|送我|站着|领我",
+            ),
+        )
+    ),
+    5,
+)

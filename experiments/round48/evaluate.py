@@ -14,7 +14,8 @@ from experiments.encoder.model import BASE, load_model
 from experiments.round5.data import LEGACY
 from experiments.round42.opening import client
 from experiments.round47 import evaluate as previous
-from experiments.round48.head import HEAD, OUT
+from experiments.round48.contrast import pairs
+from experiments.round48.head import HEAD, OUT, SECOND
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
@@ -29,6 +30,14 @@ def submit(text):
 
 
 submit.threshold = 1.0
+
+
+def rules(text):
+    flags = SECOND.cues(text)
+    return float(not any(flags[3:-1]))
+
+
+rules.threshold = 1.0
 
 
 def prompts(name):
@@ -89,6 +98,7 @@ def compare(cases, adviser, score, seen):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--contrast", type=Path, default=SECOND.light)
     p.add_argument("--model", type=Path, default=OUT)
     p.add_argument("--group", choices=[*HASHES, "history"], required=True)
     args = p.parse_args()
@@ -100,18 +110,26 @@ def main():
         for name in ("train", "dev")
         for s in (args.model / (name + ".jsonl")).read_text().splitlines()
     }
+    more = {r["text"] for rows in pairs() for r in rows}
     with client(True) as adviser:
         for name, model in {
             "off": None,
             "previous": None,
             "slots": submit,
+            "rules": rules,
+            "second": SECOND.load_light(args.contrast),
             "char": HEAD.load_light(args.model / "char.json"),
             "char_cues": HEAD.load_light(args.model / "char_cues.json"),
             "minilm": HEAD.load(
                 load_model(LEGACY, BASE).eval(), args.model / HEAD.weights.name
             ),
         }.items():
-            result = compare(cases, adviser if name != "off" else None, model, seen)
+            result = compare(
+                cases,
+                adviser if name != "off" else None,
+                model,
+                more if name == "second" else seen,
+            )
             print(name, result["stats"], flush=True)
             (args.output / (name + ".json")).write_text(
                 json.dumps(result, ensure_ascii=False, indent=2) + "\n"

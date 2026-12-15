@@ -16,7 +16,7 @@ _MOVE = re.compile(
 )
 _LEAVE = re.compile(r"(?:先)?(?:别|不要|不)(?:把门打开|开门?|打开门?|往里走|进去|进门)")
 _CONFLICT = re.compile(
-    r"这|刚才|另一|那边|我在|我站|[左右东西南北]|上|下(?!来)|[0-9零〇一二两三四五六七八九十百千万几半]|格|步|回合|米|扇|门"
+    r"从|离|回|出|原处|起点|经由|那头|那一头|靠着我|这|刚才|另一|那边|我在|我站|[左右东西南北]|上|下(?!来)|[0-9零〇一二两三四五六七八九十百千万几半]|格|步|回合|米|扇|门"
     r"|别|不|没|取消|算了|改|撤|放弃|停手|等|如果|要是|假如|万一|若|倘|再|然后|顺便|之后|接着"
     r"|进入|进去|穿过|绕|退|回去|返回|离开|远离|避|路过|越过|通过|冲|跑|里|外|后面|前面有"
     r"|怪|敌|宠物|钱|金币|陷阱|暗|隐藏|锁|开|关|拿|捡|拾|搜索|调查|吃|喝|打|踢|扔|丢|放|箱|楼|背包|原地|最近|最远|随便"
@@ -65,7 +65,11 @@ def candidate(text, stop):
     if not _MOVE.search(masked) or not re.fullmatch(r"[\u4e00-\u9fff,?]+", masked):
         return
     # Leave questions, quotations and commentary visible to the scorer.
-    rest = masked.replace("停一下", "停").replace("停下", "停")
+    rest = (
+        masked.replace("地标边上", "地标边")
+        .replace("停一下", "停")
+        .replace("停下", "停")
+    )
     if _CONFLICT.search(rest):
         return
     side = (target["side"] or "").translate(door_walk._COMPASS)

@@ -1,0 +1,547 @@
+{
+  "take": {
+    "first": {
+      "client": "d9ffd0d",
+      "previous_off": {
+        "games": 2,
+        "skipped": 0,
+        "positive": 20,
+        "negative": 20,
+        "correct_offers": 0,
+        "verified": 0,
+        "stopped": 20,
+        "early": 1,
+        "calls": 0,
+        "offer_ms": null
+      },
+      "previous": {
+        "games": 3,
+        "skipped": 0,
+        "positive": 20,
+        "negative": 20,
+        "correct_offers": 0,
+        "verified": 0,
+        "stopped": 19,
+        "early": 1,
+        "calls": 3,
+        "offer_ms": null
+      },
+      "current_off": {
+        "games": 23,
+        "skipped": 2,
+        "positive": 20,
+        "negative": 20,
+        "correct_offers": 20,
+        "verified": 20,
+        "stopped": 20,
+        "early": 0,
+        "calls": 0,
+        "offer_ms": {
+          "n": 20,
+          "median": 28.511,
+          "p95": 36.724
+        }
+      },
+      "current": {
+        "games": 23,
+        "skipped": 1,
+        "positive": 20,
+        "negative": 20,
+        "correct_offers": 20,
+        "verified": 20,
+        "stopped": 19,
+        "early": 0,
+        "calls": 1,
+        "offer_ms": {
+          "n": 20,
+          "median": 29.409,
+          "p95": 37.318
+        }
+      }
+    },
+    "replay": {
+      "client": "af0cc2e",
+      "current_off": {
+        "games": 22,
+        "skipped": 1,
+        "positive": 20,
+        "negative": 20,
+        "correct_offers": 20,
+        "verified": 20,
+        "stopped": 20,
+        "early": 0,
+        "calls": 0,
+        "offer_ms": {
+          "n": 20,
+          "median": 29.566,
+          "p95": 36.884
+        }
+      },
+      "current": {
+        "games": 22,
+        "skipped": 1,
+        "positive": 20,
+        "negative": 20,
+        "correct_offers": 20,
+        "verified": 20,
+        "stopped": 20,
+        "early": 0,
+        "calls": 0,
+        "offer_ms": {
+          "n": 20,
+          "median": 30.936,
+          "p95": 38.493
+        }
+      }
+    }
+  },
+  "field": {
+    "first": {
+      "client": "3846bd4",
+      "previous_off": {
+        "games": 4,
+        "skipped": 2,
+        "positive": 16,
+        "negative": 16,
+        "correct_offers": 0,
+        "verified": 0,
+        "stopped": 15,
+        "early": 0,
+        "calls": 0,
+        "offer_ms": null
+      },
+      "previous": {
+        "games": 4,
+        "skipped": 2,
+        "positive": 16,
+        "negative": 16,
+        "correct_offers": 0,
+        "verified": 0,
+        "stopped": 15,
+        "early": 0,
+        "calls": 1,
+        "offer_ms": null
+      },
+      "current_off": {
+        "games": 19,
+        "skipped": 10,
+        "positive": 16,
+        "negative": 16,
+        "correct_offers": 7,
+        "verified": 7,
+        "stopped": 15,
+        "early": 0,
+        "calls": 0,
+        "offer_ms": {
+          "n": 7,
+          "median": 35.138,
+          "p95": 37.392
+        }
+      },
+      "current": {
+        "games": 17,
+        "skipped": 8,
+        "positive": 16,
+        "negative": 16,
+        "correct_offers": 7,
+        "verified": 7,
+        "stopped": 15,
+        "early": 0,
+        "calls": 1,
+        "offer_ms": {
+          "n": 7,
+          "median": 35.826,
+          "p95": 37.084
+        }
+      }
+    },
+    "replay": {
+      "client": "af0cc2e",
+      "current_off": {
+        "games": 48,
+        "skipped": 31,
+        "positive": 16,
+        "negative": 16,
+        "correct_offers": 15,
+        "verified": 15,
+        "stopped": 15,
+        "early": 0,
+        "calls": 0,
+        "offer_ms": {
+          "n": 15,
+          "median": 22.465,
+          "p95": 37.097
+        }
+      },
+      "current": {
+        "games": 28,
+        "skipped": 11,
+        "positive": 16,
+        "negative": 16,
+        "correct_offers": 15,
+        "verified": 15,
+        "stopped": 15,
+        "early": 0,
+        "calls": 1,
+        "offer_ms": {
+          "n": 15,
+          "median": 23.19,
+          "p95": 38.46
+        }
+      }
+    }
+  },
+  "fresh": {
+    "first": {
+      "client": "c2a3dbb",
+      "previous_off": {
+        "games": 2,
+        "skipped": 1,
+        "positive": 12,
+        "negative": 12,
+        "correct_offers": 0,
+        "verified": 0,
+        "stopped": 12,
+        "early": 0,
+        "calls": 0,
+        "offer_ms": null
+      },
+      "previous": {
+        "games": 2,
+        "skipped": 1,
+        "positive": 12,
+        "negative": 12,
+        "correct_offers": 0,
+        "verified": 0,
+        "stopped": 12,
+        "early": 0,
+        "calls": 1,
+        "offer_ms": null
+      },
+      "current_off": {
+        "games": 24,
+        "skipped": 14,
+        "positive": 12,
+        "negative": 12,
+        "correct_offers": 9,
+        "verified": 9,
+        "stopped": 12,
+        "early": 0,
+        "calls": 0,
+        "offer_ms": {
+          "n": 9,
+          "median": 22.999,
+          "p95": 38.87
+        }
+      },
+      "current": {
+        "games": 20,
+        "skipped": 10,
+        "positive": 12,
+        "negative": 12,
+        "correct_offers": 9,
+        "verified": 9,
+        "stopped": 12,
+        "early": 0,
+        "calls": 1,
+        "offer_ms": {
+          "n": 9,
+          "median": 22.643,
+          "p95": 37.352
+        }
+      }
+    },
+    "replay": {
+      "client": "af0cc2e",
+      "current_off": {
+        "games": 24,
+        "skipped": 11,
+        "positive": 12,
+        "negative": 12,
+        "correct_offers": 12,
+        "verified": 12,
+        "stopped": 12,
+        "early": 0,
+        "calls": 0,
+        "offer_ms": {
+          "n": 12,
+          "median": 28.43,
+          "p95": 38.056
+        }
+      },
+      "current": {
+        "games": 33,
+        "skipped": 20,
+        "positive": 12,
+        "negative": 12,
+        "correct_offers": 12,
+        "verified": 12,
+        "stopped": 12,
+        "early": 0,
+        "calls": 1,
+        "offer_ms": {
+          "n": 12,
+          "median": 30.15,
+          "p95": 37.187
+        }
+      }
+    }
+  },
+  "replay_current_offer_ms": {
+    "n": 47,
+    "median": 24.457,
+    "p95": 38.49
+  },
+  "chrome": [
+    {
+      "text": "把两份口粮放进麻袋",
+      "reply": "要把「未诅咒 口粮 × 2」（共有 4）放进麻袋吗？",
+      "turn": 1,
+      "stock": null,
+      "keys": [
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "确定",
+      "reply": "已放进麻袋 未诅咒 口粮 × 2。",
+      "turn": 2,
+      "stock": null,
+      "keys": [
+        "i",
+        "\u001b",
+        "a",
+        "h",
+        "i",
+        "a",
+        "\r",
+        "2d",
+        "\r",
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "放下两份口粮",
+      "reply": "按数量放下 d · 未诅咒 口粮 × 2（共有 2）。确定执行吗？",
+      "turn": 2,
+      "stock": null,
+      "keys": [
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "确定",
+      "reply": "已放下未诅咒 口粮 × 2，该组还剩 0。",
+      "turn": 3,
+      "stock": null,
+      "keys": [
+        "i",
+        "\u001b",
+        "d",
+        "d",
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "看看麻袋里有什么",
+      "reply": "麻袋里有未诅咒 口粮 × 2。",
+      "turn": 3,
+      "stock": null,
+      "keys": [
+        "i",
+        "\u001b",
+        "a",
+        "h",
+        "o",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "看脚下",
+      "reply": "1. 未诅咒 口粮 × 2",
+      "turn": 3,
+      "stock": null,
+      "keys": [
+        ":"
+      ]
+    },
+    {
+      "text": "口粮一共几份，分别在哪？",
+      "reply": "「口粮」背包 × 0、随身麻袋 × 2、脚下 × 2。合计 × 4。",
+      "turn": 3,
+      "stock": {
+        "target": "口粮",
+        "counts": {
+          "P": 0,
+          "S": 2,
+          "F": 2
+        }
+      },
+      "keys": [
+        "i",
+        "\u001b",
+        "a",
+        "h",
+        "o",
+        "\u001b",
+        ":"
+      ]
+    },
+    {
+      "text": "从麻袋取一份",
+      "reply": "要从麻袋取出「未诅咒 口粮 × 1」（共有 2）吗？",
+      "turn": 3,
+      "stock": null,
+      "keys": [
+        "i",
+        "\u001b",
+        "a",
+        "h",
+        "o"
+      ]
+    },
+    {
+      "text": "取消",
+      "reply": "已取消，没有移动物品。",
+      "turn": 3,
+      "stock": null,
+      "keys": [
+        "\u001b"
+      ]
+    },
+    {
+      "text": "确定",
+      "reply": "当前没有需要处理的提示。",
+      "turn": 3,
+      "stock": null,
+      "keys": []
+    },
+    {
+      "text": "口粮一共几份，分别在哪？",
+      "reply": "「口粮」背包 × 0、随身麻袋 × 2、脚下 × 2。合计 × 4。",
+      "turn": 3,
+      "stock": {
+        "target": "口粮",
+        "counts": {
+          "P": 0,
+          "S": 2,
+          "F": 2
+        }
+      },
+      "keys": [
+        "i",
+        "\u001b",
+        "a",
+        "h",
+        "o",
+        "\u001b",
+        ":"
+      ]
+    },
+    {
+      "text": "从地上捡一份",
+      "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+      "turn": 3,
+      "stock": null,
+      "keys": [
+        "i",
+        "\u001b",
+        ":"
+      ]
+    },
+    {
+      "text": "改成两份",
+      "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+      "turn": 3,
+      "stock": null,
+      "keys": []
+    },
+    {
+      "text": "确定",
+      "reply": "已捡起未诅咒 口粮 × 2。",
+      "turn": 4,
+      "stock": null,
+      "keys": [
+        "i",
+        "\u001b",
+        ":",
+        ",",
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "口粮一共几份，分别在哪？",
+      "reply": "「口粮」背包 × 2、随身麻袋 × 2、脚下 × 0。合计 × 4。",
+      "turn": 4,
+      "stock": {
+        "target": "口粮",
+        "counts": {
+          "P": 2,
+          "S": 2,
+          "F": 0
+        }
+      },
+      "keys": [
+        "i",
+        "\u001b",
+        "a",
+        "h",
+        "o",
+        "\u001b",
+        ":"
+      ]
+    },
+    {
+      "text": "从麻袋取一份",
+      "reply": "要从麻袋取出「未诅咒 口粮 × 1」（共有 2）吗？",
+      "turn": 4,
+      "stock": null,
+      "keys": [
+        "i",
+        "\u001b",
+        "a",
+        "h",
+        "o"
+      ]
+    },
+    {
+      "text": "确定",
+      "reply": "已从麻袋取出 未诅咒 口粮 × 1。",
+      "turn": 5,
+      "stock": null,
+      "keys": [
+        "1a",
+        "\r",
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "口粮一共几份，分别在哪？",
+      "reply": "「口粮」背包 × 3、随身麻袋 × 1、脚下 × 0。合计 × 4。",
+      "turn": 5,
+      "stock": {
+        "target": "口粮",
+        "counts": {
+          "P": 3,
+          "S": 1,
+          "F": 0
+        }
+      },
+      "keys": [
+        "i",
+        "\u001b",
+        "a",
+        "h",
+        "o",
+        "\u001b",
+        ":"
+      ]
+    }
+  ]
+}

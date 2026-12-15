@@ -128,6 +128,9 @@ function pickupPending() {
 function mealPending() {
   return data?.meal_pending === true && data.pending === "confirm";
 }
+function gearPending() {
+  return data?.pending === "confirm" && !!data.gear_summary;
+}
 function doorPending() {
   return data?.pending === "door";
 }
@@ -163,7 +166,7 @@ function canEditPickup(allowed) {
   );
 }
 function reviewPending() {
-  return walkPending() || petWaitPending() || pickupPending() || stepPending() || mealPending() || doorPending();
+  return walkPending() || petWaitPending() || pickupPending() || stepPending() || mealPending() || doorPending() || gearPending();
 }
 // Choosing a meal or checking a clause can lead to a new proposal. Keep the
 // same input guards, but never expose the fixed approval button in those states.
@@ -189,6 +192,7 @@ function canApprove() {
     const n = data.walk_length;
     return currentSummary(data.walk_summary) && Number.isInteger(n) && n >= 1 && n <= 20 && n <= reviewEvent()?.path?.points?.length;
   }
+  if (gearPending()) return currentSummary(data.gear_summary);
   if (doorPending()) return data.door_review === true && currentSummary(data.door_summary);
   if (data?.meal_pending) {
     if (data.meal_index || data.meal_rows?.length) {
@@ -204,6 +208,7 @@ function reviewSummary(step) {
   if (say.value || composing) return "回车发送，Esc 清空";
   if (petWaitPending()) return canApprove() ? data.pet_wait_summary : "无法核对等待，请取消";
   if (walkPending()) return canApprove() ? data.walk_summary : "路线已变化，请取消";
+  if (gearPending()) return canApprove() ? data.gear_summary : "请取消后重新核对装备";
   if (doorPending()) return canApprove() ? data.door_summary : "无法核对门，请取消";
   if (mealPending()) return canApprove() ? data.meal_summary : "无法核对食物，请取消";
   if (pickupPending()) return "只捡" + data.ground_summary;
@@ -975,6 +980,15 @@ function renderChoices(f) {
           void send("等宠物一回合，再重算路线");
       });
     }
+    if (data.armor_shortcut && !data.pending && event === reviewEvent()) {
+      const request = data.armor_shortcut;
+      const control = button(box, request);
+      control.title = "核对刚才那件装备，确认后穿脱";
+      onReviewClick(control, (current) => {
+        if (event === current && data.armor_shortcut === request && !say.value && !composing && !hasDraftInHistory())
+          void send(request);
+      });
+    }
     if (data.gold_arrival && !data.pending && event === reviewEvent()) {
       for (const text of ["只拿一枚", "地上留一枚", "这堆全拿走"]) {
         const choice = button(box, text);
@@ -1442,6 +1456,8 @@ function render() {
   else if (canEditPickup() && !raw)
     say.placeholder = data.ground_count === 1 ? "可说「多拿一个」，核对后确定" : "可说「只拿一个」，核对后确定";
   else if (pickupPending() && !raw) say.placeholder = "输入「确定」拾取，或「取消」";
+  else if (gearPending() && !raw)
+    say.placeholder = data.gear_summary.includes("→") ? "可说「改成 Z 栏」，核对后确定" : "核对装备后确定或取消";
   else if (doorPending() && !raw)
     say.placeholder = canApprove() ? "核对方向后输入「确定」或「取消」" : "无法核对门，请取消后重选";
   else if (doorAction()) say.placeholder = "点选后核对方向，确定后才执行";

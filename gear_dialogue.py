@@ -106,7 +106,7 @@ def recognize(g, text):
             destination=dest,
             anchor=item.copy() if relative else None,
         )
-    if re.search(r"背包字母|背包编号|字母|[a-zA-Z]栏|改到|挪到[A-Za-z]", s):
+    if re.search(r"背包字母|背包编号|字母|[a-zA-Z]栏|(?:改到|挪到)[A-Za-z]", s):
         return dict(op="unsafe", gear_error=HINT)
     if m := RETURN.fullmatch(s):
         subject = m["subject"] or m["after"]
@@ -162,7 +162,7 @@ def offer(g, plan):
     label = f"{item['name']} × {item['count']} · {item['letter']} → {dest}"
     g.ask("confirm", dict(plan, expected=item.copy()))
     g.pending["gear_summary"] = label
-    return f"调整整组背包字母 {label}。确认后生效，可说「改成 Z 栏」或取消。"
+    return f"调整整组背包字母 {label}。核对大小写后确定，也可改字母或取消。"
 
 
 def confirm(g, question, text, key):

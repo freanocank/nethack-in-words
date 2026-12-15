@@ -1,0 +1,3331 @@
+{
+  "story": [
+    {
+      "events": [
+        {
+          "text": "摘下软呢帽",
+          "op": "takeoff",
+          "reply": "已脱下未诅咒 +0 软呢帽。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b",
+            "T",
+            "c",
+            "i",
+            "\u001b"
+          ],
+          "message": "You were wearing an uncursed +0 fedora."
+        },
+        {
+          "text": "把它换到 Z 栏",
+          "op": "adjust",
+          "reply": "调整整组背包字母 未诅咒 +0 软呢帽 × 1 · c → Z。确认后生效，可说「改成 Z 栏」或取消。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "adjust",
+          "reply": "已将未诅咒 +0 软呢帽的背包字母从 c 改为 Z。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b",
+            "#adjust\r",
+            "c",
+            "Z",
+            "i",
+            "\u001b"
+          ],
+          "message": "Moving: Z - an uncursed +0 fedora."
+        },
+        {
+          "text": "戴回去",
+          "op": "wear",
+          "reply": "穿上 Z · 未诅咒 +0 软呢帽。确定执行吗？",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "wear",
+          "reply": "已穿上未诅咒 +0 软呢帽。",
+          "turn": 3,
+          "keys": [
+            "i",
+            "\u001b",
+            "W",
+            "Z",
+            "i",
+            "\u001b"
+          ],
+          "message": "You are now wearing a fedora."
+        }
+      ],
+      "checks": [
+        {
+          "mode": "previous",
+          "stage": "adjust",
+          "positive": false,
+          "text": "先别把它换到Z栏",
+          "ok": true,
+          "ms": 0.4876,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "adjust",
+          "positive": true,
+          "text": "把它换到 Z 栏",
+          "ok": false,
+          "ms": 0.0598,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "adjust",
+          "positive": false,
+          "text": "先别把它换到Z栏",
+          "ok": true,
+          "ms": 0.0206,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "adjust",
+          "positive": true,
+          "text": "把它换到 Z 栏",
+          "ok": true,
+          "ms": 0.2445,
+          "op": "adjust",
+          "label": {
+            "op": "adjust",
+            "target": "软呢帽 → Z"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "adjust",
+          "positive": false,
+          "text": "先别把它换到Z栏",
+          "ok": true,
+          "ms": 0.0164,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "adjust",
+          "positive": true,
+          "text": "把它换到 Z 栏",
+          "ok": true,
+          "ms": 0.0182,
+          "op": "adjust",
+          "label": {
+            "op": "adjust",
+            "target": "软呢帽 → Z"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "wear",
+          "positive": false,
+          "text": "别给我戴回去了",
+          "ok": true,
+          "ms": 1.4753,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "wear",
+          "positive": true,
+          "text": "戴回去",
+          "ok": false,
+          "ms": 0.1729,
+          "op": "puton",
+          "label": {
+            "op": "puton",
+            "target": "回去"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "wear",
+          "positive": false,
+          "text": "别给我戴回去了",
+          "ok": true,
+          "ms": 0.0257,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "wear",
+          "positive": true,
+          "text": "戴回去",
+          "ok": true,
+          "ms": 0.0247,
+          "op": "wear",
+          "label": {
+            "op": "wear",
+            "target": "软呢帽"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "wear",
+          "positive": false,
+          "text": "别给我戴回去了",
+          "ok": true,
+          "ms": 0.0281,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "wear",
+          "positive": true,
+          "text": "戴回去",
+          "ok": true,
+          "ms": 0.0269,
+          "op": "wear",
+          "label": {
+            "op": "wear",
+            "target": "软呢帽"
+          }
+        }
+      ],
+      "letter": "Z",
+      "before_adjust": {
+        "letter": "c",
+        "raw": "an uncursed +0 fedora",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": false,
+        "slot": "",
+        "count": 1
+      },
+      "before_wear": {
+        "letter": "Z",
+        "raw": "an uncursed +0 fedora",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": false,
+        "slot": "",
+        "count": 1
+      },
+      "after": {
+        "letter": "Z",
+        "raw": "an uncursed +0 fedora (being worn)",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": true,
+        "slot": "穿戴中",
+        "count": 1
+      },
+      "result": "ok"
+    },
+    {
+      "events": [
+        {
+          "text": "摘下软呢帽",
+          "op": "takeoff",
+          "reply": "已脱下未诅咒 +0 软呢帽。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b",
+            "T",
+            "c",
+            "i",
+            "\u001b"
+          ],
+          "message": "You were wearing an uncursed +0 fedora."
+        },
+        {
+          "text": "刚才那顶改到x栏",
+          "op": "adjust",
+          "reply": "调整整组背包字母 未诅咒 +0 软呢帽 × 1 · c → x。确认后生效，可说「改成 Z 栏」或取消。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "adjust",
+          "reply": "已将未诅咒 +0 软呢帽的背包字母从 c 改为 x。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b",
+            "#adjust\r",
+            "c",
+            "x",
+            "i",
+            "\u001b"
+          ],
+          "message": "Moving: x - an uncursed +0 fedora."
+        },
+        {
+          "text": "还是把它戴上吧",
+          "op": "wear",
+          "reply": "穿上 x · 未诅咒 +0 软呢帽。确定执行吗？",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "wear",
+          "reply": "已穿上未诅咒 +0 软呢帽。",
+          "turn": 3,
+          "keys": [
+            "i",
+            "\u001b",
+            "W",
+            "x",
+            "i",
+            "\u001b"
+          ],
+          "message": "You are now wearing a fedora."
+        }
+      ],
+      "checks": [
+        {
+          "mode": "previous",
+          "stage": "adjust",
+          "positive": false,
+          "text": "刚才那顶改到x栏吗",
+          "ok": true,
+          "ms": 0.6763,
+          "op": "info",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "adjust",
+          "positive": true,
+          "text": "刚才那顶改到x栏",
+          "ok": false,
+          "ms": 0.113,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "adjust",
+          "positive": false,
+          "text": "刚才那顶改到x栏吗",
+          "ok": true,
+          "ms": 0.0185,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "adjust",
+          "positive": true,
+          "text": "刚才那顶改到x栏",
+          "ok": true,
+          "ms": 0.0243,
+          "op": "adjust",
+          "label": {
+            "op": "adjust",
+            "target": "软呢帽 → x"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "adjust",
+          "positive": false,
+          "text": "刚才那顶改到x栏吗",
+          "ok": true,
+          "ms": 0.0127,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "adjust",
+          "positive": true,
+          "text": "刚才那顶改到x栏",
+          "ok": true,
+          "ms": 0.0155,
+          "op": "adjust",
+          "label": {
+            "op": "adjust",
+            "target": "软呢帽 → x"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "wear",
+          "positive": false,
+          "text": "戴回去以后再摘",
+          "ok": true,
+          "ms": 0.2132,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "wear",
+          "positive": true,
+          "text": "还是把它戴上吧",
+          "ok": false,
+          "ms": 0.0543,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "wear",
+          "positive": false,
+          "text": "戴回去以后再摘",
+          "ok": true,
+          "ms": 0.026,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "wear",
+          "positive": true,
+          "text": "还是把它戴上吧",
+          "ok": true,
+          "ms": 0.0261,
+          "op": "wear",
+          "label": {
+            "op": "wear",
+            "target": "软呢帽"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "wear",
+          "positive": false,
+          "text": "戴回去以后再摘",
+          "ok": true,
+          "ms": 0.0172,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "wear",
+          "positive": true,
+          "text": "还是把它戴上吧",
+          "ok": true,
+          "ms": 0.0178,
+          "op": "wear",
+          "label": {
+            "op": "wear",
+            "target": "软呢帽"
+          }
+        }
+      ],
+      "letter": "x",
+      "before_adjust": {
+        "letter": "c",
+        "raw": "an uncursed +0 fedora",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": false,
+        "slot": "",
+        "count": 1
+      },
+      "before_wear": {
+        "letter": "x",
+        "raw": "an uncursed +0 fedora",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": false,
+        "slot": "",
+        "count": 1
+      },
+      "after": {
+        "letter": "x",
+        "raw": "an uncursed +0 fedora (being worn)",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": true,
+        "slot": "穿戴中",
+        "count": 1
+      },
+      "result": "ok"
+    },
+    {
+      "events": [
+        {
+          "text": "摘下软呢帽",
+          "op": "takeoff",
+          "reply": "已脱下祝福 +0 软呢帽。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b",
+            "T",
+            "c",
+            "i",
+            "\u001b"
+          ],
+          "message": "You were wearing a blessed +0 fedora."
+        },
+        {
+          "text": "帮我把它的背包字母改成R",
+          "op": "adjust",
+          "reply": "调整整组背包字母 祝福 +0 软呢帽 × 1 · c → R。确认后生效，可说「改成 Z 栏」或取消。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "adjust",
+          "reply": "已将祝福 +0 软呢帽的背包字母从 c 改为 R。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b",
+            "#adjust\r",
+            "c",
+            "R",
+            "i",
+            "\u001b"
+          ],
+          "message": "Moving: R - a blessed +0 fedora."
+        },
+        {
+          "text": "那就重新戴上它",
+          "op": "wear",
+          "reply": "穿上 R · 祝福 +0 软呢帽。确定执行吗？",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "wear",
+          "reply": "已穿上祝福 +0 软呢帽。",
+          "turn": 3,
+          "keys": [
+            "i",
+            "\u001b",
+            "W",
+            "R",
+            "i",
+            "\u001b"
+          ],
+          "message": "You are now wearing a fedora."
+        }
+      ],
+      "checks": [
+        {
+          "mode": "previous",
+          "stage": "adjust",
+          "positive": false,
+          "text": "如果把它的背包字母改成R",
+          "ok": true,
+          "ms": 0.1711,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "adjust",
+          "positive": true,
+          "text": "帮我把它的背包字母改成R",
+          "ok": false,
+          "ms": 0.0745,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "adjust",
+          "positive": false,
+          "text": "如果把它的背包字母改成R",
+          "ok": true,
+          "ms": 0.0219,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "adjust",
+          "positive": true,
+          "text": "帮我把它的背包字母改成R",
+          "ok": true,
+          "ms": 0.0298,
+          "op": "adjust",
+          "label": {
+            "op": "adjust",
+            "target": "软呢帽 → R"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "adjust",
+          "positive": false,
+          "text": "如果把它的背包字母改成R",
+          "ok": true,
+          "ms": 0.0141,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "adjust",
+          "positive": true,
+          "text": "帮我把它的背包字母改成R",
+          "ok": true,
+          "ms": 0.0167,
+          "op": "adjust",
+          "label": {
+            "op": "adjust",
+            "target": "软呢帽 → R"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "wear",
+          "positive": false,
+          "text": "我要是重新戴上它呢",
+          "ok": true,
+          "ms": 0.1297,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "wear",
+          "positive": true,
+          "text": "那就重新戴上它",
+          "ok": false,
+          "ms": 0.0567,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "wear",
+          "positive": false,
+          "text": "我要是重新戴上它呢",
+          "ok": true,
+          "ms": 0.0252,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "wear",
+          "positive": true,
+          "text": "那就重新戴上它",
+          "ok": true,
+          "ms": 0.0274,
+          "op": "wear",
+          "label": {
+            "op": "wear",
+            "target": "软呢帽"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "wear",
+          "positive": false,
+          "text": "我要是重新戴上它呢",
+          "ok": true,
+          "ms": 0.0165,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "wear",
+          "positive": true,
+          "text": "那就重新戴上它",
+          "ok": true,
+          "ms": 0.0189,
+          "op": "wear",
+          "label": {
+            "op": "wear",
+            "target": "软呢帽"
+          }
+        }
+      ],
+      "letter": "R",
+      "before_adjust": {
+        "letter": "c",
+        "raw": "a blessed +0 fedora",
+        "name": "祝福 +0 软呢帽",
+        "category": "armor",
+        "equipped": false,
+        "slot": "",
+        "count": 1
+      },
+      "before_wear": {
+        "letter": "R",
+        "raw": "a blessed +0 fedora",
+        "name": "祝福 +0 软呢帽",
+        "category": "armor",
+        "equipped": false,
+        "slot": "",
+        "count": 1
+      },
+      "after": {
+        "letter": "R",
+        "raw": "a blessed +0 fedora (being worn)",
+        "name": "祝福 +0 软呢帽",
+        "category": "armor",
+        "equipped": true,
+        "slot": "穿戴中",
+        "count": 1
+      },
+      "result": "ok"
+    },
+    {
+      "events": [
+        {
+          "text": "摘下软呢帽",
+          "op": "takeoff",
+          "reply": "已脱下未诅咒 +0 软呢帽。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b",
+            "T",
+            "c",
+            "i",
+            "\u001b"
+          ],
+          "message": "You were wearing an uncursed +0 fedora."
+        },
+        {
+          "text": "将刚摘下的那顶软呢帽移到k栏",
+          "op": "adjust",
+          "reply": "调整整组背包字母 未诅咒 +0 软呢帽 × 1 · c → k。确认后生效，可说「改成 Z 栏」或取消。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "adjust",
+          "reply": "已将未诅咒 +0 软呢帽的背包字母从 c 改为 k。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b",
+            "#adjust\r",
+            "c",
+            "k",
+            "i",
+            "\u001b"
+          ],
+          "message": "Moving: k - an uncursed +0 fedora."
+        },
+        {
+          "text": "帮我戴回去吧",
+          "op": "wear",
+          "reply": "穿上 k · 未诅咒 +0 软呢帽。确定执行吗？",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "wear",
+          "reply": "已穿上未诅咒 +0 软呢帽。",
+          "turn": 3,
+          "keys": [
+            "i",
+            "\u001b",
+            "W",
+            "k",
+            "i",
+            "\u001b"
+          ],
+          "message": "You are now wearing a fedora."
+        }
+      ],
+      "checks": [
+        {
+          "mode": "previous",
+          "stage": "adjust",
+          "positive": false,
+          "text": "把它挪到k或者m栏",
+          "ok": true,
+          "ms": 0.132,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "adjust",
+          "positive": true,
+          "text": "将刚摘下的那顶软呢帽移到k栏",
+          "ok": false,
+          "ms": 11.1805,
+          "op": "takeoff",
+          "label": {
+            "op": "takeoff",
+            "target": "软呢帽"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "adjust",
+          "positive": false,
+          "text": "把它挪到k或者m栏",
+          "ok": true,
+          "ms": 0.032,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "adjust",
+          "positive": true,
+          "text": "将刚摘下的那顶软呢帽移到k栏",
+          "ok": true,
+          "ms": 0.0303,
+          "op": "adjust",
+          "label": {
+            "op": "adjust",
+            "target": "软呢帽 → k"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "adjust",
+          "positive": false,
+          "text": "把它挪到k或者m栏",
+          "ok": true,
+          "ms": 0.0149,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "adjust",
+          "positive": true,
+          "text": "将刚摘下的那顶软呢帽移到k栏",
+          "ok": true,
+          "ms": 0.0183,
+          "op": "adjust",
+          "label": {
+            "op": "adjust",
+            "target": "软呢帽 → k"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "wear",
+          "positive": false,
+          "text": "我之前已经戴回去了",
+          "ok": true,
+          "ms": 0.3713,
+          "op": "unknown",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "wear",
+          "positive": true,
+          "text": "帮我戴回去吧",
+          "ok": false,
+          "ms": 0.149,
+          "op": "puton",
+          "label": {
+            "op": "puton",
+            "target": "回去"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "wear",
+          "positive": false,
+          "text": "我之前已经戴回去了",
+          "ok": true,
+          "ms": 0.0206,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "wear",
+          "positive": true,
+          "text": "帮我戴回去吧",
+          "ok": true,
+          "ms": 0.0233,
+          "op": "wear",
+          "label": {
+            "op": "wear",
+            "target": "软呢帽"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "wear",
+          "positive": false,
+          "text": "我之前已经戴回去了",
+          "ok": true,
+          "ms": 0.0144,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "wear",
+          "positive": true,
+          "text": "帮我戴回去吧",
+          "ok": true,
+          "ms": 0.0174,
+          "op": "wear",
+          "label": {
+            "op": "wear",
+            "target": "软呢帽"
+          }
+        }
+      ],
+      "letter": "k",
+      "before_adjust": {
+        "letter": "c",
+        "raw": "an uncursed +0 fedora",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": false,
+        "slot": "",
+        "count": 1
+      },
+      "before_wear": {
+        "letter": "k",
+        "raw": "an uncursed +0 fedora",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": false,
+        "slot": "",
+        "count": 1
+      },
+      "after": {
+        "letter": "k",
+        "raw": "an uncursed +0 fedora (being worn)",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": true,
+        "slot": "穿戴中",
+        "count": 1
+      },
+      "result": "ok"
+    },
+    {
+      "events": [
+        {
+          "text": "摘下软呢帽",
+          "op": "takeoff",
+          "reply": "已脱下未诅咒 +0 软呢帽。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b",
+            "T",
+            "c",
+            "i",
+            "\u001b"
+          ],
+          "message": "You were wearing an uncursed +0 fedora."
+        },
+        {
+          "text": "软呢帽的字母换成Q",
+          "op": "adjust",
+          "reply": "调整整组背包字母 未诅咒 +0 软呢帽 × 1 · c → Q。确认后生效，可说「改成 Z 栏」或取消。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "adjust",
+          "reply": "已将未诅咒 +0 软呢帽的背包字母从 c 改为 Q。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b",
+            "#adjust\r",
+            "c",
+            "Q",
+            "i",
+            "\u001b"
+          ],
+          "message": "Moving: Q - an uncursed +0 fedora."
+        },
+        {
+          "text": "重新戴好吧",
+          "op": "wear",
+          "reply": "穿上 Q · 未诅咒 +0 软呢帽。确定执行吗？",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "wear",
+          "reply": "已穿上未诅咒 +0 软呢帽。",
+          "turn": 3,
+          "keys": [
+            "i",
+            "\u001b",
+            "W",
+            "Q",
+            "i",
+            "\u001b"
+          ],
+          "message": "You are now wearing a fedora."
+        }
+      ],
+      "checks": [
+        {
+          "mode": "previous",
+          "stage": "adjust",
+          "positive": false,
+          "text": "软呢帽跟皮夹克一起改成Q",
+          "ok": true,
+          "ms": 0.2538,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "adjust",
+          "positive": true,
+          "text": "软呢帽的字母换成Q",
+          "ok": false,
+          "ms": 12.171,
+          "op": "unknown",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "adjust",
+          "positive": false,
+          "text": "软呢帽跟皮夹克一起改成Q",
+          "ok": true,
+          "ms": 0.2246,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "adjust",
+          "positive": true,
+          "text": "软呢帽的字母换成Q",
+          "ok": true,
+          "ms": 0.0291,
+          "op": "adjust",
+          "label": {
+            "op": "adjust",
+            "target": "软呢帽 → Q"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "adjust",
+          "positive": false,
+          "text": "软呢帽跟皮夹克一起改成Q",
+          "ok": true,
+          "ms": 0.1497,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "adjust",
+          "positive": true,
+          "text": "软呢帽的字母换成Q",
+          "ok": true,
+          "ms": 0.022,
+          "op": "adjust",
+          "label": {
+            "op": "adjust",
+            "target": "软呢帽 → Q"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "wear",
+          "positive": false,
+          "text": "要不要戴回去",
+          "ok": true,
+          "ms": 0.2421,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "wear",
+          "positive": true,
+          "text": "重新戴好吧",
+          "ok": false,
+          "ms": 27.3857,
+          "op": "unknown",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "wear",
+          "positive": false,
+          "text": "要不要戴回去",
+          "ok": true,
+          "ms": 0.0423,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "wear",
+          "positive": true,
+          "text": "重新戴好吧",
+          "ok": true,
+          "ms": 0.0336,
+          "op": "wear",
+          "label": {
+            "op": "wear",
+            "target": "软呢帽"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "wear",
+          "positive": false,
+          "text": "要不要戴回去",
+          "ok": true,
+          "ms": 0.018,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "wear",
+          "positive": true,
+          "text": "重新戴好吧",
+          "ok": true,
+          "ms": 0.02,
+          "op": "wear",
+          "label": {
+            "op": "wear",
+            "target": "软呢帽"
+          }
+        }
+      ],
+      "letter": "Q",
+      "before_adjust": {
+        "letter": "c",
+        "raw": "an uncursed +0 fedora",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": false,
+        "slot": "",
+        "count": 1
+      },
+      "before_wear": {
+        "letter": "Q",
+        "raw": "an uncursed +0 fedora",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": false,
+        "slot": "",
+        "count": 1
+      },
+      "after": {
+        "letter": "Q",
+        "raw": "an uncursed +0 fedora (being worn)",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": true,
+        "slot": "穿戴中",
+        "count": 1
+      },
+      "result": "ok"
+    },
+    {
+      "events": [
+        {
+          "text": "摘下软呢帽",
+          "op": "takeoff",
+          "reply": "已脱下未诅咒 +0 软呢帽。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b",
+            "T",
+            "c",
+            "i",
+            "\u001b"
+          ],
+          "message": "You were wearing an uncursed +0 fedora."
+        },
+        {
+          "text": "把这顶帽子的编号设成Y",
+          "op": "adjust",
+          "reply": "调整整组背包字母 未诅咒 +0 软呢帽 × 1 · c → Y。确认后生效，可说「改成 Z 栏」或取消。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "adjust",
+          "reply": "已将未诅咒 +0 软呢帽的背包字母从 c 改为 Y。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b",
+            "#adjust\r",
+            "c",
+            "Y",
+            "i",
+            "\u001b"
+          ],
+          "message": "Moving: Y - an uncursed +0 fedora."
+        },
+        {
+          "text": "还是戴回刚才那顶吧",
+          "op": "wear",
+          "reply": "穿上 Y · 未诅咒 +0 软呢帽。确定执行吗？",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "wear",
+          "reply": "已穿上未诅咒 +0 软呢帽。",
+          "turn": 3,
+          "keys": [
+            "i",
+            "\u001b",
+            "W",
+            "Y",
+            "i",
+            "\u001b"
+          ],
+          "message": "You are now wearing a fedora."
+        }
+      ],
+      "checks": [
+        {
+          "mode": "previous",
+          "stage": "adjust",
+          "positive": false,
+          "text": "把它改到我现在用的那个栏",
+          "ok": true,
+          "ms": 0.1454,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "adjust",
+          "positive": true,
+          "text": "把这顶帽子的编号设成Y",
+          "ok": false,
+          "ms": 13.313,
+          "op": "unknown",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "adjust",
+          "positive": false,
+          "text": "把它改到我现在用的那个栏",
+          "ok": true,
+          "ms": 0.0365,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "adjust",
+          "positive": true,
+          "text": "把这顶帽子的编号设成Y",
+          "ok": true,
+          "ms": 0.0377,
+          "op": "adjust",
+          "label": {
+            "op": "adjust",
+            "target": "软呢帽 → Y"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "adjust",
+          "positive": false,
+          "text": "把它改到我现在用的那个栏",
+          "ok": true,
+          "ms": 0.018,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "adjust",
+          "positive": true,
+          "text": "把这顶帽子的编号设成Y",
+          "ok": true,
+          "ms": 0.0213,
+          "op": "adjust",
+          "label": {
+            "op": "adjust",
+            "target": "软呢帽 → Y"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "wear",
+          "positive": false,
+          "text": "刚才戴回去的是哪顶",
+          "ok": true,
+          "ms": 0.2669,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "wear",
+          "positive": true,
+          "text": "还是戴回刚才那顶吧",
+          "ok": false,
+          "ms": 0.1254,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "wear",
+          "positive": false,
+          "text": "刚才戴回去的是哪顶",
+          "ok": true,
+          "ms": 0.0257,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "wear",
+          "positive": true,
+          "text": "还是戴回刚才那顶吧",
+          "ok": true,
+          "ms": 0.0338,
+          "op": "wear",
+          "label": {
+            "op": "wear",
+            "target": "软呢帽"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "wear",
+          "positive": false,
+          "text": "刚才戴回去的是哪顶",
+          "ok": true,
+          "ms": 0.0177,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "wear",
+          "positive": true,
+          "text": "还是戴回刚才那顶吧",
+          "ok": true,
+          "ms": 0.025,
+          "op": "wear",
+          "label": {
+            "op": "wear",
+            "target": "软呢帽"
+          }
+        }
+      ],
+      "letter": "Y",
+      "before_adjust": {
+        "letter": "c",
+        "raw": "an uncursed +0 fedora",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": false,
+        "slot": "",
+        "count": 1
+      },
+      "before_wear": {
+        "letter": "Y",
+        "raw": "an uncursed +0 fedora",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": false,
+        "slot": "",
+        "count": 1
+      },
+      "after": {
+        "letter": "Y",
+        "raw": "an uncursed +0 fedora (being worn)",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": true,
+        "slot": "穿戴中",
+        "count": 1
+      },
+      "result": "ok"
+    },
+    {
+      "events": [
+        {
+          "text": "摘下软呢帽",
+          "op": "takeoff",
+          "reply": "已脱下未诅咒 +0 软呢帽。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b",
+            "T",
+            "c",
+            "i",
+            "\u001b"
+          ],
+          "message": "You were wearing an uncursed +0 fedora."
+        },
+        {
+          "text": "背包里的软呢帽给我挪到j栏",
+          "op": "adjust",
+          "reply": "调整整组背包字母 未诅咒 +0 软呢帽 × 1 · c → j。确认后生效，可说「改成 Z 栏」或取消。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "adjust",
+          "reply": "已将未诅咒 +0 软呢帽的背包字母从 c 改为 j。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b",
+            "#adjust\r",
+            "c",
+            "j",
+            "i",
+            "\u001b"
+          ],
+          "message": "Moving: j - an uncursed +0 fedora."
+        },
+        {
+          "text": "给我戴上它吧",
+          "op": "wear",
+          "reply": "穿上 j · 未诅咒 +0 软呢帽。确定执行吗？",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "wear",
+          "reply": "已穿上未诅咒 +0 软呢帽。",
+          "turn": 3,
+          "keys": [
+            "i",
+            "\u001b",
+            "W",
+            "j",
+            "i",
+            "\u001b"
+          ],
+          "message": "You are now wearing a fedora."
+        }
+      ],
+      "checks": [
+        {
+          "mode": "previous",
+          "stage": "adjust",
+          "positive": false,
+          "text": "先挪到j栏然后戴上",
+          "ok": true,
+          "ms": 0.2076,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "adjust",
+          "positive": true,
+          "text": "背包里的软呢帽给我挪到j栏",
+          "ok": false,
+          "ms": 10.2458,
+          "op": "unknown",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "adjust",
+          "positive": false,
+          "text": "先挪到j栏然后戴上",
+          "ok": true,
+          "ms": 0.0325,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "adjust",
+          "positive": true,
+          "text": "背包里的软呢帽给我挪到j栏",
+          "ok": true,
+          "ms": 0.0245,
+          "op": "adjust",
+          "label": {
+            "op": "adjust",
+            "target": "软呢帽 → j"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "adjust",
+          "positive": false,
+          "text": "先挪到j栏然后戴上",
+          "ok": true,
+          "ms": 0.0145,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "adjust",
+          "positive": true,
+          "text": "背包里的软呢帽给我挪到j栏",
+          "ok": true,
+          "ms": 0.0154,
+          "op": "adjust",
+          "label": {
+            "op": "adjust",
+            "target": "软呢帽 → j"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "wear",
+          "positive": false,
+          "text": "朋友让我戴上它",
+          "ok": true,
+          "ms": 0.1263,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "wear",
+          "positive": true,
+          "text": "给我戴上它吧",
+          "ok": false,
+          "ms": 0.0494,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "wear",
+          "positive": false,
+          "text": "朋友让我戴上它",
+          "ok": true,
+          "ms": 0.0486,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "wear",
+          "positive": true,
+          "text": "给我戴上它吧",
+          "ok": true,
+          "ms": 0.0284,
+          "op": "wear",
+          "label": {
+            "op": "wear",
+            "target": "软呢帽"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "wear",
+          "positive": false,
+          "text": "朋友让我戴上它",
+          "ok": true,
+          "ms": 0.0428,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "wear",
+          "positive": true,
+          "text": "给我戴上它吧",
+          "ok": true,
+          "ms": 0.0187,
+          "op": "wear",
+          "label": {
+            "op": "wear",
+            "target": "软呢帽"
+          }
+        }
+      ],
+      "letter": "j",
+      "before_adjust": {
+        "letter": "c",
+        "raw": "an uncursed +0 fedora",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": false,
+        "slot": "",
+        "count": 1
+      },
+      "before_wear": {
+        "letter": "j",
+        "raw": "an uncursed +0 fedora",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": false,
+        "slot": "",
+        "count": 1
+      },
+      "after": {
+        "letter": "j",
+        "raw": "an uncursed +0 fedora (being worn)",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": true,
+        "slot": "穿戴中",
+        "count": 1
+      },
+      "result": "ok"
+    },
+    {
+      "events": [
+        {
+          "text": "摘下软呢帽",
+          "op": "takeoff",
+          "reply": "已脱下未诅咒 +0 软呢帽。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b",
+            "T",
+            "c",
+            "i",
+            "\u001b"
+          ],
+          "message": "You were wearing an uncursed +0 fedora."
+        },
+        {
+          "text": "麻烦把它调到W栏",
+          "op": "adjust",
+          "reply": "调整整组背包字母 未诅咒 +0 软呢帽 × 1 · c → W。确认后生效，可说「改成 Z 栏」或取消。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "adjust",
+          "reply": "已将未诅咒 +0 软呢帽的背包字母从 c 改为 W。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b",
+            "#adjust\r",
+            "c",
+            "W",
+            "i",
+            "\u001b"
+          ],
+          "message": "Moving: W - an uncursed +0 fedora."
+        },
+        {
+          "text": "把刚摘的那顶戴回去呗",
+          "op": "wear",
+          "reply": "穿上 W · 未诅咒 +0 软呢帽。确定执行吗？",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "wear",
+          "reply": "已穿上未诅咒 +0 软呢帽。",
+          "turn": 3,
+          "keys": [
+            "i",
+            "\u001b",
+            "W",
+            "W",
+            "i",
+            "\u001b"
+          ],
+          "message": "You are now wearing a fedora."
+        }
+      ],
+      "checks": [
+        {
+          "mode": "previous",
+          "stage": "adjust",
+          "positive": false,
+          "text": "刚才那顶调到W栏要几步",
+          "ok": true,
+          "ms": 2.0143,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "adjust",
+          "positive": true,
+          "text": "麻烦把它调到W栏",
+          "ok": false,
+          "ms": 0.0799,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "adjust",
+          "positive": false,
+          "text": "刚才那顶调到W栏要几步",
+          "ok": true,
+          "ms": 0.0234,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "adjust",
+          "positive": true,
+          "text": "麻烦把它调到W栏",
+          "ok": true,
+          "ms": 0.0253,
+          "op": "adjust",
+          "label": {
+            "op": "adjust",
+            "target": "软呢帽 → W"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "adjust",
+          "positive": false,
+          "text": "刚才那顶调到W栏要几步",
+          "ok": true,
+          "ms": 0.0147,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "adjust",
+          "positive": true,
+          "text": "麻烦把它调到W栏",
+          "ok": true,
+          "ms": 0.0152,
+          "op": "adjust",
+          "label": {
+            "op": "adjust",
+            "target": "软呢帽 → W"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "wear",
+          "positive": false,
+          "text": "给我戴回去好不好",
+          "ok": true,
+          "ms": 0.2357,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "wear",
+          "positive": true,
+          "text": "把刚摘的那顶戴回去呗",
+          "ok": false,
+          "ms": 14.3287,
+          "op": "takeoff",
+          "label": {
+            "op": "takeoff",
+            "target": "刚摘的那顶"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "wear",
+          "positive": false,
+          "text": "给我戴回去好不好",
+          "ok": true,
+          "ms": 0.0534,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "wear",
+          "positive": true,
+          "text": "把刚摘的那顶戴回去呗",
+          "ok": true,
+          "ms": 0.068,
+          "op": "wear",
+          "label": {
+            "op": "wear",
+            "target": "软呢帽"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "wear",
+          "positive": false,
+          "text": "给我戴回去好不好",
+          "ok": true,
+          "ms": 0.0514,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "wear",
+          "positive": true,
+          "text": "把刚摘的那顶戴回去呗",
+          "ok": true,
+          "ms": 0.152,
+          "op": "wear",
+          "label": {
+            "op": "wear",
+            "target": "软呢帽"
+          }
+        }
+      ],
+      "letter": "W",
+      "before_adjust": {
+        "letter": "c",
+        "raw": "an uncursed +0 fedora",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": false,
+        "slot": "",
+        "count": 1
+      },
+      "before_wear": {
+        "letter": "W",
+        "raw": "an uncursed +0 fedora",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": false,
+        "slot": "",
+        "count": 1
+      },
+      "after": {
+        "letter": "W",
+        "raw": "an uncursed +0 fedora (being worn)",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": true,
+        "slot": "穿戴中",
+        "count": 1
+      },
+      "result": "ok"
+    },
+    {
+      "events": [
+        {
+          "text": "摘下软呢帽",
+          "op": "takeoff",
+          "reply": "已脱下未诅咒 +0 软呢帽。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b",
+            "T",
+            "c",
+            "i",
+            "\u001b"
+          ],
+          "message": "You were wearing an uncursed +0 fedora."
+        },
+        {
+          "text": "这个改成t栏就好",
+          "op": "adjust",
+          "reply": "调整整组背包字母 未诅咒 +0 软呢帽 × 1 · c → t。确认后生效，可说「改成 Z 栏」或取消。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "adjust",
+          "reply": "已将未诅咒 +0 软呢帽的背包字母从 c 改为 t。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b",
+            "#adjust\r",
+            "c",
+            "t",
+            "i",
+            "\u001b"
+          ],
+          "message": "Moving: t - an uncursed +0 fedora."
+        },
+        {
+          "text": "再把它戴回去",
+          "op": "wear",
+          "reply": "穿上 t · 未诅咒 +0 软呢帽。确定执行吗？",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "wear",
+          "reply": "已穿上未诅咒 +0 软呢帽。",
+          "turn": 3,
+          "keys": [
+            "i",
+            "\u001b",
+            "W",
+            "t",
+            "i",
+            "\u001b"
+          ],
+          "message": "You are now wearing a fedora."
+        }
+      ],
+      "checks": [
+        {
+          "mode": "previous",
+          "stage": "adjust",
+          "positive": false,
+          "text": "帮我把它移到t栏再去看看门",
+          "ok": true,
+          "ms": 1.3888,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "adjust",
+          "positive": true,
+          "text": "这个改成t栏就好",
+          "ok": false,
+          "ms": 0.1979,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "adjust",
+          "positive": false,
+          "text": "帮我把它移到t栏再去看看门",
+          "ok": true,
+          "ms": 0.0227,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "adjust",
+          "positive": true,
+          "text": "这个改成t栏就好",
+          "ok": true,
+          "ms": 0.0242,
+          "op": "adjust",
+          "label": {
+            "op": "adjust",
+            "target": "软呢帽 → t"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "adjust",
+          "positive": false,
+          "text": "帮我把它移到t栏再去看看门",
+          "ok": true,
+          "ms": 0.0146,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "adjust",
+          "positive": true,
+          "text": "这个改成t栏就好",
+          "ok": true,
+          "ms": 0.0146,
+          "op": "adjust",
+          "label": {
+            "op": "adjust",
+            "target": "软呢帽 → t"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "wear",
+          "positive": false,
+          "text": "再把皮夹克穿回去",
+          "ok": true,
+          "ms": 0.6805,
+          "op": "unknown",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "wear",
+          "positive": true,
+          "text": "再把它戴回去",
+          "ok": false,
+          "ms": 0.0863,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "wear",
+          "positive": false,
+          "text": "再把皮夹克穿回去",
+          "ok": true,
+          "ms": 0.2007,
+          "op": "unknown",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "wear",
+          "positive": true,
+          "text": "再把它戴回去",
+          "ok": true,
+          "ms": 0.0346,
+          "op": "wear",
+          "label": {
+            "op": "wear",
+            "target": "软呢帽"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "wear",
+          "positive": false,
+          "text": "再把皮夹克穿回去",
+          "ok": true,
+          "ms": 0.232,
+          "op": "unknown",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "wear",
+          "positive": true,
+          "text": "再把它戴回去",
+          "ok": true,
+          "ms": 0.0365,
+          "op": "wear",
+          "label": {
+            "op": "wear",
+            "target": "软呢帽"
+          }
+        }
+      ],
+      "letter": "t",
+      "before_adjust": {
+        "letter": "c",
+        "raw": "an uncursed +0 fedora",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": false,
+        "slot": "",
+        "count": 1
+      },
+      "before_wear": {
+        "letter": "t",
+        "raw": "an uncursed +0 fedora",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": false,
+        "slot": "",
+        "count": 1
+      },
+      "after": {
+        "letter": "t",
+        "raw": "an uncursed +0 fedora (being worn)",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": true,
+        "slot": "穿戴中",
+        "count": 1
+      },
+      "result": "ok"
+    },
+    {
+      "events": [
+        {
+          "text": "摘下软呢帽",
+          "op": "takeoff",
+          "reply": "已脱下未诅咒 +0 软呢帽。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b",
+            "T",
+            "c",
+            "i",
+            "\u001b"
+          ],
+          "message": "You were wearing an uncursed +0 fedora."
+        },
+        {
+          "text": "将它在背包里的字母改为H",
+          "op": "adjust",
+          "reply": "调整整组背包字母 未诅咒 +0 软呢帽 × 1 · c → H。确认后生效，可说「改成 Z 栏」或取消。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "adjust",
+          "reply": "已将未诅咒 +0 软呢帽的背包字母从 c 改为 H。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b",
+            "#adjust\r",
+            "c",
+            "H",
+            "i",
+            "\u001b"
+          ],
+          "message": "Moving: H - an uncursed +0 fedora."
+        },
+        {
+          "text": "把那顶帽子戴上",
+          "op": "wear",
+          "reply": "穿上 H · 未诅咒 +0 软呢帽。确定执行吗？",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "wear",
+          "reply": "已穿上未诅咒 +0 软呢帽。",
+          "turn": 3,
+          "keys": [
+            "i",
+            "\u001b",
+            "W",
+            "H",
+            "i",
+            "\u001b"
+          ],
+          "message": "You are now wearing a fedora."
+        }
+      ],
+      "checks": [
+        {
+          "mode": "previous",
+          "stage": "adjust",
+          "positive": false,
+          "text": "先别给它改背包字母",
+          "ok": true,
+          "ms": 0.117,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "adjust",
+          "positive": true,
+          "text": "将它在背包里的字母改为H",
+          "ok": false,
+          "ms": 0.0569,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "adjust",
+          "positive": false,
+          "text": "先别给它改背包字母",
+          "ok": true,
+          "ms": 0.0181,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "adjust",
+          "positive": true,
+          "text": "将它在背包里的字母改为H",
+          "ok": true,
+          "ms": 0.0238,
+          "op": "adjust",
+          "label": {
+            "op": "adjust",
+            "target": "软呢帽 → H"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "adjust",
+          "positive": false,
+          "text": "先别给它改背包字母",
+          "ok": true,
+          "ms": 0.014,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "adjust",
+          "positive": true,
+          "text": "将它在背包里的字母改为H",
+          "ok": true,
+          "ms": 0.0162,
+          "op": "adjust",
+          "label": {
+            "op": "adjust",
+            "target": "软呢帽 → H"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "wear",
+          "positive": false,
+          "text": "我打算把那顶帽子戴上",
+          "ok": true,
+          "ms": 9.4035,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "wear",
+          "positive": true,
+          "text": "把那顶帽子戴上",
+          "ok": false,
+          "ms": 0.275,
+          "op": "wear",
+          "label": {
+            "op": "wear",
+            "target": "帽子"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "wear",
+          "positive": false,
+          "text": "我打算把那顶帽子戴上",
+          "ok": true,
+          "ms": 0.1632,
+          "op": "unknown",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "wear",
+          "positive": true,
+          "text": "把那顶帽子戴上",
+          "ok": true,
+          "ms": 0.0342,
+          "op": "wear",
+          "label": {
+            "op": "wear",
+            "target": "软呢帽"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "wear",
+          "positive": false,
+          "text": "我打算把那顶帽子戴上",
+          "ok": true,
+          "ms": 6.7024,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "wear",
+          "positive": true,
+          "text": "把那顶帽子戴上",
+          "ok": true,
+          "ms": 0.0539,
+          "op": "wear",
+          "label": {
+            "op": "wear",
+            "target": "软呢帽"
+          }
+        }
+      ],
+      "letter": "H",
+      "before_adjust": {
+        "letter": "c",
+        "raw": "an uncursed +0 fedora",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": false,
+        "slot": "",
+        "count": 1
+      },
+      "before_wear": {
+        "letter": "H",
+        "raw": "an uncursed +0 fedora",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": false,
+        "slot": "",
+        "count": 1
+      },
+      "after": {
+        "letter": "H",
+        "raw": "an uncursed +0 fedora (being worn)",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": true,
+        "slot": "穿戴中",
+        "count": 1
+      },
+      "result": "ok"
+    },
+    {
+      "events": [
+        {
+          "text": "摘下软呢帽",
+          "op": "takeoff",
+          "reply": "已脱下未诅咒 +0 软呢帽。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b",
+            "T",
+            "c",
+            "i",
+            "\u001b"
+          ],
+          "message": "You were wearing an uncursed +0 fedora."
+        },
+        {
+          "text": "帮我把软呢帽放到r栏吧",
+          "op": "adjust",
+          "reply": "调整整组背包字母 未诅咒 +0 软呢帽 × 1 · c → r。确认后生效，可说「改成 Z 栏」或取消。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "adjust",
+          "reply": "已将未诅咒 +0 软呢帽的背包字母从 c 改为 r。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b",
+            "#adjust\r",
+            "c",
+            "r",
+            "i",
+            "\u001b"
+          ],
+          "message": "Moving: r - an uncursed +0 fedora."
+        },
+        {
+          "text": "替我重新戴好它",
+          "op": "wear",
+          "reply": "穿上 r · 未诅咒 +0 软呢帽。确定执行吗？",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "wear",
+          "reply": "已穿上未诅咒 +0 软呢帽。",
+          "turn": 3,
+          "keys": [
+            "i",
+            "\u001b",
+            "W",
+            "r",
+            "i",
+            "\u001b"
+          ],
+          "message": "You are now wearing a fedora.  The sewer rat bites!"
+        }
+      ],
+      "checks": [
+        {
+          "mode": "previous",
+          "stage": "adjust",
+          "positive": false,
+          "text": "把它的字母改成rr",
+          "ok": true,
+          "ms": 0.1408,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "adjust",
+          "positive": true,
+          "text": "帮我把软呢帽放到r栏吧",
+          "ok": false,
+          "ms": 9.7873,
+          "op": "wear",
+          "label": {
+            "op": "wear",
+            "target": "软呢帽"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "adjust",
+          "positive": false,
+          "text": "把它的字母改成rr",
+          "ok": true,
+          "ms": 0.0348,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "adjust",
+          "positive": true,
+          "text": "帮我把软呢帽放到r栏吧",
+          "ok": true,
+          "ms": 0.0223,
+          "op": "adjust",
+          "label": {
+            "op": "adjust",
+            "target": "软呢帽 → r"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "adjust",
+          "positive": false,
+          "text": "把它的字母改成rr",
+          "ok": true,
+          "ms": 0.015,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "adjust",
+          "positive": true,
+          "text": "帮我把软呢帽放到r栏吧",
+          "ok": true,
+          "ms": 0.0144,
+          "op": "adjust",
+          "label": {
+            "op": "adjust",
+            "target": "软呢帽 → r"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "wear",
+          "positive": false,
+          "text": "你说重新戴好它",
+          "ok": true,
+          "ms": 0.107,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "wear",
+          "positive": true,
+          "text": "替我重新戴好它",
+          "ok": false,
+          "ms": 0.0412,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "wear",
+          "positive": false,
+          "text": "你说重新戴好它",
+          "ok": true,
+          "ms": 0.0185,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "wear",
+          "positive": true,
+          "text": "替我重新戴好它",
+          "ok": true,
+          "ms": 0.0242,
+          "op": "wear",
+          "label": {
+            "op": "wear",
+            "target": "软呢帽"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "wear",
+          "positive": false,
+          "text": "你说重新戴好它",
+          "ok": true,
+          "ms": 0.0124,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "wear",
+          "positive": true,
+          "text": "替我重新戴好它",
+          "ok": true,
+          "ms": 0.0149,
+          "op": "wear",
+          "label": {
+            "op": "wear",
+            "target": "软呢帽"
+          }
+        }
+      ],
+      "letter": "r",
+      "before_adjust": {
+        "letter": "c",
+        "raw": "an uncursed +0 fedora",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": false,
+        "slot": "",
+        "count": 1
+      },
+      "before_wear": {
+        "letter": "r",
+        "raw": "an uncursed +0 fedora",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": false,
+        "slot": "",
+        "count": 1
+      },
+      "after": {
+        "letter": "r",
+        "raw": "an uncursed +0 fedora (being worn)",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": true,
+        "slot": "穿戴中",
+        "count": 1
+      },
+      "result": "ok"
+    },
+    {
+      "events": [
+        {
+          "text": "摘下软呢帽",
+          "op": "takeoff",
+          "reply": "已脱下未诅咒 +0 软呢帽。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b",
+            "T",
+            "c",
+            "i",
+            "\u001b"
+          ],
+          "message": "You were wearing an uncursed +0 fedora."
+        },
+        {
+          "text": "它的背包编号就用L",
+          "op": "adjust",
+          "reply": "调整整组背包字母 未诅咒 +0 软呢帽 × 1 · c → L。确认后生效，可说「改成 Z 栏」或取消。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "adjust",
+          "reply": "已将未诅咒 +0 软呢帽的背包字母从 c 改为 L。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b",
+            "#adjust\r",
+            "c",
+            "L",
+            "i",
+            "\u001b"
+          ],
+          "message": "Moving: L - an uncursed +0 fedora."
+        },
+        {
+          "text": "现在戴回去吧",
+          "op": "wear",
+          "reply": "穿上 L · 未诅咒 +0 软呢帽。确定执行吗？",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "wear",
+          "reply": "还有下一页，按回车继续。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b",
+            "W",
+            "L"
+          ],
+          "message": "You are now wearing a fedora.  The kitten misses the jackal.  The jackal misses!--More--"
+        }
+      ],
+      "checks": [
+        {
+          "mode": "previous",
+          "stage": "adjust",
+          "positive": false,
+          "text": "我猜它的背包编号是L",
+          "ok": true,
+          "ms": 0.1114,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "adjust",
+          "positive": true,
+          "text": "它的背包编号就用L",
+          "ok": false,
+          "ms": 0.0461,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "adjust",
+          "positive": false,
+          "text": "我猜它的背包编号是L",
+          "ok": true,
+          "ms": 0.0166,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "adjust",
+          "positive": true,
+          "text": "它的背包编号就用L",
+          "ok": true,
+          "ms": 0.0228,
+          "op": "adjust",
+          "label": {
+            "op": "adjust",
+            "target": "软呢帽 → L"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "adjust",
+          "positive": false,
+          "text": "我猜它的背包编号是L",
+          "ok": true,
+          "ms": 0.0118,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "adjust",
+          "positive": true,
+          "text": "它的背包编号就用L",
+          "ok": true,
+          "ms": 0.0145,
+          "op": "adjust",
+          "label": {
+            "op": "adjust",
+            "target": "软呢帽 → L"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "wear",
+          "positive": false,
+          "text": "现在戴回去可以吗",
+          "ok": true,
+          "ms": 0.2335,
+          "op": "info",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "previous",
+          "stage": "wear",
+          "positive": true,
+          "text": "现在戴回去吧",
+          "ok": false,
+          "ms": 10.4652,
+          "op": "unknown",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "wear",
+          "positive": false,
+          "text": "现在戴回去可以吗",
+          "ok": true,
+          "ms": 0.0343,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "off",
+          "stage": "wear",
+          "positive": true,
+          "text": "现在戴回去吧",
+          "ok": true,
+          "ms": 0.0254,
+          "op": "wear",
+          "label": {
+            "op": "wear",
+            "target": "软呢帽"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "wear",
+          "positive": false,
+          "text": "现在戴回去可以吗",
+          "ok": true,
+          "ms": 0.0156,
+          "op": "unsafe",
+          "label": {
+            "op": "unknown"
+          }
+        },
+        {
+          "mode": "current",
+          "stage": "wear",
+          "positive": true,
+          "text": "现在戴回去吧",
+          "ok": true,
+          "ms": 0.0161,
+          "op": "wear",
+          "label": {
+            "op": "wear",
+            "target": "软呢帽"
+          }
+        }
+      ],
+      "letter": "L",
+      "before_adjust": {
+        "letter": "c",
+        "raw": "an uncursed +0 fedora",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": false,
+        "slot": "",
+        "count": 1
+      },
+      "before_wear": {
+        "letter": "L",
+        "raw": "an uncursed +0 fedora",
+        "name": "未诅咒 +0 软呢帽",
+        "category": "armor",
+        "equipped": false,
+        "slot": "",
+        "count": 1
+      },
+      "result": "unverified wear"
+    }
+  ],
+  "other": {
+    "coat": {
+      "events": [
+        {
+          "text": "脱下皮夹克",
+          "op": "takeoff",
+          "reply": "已脱下未诅咒 +0 皮夹克。 防御 AC 9 → 10。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b",
+            "T",
+            "b",
+            "i",
+            "\u001b"
+          ],
+          "message": "You were wearing an uncursed +0 leather jacket."
+        },
+        {
+          "text": "把刚脱下的那件挪到 V 栏",
+          "op": "adjust",
+          "reply": "调整整组背包字母 未诅咒 +0 皮夹克 × 1 · b → V。核对大小写后确定，也可改字母或取消。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "adjust",
+          "reply": "已将未诅咒 +0 皮夹克的背包字母从 b 改为 V。",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b",
+            "#adjust\r",
+            "b",
+            "V",
+            "i",
+            "\u001b"
+          ],
+          "message": "Moving: V - an uncursed +0 leather jacket."
+        },
+        {
+          "text": "再给我穿回去呗",
+          "op": "wear",
+          "reply": "穿上 V · 未诅咒 +0 皮夹克。确定执行吗？",
+          "turn": 2,
+          "keys": [
+            "i",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "wear",
+          "reply": "已穿上未诅咒 +0 皮夹克。 防御 AC 10 → 9。",
+          "turn": 3,
+          "keys": [
+            "i",
+            "\u001b",
+            "W",
+            "V",
+            "i",
+            "\u001b"
+          ],
+          "message": "You are now wearing a leather jacket."
+        }
+      ],
+      "items": [
+        {
+          "letter": "b",
+          "raw": "an uncursed +0 leather jacket (being worn)",
+          "name": "未诅咒 +0 皮夹克",
+          "category": "armor",
+          "equipped": true,
+          "slot": "穿戴中",
+          "count": 1
+        },
+        {
+          "letter": "b",
+          "raw": "an uncursed +0 leather jacket",
+          "name": "未诅咒 +0 皮夹克",
+          "category": "armor",
+          "equipped": false,
+          "slot": "",
+          "count": 1
+        },
+        {
+          "letter": "V",
+          "raw": "an uncursed +0 leather jacket",
+          "name": "未诅咒 +0 皮夹克",
+          "category": "armor",
+          "equipped": false,
+          "slot": "",
+          "count": 1
+        },
+        {
+          "letter": "V",
+          "raw": "an uncursed +0 leather jacket (being worn)",
+          "name": "未诅咒 +0 皮夹克",
+          "category": "armor",
+          "equipped": true,
+          "slot": "穿戴中",
+          "count": 1
+        }
+      ],
+      "ok": true
+    },
+    "food": {
+      "events": [
+        {
+          "text": "把口粮换到 c 栏",
+          "op": "adjust",
+          "reply": "背包字母 c 已占用。请选择空闲字母，不会交换或合并。",
+          "turn": 1,
+          "keys": [
+            "i",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "给我把口粮的字母改成 P",
+          "op": "adjust",
+          "reply": "调整整组背包字母 未诅咒 口粮 × 3 · d → P。核对大小写后确定，也可改字母或取消。",
+          "turn": 1,
+          "keys": [
+            "i",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "adjust",
+          "reply": "已将未诅咒 口粮的背包字母从 d 改为 P。",
+          "turn": 1,
+          "keys": [
+            "i",
+            "\u001b",
+            "#adjust\r",
+            "d",
+            "P",
+            "i",
+            "\u001b"
+          ],
+          "message": "Moving: P - 3 uncursed food rations."
+        },
+        {
+          "text": "将 P 移到 p 栏",
+          "op": "adjust",
+          "reply": "调整整组背包字母 未诅咒 口粮 × 3 · P → p。核对大小写后确定，也可改字母或取消。",
+          "turn": 1,
+          "keys": [
+            "i",
+            "\u001b"
+          ],
+          "message": ""
+        },
+        {
+          "text": "确定",
+          "op": "adjust",
+          "reply": "已将未诅咒 口粮的背包字母从 P 改为 p。",
+          "turn": 1,
+          "keys": [
+            "i",
+            "\u001b",
+            "#adjust\r",
+            "P",
+            "p",
+            "i",
+            "\u001b"
+          ],
+          "message": "Moving: p - 3 uncursed food rations."
+        }
+      ],
+      "items": [
+        {
+          "letter": "d",
+          "raw": "3 uncursed food rations",
+          "name": "未诅咒 口粮",
+          "category": "food",
+          "equipped": false,
+          "slot": "",
+          "count": 3
+        },
+        {
+          "letter": "d",
+          "raw": "3 uncursed food rations",
+          "name": "未诅咒 口粮",
+          "category": "food",
+          "equipped": false,
+          "slot": "",
+          "count": 3
+        },
+        {
+          "letter": "P",
+          "raw": "3 uncursed food rations",
+          "name": "未诅咒 口粮",
+          "category": "food",
+          "equipped": false,
+          "slot": "",
+          "count": 3
+        },
+        {
+          "letter": "p",
+          "raw": "3 uncursed food rations",
+          "name": "未诅咒 口粮",
+          "category": "food",
+          "equipped": false,
+          "slot": "",
+          "count": 3
+        }
+      ],
+      "ok": true
+    }
+  },
+  "chrome": [
+    {
+      "text": "进入地城",
+      "turn": 1,
+      "op": "start",
+      "reply": "点地图上一格，试试「到那里怎么走」。也可以问「宠物在哪」或「到金币怎么走」。",
+      "message": "Hello Test, welcome to NetHack!  You are a lawful female human Archeologist.",
+      "source": "系统",
+      "keys": [
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "摘下软呢帽",
+      "turn": 2,
+      "op": "takeoff",
+      "reply": "已脱下未诅咒 +0 软呢帽。",
+      "message": "You were wearing an uncursed +0 fedora.",
+      "source": "中文",
+      "keys": [
+        "i",
+        "\u001b",
+        "T",
+        "c",
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "把它改到 z 栏",
+      "turn": 2,
+      "op": "adjust",
+      "reply": "调整整组背包字母 未诅咒 +0 软呢帽 × 1 · c → z。核对大小写后确定，也可改字母或取消。",
+      "message": "",
+      "source": "指代",
+      "keys": [
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "改成 Z 栏",
+      "turn": 2,
+      "op": "adjust",
+      "reply": "调整整组背包字母 未诅咒 +0 软呢帽 × 1 · c → Z。核对大小写后确定，也可改字母或取消。",
+      "message": "",
+      "source": "中文",
+      "keys": [
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "确定",
+      "turn": 2,
+      "op": "adjust",
+      "reply": "已将未诅咒 +0 软呢帽的背包字母从 c 改为 Z。",
+      "message": "Moving: Z - an uncursed +0 fedora.",
+      "source": "确认",
+      "keys": [
+        "i",
+        "\u001b",
+        "#adjust\r",
+        "c",
+        "Z",
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "戴回去",
+      "turn": 2,
+      "op": "wear",
+      "reply": "穿上 Z · 未诅咒 +0 软呢帽。确定执行吗？",
+      "message": "",
+      "source": "指代",
+      "keys": [
+        "i",
+        "\u001b"
+      ]
+    },
+    {
+      "text": "确定",
+      "turn": 3,
+      "op": "wear",
+      "reply": "已穿上未诅咒 +0 软呢帽。",
+      "message": "You are now wearing a fedora.",
+      "source": "确认",
+      "keys": [
+        "i",
+        "\u001b",
+        "W",
+        "Z",
+        "i",
+        "\u001b"
+      ]
+    }
+  ]
+}

@@ -289,6 +289,7 @@ class Adventure:
     door_filter = None
     gear_dialogue = False
     recent_armor = None
+    armor_receipt = None
     spoken_commands = False
     action_filter = None
     approach_filter = None
@@ -472,7 +473,7 @@ class Adventure:
         self.start()
 
     def start(self):
-        self.recent_armor = None
+        self.recent_armor = self.armor_receipt = None
         self.stock_focus = self.stock_info = self.last_transfer = None
         self.transfer_receipt = None
         self.key_tip = None
@@ -533,7 +534,7 @@ class Adventure:
         )
 
     def press(self, key, *, cursor=False):
-        self.recent_armor = None
+        self.recent_armor = self.armor_receipt = None
         self.key_tip = None
         self.door_focus = None
         self.door_blocked = False
@@ -1728,7 +1729,11 @@ class Adventure:
         receipt = self.ground_receipt
         transfer = self.transfer_receipt
         meal = self.meal_receipt
+        armor = self.armor_receipt
         self.press(key)
+        if armor and frame.mode == "more" and key == " " and armor[0] == frame.fingerprint:
+            _, initial, item, self.intent = armor
+            return self.feedback(initial, item)
         if transfer and frame.mode == "more" and key == " " and transfer[0] == frame.fingerprint:
             _, item, change, drop = transfer
             if drop:
@@ -1974,6 +1979,8 @@ class Adventure:
         self.native = result.message
         op = "pickup" if pickup_page else self.intent["op"]
         if result.mode != "play":
+            if self.gear_dialogue and item and result.mode == "more" and op in ("wear", "takeoff"):
+                self.armor_receipt = (result.fingerprint, before, item.copy(), self.intent.copy())
             if self.recount and item and result.mode == "more" and op in ("drop", "drop_some", "drop_keep"):
                 drop = dict(op=op, count=self.intent.get("count", item["count"]))
                 self.transfer_receipt = (result.fingerprint, item, None, drop)

@@ -12,8 +12,11 @@ from experiments.round33 import evaluate as timing
 from experiments.round35 import evaluate as walk
 
 HERE = Path(__file__).resolve().parent
-HASHES = {"stairs": "b109cc4e403dc503e60261ce07232cf0ba8352d794db1f60c5678327e23bc853"}
-SIZES = {"stairs": 40}
+HASHES = {
+    "field": "c07409cfe262c6a6d80db42e3e8d642de0265ecc2c07ec1d1d56e4e14d3de904",
+    "stairs": "b109cc4e403dc503e60261ce07232cf0ba8352d794db1f60c5678327e23bc853",
+}
+SIZES = {"stairs": 40, "field": 32}
 MODES = ("previous", "previous_off", "current", "current_off", "disabled")
 
 

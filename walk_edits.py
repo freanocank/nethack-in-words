@@ -6,20 +6,29 @@ import unicodedata
 import intents
 
 _INTRO = (
-    r"(?:(?:不对|说错了|口误|改口|更正一下),?)?(?:请|帮我|麻烦你?|替我)?(?:这次|这回)?"
+    r"(?:(?:不对|说错了|口误|改口|更正一下),?)?"
+    r"(?:请|帮我|给我|麻烦你?|替我|我想|那就)?(?:先)?"
+    r"(?:把)?(?:这次|这回|这段路?)?(?:步数|距离|路程)?"
 )
 _FINISH = r"(?:吧|就好|就行了?|好了|就够了?|即可)?"
 _COUNT = rf"(?P<count>{intents._NUM})[步格]"
-_ABSOLUTE = r"(?:(?:把)?步数)?(?:改[成为到]?|调[成到]|换成|改为|设为|最多|至多)(?:先|只)?(?:走|前进)?"
-_DELTA = r"(?:比(?:刚才|原来|现在|之前)(?:的)?|再)?"
+_ABSOLUTE = (
+    r"(?:改[成为到]?|调[成到]|换成|设[为成]|填|定[成为])?"
+    r"(?:最多|至多|一共|总共)?(?:先|只|就|先只)?(?:走|前进)"
+)
+_SET = r"(?:改[成为到]?|调[成到]|换成|设[为成]|填|定[成为])(?:最多|至多)?|最多|至多"
+_BASE = r"(?:比(?:刚才|刚刚|原来|现在|之前)(?:定)?的?|在原来的?基础上)?"
+_DELTA = rf"{_BASE}(?:再(?:往前)?)?"
 _FORMS = tuple(
     (kind, re.compile(_INTRO + "(?:" + expr + ")" + _FINISH))
     for kind, expr in (
-        ("move", rf"(?:{_ABSOLUTE}|(?:先|只|就|先只)?走){_COUNT}"),
-        ("move", rf"(?:先)?按{_COUNT}来"),
-        ("more", rf"{_DELTA}(?:多走|增加|加上?){_COUNT}"),
-        ("less", rf"{_DELTA}(?:少走|减少|减掉?|减去){_COUNT}"),
-        ("half", r"(?:把)?步数减半|只走刚才的一半"),
+        ("move", rf"(?:{_ABSOLUTE}|{_SET}){_COUNT}"),
+        ("move", rf"(?:先|就)?按{_COUNT}来"),
+        ("raise_to", rf"(?:增加|加|延长|调高)到{_COUNT}"),
+        ("lower_to", rf"(?:减少|减|缩短?|调低)到{_COUNT}"),
+        ("more", rf"{_DELTA}(?:多走|增加|加上?|添|延长|调高|往上调){_COUNT}"),
+        ("less", rf"{_DELTA}(?:少走|减少|减掉?|减去|扣掉?|缩短|调低|往下调){_COUNT}"),
+        ("half", r"步数减半|只走刚才的一半"),
         ("all", r"(?:走完剩下的路线|走完全程|走到原定终点)"),
     )
 )
@@ -51,6 +60,8 @@ def resolve(edit, current, total):
     kind, n = edit
     limit = {
         "move": n,
+        "raise_to": n if n >= current else 0,
+        "lower_to": n if n <= current else 0,
         "more": current + n,
         "less": current - n,
         "all": total,

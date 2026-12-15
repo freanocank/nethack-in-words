@@ -17,6 +17,7 @@ from nhtty import DIRECTIONS
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "field": "845f47eeb5f3a9a0eec19dcfefbc93728bcf5c357919abbad997b2be9d48ea6d",
     "transfer": "234b92bd317f30f7211ac9df1fcc0fd8f95b8fb7e4275e001730b4b5bc3dd095",
 }
 TILES = {"L": "$", "R": "$", "U": "<", "S": ">"}

@@ -154,7 +154,16 @@ def main():
             tail=normalized(models["light"], ""),
             object=normalized(models["light"], "门，"),
         )
-        with patch("adventure.Clock", prev.Meter):
+        # These historical comparisons build their own inputs in normalized().
+        # Supply the original sentence to every arm, even on a newer client.
+        def whole(text, candidate):
+            candidate.pop("score_text", None)
+            return text
+
+        with (
+            patch("adventure.Clock", prev.Meter),
+            patch.object(door_position, "model_input", whole),
+        ):
             for mode in MODES:
                 report = {
                     n: measure(rows, mode, adviser, args.repeats, n, models)

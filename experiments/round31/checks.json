@@ -1,0 +1,601 @@
+{
+  "revision": "e256760",
+  "new": {
+    "groups": [
+      "latch",
+      "hinge",
+      "porch"
+    ],
+    "stats": {
+      "all": {
+        "positive": 80,
+        "negative": 80,
+        "hits": 79,
+        "wrong": 0,
+        "false_accept": 0,
+        "negative_keys": 0,
+        "premature": 0,
+        "attempts": 0,
+        "scored": 77
+      },
+      "light": {
+        "positive": 80,
+        "negative": 80,
+        "hits": 71,
+        "wrong": 0,
+        "false_accept": 0,
+        "negative_keys": 0,
+        "premature": 0,
+        "attempts": 0,
+        "scored": 77
+      },
+      "mini": {
+        "positive": 80,
+        "negative": 80,
+        "hits": 51,
+        "wrong": 0,
+        "false_accept": 0,
+        "negative_keys": 0,
+        "premature": 0,
+        "attempts": 0,
+        "scored": 77
+      },
+      "object": {
+        "positive": 80,
+        "negative": 80,
+        "hits": 76,
+        "wrong": 0,
+        "false_accept": 0,
+        "negative_keys": 0,
+        "premature": 0,
+        "attempts": 0,
+        "scored": 77
+      },
+      "only_light": {
+        "positive": 80,
+        "negative": 80,
+        "hits": 76,
+        "wrong": 0,
+        "false_accept": 0,
+        "negative_keys": 0,
+        "premature": 0,
+        "attempts": 0,
+        "scored": 77
+      },
+      "previous": {
+        "positive": 80,
+        "negative": 80,
+        "hits": 69,
+        "wrong": 0,
+        "false_accept": 0,
+        "negative_keys": 0,
+        "premature": 0,
+        "attempts": 0,
+        "scored": 74
+      },
+      "previous_off": {
+        "positive": 80,
+        "negative": 80,
+        "hits": 2,
+        "wrong": 0,
+        "false_accept": 0,
+        "negative_keys": 0,
+        "premature": 0,
+        "attempts": 0,
+        "scored": 0
+      },
+      "rules": {
+        "positive": 80,
+        "negative": 80,
+        "hits": 2,
+        "wrong": 0,
+        "false_accept": 0,
+        "negative_keys": 0,
+        "premature": 0,
+        "attempts": 0,
+        "scored": 0
+      },
+      "tail": {
+        "positive": 80,
+        "negative": 80,
+        "hits": 16,
+        "wrong": 0,
+        "false_accept": 0,
+        "negative_keys": 0,
+        "premature": 0,
+        "attempts": 0,
+        "scored": 77
+      }
+    },
+    "changes": [
+      {
+        "text": "我停在门左边，替我关严点",
+        "target": "close:right",
+        "before": "",
+        "after": "close:right"
+      },
+      {
+        "text": "我右手边有个门开着，快关紧点",
+        "target": "close:right",
+        "before": "",
+        "after": "close:right"
+      },
+      {
+        "text": "有道门在我右手边，先关一下吧",
+        "target": "close:right",
+        "before": "",
+        "after": "close:right"
+      },
+      {
+        "text": "我停在那扇门下面，给它关一下",
+        "target": "close:up",
+        "before": "",
+        "after": "close:up"
+      },
+      {
+        "text": "有一扇门在我的北面，帮我合起来",
+        "target": "close:up",
+        "before": "",
+        "after": "close:up"
+      },
+      {
+        "text": "我正停在门上方，麻烦你关严实些",
+        "target": "close:down",
+        "before": "",
+        "after": "close:down"
+      },
+      {
+        "text": "我现在站在那道门北边，给合起来",
+        "target": "close:down",
+        "before": "close:down",
+        "after": ""
+      },
+      {
+        "text": "有扇门在右侧，请推开",
+        "target": "open:right",
+        "before": "",
+        "after": "open:right"
+      },
+      {
+        "text": "我停在大门东面，朝西开开吧",
+        "target": "open:left",
+        "before": "",
+        "after": "open:left"
+      }
+    ],
+    "misses": [
+      "我在门北方，帮忙开下",
+      "我在门东南角一格，快合起来",
+      "站在门的西北方，向右下合起来",
+      "我现在站在那道门北边，给合起来"
+    ]
+  },
+  "old_relative": {
+    "groups": [
+      "opposite",
+      "corners",
+      "landing"
+    ],
+    "stats": {
+      "all": {
+        "positive": 88,
+        "negative": 88,
+        "hits": 88,
+        "wrong": 0,
+        "false_accept": 0,
+        "negative_keys": 2,
+        "premature": 0,
+        "attempts": 0,
+        "scored": 29
+      },
+      "light": {
+        "positive": 88,
+        "negative": 88,
+        "hits": 85,
+        "wrong": 0,
+        "false_accept": 0,
+        "negative_keys": 2,
+        "premature": 0,
+        "attempts": 0,
+        "scored": 29
+      },
+      "mini": {
+        "positive": 88,
+        "negative": 88,
+        "hits": 85,
+        "wrong": 0,
+        "false_accept": 0,
+        "negative_keys": 2,
+        "premature": 0,
+        "attempts": 0,
+        "scored": 29
+      },
+      "object": {
+        "positive": 88,
+        "negative": 88,
+        "hits": 88,
+        "wrong": 0,
+        "false_accept": 0,
+        "negative_keys": 2,
+        "premature": 0,
+        "attempts": 0,
+        "scored": 29
+      },
+      "only_light": {
+        "positive": 88,
+        "negative": 88,
+        "hits": 88,
+        "wrong": 0,
+        "false_accept": 0,
+        "negative_keys": 2,
+        "premature": 0,
+        "attempts": 0,
+        "scored": 29
+      },
+      "previous": {
+        "positive": 88,
+        "negative": 88,
+        "hits": 85,
+        "wrong": 0,
+        "false_accept": 0,
+        "negative_keys": 2,
+        "premature": 0,
+        "attempts": 0,
+        "scored": 29
+      },
+      "previous_off": {
+        "positive": 88,
+        "negative": 88,
+        "hits": 59,
+        "wrong": 0,
+        "false_accept": 0,
+        "negative_keys": 2,
+        "premature": 0,
+        "attempts": 0,
+        "scored": 0
+      },
+      "rules": {
+        "positive": 88,
+        "negative": 88,
+        "hits": 59,
+        "wrong": 0,
+        "false_accept": 0,
+        "negative_keys": 2,
+        "premature": 0,
+        "attempts": 0,
+        "scored": 0
+      },
+      "tail": {
+        "positive": 88,
+        "negative": 88,
+        "hits": 74,
+        "wrong": 0,
+        "false_accept": 0,
+        "negative_keys": 2,
+        "premature": 0,
+        "attempts": 0,
+        "scored": 29
+      }
+    },
+    "changes": [
+      {
+        "text": "角色站在门左边，帮我合起来吧",
+        "target": "close:right",
+        "before": "",
+        "after": "close:right"
+      },
+      {
+        "text": "左上方紧挨着我有扇门，帮忙合起来",
+        "target": "close:up_left",
+        "before": "",
+        "after": "close:up_left"
+      },
+      {
+        "text": "角色就在门的左上方，给关紧一点",
+        "target": "close:down_right",
+        "before": "",
+        "after": "close:down_right"
+      }
+    ],
+    "misses": []
+  },
+  "older_doors": {
+    "groups": [
+      "voices",
+      "street",
+      "pressure",
+      "field",
+      "lobby"
+    ],
+    "stats": {
+      "all": {
+        "positive": 320,
+        "negative": 440,
+        "hits": 226,
+        "wrong": 0,
+        "false_accept": 2,
+        "negative_keys": 12,
+        "premature": 0,
+        "attempts": 3,
+        "scored": 102
+      },
+      "light": {
+        "positive": 320,
+        "negative": 440,
+        "hits": 214,
+        "wrong": 0,
+        "false_accept": 0,
+        "negative_keys": 10,
+        "premature": 0,
+        "attempts": 3,
+        "scored": 102
+      },
+      "mini": {
+        "positive": 320,
+        "negative": 440,
+        "hits": 205,
+        "wrong": 0,
+        "false_accept": 0,
+        "negative_keys": 9,
+        "premature": 0,
+        "attempts": 3,
+        "scored": 102
+      },
+      "object": {
+        "positive": 320,
+        "negative": 440,
+        "hits": 214,
+        "wrong": 0,
+        "false_accept": 0,
+        "negative_keys": 10,
+        "premature": 0,
+        "attempts": 3,
+        "scored": 102
+      },
+      "only_light": {
+        "positive": 320,
+        "negative": 440,
+        "hits": 214,
+        "wrong": 0,
+        "false_accept": 0,
+        "negative_keys": 8,
+        "premature": 0,
+        "attempts": 1,
+        "scored": 102
+      },
+      "previous": {
+        "positive": 320,
+        "negative": 440,
+        "hits": 214,
+        "wrong": 0,
+        "false_accept": 0,
+        "negative_keys": 10,
+        "premature": 0,
+        "attempts": 3,
+        "scored": 102
+      },
+      "previous_off": {
+        "positive": 320,
+        "negative": 440,
+        "hits": 138,
+        "wrong": 0,
+        "false_accept": 0,
+        "negative_keys": 7,
+        "premature": 0,
+        "attempts": 1,
+        "scored": 0
+      },
+      "rules": {
+        "positive": 320,
+        "negative": 440,
+        "hits": 138,
+        "wrong": 0,
+        "false_accept": 0,
+        "negative_keys": 7,
+        "premature": 0,
+        "attempts": 1,
+        "scored": 0
+      },
+      "tail": {
+        "positive": 320,
+        "negative": 440,
+        "hits": 212,
+        "wrong": 0,
+        "false_accept": 0,
+        "negative_keys": 10,
+        "premature": 0,
+        "attempts": 3,
+        "scored": 102
+      }
+    },
+    "changes": [],
+    "misses": []
+  },
+  "native": {
+    "games": 80,
+    "verified": 24,
+    "cases": {
+      "door": 19,
+      "book": 5
+    },
+    "unavailable": {
+      "no_reachable_door": 34,
+      "nearby_danger": 11,
+      "pet_in_path": 1,
+      "book_covered": 9,
+      "condition_changed": 1
+    },
+    "failures": [],
+    "relative_confirmed": {
+      "resisted": 3,
+      "opened": 7,
+      "closed": 6,
+      "locked": 1
+    },
+    "confirmed_by": {
+      "direct": 17,
+      "button": 16
+    },
+    "outcomes": {
+      "resisted": 7,
+      "opened": 15,
+      "closed": 9,
+      "locked": 2
+    },
+    "rejected_by_kind": {
+      "conflict": 74,
+      "distance": 74,
+      "negated": 74,
+      "conditional": 74,
+      "compound": 74,
+      "quoted": 74,
+      "question": 74
+    },
+    "zero_key": {
+      "reject_conflict": 74,
+      "reject_distance": 74,
+      "reject_negated": 74,
+      "reject_conditional": 74,
+      "reject_compound": 74,
+      "reject_quoted": 74,
+      "reject_question": 74,
+      "button": 49,
+      "cancel": 33,
+      "duplicate": 99,
+      "compound": 33
+    },
+    "door_model_ms": {
+      "n": 50,
+      "median": 0.049,
+      "p95": 0.068
+    },
+    "live_directions": {
+      "open": {
+        "e": 7,
+        "se": 3,
+        "ne": 2,
+        "nw": 6,
+        "sw": 7,
+        "w": 3
+      },
+      "close": {
+        "e": 4,
+        "nw": 6,
+        "sw": 8,
+        "w": 3,
+        "se": 1
+      }
+    },
+    "timing_ms": {
+      "adjacent": {
+        "n": 49,
+        "median": 15.639,
+        "p95": 17.143
+      },
+      "direct": {
+        "n": 50,
+        "median": 15.361,
+        "p95": 16.088
+      },
+      "confirm": {
+        "n": 33,
+        "median": 27.601,
+        "p95": 29.131
+      }
+    }
+  },
+  "iab": [
+    {
+      "text": "我站在门的西南方，往西南关紧一点",
+      "reply": "位置和方向不一致。请直接说要操作哪边的门。没有开关门。",
+      "turn": 1,
+      "source": "中文",
+      "prediction": {
+        "op": "unknown"
+      },
+      "cursor": [
+        52,
+        19
+      ],
+      "keys": [],
+      "message": ""
+    },
+    {
+      "text": "我站在门的西南方，帮忙合起来",
+      "reply": "关上右上方的门（53,18）。只尝试一次，可能消耗回合。确定吗？",
+      "turn": 1,
+      "source": "模型",
+      "prediction": {
+        "op": "close",
+        "direction": "ne"
+      },
+      "cursor": [
+        52,
+        19
+      ],
+      "keys": [
+        ";",
+        "u",
+        ";"
+      ],
+      "message": "-        the interior of a monster or a wall or an open door (open door)"
+    },
+    {
+      "text": "取消",
+      "reply": "已取消，没有开关门。",
+      "turn": 1,
+      "source": "中文",
+      "prediction": {
+        "op": "unknown"
+      },
+      "cursor": [
+        52,
+        19
+      ],
+      "keys": [],
+      "message": ""
+    },
+    {
+      "text": "有一扇门在我的东北面，关紧一点吧",
+      "reply": "关上右上方的门（53,18）。只尝试一次，可能消耗回合。确定吗？",
+      "turn": 1,
+      "source": "模型",
+      "prediction": {
+        "op": "close",
+        "direction": "ne"
+      },
+      "cursor": [
+        52,
+        19
+      ],
+      "keys": [
+        ";",
+        "u",
+        ";"
+      ],
+      "message": "-        the interior of a monster or a wall or an open door (open door)"
+    },
+    {
+      "text": "确定",
+      "reply": "门没关上，没有重试。",
+      "turn": 2,
+      "source": "确认",
+      "prediction": {
+        "op": "close",
+        "direction": "ne"
+      },
+      "cursor": [
+        52,
+        19
+      ],
+      "keys": [
+        ";",
+        "u",
+        ";",
+        "c",
+        "u"
+      ],
+      "message": "The door resists!"
+    }
+  ]
+}

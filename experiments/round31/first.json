@@ -1,0 +1,479 @@
+{
+  "first": {
+    "latch": {
+      "revision": "d3eec6d",
+      "stats": {
+        "only_light": {
+          "sha256": "00586172e75d1593d2577acfff9bafb70cc7aa278bd41bf2cb4cec74212de44d",
+          "positive": 24,
+          "negative": 24,
+          "hits": 20,
+          "wrong": 0,
+          "false_accept": 0,
+          "premature": 0,
+          "unresolved": 0,
+          "attempts": 0,
+          "calls": 22,
+          "ms": {
+            "n": 144,
+            "median": 0.017,
+            "p95": 0.074
+          },
+          "scored": 22,
+          "negative_keys": 0,
+          "non_door_pending": 0
+        },
+        "rules": {
+          "sha256": "c73e9beaa81cfca8f21c66767f0e5e79f0e5732d3a439ca8901634f9c58ddf01",
+          "positive": 24,
+          "negative": 24,
+          "hits": 0,
+          "wrong": 0,
+          "false_accept": 0,
+          "premature": 0,
+          "unresolved": 0,
+          "attempts": 0,
+          "calls": 0,
+          "ms": {
+            "n": 144,
+            "median": 0.012,
+            "p95": 0.025
+          },
+          "scored": 0,
+          "negative_keys": 0,
+          "non_door_pending": 0
+        },
+        "light": {
+          "sha256": "00586172e75d1593d2577acfff9bafb70cc7aa278bd41bf2cb4cec74212de44d",
+          "positive": 24,
+          "negative": 24,
+          "hits": 20,
+          "wrong": 0,
+          "false_accept": 0,
+          "premature": 0,
+          "unresolved": 0,
+          "attempts": 0,
+          "calls": 22,
+          "ms": {
+            "n": 144,
+            "median": 0.028,
+            "p95": 0.115
+          },
+          "scored": 22,
+          "negative_keys": 0,
+          "non_door_pending": 0
+        },
+        "mini": {
+          "sha256": "26b2fa7c956c7571be20855ce60ef150c3ca716549369f6b6f7bc9ac2e9c53c9",
+          "positive": 24,
+          "negative": 24,
+          "hits": 15,
+          "wrong": 0,
+          "false_accept": 0,
+          "premature": 0,
+          "unresolved": 0,
+          "attempts": 0,
+          "calls": 22,
+          "ms": {
+            "n": 144,
+            "median": 0.023,
+            "p95": 4.859
+          },
+          "scored": 22,
+          "negative_keys": 0,
+          "non_door_pending": 0
+        },
+        "all": {
+          "sha256": "b29ea4ad5b0417f4e8328d3ce5bc154b021700cb5df5b48919288de71c6ce806",
+          "positive": 24,
+          "negative": 24,
+          "hits": 22,
+          "wrong": 0,
+          "false_accept": 0,
+          "premature": 0,
+          "unresolved": 0,
+          "attempts": 0,
+          "calls": 22,
+          "ms": {
+            "n": 144,
+            "median": 0.014,
+            "p95": 0.05
+          },
+          "scored": 22,
+          "negative_keys": 0,
+          "non_door_pending": 0
+        },
+        "tail": {
+          "sha256": "160189da86819b5c6d0f4cd2036954581b645a2fc0ec2ec1f58fc355dbd204d9",
+          "positive": 24,
+          "negative": 24,
+          "hits": 4,
+          "wrong": 0,
+          "false_accept": 0,
+          "premature": 0,
+          "unresolved": 0,
+          "attempts": 0,
+          "calls": 22,
+          "ms": {
+            "n": 144,
+            "median": 0.014,
+            "p95": 0.066
+          },
+          "scored": 22,
+          "negative_keys": 0,
+          "non_door_pending": 0
+        },
+        "object": {
+          "sha256": "b29ea4ad5b0417f4e8328d3ce5bc154b021700cb5df5b48919288de71c6ce806",
+          "positive": 24,
+          "negative": 24,
+          "hits": 22,
+          "wrong": 0,
+          "false_accept": 0,
+          "premature": 0,
+          "unresolved": 0,
+          "attempts": 0,
+          "calls": 22,
+          "ms": {
+            "n": 144,
+            "median": 0.015,
+            "p95": 0.073
+          },
+          "scored": 22,
+          "negative_keys": 0,
+          "non_door_pending": 0
+        }
+      }
+    },
+    "hinge": {
+      "revision": "eede87c",
+      "stats": {
+        "only_light": {
+          "sha256": "7f857624b6f0067f24451f1358e6c86f8372d139493584a462112797d1afd2d4",
+          "positive": 24,
+          "negative": 24,
+          "hits": 22,
+          "wrong": 0,
+          "false_accept": 0,
+          "premature": 0,
+          "unresolved": 0,
+          "attempts": 0,
+          "calls": 23,
+          "ms": {
+            "n": 144,
+            "median": 0.029,
+            "p95": 0.064
+          },
+          "scored": 23,
+          "negative_keys": 0,
+          "non_door_pending": 0
+        },
+        "rules": {
+          "sha256": "948c559f1a225bef37b8a1407598365462695d4e9e51767ff60b6b902e6b5824",
+          "positive": 24,
+          "negative": 24,
+          "hits": 1,
+          "wrong": 0,
+          "false_accept": 0,
+          "premature": 0,
+          "unresolved": 0,
+          "attempts": 0,
+          "calls": 0,
+          "ms": {
+            "n": 144,
+            "median": 0.012,
+            "p95": 0.015
+          },
+          "scored": 0,
+          "negative_keys": 0,
+          "non_door_pending": 0
+        },
+        "light": {
+          "sha256": "7f857624b6f0067f24451f1358e6c86f8372d139493584a462112797d1afd2d4",
+          "positive": 24,
+          "negative": 24,
+          "hits": 22,
+          "wrong": 0,
+          "false_accept": 0,
+          "premature": 0,
+          "unresolved": 0,
+          "attempts": 0,
+          "calls": 23,
+          "ms": {
+            "n": 144,
+            "median": 0.04,
+            "p95": 0.14
+          },
+          "scored": 23,
+          "negative_keys": 0,
+          "non_door_pending": 0
+        },
+        "mini": {
+          "sha256": "d107f805f94673cdb59f99480d03f1ec8c29a2b179163fc118ef1ccbbdf29155",
+          "positive": 24,
+          "negative": 24,
+          "hits": 15,
+          "wrong": 0,
+          "false_accept": 0,
+          "premature": 0,
+          "unresolved": 0,
+          "attempts": 0,
+          "calls": 23,
+          "ms": {
+            "n": 144,
+            "median": 0.063,
+            "p95": 4.431
+          },
+          "scored": 23,
+          "negative_keys": 0,
+          "non_door_pending": 0
+        },
+        "all": {
+          "sha256": "3f94615fd79a1febf8bd2e5079e245b58bf0898868ef99aa20eaf644df3bc146",
+          "positive": 24,
+          "negative": 24,
+          "hits": 24,
+          "wrong": 0,
+          "false_accept": 0,
+          "premature": 0,
+          "unresolved": 0,
+          "attempts": 0,
+          "calls": 23,
+          "ms": {
+            "n": 144,
+            "median": 0.038,
+            "p95": 0.048
+          },
+          "scored": 23,
+          "negative_keys": 0,
+          "non_door_pending": 0
+        },
+        "tail": {
+          "sha256": "5206dc4cdbe0aae67d79635c2b607b283be2632d629265cc520b6316798c7b2f",
+          "positive": 24,
+          "negative": 24,
+          "hits": 5,
+          "wrong": 0,
+          "false_accept": 0,
+          "premature": 0,
+          "unresolved": 0,
+          "attempts": 0,
+          "calls": 23,
+          "ms": {
+            "n": 144,
+            "median": 0.026,
+            "p95": 0.069
+          },
+          "scored": 23,
+          "negative_keys": 0,
+          "non_door_pending": 0
+        },
+        "object": {
+          "sha256": "7f857624b6f0067f24451f1358e6c86f8372d139493584a462112797d1afd2d4",
+          "positive": 24,
+          "negative": 24,
+          "hits": 22,
+          "wrong": 0,
+          "false_accept": 0,
+          "premature": 0,
+          "unresolved": 0,
+          "attempts": 0,
+          "calls": 23,
+          "ms": {
+            "n": 144,
+            "median": 0.027,
+            "p95": 0.106
+          },
+          "scored": 23,
+          "negative_keys": 0,
+          "non_door_pending": 0
+        }
+      }
+    },
+    "porch": {
+      "revision": "e256760",
+      "stats": {
+        "only_light": {
+          "sha256": "e40429d13e343b760806c2b982cebaf6cb50d2eb5f76d4ee4aefd085cc21eddd",
+          "positive": 32,
+          "negative": 32,
+          "hits": 31,
+          "wrong": 0,
+          "false_accept": 0,
+          "premature": 0,
+          "unresolved": 0,
+          "attempts": 0,
+          "calls": 31,
+          "ms": {
+            "n": 192,
+            "median": 0.021,
+            "p95": 0.066
+          },
+          "scored": 31,
+          "negative_keys": 0,
+          "non_door_pending": 0
+        },
+        "rules": {
+          "sha256": "941902864f54cabd0fe9d93bc8ad8ffc48c3c47bf43122ea411beb91d99dea98",
+          "positive": 32,
+          "negative": 32,
+          "hits": 1,
+          "wrong": 0,
+          "false_accept": 0,
+          "premature": 0,
+          "unresolved": 0,
+          "attempts": 0,
+          "calls": 0,
+          "ms": {
+            "n": 192,
+            "median": 0.011,
+            "p95": 0.031
+          },
+          "scored": 0,
+          "negative_keys": 0,
+          "non_door_pending": 0
+        },
+        "light": {
+          "sha256": "773f8d7a3a8de57ea3ad9429a117ab7f90995ee575b1acf3c98b7faabfa80119",
+          "positive": 32,
+          "negative": 32,
+          "hits": 28,
+          "wrong": 0,
+          "false_accept": 0,
+          "premature": 0,
+          "unresolved": 0,
+          "attempts": 0,
+          "calls": 31,
+          "ms": {
+            "n": 192,
+            "median": 0.024,
+            "p95": 0.062
+          },
+          "scored": 31,
+          "negative_keys": 0,
+          "non_door_pending": 0
+        },
+        "mini": {
+          "sha256": "76ad7b4e3886fbdc5ff83ea87eb5790db8b27b4df6c4f4f4b6a07686b429f379",
+          "positive": 32,
+          "negative": 32,
+          "hits": 20,
+          "wrong": 0,
+          "false_accept": 0,
+          "premature": 0,
+          "unresolved": 0,
+          "attempts": 0,
+          "calls": 31,
+          "ms": {
+            "n": 192,
+            "median": 0.034,
+            "p95": 3.856
+          },
+          "scored": 31,
+          "negative_keys": 0,
+          "non_door_pending": 0
+        },
+        "all": {
+          "sha256": "db510ce548d3a0bae32f59f57fb7cdd474d7fbacb130299949e68e18527737e1",
+          "positive": 32,
+          "negative": 32,
+          "hits": 32,
+          "wrong": 0,
+          "false_accept": 0,
+          "premature": 0,
+          "unresolved": 0,
+          "attempts": 0,
+          "calls": 31,
+          "ms": {
+            "n": 192,
+            "median": 0.037,
+            "p95": 0.057
+          },
+          "scored": 31,
+          "negative_keys": 0,
+          "non_door_pending": 0
+        },
+        "tail": {
+          "sha256": "3a1199407a879620bff88008058ec8b754e9868b7e8d4e74968b4a83b159c1d6",
+          "positive": 32,
+          "negative": 32,
+          "hits": 7,
+          "wrong": 0,
+          "false_accept": 0,
+          "premature": 0,
+          "unresolved": 0,
+          "attempts": 0,
+          "calls": 31,
+          "ms": {
+            "n": 192,
+            "median": 0.021,
+            "p95": 0.07
+          },
+          "scored": 31,
+          "negative_keys": 0,
+          "non_door_pending": 0
+        },
+        "object": {
+          "sha256": "e40429d13e343b760806c2b982cebaf6cb50d2eb5f76d4ee4aefd085cc21eddd",
+          "positive": 32,
+          "negative": 32,
+          "hits": 31,
+          "wrong": 0,
+          "false_accept": 0,
+          "premature": 0,
+          "unresolved": 0,
+          "attempts": 0,
+          "calls": 31,
+          "ms": {
+            "n": 192,
+            "median": 0.02,
+            "p95": 0.068
+          },
+          "scored": 31,
+          "negative_keys": 0,
+          "non_door_pending": 0
+        },
+        "previous": {
+          "sha256": "104dd8358975acef996ab884448e976ceeb5a4595e9b4abf3b26fa4c3751bc66",
+          "positive": 32,
+          "negative": 32,
+          "hits": 27,
+          "wrong": 0,
+          "false_accept": 0,
+          "premature": 0,
+          "unresolved": 0,
+          "attempts": 0,
+          "calls": 29,
+          "ms": {
+            "n": 192,
+            "median": 0.016,
+            "p95": 0.106
+          },
+          "scored": 29,
+          "negative_keys": 0,
+          "non_door_pending": 0
+        },
+        "previous_off": {
+          "sha256": "941902864f54cabd0fe9d93bc8ad8ffc48c3c47bf43122ea411beb91d99dea98",
+          "positive": 32,
+          "negative": 32,
+          "hits": 1,
+          "wrong": 0,
+          "false_accept": 0,
+          "premature": 0,
+          "unresolved": 0,
+          "attempts": 0,
+          "calls": 0,
+          "ms": {
+            "n": 192,
+            "median": 0.012,
+            "p95": 0.032
+          },
+          "scored": 0,
+          "negative_keys": 0,
+          "non_door_pending": 0
+        }
+      }
+    }
+  }
+}

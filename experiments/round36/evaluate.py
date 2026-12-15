@@ -22,11 +22,12 @@ from experiments.round36.transfer import classify
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "assessment": "8d56c53d065d8789080aaa5e413afc7e1c1f0a0a913427d177c90d2e1ee855d6",
     "shorten": "023114c1bcb7078d8ab79ac52bd353bf79ac24bb420e83aa2feee4103e4cfe34",
     "stretch": "edb67928518b1ccf064564b5104c20733efc49df5ed13edc2906606e3426b106",
     "revise": "f784ed332a781e326c4b5e3b8178e66950a84337daeb19ae6303c7e40f0b2ea3",
 }
-SIZES = {"shorten": 32, "revise": 48, "stretch": 40}
+SIZES = {"assessment": 24, "shorten": 32, "revise": 48, "stretch": 40}
 MODES = (
     "previous",
     "previous_off",

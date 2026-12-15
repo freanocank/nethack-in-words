@@ -213,11 +213,14 @@ def main():
     p.add_argument("--practice", action="store_true", help="Open the optional practice dialog")
     p.add_argument("--model", choices=(*predictors.NAMES, "light"), default="qwen")
     p.add_argument("--fast-tty", action="store_true")
+    p.add_argument("--stair-walk", action="store_true", help="Draw and propose a watched route to unique visible stairs")
     p.add_argument("--spoken-walk", action="store_true", help="Allow conversational revisions to a pending walk")
     p.add_argument("--walk-edits", action="store_true", help="Edit the number of steps before confirming a watched walk")
     p.add_argument("--watch-turns", action="store_true", help="Confirm bounded searches and waits with a visible creature stop condition")
     p.add_argument("--open", action="store_true")
     args = p.parse_args()
+    if args.stair_walk and not (args.route_steps and args.watch_turns):
+        p.error("--stair-walk requires --route-steps and --watch-turns")
     if args.spoken_walk and not args.walk_edits:
         p.error("--spoken-walk requires --walk-edits")
     if args.walk_edits and not (args.route_steps and args.watch_turns):
@@ -349,6 +352,7 @@ def main():
         watch_turns=args.watch_turns,
         walk_edits=args.walk_edits,
         spoken_walk=args.spoken_walk,
+        stair_walk=args.stair_walk,
         door_filter=door_filter,
         meal_filter=meal_filter,
         fast_meals=meal_filter is not None,

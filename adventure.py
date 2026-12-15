@@ -235,6 +235,7 @@ def short_status(frame):
 class Adventure:
     walk_edits = False
     spoken_walk = False
+    stair_walk = False
     watch_turns = False
     review_context = False
     dialogue_mode = False
@@ -328,10 +329,12 @@ class Adventure:
         watch_turns=False,
         walk_edits=False,
         spoken_walk=False,
+        stair_walk=False,
     ):
         self.watch_turns = watch_turns
         self.walk_edits = walk_edits and watch_turns and route_steps
         self.spoken_walk = self.walk_edits and spoken_walk
+        self.stair_walk = stair_walk and route_steps and watch_turns
         self.guide = guide
         self.key_help = key_help or guide is not None
         self.door_review = door_review
@@ -633,6 +636,7 @@ class Adventure:
             "route_walk": self.route_steps and self.watch_turns,
             "walk_edits": self.walk_edits,
             "spoken_walk": self.spoken_walk,
+            "stair_walk": self.stair_walk,
             "walk_length": panel.get("length", 0) if panel.get("type") == "route_walk" else 0,
             "walk_summary": panel.get("summary", "") if panel.get("type") == "route_walk" else "",
             "light_steps": self.step_filter is not None,
@@ -835,6 +839,8 @@ class Adventure:
         if self.guide and clock.measure("parse_ms", howto.live_candidate, text):
             request = howto.resolve(text, self.guide, clock)
             return request, "模型" if self.guide is not howto.rules else "中文"
+        if self.stair_walk and (plan := clock.measure("parse_ms", route_walk.stair_request, text)):
+            return plan, "中文"
         if plan := clock.measure("parse_ms", route_walk.parse, text):
             if not (self.route_steps and self.watch_turns):
                 return stepping.rejected(route_walk.DISABLED), "中文"
@@ -1072,6 +1078,7 @@ class Adventure:
             door=bool(intent.get("door")),
             watch=bool(intent.get("watch")),
             hp_goal=intent.get("hp_goal"),
+            walk_stairs=intent.get("stairs") if intent.get("direct") else None,
             walk_limit=intent.get("limit") if intent.get("op") == "route_walk" else None,
             followup=any(intent.get(k) for k in ("followup", "floor_reference", "door_reference", "door_implicit")),
             prediction=actions.normalize(intent),
@@ -1381,7 +1388,7 @@ class Adventure:
         if self.frame.mode != "play":
             return self.answer(text, op, intent)
         if op == "route_walk":
-            return route_walk.offer(self, intent)
+            return route_walk.begin(self, intent)
         if intent.get("rest_error"):
             return rest_until.HINT
         if intent.get("watch_error"):

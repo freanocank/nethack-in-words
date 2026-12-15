@@ -7,6 +7,7 @@ import farlook
 import intents
 import route_guard
 import route_steps
+import route_words
 import turn_watch
 import walk_edits
 import walk_spoken
@@ -35,6 +36,23 @@ _PATTERNS = tuple(
         rf"{_END},{_WAY},{_CAP},{_STOP}",
     )
 )
+_GO = (
+    rf"{_PREFIX}(?:带我)?(?:走到|走去|前往|回到|去)(?P<stairs>[上下])楼梯(?:那里|那儿)?"
+)
+_STAIR_FORMS = tuple(
+    re.compile(s)
+    for s in (
+        rf"{_GO},?{_STOP}",
+        rf"{_STOP},?{_GO}",
+        rf"{_GO},{_CAP},{_STOP}",
+        rf"{_GO},{_STOP},{_CAP}",
+        rf"{_STOP},{_GO},{_CAP}",
+        rf"{_CAP},{_GO},{_STOP}",
+    )
+)
+STAIR_HINT = (
+    "没有移动。请只指定一处楼梯，例如「走到下楼梯，有怪就停」。确认后只走到楼梯格。"
+)
 _ROUTE = re.compile("路线|路径|虚线|这条路|那条路|沿路")
 _DIRECTION = {delta: DIRECTIONS[name] for name, delta in OFFSET.items()}
 _TILES = {
@@ -54,17 +72,36 @@ def parse(text):
         return None
     if "停" not in text:
         return None
-    denied = route_steps.rejected(HINT)
+    return _match(text, _PATTERNS, HINT)
+
+
+def stair_request(text):
+    """A fresh map destination, never a stair traversal or relative direction."""
+    if (
+        "楼梯" not in text
+        or not ("怪" in text or "敌人" in text)
+        or "停" not in text
+        or _ROUTE.search(text)
+    ):
+        return None
+    request = _match(text, _STAIR_FORMS, STAIR_HINT)
+    if request["op"] == "route_walk":
+        request["direct"] = True
+    return request
+
+
+def _match(text, patterns, hint):
+    denied = route_steps.rejected(hint)
     if len(text) > 80 or not text.isprintable():
         return denied
     line = unicodedata.normalize("NFKC", text).rstrip("。!")
     if re.search(r"[0-9一二两三四五六七八九十] +[0-9一二两三四五六七八九十]", line):
         return denied
-    for form in _PATTERNS:
+    for form in patterns:
         match = form.fullmatch(line.replace(" ", ""))
         if match:
             n = match["number"] or "20"
-            if "两" in n and n != "两":
+            if n.startswith("0") or ("两" in n and n != "两"):
                 return denied
             count = intents._repeat("move", n).get("count")
             if count:
@@ -106,6 +143,25 @@ def blocked(game, request):
     )
 
 
+def begin(game, request):
+    if not request.get("direct"):
+        return offer(game, request)
+    if not game.stair_walk or request.get("stairs") not in ("上", "下"):
+        return STAIR_HINT
+    # Only an initial explicit request can plan. Edits and approvals always
+    # use the immutable route from the original proposal.
+    game.walk_plan = None
+    target = "up" if request["stairs"] == "上" else "down"
+    message = route_words.describe(game, target)
+    game.walk_plan = route_steps.remember(game)
+    if not game.walk_plan:
+        return message
+    reply = offer(game, request)
+    if not game.pending:
+        game.walk_plan = game.path_info = None
+    return reply
+
+
 def offer(game, request):
     if reason := blocked(game, request):
         return reason
@@ -117,6 +173,9 @@ def offer(game, request):
     game.pending.update(plan=plan, summary=summary, length=len(segment))
     game.path_info = plan.display()
     guide = directions((game.frame.x, game.frame.y), segment)
+    if request.get("direct"):
+        gx, gy = plan.goal
+        summary = f"目标是{request['stairs']}楼梯 ({gx},{gy})，全程 {len(plan.points)} 步。本次{summary}"
     return f"{summary}。{guide}。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？"
 
 

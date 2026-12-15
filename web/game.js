@@ -305,6 +305,11 @@ function instruction() {
         box.append(el("p", "确认前可说「改成两步」「少走一步」，或用按钮调整。只改这段步数，目的地和停止条件不变。改完还要确定。"));
       if (data.spoken_walk)
         box.append(el("p", "也可以说「先走一格看看」或「先走一半吧」。减半按当前显示的步数计算，奇数无法平分，会取消这次提议。"));
+      if (data.gold_walk) {
+        box.append(el("p", "可以走到金币所在格，最后一步不自动拾取。方位以角色为准。同一方向有多堆时请细分到左上、右下等方向。"));
+        example("走到金币，有怪就停", true);
+        example("走到左边那堆金币，有怪就停", true);
+      }
       if (data.stair_walk) {
         box.append(el("p", "地图上只有一处目标楼梯时，可以直接要求走过去。先看虚线，核对本次终点后再确认。"));
         example("走到下楼梯，最多三步，有怪就停", true);
@@ -1485,6 +1490,7 @@ async function pollModel() {
 }
 const keyQueue = [];
 function previewHint(p, unknown) {
+  if (p.walk_gold) return `先画出到金币的路线，最多 ${p.walk_limit} 步。确认后才移动，最后一步不拾取。`;
   if (p.walk_stairs) return `将先画出到${p.walk_stairs}楼梯的路线，最多 ${p.walk_limit} 步。再次确认后才会移动，不会上下楼。`;
   if (p.walk_limit) return "只走已预览的路线，最多 " + p.walk_limit + " 步。确认后逐格核对，有怪就停。";
   if (p.hp_goal) {

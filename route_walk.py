@@ -5,6 +5,7 @@ import unicodedata
 
 import farlook
 import intents
+import locate
 import route_guard
 import route_steps
 import route_words
@@ -43,18 +44,36 @@ _GO = (
     rf"{_LEAD}到{_STAIRS}去",
     rf"{_LEAD}(?:往|朝){_STAIRS}走",
 )
-_STAIR_FORMS = tuple(
-    re.compile(s)
-    for go in _GO
-    for s in (
-        rf"{go},?{_STOP}",
-        rf"{_STOP},?{go}",
-        rf"{go},{_CAP},{_STOP}",
-        rf"{go},{_STOP},{_CAP}",
-        rf"{_STOP},{go},{_CAP}",
-        rf"{_CAP},{go},{_STOP}",
-    )
+_GOLD = (
+    r"(?P<gold>(?:正?[左右上下]|[左右][上下])?)(?:边|面|方|侧|角)?"
+    r"(?:的)?(?:地上的)?(?:那堆|这堆)?(?:金币|钱堆|钱)"
 )
+_GOLD_GO = (
+    rf"{_LEAD}(?:走到|走去|前往|去){_GOLD}(?:那里|那儿|那边)?",
+    rf"{_LEAD}到{_GOLD}去",
+    rf"{_LEAD}(?:往|朝){_GOLD}走",
+)
+_GOLD_DETAIL = re.compile(r"a gold piece|(?:some|[1-9][0-9]*) gold pieces")
+GOLD_HINT = "没有移动。请只指定一堆金币，例如「走到左边那堆金币，有怪就停」。"
+
+
+def _direct_forms(expressions):
+    return tuple(
+        re.compile(s)
+        for go in expressions
+        for s in (
+            rf"{go},?{_STOP}",
+            rf"{_STOP},?{go}",
+            rf"{go},{_CAP},{_STOP}",
+            rf"{go},{_STOP},{_CAP}",
+            rf"{_STOP},{go},{_CAP}",
+            rf"{_CAP},{go},{_STOP}",
+        )
+    )
+
+
+_STAIR_FORMS = _direct_forms(_GO)
+_GOLD_FORMS = _direct_forms(_GOLD_GO)
 STAIR_HINT = (
     "没有移动。请只指定一处楼梯，例如「走到下楼梯，有怪就停」。确认后只走到楼梯格。"
 )
@@ -95,6 +114,41 @@ def stair_request(text):
     return request
 
 
+def gold_request(text):
+    if ("金币" not in text and "钱" not in text) or "停" not in text:
+        return None
+    if "怪" not in text and "敌人" not in text:
+        return None
+    return _match(text, _GOLD_FORMS, GOLD_HINT)
+
+
+def _piles(frame, side):
+    def matches(x, y):
+        if side.startswith("正") and x != frame.x and y != frame.y:
+            return False
+        return (
+            ("左" not in side or x < frame.x)
+            and ("右" not in side or x > frame.x)
+            and ("上" not in side or y < frame.y)
+            and ("下" not in side or y > frame.y)
+        )
+
+    return [p for p in locate.cells(frame, "gold") if matches(*p)]
+
+
+def _gold_route(game, side):
+    game.path_info = None
+    if game.native_menu or game.pending or game.frame.mode != "play":
+        return route_steps.LOST
+    found = _piles(game.frame, side)
+    if not found:
+        return "指定范围内没有显示金币。没有移动。"
+    if len(found) != 1:
+        game.locate_info = {"target": "gold", "cells": found}
+        return f"指定范围有 {len(found)} 堆金币。请指明方位，例如「走到左上方的金币，有怪就停」。没有移动。"
+    return route_words.to_point(game, found[0])
+
+
 def _match(text, patterns, hint):
     denied = route_steps.rejected(hint)
     if len(text) > 80 or not text.isprintable():
@@ -110,7 +164,14 @@ def _match(text, patterns, hint):
                 return denied
             count = intents._repeat("move", n).get("count")
             if count:
-                return dict(op="route_walk", limit=count, stairs=match["stairs"] or "")
+                result = dict(
+                    op="route_walk",
+                    limit=count,
+                    stairs=match.groupdict().get("stairs") or "",
+                )
+                if "gold" in match.groupdict():
+                    result.update(direct=True, gold_side=match["gold"])
+                return result
     return denied
 
 
@@ -128,6 +189,16 @@ def blocked(game, request):
         return HINT
     if reason := turn_watch.reason(frame):
         return reason
+    gold = "gold_side" in request
+    if gold and (
+        not game.gold_walk
+        or not request.get("direct")
+        or request["stairs"]
+        or plan.adjacent
+        or plan.points[-1] != plan.goal
+        or _piles(frame, request["gold_side"]) != [list(plan.goal)]
+    ):
+        return GOLD_HINT
     if request["stairs"]:
         wanted = "<" if request["stairs"] == "上" else ">"
         if (
@@ -141,6 +212,8 @@ def blocked(game, request):
         if point in pets:
             return f"宠物挡在路线上的 ({point[0]},{point[1]})，请重新预览。"
         tile = frame.cell(*point)
+        if gold and point == plan.goal and tile == "$":
+            continue
         if tile not in _TILES or (tile in "<>" and point != plan.goal):
             return "这段路线包含物品或无法核对的地形。请缩短步数或重新选点。"
     return route_guard.before(
@@ -151,13 +224,18 @@ def blocked(game, request):
 def begin(game, request):
     if not request.get("direct"):
         return offer(game, request)
-    if not game.stair_walk or request.get("stairs") not in ("上", "下"):
-        return STAIR_HINT
     # Only an initial explicit request can plan. Edits and approvals always
     # use the immutable route from the original proposal.
     game.walk_plan = None
-    target = "up" if request["stairs"] == "上" else "down"
-    message = route_words.describe(game, target)
+    if "gold_side" in request:
+        if not game.gold_walk:
+            return GOLD_HINT
+        message = _gold_route(game, request["gold_side"])
+    else:
+        if not game.stair_walk or request.get("stairs") not in ("上", "下"):
+            return STAIR_HINT
+        target = "up" if request["stairs"] == "上" else "down"
+        message = route_words.describe(game, target)
     game.walk_plan = route_steps.remember(game)
     if not game.walk_plan:
         return message
@@ -178,10 +256,22 @@ def offer(game, request):
     game.pending.update(plan=plan, summary=summary, length=len(segment))
     game.path_info = plan.display()
     guide = directions((game.frame.x, game.frame.y), segment)
+    caution = "不会上下楼。"
     if request.get("direct"):
         gx, gy = plan.goal
-        summary = f"目标是{request['stairs']}楼梯 ({gx},{gy})，全程 {len(plan.points)} 步。本次{summary}"
-    return f"{summary}。{guide}。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？"
+        if "gold_side" in request:
+            target = (
+                request["gold_side"] + "方的金币" if request["gold_side"] else "金币"
+            )
+            caution = "最后一步不拾取金币。"
+        else:
+            target = request["stairs"] + "楼梯"
+        summary = (
+            f"目标是{target} ({gx},{gy})，全程 {len(plan.points)} 步。本次{summary}"
+        )
+    return (
+        f"{summary}。{guide}。逐格查看，有疑似生物、阻挡或新消息就停。{caution}确定吗？"
+    )
 
 
 def advance(game, point, glyph):
@@ -192,7 +282,15 @@ def advance(game, point, glyph):
         return False, why
     look = farlook.inspect_cell(game, *point)
     game.native = game.frame.message
-    if not look.ok or look.glyph != glyph or look.detail not in _TILES[glyph]:
+    if (
+        not look.ok
+        or look.glyph != glyph
+        or not (
+            _GOLD_DETAIL.fullmatch(look.detail)
+            if glyph == "$"
+            else look.detail in _TILES[glyph]
+        )
+    ):
         return False, "原版未确认下一格地形，没有发送移动键。" + game.hint()
     current = game.clock.measure("game_ms", game.tty.read)
     if (
@@ -206,7 +304,8 @@ def advance(game, point, glyph):
         game.frame = current
         return False, "查看后画面变化，没有发送移动键。"
     key = _DIRECTION[point[0] - start.x, point[1] - start.y]
-    new = game.press(key)
+    # One native move. Never leave a prefix pending or toggle a player option.
+    new = game.press("m" + key if glyph == "$" else key)
     game.native = new.message
     moved = (
         new.mode == "play"
@@ -254,6 +353,8 @@ def confirm(game, question, text):
     summary = f"已核实 {done}/{len(segment)} 步。"
     if done == len(plan.points):
         summary += "已到目标旁。" if plan.adjacent else "已到达目标。"
+        if "gold_side" in request and not reason:
+            summary += "可说「看脚下」核对物品。"
     elif not reason:
         summary += "已到步数上限。"
         # A pet can cross the preview exactly on the last authorized turn.

@@ -212,6 +212,11 @@ def describe(game, target, *, show_keys=False):
             game.locate_info = {"target": target, "cells": found}
             return f"有 {len(found)} 处 {glyph}，请点其中一格再预览路线。没有移动。"
         point = found[0]
+    return to_point(game, point, show_keys=show_keys)
+
+
+def to_point(game, point, *, show_keys=False):
+    frame = game.frame
     route = route_preview.plan(
         frame, *point, guarded=game.route_steps and game.watch_turns
     )

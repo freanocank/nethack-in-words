@@ -53,7 +53,7 @@ def before(frame: Frame | None, point, *, terrain=".") -> str:
     pets = {tuple(p) for p in frame.pets or ()}
     if (x, y) in pets:
         return "宠物挡在下一格。"
-    if terrain not in (".", "#", "<", ">") or frame.cell(x, y) != terrain:
+    if terrain not in (".", "#", "<", ">", "$") or frame.cell(x, y) != terrain:
         return "下一格没有显示为空地。"
     if x != frame.x and y != frame.y:
         sides = {(frame.x, y), (x, frame.y)}

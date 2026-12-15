@@ -236,6 +236,7 @@ class Adventure:
     walk_edits = False
     spoken_walk = False
     stair_walk = False
+    gold_walk = False
     watch_turns = False
     review_context = False
     dialogue_mode = False
@@ -330,11 +331,13 @@ class Adventure:
         walk_edits=False,
         spoken_walk=False,
         stair_walk=False,
+        gold_walk=False,
     ):
         self.watch_turns = watch_turns
         self.walk_edits = walk_edits and watch_turns and route_steps
         self.spoken_walk = self.walk_edits and spoken_walk
         self.stair_walk = stair_walk and route_steps and watch_turns
+        self.gold_walk = gold_walk and route_steps and watch_turns
         self.guide = guide
         self.key_help = key_help or guide is not None
         self.door_review = door_review
@@ -637,6 +640,7 @@ class Adventure:
             "walk_edits": self.walk_edits,
             "spoken_walk": self.spoken_walk,
             "stair_walk": self.stair_walk,
+            "gold_walk": self.gold_walk,
             "walk_length": panel.get("length", 0) if panel.get("type") == "route_walk" else 0,
             "walk_summary": panel.get("summary", "") if panel.get("type") == "route_walk" else "",
             "light_steps": self.step_filter is not None,
@@ -839,6 +843,8 @@ class Adventure:
         if self.guide and clock.measure("parse_ms", howto.live_candidate, text):
             request = howto.resolve(text, self.guide, clock)
             return request, "模型" if self.guide is not howto.rules else "中文"
+        if self.gold_walk and (plan := clock.measure("parse_ms", route_walk.gold_request, text)):
+            return plan, "中文"
         if self.stair_walk and (plan := clock.measure("parse_ms", route_walk.stair_request, text)):
             return plan, "中文"
         if plan := clock.measure("parse_ms", route_walk.parse, text):
@@ -1078,6 +1084,7 @@ class Adventure:
             door=bool(intent.get("door")),
             watch=bool(intent.get("watch")),
             hp_goal=intent.get("hp_goal"),
+            walk_gold="gold_side" in intent,
             walk_stairs=intent.get("stairs") if intent.get("direct") else None,
             walk_limit=intent.get("limit") if intent.get("op") == "route_walk" else None,
             followup=any(intent.get(k) for k in ("followup", "floor_reference", "door_reference", "door_implicit")),

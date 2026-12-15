@@ -19,13 +19,13 @@ OTHER = {
     "retrieve": r"脚|地上|地面|存|装|丢|扔|放",
     "drop": r"袋|取|拿|存|装|放进|放入",
 }
-CUE = re.compile("几|多少|预览|预估|预计|前后|分配|变化|结果|算算|算下|算一算")
+CUE = re.compile("几|多少|预览|预估|预计|前后|分配|变化|结果|效果|算算|算下|算一算")
 # The model never authorizes a new action, location, count or object.
-WORDS = """我 你 请 请问 能 可以 可否 帮我 帮忙 给我 麻烦 想 想要 知道 想知道 看 看看 看下 算 算算 算下 一下 一算 一看
-预计 预估 预览 估计 结果 效果 变化 分配 数量 总数 还 剩 剩下 了 呢 啊 呀 吗 么 呗 吧 来着 到 的 在 和 跟 与 加上 算上
-这样 这样一来 这么 那样 那 就 先 这次 这 这个 按 照 方案 数 如果 要是 的话 会 能 要 确认 确定 现在 目前 到底
-之前 之后 以后 后 前后 完 好 过 以前 两边 分别 各 共 一共 总共 合计 有 原来 原有 本来 已经 自己 身上 随身 手头 手里
-袋子 麻袋 袋 背包 里 里面 还有 脚下 地上 地面 上 存 装 放 进去 进 入 拿 取 出来 出 丢 扔 掉 下 带 带着 移动 移 留
+WORDS = """我 你 请 请问 能 可以 可否 帮我 帮忙 给我 麻烦 想 想要 能否 能不能 知道 想知道 看 看看 看下 算 算算 算下 一下 一算 一看
+只是 预计 预估 预览 估计 结果 效果 变化 分配 数量 总数 总量 最后 是 变为 转移 还 剩 剩下 了 呢 啊 呀 吗 么 呗 吧 来着 到 的 在 和 跟 与 加上 算上
+这样 这样一来 这么 这么一 那样 那 就 先 这次 这 这个 按 照 方案 数 如果 要是 的话 会 能 要 确认 确定 现在 目前 到底
+之前 之后 以后 后 前后 完 好 过 以前 前 两边 分别 各 共 一共 总共 合计 有 原来 原有 原先 本来 已经 自己 身上 随身 手头 手里
+袋子 麻袋 袋 背包 里 里面 内 还有 脚下 地上 地面 上 存 装 放 进去 进 入 拿 取 出来 出 丢 扔 掉 下 带 带着 移动 移 留 多出 多了 少了 增加 减少 让
 几 多少 ,""".split()
 VOCAB = re.compile("|".join(sorted(set(WORDS), key=len, reverse=True)))
 DIRECT = re.compile(
@@ -61,15 +61,13 @@ def recognize(g, s, prior):
         "U",
         bare,
     )
-    if VOCAB.sub("", shape.replace("I", "").replace("U", "")):
+    if VOCAB.sub("", shape.replace("I", "").replace("U", "")) or re.search(
+        r"先(?:放|取|拿|装|丢|扔|存|移)|再|确认$|确定$|(?:多少|几)U?I?就", shape
+    ):
         return
     if DIRECT.fullmatch(shape):
         return "指代"
-    if not g.preview_filter or re.search(
-        r"先(?:放|取|拿|装|丢|扔|存|移)|再|确认$|确定$|多少就|几U就", shape
-    ):
-        return
-    if not re.search("多少|几|预览|预估|预计|算|变化|结果", shape):
+    if not g.preview_filter:
         return
     try:
         label, p = g.clock.measure("model_ms", g.preview_filter, s)
@@ -108,7 +106,11 @@ def rows(g, prior, action, apply_key, matches):
         dest = sacks.read_carried(g, apply_key, matches)
     else:
         dest = stock_count._floor(g)
-    if dest is not None and ground_pickup._same(frame, g.frame):
+    if (
+        dest is not None
+        and ground_pickup._same(frame, g.frame)
+        and inventory.candidates(g.items, "inspect", target) == [item]
+    ):
         return g.items, dest
 
 
@@ -117,7 +119,7 @@ def project(g, prior, apply_key, matches):
     if not prior.get("expected") or type(prior.get("count")) is not int:
         return
     moved, left = quantity_edit.amounts(prior)
-    if not 1 <= moved <= 20 or left < 0:
+    if not 1 <= prior["count"] <= 20 or not 1 <= moved <= 20 or left < 0:
         return
     sides = rows(g, prior, action, apply_key, matches)
     if not sides:

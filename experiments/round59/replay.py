@@ -15,6 +15,8 @@ from experiments.round59.train import load
 from test_real import finish_messages, isolated_game
 
 HASHES = {
+    "units": "79fd3451d3e01e31f588b0375b7de7781a67b7d3837d2658382b9ccb12c8515b",
+    "field": "f3a567aa414bef7b0ed96ea7b526b334f5ebb84edbefd20d254e35e27f2d8764",
     "questions": "6beaa6ff1d2785450df175f7589572fc10341f4eac3ae2683214dd88440433ca",
     "holdout": "de61d6cc8c69475d4147190755ff959ab9733a75041eb7290e3ef84296e158a0",
 }
@@ -125,6 +127,7 @@ def main():
     p.add_argument("model", type=Path)
     p.add_argument("out", type=Path)
     p.add_argument("--prior", type=Path)
+    p.add_argument("--deployed", action="store_true")
     args = p.parse_args()
     src = Path(__file__).with_name(args.group + ".tsv")
     assert sha256(src.read_bytes()).hexdigest() == HASHES[args.group]
@@ -136,7 +139,10 @@ def main():
         if args.prior:
             heads["prior"] = load(args.prior, "tuned")
         heads.update(
-            frozen=load(args.model, "frozen"), current=load(args.model, "tuned")
+            frozen=load(args.model, "frozen"),
+            current=adviser.forecast_classifier()
+            if args.deployed
+            else load(args.model, "tuned"),
         )
         for f in heads.values():
             f("这样会剩几份")

@@ -43,10 +43,10 @@ import route_words
 import sacks
 import spoken_actions
 import stock_count
-import transfer_preview
 import stock_question
 import stock_take as taking_stock
 import surroundings
+import transfer_preview
 import target_words
 import rest_until
 import turn_watch
@@ -177,6 +177,9 @@ class Adviser:
 
     def pickup_classifier(self):
         return self._branch("build_pickup_settings")
+
+    def forecast_classifier(self):
+        return self._branch("build_forecast")
 
     def pair_classifier(self):
         return self._branch("build_pair_edits")
@@ -380,6 +383,7 @@ class Adventure:
         reserves=False,
         revisions=False,
         transfer_previews=False,
+        tuned_previews=False,
         paired_edits=False,
         tuned_pairs=False,
         edit_filter=None,
@@ -501,6 +505,8 @@ class Adventure:
             datetime.now().strftime("%Y%m%d-%H%M%S-") + secrets.token_hex(2) + ".jsonl"
         )
         self.adviser = Adviser(model, collect_gold=self.collect_gold) if ai else None
+        if tuned_previews and self.adviser and self.transfer_previews:
+            self.preview_filter = self.adviser.forecast_classifier()
         if tuned_pairs and self.adviser and self.paired_edits:
             self.pair_filter = self.adviser.pair_classifier()
         if tuned_settings and self.adviser and self.pickup_settings:
@@ -667,7 +673,8 @@ class Adventure:
             label=None,
             timing=self.clock.snapshot(),
             model=(
-                "本地双数量改口分类器" if intent.get("pair_model") and self.clock.ms["model_ms"]
+                "本地数量预览分类器" if intent.get("projection") and self.clock.ms["model_ms"]
+                else "本地双数量改口分类器" if intent.get("pair_model") and self.clock.ms["model_ms"]
                 else "本地自动拾取分类器" if intent.get("setting_model") and self.clock.ms["model_ms"]
                 else "本地靠近目标分类器" if intent.get("approach_model") and self.clock.ms["model_ms"]
                 else "本地清点分类器" if intent.get("stock_model") and self.clock.ms["model_ms"]

@@ -4,7 +4,7 @@ cd "${0:A:h}"
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
 export TOKENIZERS_PARALLELISM=false HF_HUB_OFFLINE=1
 [[ -x .local/NetHack-5.0.0/nethack ]] || ./setup.sh
-args=(server.py --role archeologist --profile .local/最新试玩 --port 18781 --fast-tty --review-context --spoken-commands --gear-dialogue --letter-edits --pickup-settings --paired-edits --dialogue --route-steps --ground-pickups --ground-followups --reuse-floor --ground-roles --meal-review --meal-list --door-review --watch-turns --walk-edits --spoken-walk --stair-walk --spoken-targets --resume-walk --pet-wait --avoid-retrace --door-walk --gold-walk --gold-choice --collect-gold --arrival-gold --pack-counts --stock-counts --stock-take --recount --open)
+args=(server.py --role archeologist --profile .local/最新试玩 --port 18781 --fast-tty --review-context --spoken-commands --gear-dialogue --letter-edits --pickup-settings --paired-edits --transfer-previews --dialogue --route-steps --ground-pickups --ground-followups --reuse-floor --ground-roles --meal-review --meal-list --door-review --watch-turns --walk-edits --spoken-walk --stair-walk --spoken-targets --resume-walk --pet-wait --avoid-retrace --door-walk --gold-walk --gold-choice --collect-gold --arrival-gold --pack-counts --stock-counts --stock-take --recount --open)
 py=.local/encoder/venv/bin/python
 if [[ -x "$py" && -f .local/round2/candidate/fluent/frozen.safetensors ]]; then
     if [[ -f .local/round5/wide.safetensors ]]; then
@@ -18,6 +18,9 @@ if [[ -x "$py" && -f .local/round2/candidate/fluent/frozen.safetensors ]]; then
                 [[ ! -f .local/round45/model/contrast.json ]] || args+=(--light-stock)
                 if [[ -f .local/round48/contrast/char_cues.json && -f .local/round48/contrast/coverage.json ]]; then
                     args+=(--light-approach)
+                fi
+                if [[ -f .local/round59/contrast/tuned.safetensors && -f .local/round59/contrast/training.json ]]; then
+                    args+=(--tuned-previews)
                 fi
                 if [[ -f .local/round58/extra/tuned.safetensors && -f .local/round58/extra/training.json ]]; then
                     args+=(--tuned-pairs)

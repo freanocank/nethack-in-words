@@ -175,12 +175,20 @@ class Adviser:
         return "就绪"
 
     def pickup_classifier(self):
-        loaded = self.pool.submit(lambda: self.loader.result().build_pickup_settings())
+        return self._branch("build_pickup_settings")
+
+    def pair_classifier(self):
+        return self._branch("build_pair_edits")
+
+    def _branch(self, factory):
+        loaded = self.pool.submit(lambda: getattr(self.loader.result(), factory)())
 
         def classify(text):
-            return self.pool.submit(lambda: loaded.result()(text)).result(timeout=5)
+            prediction = self.pool.submit(lambda: loaded.result()(text)).result(timeout=5)
+            classify.threshold = loaded.result().threshold
+            return prediction
 
-        classify.threshold = 0.995
+        classify.threshold = 1.0
         return classify
 
     def suggest(self, text):
@@ -368,6 +376,8 @@ class Adventure:
         portions=False,
         reserves=False,
         revisions=False,
+        paired_edits=False,
+        tuned_pairs=False,
         edit_filter=None,
         glances=False,
         locates=False,
@@ -470,6 +480,7 @@ class Adventure:
         self.quick_cursor = fast_tty and glances
         self.glances = glances
         revisions = revisions or glances
+        self.paired_edits = paired_edits and revisions
         self.revisions = revisions
         self.edit_filter = edit_filter
         reserves = reserves or revisions
@@ -485,6 +496,8 @@ class Adventure:
             datetime.now().strftime("%Y%m%d-%H%M%S-") + secrets.token_hex(2) + ".jsonl"
         )
         self.adviser = Adviser(model, collect_gold=self.collect_gold) if ai else None
+        if tuned_pairs and self.adviser and self.paired_edits:
+            self.pair_filter = self.adviser.pair_classifier()
         if tuned_settings and self.adviser and self.pickup_settings:
             self.setting_filter = self.adviser.pickup_classifier()
         self.study = Study(self.tty.home)
@@ -649,7 +662,9 @@ class Adventure:
             label=None,
             timing=self.clock.snapshot(),
             model=(
-                "本地靠近目标分类器" if intent.get("approach_model") and self.clock.ms["model_ms"]
+                "本地双数量改口分类器" if intent.get("pair_model") and self.clock.ms["model_ms"]
+                else "本地自动拾取分类器" if intent.get("setting_model") and self.clock.ms["model_ms"]
+                else "本地靠近目标分类器" if intent.get("approach_model") and self.clock.ms["model_ms"]
                 else "本地清点分类器" if intent.get("stock_model") and self.clock.ms["model_ms"]
                 else "本地金币拾取分类器" if intent.get("fetch_model") and self.clock.ms["model_ms"]
                 else "本地操作求助分类器" if intent.get("guide_model") and self.clock.ms["model_ms"]

@@ -41,6 +41,19 @@ EXTRA = (
         "A说反了,改成B A是口误,实际是B 前面说A搞错了,B 之前的A取消,应该B A那句作废,我想要B 刚刚的A不对,改为B 现在不要A,我要B A这个数错了,是B 把A换到B",
     ),
 )
+REPEATED = (
+    (
+        "存数份 塞数份进去 装数份 放数份进麻袋",
+        "取数份 取出数份 拿数份出来 拿数份",
+        "扔数份 放下数份 丢数份 扔掉数份",
+    ),
+    "留数份 保留数份 留下数份",
+    (
+        "A说错了,B也说错了 A改成B以后再说 也不是A也不是B 别照A改为B A不对,B也不对 A不是B吗 A和B先都撤回 不应该把A改为B A还是B说错了 说错了别把A改成B",
+        "就A吧,B是我口误 A才是对的,原来B讲反了 A就够了,刚才B是我搞错了 应该是A,前面说B是错的 只要A,B那话撤回吧 我想A,原来B那句撤销 先A,我说的B不算了 我是说A,刚才要B是说错了 我要A,不是刚刚说的B A才对,我之前说B是口误",
+        "A是我口误,请改成B 之前要A说错了,B才对 刚才说A的那句不算了,改B A报错了,我要B 之前说的A不对,应该是B A是我讲错了,请B A的要求撤回,现在要B 原先说A那个数搞错了,是B A我报错了,请改B A是我说反了,给我B吧",
+    ),
+)
 DEV = (
     ("收数份进麻袋 存入数份", "拿出数份 掏数份出来", "丢数份 放下数份"),
     "只留数份 给我留数份",
@@ -52,13 +65,15 @@ DEV = (
 )
 
 
-def build(spec, blocked):
+def build(spec, blocked, repeat=False):
     moves, keeps, groups = spec
     rows = {}
     for i, m in enumerate(moves):
         subject = "麻袋里" if i == 1 else "身上"
         verbs = m.split() + keeps.split() + [subject + "留数份"]
         for a, b in product(verbs, repeat=2):
+            if repeat and a != b and not a.startswith("留") and not b.startswith("留"):
+                continue
             for name, forms in zip(LABELS, groups, strict=True):
                 for fmt in forms.split():
                     s = fmt.replace("A", a).replace("B", b)
@@ -75,21 +90,35 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("out", type=Path)
     p.add_argument("--extra", action="store_true")
+    p.add_argument("--repeat", action="store_true")
     args = p.parse_args()
     out = args.out
     out.mkdir()
     reserved = {
         key(mask(phrase))
-        for group in ("edits", "transfer")
+        for group in (
+            ("edits", "transfer", "play", "native")
+            if args.repeat
+            else ("edits", "transfer")
+        )
         for line in Path(__file__).with_name(group + ".tsv").read_text().splitlines()
         for phrase in line.split("\t")[-2:]
     }
     dev = build(DEV, reserved)
     train = build(TRAIN, reserved | {key(s) for s, _ in dev})
-    if args.extra:
+    if args.extra or args.repeat:
         extra = build(EXTRA, reserved | {key(s) for s, _ in dev + train})
         train = sorted(train + extra, key=lambda r: len(r[0]))
-    info = dict(base=digest(LEGACY), seed=SEED, labels=LABELS, extra=args.extra)
+    if args.repeat:
+        more = build(REPEATED, reserved | {key(s) for s, _ in dev + train}, repeat=True)
+        train = sorted(train + more, key=lambda r: len(r[0]))
+    info = dict(
+        base=digest(LEGACY),
+        seed=SEED,
+        labels=LABELS,
+        extra=args.extra or args.repeat,
+        repeat=args.repeat,
+    )
     for name, rows in (("train", train), ("dev", dev)):
         path = out / (name + ".json")
         path.write_text(json.dumps(rows, ensure_ascii=False))

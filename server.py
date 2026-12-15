@@ -226,6 +226,8 @@ def main():
     p.add_argument("--resume-walk", action="store_true", help="Remember an interrupted destination until the next request")
     p.add_argument("--spoken-targets", action="store_true", help="Recognize a walk onto visible stairs or gold without changing floors or collecting")
     p.add_argument("--letter-edits", action="store_true", help="Revise occupied inventory letters before confirming")
+    p.add_argument("--paired-edits", action="store_true", help="Correct two amounts against a pending stack transfer")
+    p.add_argument("--tuned-pairs", action="store_true", help="Classify conversational retractions with the mini14 encoder")
     p.add_argument("--tuned-settings", action="store_true", help="Use the local MiniLM pickup classifier with mini14")
     p.add_argument("--pickup-settings", action="store_true", help="Check and confirm automatic pickup settings")
     p.add_argument("--gear-dialogue", action="store_true", help="Review inventory letter changes and follow up on armor")
@@ -239,6 +241,10 @@ def main():
     p.add_argument("--watch-turns", action="store_true", help="Confirm bounded searches and waits with a visible creature stop condition")
     p.add_argument("--open", action="store_true")
     args = p.parse_args()
+    if args.tuned_pairs and (not args.paired_edits or args.no_ai or args.model != "mini14"):
+        p.error("--tuned-pairs requires --paired-edits and --model mini14 with AI enabled")
+    if args.paired_edits:
+        args.revisions = True
     if args.tuned_settings and (not args.pickup_settings or args.no_ai or args.model != "mini14"):
         p.error("--tuned-settings requires --pickup-settings and --model mini14 with AI enabled")
     if args.recount:
@@ -401,6 +407,8 @@ def main():
         portions=args.portions,
         reserves=args.reserves,
         revisions=args.revisions,
+        paired_edits=args.paired_edits,
+        tuned_pairs=args.tuned_pairs,
         glances=args.glances,
         route_steps=args.route_steps,
         step_filter=step_filter,

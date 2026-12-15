@@ -13,6 +13,7 @@ from experiments.round55.replay import say
 from experiments.round57.compare import session
 from test_real import isolated_game
 
+NATIVE = "efedc329fc2a5d258a06020ca3c340448f1373d020a2b24117d477433ffab957"
 HASH = "6aeb6db0bc4d9549ac15905f5a110196bff9b82e19cce8ff9e25656aa7ddc1c2"
 
 
@@ -79,20 +80,31 @@ def trial(g, row, line, adviser, heads):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("out", type=Path)
+    p.add_argument("--native", action="store_true")
+    p.add_argument("--candidate", type=Path)
     args = p.parse_args()
-    src = Path(__file__).with_name("play.tsv")
-    assert sha256(src.read_bytes()).hexdigest() == HASH
+    src = Path(__file__).with_name("native.tsv" if args.native else "play.tsv")
+    assert sha256(src.read_bytes()).hexdigest() == (NATIVE if args.native else HASH)
     args.out.mkdir()
     with session() as adviser:
         # Use the same shared encoder and worker as the desktop launcher.
         f = adviser.pair_classifier()
         adviser.pickup_classifier()("查看自动拾取状态")
         assert f("不是留数份,是存数份")[0] == "last"
+        heads = {"current": f}
+        if args.candidate:
+            from experiments.round58.train import load
+
+            heads = {
+                "extra": f,
+                "frozen": load(args.candidate, "frozen"),
+                "current": load(args.candidate, "tuned"),
+            }
         for i, line in enumerate(src.read_text().splitlines()):
             row = dict(checks=[])
             with isolated_game("archeologist") as g:
                 try:
-                    trial(g, row, line, adviser, {"current": f})
+                    trial(g, row, line, adviser, heads)
                     print(i, row.get("verified"), flush=True)
                 finally:
                     (args.out / f"{i:02d}.json").write_text(

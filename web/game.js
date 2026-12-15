@@ -906,7 +906,13 @@ function renderChoices(f) {
   }
   if (data.pending === "confirm" || data.pending === "clause" || f.mode === "yesno") {
     if (data.followup?.transfer || data.watch_pending) {
+      const proposal = reviewEvent();
       button(box, "确定", () => {
+        if (!proposal || proposal !== reviewEvent() || raw || guide.open) return;
+        if (hasDraftInHistory()) {
+          notify("还有未发的草稿。按下箭头取回草稿后再确认。");
+          return;
+        }
         if (composing || (say.value.trim() && !["确定", "确认"].includes(say.value.trim()))) {
           notify("输入框里还有改动。按回车发送，或清空后确认当前选择。");
           say.focus();

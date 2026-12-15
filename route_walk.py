@@ -443,6 +443,8 @@ def confirm(game, question, text):
         if reason:
             break
     continuation = walk_resume.save(game, request, plan, initial, done, len(segment))
+    if continuation and "collect_count" in request:
+        continuation = "未到金币所在格，拾取已取消。" + continuation
     summary = f"已核实 {done}/{len(segment)} 步。"
     if done == len(plan.points):
         summary += "已到目标旁。" if plan.adjacent else "已到达目标。"
@@ -478,10 +480,6 @@ def confirm(game, question, text):
             return summary + issue + "请重新预览。" + continuation
         game.path_info = plan.display(skip=done)
         if "collect_count" in request:
-            return (
-                summary
-                + "未到金币所在格，拾取已取消。"
-                + (continuation or "请重新指定目标。")
-            )
+            return summary + (continuation or "未到金币所在格，拾取已取消。请重新指定目标。")
         summary += f"余下 {len(plan.points) - done} 步，继续前需重新确认。"
     return summary + reason + continuation

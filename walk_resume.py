@@ -123,6 +123,13 @@ def recognize(game, text, clock, stop):
     # still belongs to its normal interpreter.
     if not _REF.search(text) and "剩下的路" not in text:
         return
+    # Map clicks ask about the selected cell, even when the wording
+    # overlaps with a reference to the previous walk.
+    if len(text) > 80:
+        return route_steps.rejected(HINT)
+    query = clock.measure("parse_ms", route_words.parse, text, game.broad_routes)
+    if query and "last" in (query.get("target"), query.get("recover_path")):
+        return
     saved = active(game)
     if not saved and not _TRIGGER.search(text):
         return

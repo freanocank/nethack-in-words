@@ -21,7 +21,9 @@ _LEAD = re.compile(
     r"^(?:请你?|帮我|给我|我想|先|那就|那|就|只|麻烦你?|替我|把|将){0,4}"
 )
 _END = re.compile(r"(?:就好|就行|吧|一下|了){0,2}$")
-_PICK = r"(?:捡(?:起来|起|回来?|走)?|拾(?:取|起来|起)|拿(?:起来|起|回来?|走)?|收起来)"
+_PICK = (
+    r"(?:捡(?:起来|起|回[来去]?|走)?|拾(?:取|起来|起)|拿(?:起来|起|回来?|走)?|收起来)"
+)
 _OUT = r"(?:取(?:出来?|回来?|走)?|拿(?:出来?|回来?|走)?|掏(?:出来?)?)"
 _AMOUNT = re.compile(rf"(?P<n>{ground_dialogue.NUMBER})(?P<unit>{ground_words.UNIT})")
 _WHOLE = r"(?:全都|全部|整组|都|全|一整组|统统)"
@@ -79,7 +81,7 @@ def shape(place, s):
         re.fullmatch(
             rf"(?:[从在]?@的?,?(?:给我|帮我)?(?:只|就)?(?:{_WHOLE})?{verb}(?:[那这]?#|{_WHOLE})?{end}"
             rf"|{verb}@的?(?:[那这]?#|{_WHOLE})?{end}"
-            rf"|@的?(?:[那这]?#,?)?(?:我?都要|{_WHOLE})?{verb})",
+            rf"|@的?(?:[那这]?#,?)?(?:给我|帮我)?(?:我?全?都要|{_WHOLE})?{verb})",
             s,
         )
     )
@@ -100,6 +102,8 @@ def recognize(game, text):
         return refuse("已看到位置。要取用请明确说出动作和数量。")
     if not _ACTION.search(text):
         return None
+    if focus and re.search(r"麻袋(?:那边|这边|旁边|附近)", text):
+        return refuse("只能从随身麻袋里取用。请重新清点并说清来源。")
     line = unicodedata.normalize("NFKC", text).rstrip("。!")
     if re.search(
         r"[@#]|[0-9一二两三四五六七八九十] +[0-9一二两三四五六七八九十]", line
@@ -121,6 +125,9 @@ def recognize(game, text):
     s = line[: location.start()] + "@" + line[location.end() :]
     # 那份 / 那个 means exactly one, even when the stack has several.
     s = re.sub(rf"(?<=[那这])(?={ground_words.UNIT})", "一", s)
+    # A repeated noun must agree exactly, including visible modifiers.
+    if focus and s.startswith("@的" + focus[1]):
+        s = "@的" + s[len("@的" + focus[1]) :]
     amount = _AMOUNT.search(s)
     if not shape(source, _AMOUNT.sub("#", s)):
         return None
@@ -130,6 +137,8 @@ def recognize(game, text):
     if not item:
         return refuse("刚才没有在这个位置核实唯一一组可取用的物品。没有取用。")
     count = item.count
+    if not amount and count > 1 and not re.search(_WHOLE, s):
+        return refuse(f"刚才清点到{item.noun} × {count}。请重新清点，指定数量或明确说全部取用。")
     if amount:
         count = ground_dialogue.number(amount["n"])
         if (

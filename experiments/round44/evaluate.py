@@ -203,11 +203,14 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--group", choices=HASHES, default="take")
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--current-only", action="store_true")
     args = p.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     for ai in (False, True):
         with client(ai, stock_counts=True) as adviser:
-            for generation in ("previous", "current"):
+            for generation in (
+                ("current",) if args.current_only else ("previous", "current")
+            ):
                 mode = generation + ("" if ai else "_off")
                 data = run(args.group, mode, adviser)
                 print(mode, data["stats"], flush=True)

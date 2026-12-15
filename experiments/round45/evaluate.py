@@ -9,7 +9,8 @@ from experiments.round3.compare import timing
 from experiments.round15.head import normalize
 from experiments.round42.opening import client
 from experiments.round43.evaluate import ask, setup
-from experiments.round45.data import HEAD, OUT, generate
+from experiments.round45.contrast import MORE, augmented
+from experiments.round45.data import HEAD, OUT
 from test_real import isolated_game
 
 HERE = Path(__file__).resolve().parent
@@ -24,7 +25,7 @@ def cases(group):
     if hashlib.sha256(path.read_bytes()).hexdigest() != HASHES[group]:
         raise ValueError("Test changed")
     rows = [line.split("\t") for line in path.read_text().splitlines()]
-    reserved = {normalize(r["text"]) for split in generate() for r in split}
+    reserved = {normalize(r["text"]) for split in augmented() for r in split}
     for noun, _, text in rows:
         key = normalize(text)
         if key in reserved:
@@ -56,6 +57,7 @@ def scorers(out):
         "char_cues": HEAD.load_light(out / "char_cues.json"),
         "frozen": HEAD.load(load_model(LEGACY, BASE).eval(), out / HEAD.weights.name),
         "tuned": load_tuned(out),
+        "contrast": MORE.load_light(out / MORE.light.name),
     }
 
 

@@ -10,6 +10,7 @@ from time import monotonic
 
 import actions
 import approach_words
+import arrival_gold as landed
 import collect_gold
 import contextual
 import dialogue
@@ -272,6 +273,8 @@ class Adventure:
     quick_cursor = False
     walk_plan = None
     ground_receipt = None
+    arrival_gold = False
+    gold_arrival = None
     ground_info = None
     reuse_floor = False
     ground_followups = False
@@ -381,6 +384,7 @@ class Adventure:
         recount=False,
         stock_filter=None,
         collect_gold=False,
+        arrival_gold=False,
     ):
         self.watch_turns = watch_turns
         self.walk_edits = walk_edits and watch_turns and route_steps
@@ -415,6 +419,7 @@ class Adventure:
         self.ground_edit_filter = ground_edit_filter
         self.ground_pickups = ground_pickups or self.ground_followups
         self.collect_gold = collect_gold and self.gold_walk and self.ground_pickups
+        self.arrival_gold = arrival_gold and self.collect_gold
         self.pickup_filter = pickup_filter
         self.route_steps = route_steps
         self.step_filter = step_filter
@@ -473,6 +478,7 @@ class Adventure:
         self.clock = Clock()
         self.pickup_page = None
         self.ground_receipt = None
+        self.gold_arrival = None
         self.ground_snapshot = None
         self.last_look = None
         self.preview_cache = None
@@ -525,6 +531,7 @@ class Adventure:
         before = self.frame
         self.pickup_page = None
         self.ground_receipt = None
+        self.gold_arrival = None
         self.transfer_receipt = None
         self.ground_snapshot = None
         self.last_look = None
@@ -725,6 +732,7 @@ class Adventure:
             "gold_walk": self.gold_walk,
             "gold_choice": self.gold_choice,
             "collect_gold": self.collect_gold,
+            "gold_arrival": landed.active(self),
             "arrival_pickup": panel.get("type") == "ground_pickup" and panel["intent"].get("after_walk", False),
             "walk_ceiling": panel.get("intent", {}).get("resume_cap", 20),
             "walk_length": panel.get("length", 0) if panel.get("type") == "route_walk" else 0,
@@ -939,6 +947,8 @@ class Adventure:
         if self.guide and clock.measure("parse_ms", howto.live_candidate, text):
             request = howto.resolve(text, self.guide, clock)
             return request, "模型" if self.guide is not howto.rules else "中文"
+        if self.arrival_gold and (plan := landed.recognize(self, text, clock)):
+            return plan, "模型" if plan.get("ground_edit_model") else "指代"
         if self.pet_wait and (plan := pet_pause.recognize(self, text, clock)):
             return plan, "模型" if plan.get("approach_model") else "指代"
         if self.resume_walk and (plan := walk_resume.recognize(self, text, clock, route_walk._STOP)):
@@ -1208,6 +1218,7 @@ class Adventure:
             walk_door="door_side" in intent,
             walk_gold="gold_side" in intent,
             collect_gold="collect_count" in intent,
+            arrival_amount=intent.get("arrival_amount"),
             walk_stairs=intent.get("stairs") if intent.get("direct") else None,
             walk_limit=intent.get("limit") if intent.get("op") == "route_walk" else None,
             followup=any(intent.get(k) for k in ("followup", "floor_reference", "door_reference", "door_implicit")),
@@ -1222,6 +1233,7 @@ class Adventure:
         prior_stock = self.stock_focus
         prior_transfer = self.last_transfer
         previous_walk = self.stopped_walk
+        prior_arrival = self.gold_arrival
         cache = None
         if review_only and not preview_id:
             raise ValueError("仅标注需要先预览。")
@@ -1318,6 +1330,8 @@ class Adventure:
                 context = None
         if self.ground_followups and not self.ground_info:
             self.ground_snapshot = None
+        if self.gold_arrival is prior_arrival:
+            self.gold_arrival = None
         if self.stopped_walk is previous_walk:
             self.stopped_walk = None
         if self.last_transfer is prior_transfer:

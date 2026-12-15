@@ -218,6 +218,7 @@ def main():
     p.add_argument("--light-stock", action="store_true", help="Recognize extra read-only stock questions with a local character classifier")
     p.add_argument("--stock-counts", action="store_true", help="Read counts for carried items, sack contents and the ground separately")
     p.add_argument("--pack-counts", action="store_true", help="Count a named item in the current inventory")
+    p.add_argument("--arrival-gold", action="store_true", help="Accept a quantity request immediately after a gold walk")
     p.add_argument("--collect-gold", action="store_true", help="Offer a separate gold pickup after walking to a named pile")
     p.add_argument("--gold-choice", action="store_true", help="Choose a pile by direction or displayed number before proposing a walk")
     p.add_argument("--avoid-retrace", action="store_true", help="Avoid previous cells when resuming a walk")
@@ -331,6 +332,8 @@ def main():
         args.ground_followups = True
     if args.ground_followups:
         args.ground_pickups = True
+    if args.arrival_gold and not args.collect_gold:
+        p.error("--arrival-gold requires --collect-gold")
     if args.collect_gold and not (args.gold_walk and args.ground_pickups):
         p.error("--collect-gold requires --gold-walk and --ground-pickups")
     if args.light_ground_edits:
@@ -420,6 +423,7 @@ def main():
         recount=args.recount,
         stock_filter=stock_filter,
         collect_gold=args.collect_gold,
+        arrival_gold=args.arrival_gold,
         door_filter=door_filter,
         approach_filter=approach_filter,
         meal_filter=meal_filter,

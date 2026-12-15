@@ -157,6 +157,12 @@ def offer(game, intent):
         return LOST
     import ground_dialogue
 
+    arrival = intent.get("arrival_amount")
+    if arrival:
+        import arrival_gold
+
+        if not arrival_gold.active(game):
+            return LOST
     # Adventure.act has just checked the live frame. Reuse the most recent
     # displayed list for proposing only. confirm always reads it again.
     listing = game.ground_snapshot
@@ -171,9 +177,11 @@ def offer(game, intent):
     )
     if "list_index" in intent and not fresh:
         return ground_dialogue.NO_LIST
-    rows = listing[1] if fresh and game.reuse_floor else _read(game)
+    rows = listing[1] if not arrival and fresh and game.reuse_floor else _read(game)
     if not rows:
         return LOST + game.hint()
+    if arrival and len(rows) != 1:
+        return "脚下有多组物品。请先看脚下，再明确指定物品。没有拾取。"
     target = intent["target"]
     item = resolve(rows, target)
     if not item:
@@ -185,6 +193,15 @@ def offer(game, intent):
         or not re.fullmatch(r"a gold piece|[1-9][0-9]* gold pieces", item.raw)
     ):
         return LOST
+    if arrival:
+        count = arrival_gold.resolve(arrival, item.count)
+        if count is None:
+            return f"脚下有 {item.count} 枚金币，请核对数量。没有拾取。"
+        intent = intent.copy()
+        del intent["arrival_amount"]
+        if arrival[0] != "all":
+            intent.update(op="pickup_some", count=count)
+        game.intent = intent
     if "list_index" in intent:
         index = intent["list_index"]
         if (

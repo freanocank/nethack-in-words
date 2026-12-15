@@ -469,7 +469,11 @@ def confirm(game, question, text):
                 pickup.update(op="pickup_some", count=request["collect_count"])
             return summary + ground_pickup.offer(game, pickup)
         if "gold_side" in request and not reason:
-            summary += "可说「看脚下」核对物品。"
+            if game.arrival_gold:
+                game.gold_arrival = stamp(game.frame)
+                summary += "可说「只拿两枚」或「地上留一枚」，核对后另行确认拾取。"
+            else:
+                summary += "可说「看脚下」核对物品。"
     elif not reason:
         summary += "已到步数上限。"
         # A pet can cross the preview exactly on the last authorized turn.

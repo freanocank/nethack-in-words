@@ -315,7 +315,8 @@ def begin(game, request):
     game.walk_plan = route_steps.remember(game)
     if not game.walk_plan:
         return message
-    reply = offer(game, request)
+    trail = game.stopped_walk.trail if "resume_at" in request else ()
+    reply = offer(game, request, trail)
     if game.pending and "resume_at" in request:
         reply = "已按原目标重算路线。" + reply
     if not game.pending:
@@ -323,7 +324,7 @@ def begin(game, request):
     return reply
 
 
-def offer(game, request):
+def offer(game, request, trail=()):
     if reason := blocked(game, request):
         return reason
     plan = game.walk_plan
@@ -331,7 +332,9 @@ def offer(game, request):
     x, y = segment[-1]
     game.ask("route_walk", request)
     summary = f"最多 {len(segment)} 步至 ({x},{y})"
-    game.pending.update(plan=plan, summary=summary, length=len(segment))
+    if trail:
+        summary += "，允许折返" if request.get("allow_back") else "，避开走过的格子"
+    game.pending.update(plan=plan, summary=summary, length=len(segment), trail=trail)
     game.path_info = plan.display()
     guide = directions((game.frame.x, game.frame.y), segment)
     caution = "不会上下楼。"
@@ -428,7 +431,9 @@ def confirm(game, question, text):
             return "已取消这段路线，没有移动。改步数时请明确说「改成两步」或「少走一步」，不能超过原路线或 20 步。"
         game.intent = dict(request, limit=limit)
         game.source = "改步数"
-        return f"本次从 {current} 步改为 {limit} 步。" + offer(game, game.intent)
+        return f"本次从 {current} 步改为 {limit} 步。" + offer(
+            game, game.intent, question.get("trail", ())
+        )
     game.intent, game.source = request, "确认"
     game.walk_plan = None
     segment = plan.points[: request["limit"]]
@@ -442,7 +447,9 @@ def confirm(game, question, text):
         done += int(moved)
         if reason:
             break
-    continuation = walk_resume.save(game, request, plan, initial, done, len(segment))
+    continuation = walk_resume.save(
+        game, request, plan, initial, done, len(segment), question.get("trail", ())
+    )
     if continuation and "collect_count" in request:
         continuation = "未到金币所在格，拾取已取消。" + continuation
     summary = f"已核实 {done}/{len(segment)} 步。"

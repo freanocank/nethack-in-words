@@ -1,7 +1,8 @@
 """Remember one interrupted destination, without retaining approval or a pickup."""
 
 import re
-from dataclasses import dataclass
+import unicodedata
+from dataclasses import dataclass, replace
 
 import approach_words
 import route_preview
@@ -25,6 +26,9 @@ _EXTRA = re.compile(r"再试一次|绕开宠物|避开宠物|重新规划|重新
 _DENY = re.compile(
     r"旁|附近|另外|上一个|换|经过|画|路线|计划|暗门|地标[前后]|爬|取|拣|重来|收起|踩"
 )
+_AVOID = re.compile(r"(?:别|不要|不)(?:走回头路|折返|往回走)")
+_ALLOW = re.compile(r"(?:允许|可以)(?:走回头路|折返)")
+BACK = "当前可见路线都需要折返。可说「允许走回头路，继续去刚才那儿」，需重新确认。"
 _TITLES = {"$": "金币", "<": "上楼梯", ">": "下楼梯", "+": "候选门"}
 
 
@@ -36,9 +40,26 @@ class Destination:
     cap: int
     pet_blocked: bool = False
     detour_steps: int | None = None
+    trail: tuple = ()
+    back_steps: int = 0
+
+    @property
+    def only_back(self):
+        return bool(self.back_steps and not self.detour_steps)
 
 
-def save(game, request, plan, initial, done, allowed):
+def options(frame, saved):
+    """Compare the displayed shortest path with a path avoiding departed cells."""
+    if saved.goal in saved.at[1] or not (saved.trail or saved.pet_blocked):
+        return saved
+    path = route_preview.plan(frame, *saved.goal, guarded=True).points
+    if saved.trail and not set(saved.trail).isdisjoint(path):
+        direct = route_preview.plan(frame, *saved.goal, guarded=True, avoid=saved.trail)
+        return replace(saved, detour_steps=len(direct.points), back_steps=len(path))
+    return replace(saved, detour_steps=len(path), back_steps=0)
+
+
+def save(game, request, plan, initial, done, allowed, trail=()):
     """Only a verified partial move can leave a reference, for the next input."""
     if (
         not game.resume_walk
@@ -68,19 +89,29 @@ def save(game, request, plan, initial, done, allowed):
     # An interrupted segment retains its unused steps. After a complete short
     # segment, another explicit request can propose at most the same length.
     cap = allowed - done or allowed
-    detour = None
-    if blocked and not covered:
-        detour = len(route_preview.plan(current, *plan.goal, guarded=True).points)
-    game.stopped_walk = Destination(
-        route_words.stamp(current), plan.goal, glyph, cap, blocked, detour
+    if game.avoid_retrace:
+        departed = ((initial.x, initial.y), *plan.points[: done - 1])
+        trail = tuple(dict.fromkeys((*trail, *departed)))
+    saved = Destination(
+        route_words.stamp(current), plan.goal, glyph, cap, blocked, trail=trail
     )
-    wait = "可说「等宠物一回合，再重算路线」。"
+    game.stopped_walk = saved = options(current, saved)
+    detour = saved.detour_steps
+    wait = "可说「等宠物一回合，再重算路线」。" if blocked else ""
     if covered:
         return "宠物遮住了原目标。" + wait
+    if saved.only_back:
+        return BACK + wait
     if detour == 0:
         return "暂时找不到绕行路线。" + wait
     hint = f"可说「继续去刚才那儿」重算到{_TITLES[glyph]}的路线，最多 {cap} 步，需重新确认。"
-    if detour:
+    if saved.back_steps:
+        return (
+            f"避开走过的格子预计 {detour} 步，允许折返则为 {saved.back_steps} 步。"
+            + hint
+            + wait
+        )
+    if blocked and detour:
         return f"绕行预计 {detour} 步。" + hint + wait
     return hint
 
@@ -95,7 +126,13 @@ def active(game, *, waiting=False):
         or saved.at != route_words.stamp(game.frame)
         or turn_watch.reason(game.frame)
         or (waiting and not (game.pet_wait and saved.pet_blocked))
-        or (not waiting and (saved.goal in saved.at[1] or saved.detour_steps == 0))
+        or (
+            not waiting
+            and (
+                saved.goal in saved.at[1]
+                or (saved.detour_steps == 0 and not saved.back_steps)
+            )
+        )
         or (
             saved.goal not in saved.at[1]
             and game.frame.cell(*saved.goal) != saved.glyph
@@ -159,6 +196,16 @@ def recognize(game, text, clock, stop, *, waiting=False):
     saved = active(game, waiting=waiting)
     if not saved and not _TRIGGER.search(text):
         return
+    allow = False
+    if game.avoid_retrace and saved:
+        parts = unicodedata.normalize("NFKC", text).rstrip("。!").split(",")
+        clauses = [p for p in parts if _AVOID.fullmatch(p) or _ALLOW.fullmatch(p)]
+        if clauses:
+            if len(clauses) != 1:
+                return route_steps.rejected(HINT)
+            allow = bool(_ALLOW.fullmatch(clauses[0]))
+            parts.remove(clauses[0])
+            text = ",".join(parts)
     if not saved or not (parsed := clock.measure("parse_ms", match, text, stop, saved)):
         return route_steps.rejected(HINT)
     masked, limit = parsed
@@ -170,6 +217,8 @@ def recognize(game, text, clock, stop, *, waiting=False):
         resume_at=saved.goal,
         resume_cap=saved.cap,
     )
+    if allow:
+        request["allow_back"] = True
     if saved.glyph == "$":
         request.update(gold_side="", gold_at=saved.goal)
     elif saved.glyph == "+":
@@ -203,4 +252,11 @@ def plan(game, request):
         or not 1 <= request["limit"] <= saved.cap
     ):
         return CHANGED
-    return route_words.to_point(game, saved.goal)
+    if saved.only_back and not request.get("allow_back"):
+        game.path_info = None
+        # Keep the alternative available after a valid but impossible request.
+        game.stopped_walk = replace(saved)
+        return BACK
+    return route_words.to_point(
+        game, saved.goal, avoid=() if request.get("allow_back") else saved.trail
+    )

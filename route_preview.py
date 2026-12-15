@@ -68,7 +68,7 @@ def _shortest(start, ground, goals, corners):
     return None
 
 
-def plan(frame: Frame, x: int, y: int, *, guarded=False) -> Route:
+def plan(frame: Frame, x: int, y: int, *, guarded=False, avoid=()) -> Route:
     """Return steps excluding the hero. An empty success means already adjacent."""
     if frame is None or frame.mode != "play" or frame.dead or "turn" not in frame.stats:
         return Route(reason="not_playing")
@@ -105,6 +105,12 @@ def plan(frame: Frame, x: int, y: int, *, guarded=False) -> Route:
 
     # route_guard.before requires both flanking cells to be plain room floor.
     corners = {p for p in ground if frame.cell(*p) == "."} if guarded else ground
+    # Previous footsteps may flank a diagonal but cannot be landed on.
+    if avoid:
+        ground = ground.difference(avoid)
+        goals = goals.difference(avoid)
+        if not goals:
+            return Route(reason="unreachable")
     points = _shortest(start, ground, goals, corners)
     if points is None:
         return Route(reason="unreachable")

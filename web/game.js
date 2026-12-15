@@ -959,6 +959,14 @@ function renderChoices(f) {
           void send("继续去刚才那儿");
       });
     }
+    if (data.back_steps && !data.pending && event === reviewEvent()) {
+      const back = button(box, "允许折返，重算路线");
+      back.title = "全程 " + data.back_steps + " 步，核对步数上限后另行确认";
+      onReviewClick(back, (current) => {
+        if (event === current && data.back_steps && !say.value && !composing && !hasDraftInHistory())
+          void send("允许走回头路，继续去刚才那儿");
+      });
+    }
     if (data.can_wait_pet && !data.pending && event === reviewEvent()) {
       const wait = button(box, "等宠物一回合，再重算路线");
       wait.title = "确认后只等待，走路需另行确认";

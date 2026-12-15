@@ -255,6 +255,7 @@ class Adventure:
     spoken_walk = False
     stair_walk = False
     spoken_targets = False
+    avoid_retrace = False
     pet_wait = False
     resume_walk = False
     stopped_walk = None
@@ -370,6 +371,7 @@ class Adventure:
         spoken_targets=False,
         resume_walk=False,
         pet_wait=False,
+        avoid_retrace=False,
         door_walk=False,
         gold_walk=False,
         gold_choice=False,
@@ -397,6 +399,7 @@ class Adventure:
         self.door_filter = door_filter
         self.resume_walk = resume_walk and watch_turns and route_steps
         self.pet_wait = pet_wait and self.resume_walk
+        self.avoid_retrace = avoid_retrace and self.resume_walk
         self.stopped_walk = None
         self.spoken_targets = spoken_targets and (self.stair_walk or self.gold_walk)
         self.approach_filter = approach_filter if self.door_walk or self.spoken_targets else None
@@ -648,6 +651,7 @@ class Adventure:
 
     def state(self):
         frame = self.frame
+        saved = walk_resume.active(self)
         panel = self.pending or {}
         meal_pending = self.meal_review and panel.get("intent", {}).get("op") == "eat"
         food = panel.get("intent", {}).get("expected") if meal_pending else None
@@ -714,7 +718,8 @@ class Adventure:
             "resume_walk": self.resume_walk,
             "can_wait_pet": self.pet_wait and bool(walk_resume.active(self, waiting=True)),
             "pet_wait_summary": panel.get("summary", "") if panel.get("type") == "pet_wait" else "",
-            "resume_cap": saved.cap if (saved := walk_resume.active(self)) else 0,
+            "resume_cap": saved.cap if saved and not saved.only_back else 0,
+            "back_steps": saved.back_steps if saved else 0,
             "door_walk": self.door_walk,
             "light_approach": self.approach_filter is not None,
             "gold_walk": self.gold_walk,

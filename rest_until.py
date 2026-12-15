@@ -100,3 +100,30 @@ def check(plan, frame):
     if hp >= goal:
         return f"当前生命值 {hp}/{maximum}，已达到目标 {goal}。没有等待。"
     return ""
+
+
+# A single actor, a stationary action and an explicit full-health endpoint.
+# Consume the entire utterance even when it contains a comma.
+_PLACE = r"(?:(?:就|先)?(?:在这(?:儿|里)?|在原处|在?原地|就地|待在原地|站在原地|站在这里|站着|停在这里|停这儿))"
+_ACTOR = r"(?:(?:咱们?|我想|现在|这回|请|麻烦|给我|帮我|让我|让角色|让人物|就让角色|麻烦帮我)?先?就?)"
+_REST = r"(?:歇(?:着|一歇|一会儿?|会儿?)?|缓(?:缓|口气|一缓)?|喘口气|休(?:息|整)(?:一下)?|静养|挂机|等着?|待会儿|不动|别动|停下来喘口气)"
+_ENDPOINT = r"(?:满血|回满血|恢复到满血|回到满血|(?:把)?(?:血[量条]?|hp|生命值)(?:回|养|补|恢复|全)?满)"
+_SPOKEN = re.compile(
+    rf"(?:(?:我掉血了|先别动|待着别动|别往前走了),)?{_ACTOR}"
+    rf"(?:{_PLACE}{_REST}?|{_REST}),?(?:直到|至|到|让|等到|等|等我)?"
+    rf"{_ENDPOINT}了?(?:就停|就好|就行|为止|好了|再说)?[啊吧呗]?"
+)
+
+
+def spoken(text):
+    if (
+        "满" not in text
+        or not _HP.search(text)
+        or len(text) > 60
+        or not text.isprintable()
+    ):
+        return None
+    s = unicodedata.normalize("NFKC", text).lower().replace(" ", "").rstrip("。!")
+    if _SPOKEN.fullmatch(s):
+        return dict(op="wait", watch=True, hp_goal="full", count=20)
+    return None

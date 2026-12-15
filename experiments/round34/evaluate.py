@@ -2,9 +2,11 @@
 
 import argparse
 import json
+from contextlib import nullcontext
 from pathlib import Path
 from unittest.mock import patch
 
+import rest_until
 from adventure import Adviser
 from experiments.encoder.model import BASE, load_model
 from experiments.round5.data import LEGACY, digest
@@ -13,9 +15,22 @@ from experiments.round33 import evaluate as old
 from experiments.round34.head import HEAD, OUT
 
 HERE = Path(__file__).resolve().parent
-HASHES = {"breath": "96c1f43312d62f33f3c181e2c3081b3c011727620e5d8c4c140f8214204cd158"}
-SIZES = {"breath": 48}
-MODES = ("previous", "previous_off", "gate", "char", "light", "light_off", "mini")
+HASHES = {
+    "breath": "96c1f43312d62f33f3c181e2c3081b3c011727620e5d8c4c140f8214204cd158",
+    "pause": "8e8336d5eecedc222dc894297a88202f179454e13c6fd21b12c478d449010e40",
+}
+SIZES = {"breath": 48, "pause": 48}
+MODES = (
+    "previous",
+    "previous_off",
+    "gate",
+    "char",
+    "light",
+    "light_off",
+    "mini",
+    "strict",
+    "strict_off",
+)
 
 
 def suites():
@@ -57,7 +72,22 @@ def measure(group, mode, adviser, models, repeats):
         return t
 
     old_trial = old.Trial
-    with patch.object(old, "Trial", session):
+    previous = rest_until.parse
+
+    def strict(text):
+        plan = previous(text)
+        if plan and not plan.get("rest_error"):
+            return plan
+        return rest_until.spoken(text) or plan
+
+    with (
+        patch.object(old, "Trial", session),
+        (
+            patch.object(rest_until, "parse", strict)
+            if mode.startswith("strict")
+            else nullcontext()
+        ),
+    ):
         return old.measure(group, mode, adviser, repeats)
 
 

@@ -51,7 +51,7 @@ def approach(f, target):
             queue.append(q)
 
 
-def trial(g, row, *, target=None):
+def trial(g, row, *, target=None, review=None):
     check(g.tty.game.resolve().parent.name.startswith("nh-real-"), "wrong_profile")
     items = [i for i in g.items if "uncursed scrolls of magic mapping" in i["raw"]]
     if len(items) != 1 or turn_watch.reason(g.frame):
@@ -138,6 +138,8 @@ def trial(g, row, *, target=None):
     goal = row["goal"]
     if turn_watch.reason(g.frame) or g.frame.cell(*goal) != target:
         return "changed"
+    if review is not None:
+        return review(g, row)
     # A map click also dismisses the one-time farlook tutorial.
     event = g.act("远看坐标 %d,%d" % goal)["events"][-1]
     glance = event.get("glance", {})

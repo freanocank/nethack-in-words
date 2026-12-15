@@ -1,0 +1,979 @@
+{
+  "language_revision": "c781eda",
+  "scores": {
+    "current": {
+      "turn": {
+        "hits": 12,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 72,
+          "median": 0.041,
+          "p95": 0.085
+        }
+      },
+      "field": {
+        "hits": 16,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 96,
+          "median": 0.071,
+          "p95": 0.094
+        }
+      },
+      "stairs": {
+        "hits": 20,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.071,
+          "p95": 0.094
+        }
+      }
+    },
+    "current_off": {
+      "turn": {
+        "hits": 12,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 72,
+          "median": 0.069,
+          "p95": 0.08
+        }
+      },
+      "field": {
+        "hits": 16,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 96,
+          "median": 0.071,
+          "p95": 0.081
+        }
+      },
+      "stairs": {
+        "hits": 20,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.07,
+          "p95": 0.08
+        }
+      }
+    },
+    "disabled": {
+      "turn": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 72,
+          "median": 0.069,
+          "p95": 0.088
+        }
+      },
+      "field": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 96,
+          "median": 0.067,
+          "p95": 0.087
+        }
+      },
+      "stairs": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.064,
+          "p95": 0.14
+        }
+      }
+    },
+    "previous": {
+      "turn": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 72,
+          "median": 0.07,
+          "p95": 0.171
+        }
+      },
+      "field": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 96,
+          "median": 0.066,
+          "p95": 0.105
+        }
+      },
+      "stairs": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.066,
+          "p95": 0.139
+        }
+      }
+    },
+    "previous_off": {
+      "turn": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 72,
+          "median": 0.068,
+          "p95": 0.175
+        }
+      },
+      "field": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 96,
+          "median": 0.058,
+          "p95": 0.074
+        }
+      },
+      "stairs": {
+        "hits": 0,
+        "negative_errors": 0,
+        "premature": 0,
+        "calls": 0,
+        "ms": {
+          "n": 120,
+          "median": 0.056,
+          "p95": 0.107
+        }
+      }
+    }
+  },
+  "history": {
+    "n": 9062,
+    "matches": [
+      {
+        "text": "走到下楼梯，最多四步，有怪就停",
+        "op": "route_walk"
+      }
+    ]
+  },
+  "first_setup": {
+    "results": {
+      "failure": 14,
+      "arrived": 9,
+      "interrupted": 7,
+      "unsafe": 12,
+      "no_path": 2,
+      "obstructed": 3,
+      "message": 1
+    },
+    "edit_ms": {
+      "n": 22,
+      "median": 0.404,
+      "p95": 0.76
+    },
+    "games": 48,
+    "arrivals": {
+      "branch staircase up": 9
+    },
+    "examples": [
+      {
+        "index": 45,
+        "preview": null,
+        "walks": [
+          {
+            "path": [
+              [
+                42,
+                6
+              ],
+              [
+                43,
+                6
+              ],
+              [
+                44,
+                6
+              ],
+              [
+                45,
+                6
+              ]
+            ],
+            "keys": [
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "l"
+            ],
+            "details": [
+              "floor of a room",
+              "floor of a room",
+              "floor of a room",
+              "floor of a room"
+            ],
+            "turn": 1
+          }
+        ],
+        "error": "ValueError('overrun')"
+      },
+      {
+        "index": 47,
+        "preview": "目标是上楼梯 (45,4)，全程 2 步。本次最多 2 步至 (45,4)。左 2 步。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？",
+        "walks": [
+          {
+            "path": [
+              [
+                46,
+                4
+              ],
+              [
+                45,
+                4
+              ]
+            ],
+            "keys": [
+              ";",
+              "h",
+              ";",
+              "h",
+              ";",
+              "h",
+              ";",
+              "h"
+            ],
+            "details": [
+              "floor of a room",
+              "branch staircase up"
+            ],
+            "turn": 5,
+            "reply": "已核实 2/2 步。已到达目标。",
+            "message": "",
+            "end": [
+              45,
+              4
+            ],
+            "turn_after": 7
+          }
+        ],
+        "error": null
+      },
+      {
+        "index": 39,
+        "preview": "目标是上楼梯 (4,11)，全程 2 步。本次最多 2 步至 (4,11)。右 1 步 → 右上 1 步。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？",
+        "walks": [
+          {
+            "path": [
+              [
+                3,
+                12
+              ],
+              [
+                4,
+                11
+              ]
+            ],
+            "keys": [
+              ";",
+              "l",
+              ";",
+              "l"
+            ],
+            "details": [
+              "floor of a room"
+            ],
+            "turn": 4,
+            "reply": "已核实 1/2 步。宠物挡在斜角。",
+            "message": "",
+            "end": [
+              3,
+              12
+            ],
+            "turn_after": 5
+          }
+        ],
+        "error": null
+      },
+      {
+        "index": 41,
+        "preview": "目标是上楼梯 (69,5)，全程 2 步。本次最多 2 步至 (69,5)。左 2 步。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？",
+        "walks": [
+          {
+            "path": [
+              [
+                70,
+                5
+              ],
+              [
+                69,
+                5
+              ]
+            ],
+            "keys": [
+              ";",
+              "h",
+              ";",
+              "h"
+            ],
+            "details": [
+              "floor of a room"
+            ],
+            "turn": 3,
+            "reply": "已核实 1/2 步。游戏有新消息，请先查看。",
+            "message": "The little dog picks up a gold piece.",
+            "end": [
+              70,
+              5
+            ],
+            "turn_after": 4
+          }
+        ],
+        "error": null
+      }
+    ],
+    "stage": "setup requested entire route but harness allowed only four steps",
+    "failed_before_return": [
+      0,
+      4,
+      13,
+      15,
+      18,
+      20,
+      22,
+      26,
+      28,
+      32,
+      34,
+      36,
+      44,
+      45
+    ]
+  },
+  "up": {
+    "results": {
+      "unsafe": 23,
+      "no_stairs": 1,
+      "arrived": 13,
+      "interrupted": 4,
+      "obstructed": 4,
+      "message": 3
+    },
+    "confirmed": 20,
+    "moves": 58,
+    "edit_ms": {
+      "n": 38,
+      "median": 0.415,
+      "p95": 0.844
+    },
+    "games": 48,
+    "arrivals": {
+      "branch staircase up": 13
+    },
+    "request_ms": {
+      "n": 40,
+      "median": 0.422,
+      "p95": 0.608
+    },
+    "confirm_ms": {
+      "n": 20,
+      "median": 62.69,
+      "p95": 106.361
+    },
+    "examples": [
+      {
+        "index": 39,
+        "preview": "目标是上楼梯 (28,17)，全程 4 步。本次最多 4 步至 (28,17)。左下 3 步 → 左上 1 步。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？",
+        "walks": [
+          {
+            "path": [
+              [
+                31,
+                16
+              ],
+              [
+                30,
+                17
+              ],
+              [
+                29,
+                18
+              ],
+              [
+                28,
+                17
+              ]
+            ],
+            "keys": [
+              ";",
+              "b",
+              ";",
+              "b",
+              ";",
+              "b",
+              ";",
+              "b",
+              ";",
+              "b",
+              ";",
+              "b",
+              ";",
+              "y",
+              ";",
+              "y"
+            ],
+            "details": [
+              "floor of a room",
+              "floor of a room",
+              "floor of a room",
+              "branch staircase up"
+            ],
+            "turn": 5,
+            "reply": "已核实 4/4 步。已到达目标。",
+            "message": "",
+            "end": [
+              28,
+              17
+            ],
+            "turn_after": 9
+          }
+        ],
+        "error": null
+      },
+      {
+        "index": 42,
+        "preview": "目标是上楼梯 (66,19)，全程 4 步。本次最多 4 步至 (66,19)。下 1 步 → 左 3 步。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？",
+        "walks": [
+          {
+            "path": [
+              [
+                69,
+                19
+              ],
+              [
+                68,
+                19
+              ],
+              [
+                67,
+                19
+              ],
+              [
+                66,
+                19
+              ]
+            ],
+            "keys": [
+              ";",
+              "j",
+              ";",
+              "j",
+              ";",
+              "h",
+              ";",
+              "h"
+            ],
+            "details": [
+              "floor of a room",
+              "floor of a room"
+            ],
+            "turn": 5,
+            "reply": "已核实 2/4 步。宠物挡在下一格。",
+            "message": "",
+            "end": [
+              68,
+              19
+            ],
+            "turn_after": 7
+          }
+        ],
+        "error": null
+      },
+      {
+        "index": 40,
+        "preview": "目标是上楼梯 (35,8)，全程 5 步。本次最多 5 步至 (35,8)。上 1 步 → 左 3 步 → 下 1 步。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？",
+        "walks": [
+          {
+            "path": [
+              [
+                38,
+                7
+              ],
+              [
+                37,
+                7
+              ],
+              [
+                36,
+                7
+              ],
+              [
+                35,
+                7
+              ],
+              [
+                35,
+                8
+              ]
+            ],
+            "keys": [
+              ";",
+              "k",
+              ";",
+              "k",
+              ";",
+              "h",
+              ";",
+              "h"
+            ],
+            "details": [
+              "floor of a room",
+              "floor of a room"
+            ],
+            "turn": 5,
+            "reply": "已核实 2/5 步。游戏有新消息，请先查看。",
+            "message": "The kitten picks up a gold piece.",
+            "end": [
+              37,
+              7
+            ],
+            "turn_after": 7
+          }
+        ],
+        "error": null
+      }
+    ]
+  },
+  "down": {
+    "results": {
+      "unreachable": 39,
+      "start": 22,
+      "setup_block": 15,
+      "setup_stop": 3,
+      "no_map": 1
+    },
+    "confirmed": 0,
+    "moves": 0,
+    "edit_ms": {},
+    "games": 80,
+    "arrivals": {},
+    "examples": []
+  },
+  "down_no_initial_pet": {
+    "results": {
+      "start": 17,
+      "unreachable": 19,
+      "setup_block": 3,
+      "setup_stop": 4,
+      "arrived": 4,
+      "changed": 1
+    },
+    "confirmed": 4,
+    "moves": 10,
+    "edit_ms": {
+      "n": 8,
+      "median": 0.634,
+      "p95": 9.669
+    },
+    "games": 48,
+    "arrivals": {
+      "staircase down": 4
+    },
+    "request_ms": {
+      "n": 4,
+      "median": 1.281,
+      "p95": 1.675
+    },
+    "confirm_ms": {
+      "n": 4,
+      "median": 55.632,
+      "p95": 66.973
+    },
+    "segments": [
+      {
+        "index": 11,
+        "preview": "目标是下楼梯 (40,9)，全程 3 步。本次最多 3 步至 (40,9)。右 3 步。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？",
+        "edits": [
+          {
+            "text": "先走一格看看",
+            "before": 3,
+            "after": 1,
+            "endpoint": [
+              38,
+              9
+            ],
+            "turn": 31
+          },
+          {
+            "text": "整段都走完吧",
+            "before": 1,
+            "after": 3,
+            "endpoint": [
+              40,
+              9
+            ],
+            "turn": 31
+          }
+        ],
+        "walks": [
+          {
+            "path": [
+              [
+                38,
+                9
+              ],
+              [
+                39,
+                9
+              ],
+              [
+                40,
+                9
+              ]
+            ],
+            "keys": [
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "l"
+            ],
+            "details": [
+              "floor of a room",
+              "floor of a room",
+              "staircase down"
+            ],
+            "turn": 31,
+            "reply": "已核实 3/3 步。已到达目标。",
+            "message": "",
+            "end": [
+              40,
+              9
+            ],
+            "turn_after": 34
+          }
+        ]
+      },
+      {
+        "index": 12,
+        "preview": "目标是下楼梯 (21,4)，全程 2 步。本次最多 2 步至 (21,4)。右 1 步 → 上 1 步。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？",
+        "edits": [
+          {
+            "text": "先走一格看看",
+            "before": 2,
+            "after": 1,
+            "endpoint": [
+              21,
+              5
+            ],
+            "turn": 19
+          },
+          {
+            "text": "整段都走完吧",
+            "before": 1,
+            "after": 2,
+            "endpoint": [
+              21,
+              4
+            ],
+            "turn": 19
+          }
+        ],
+        "walks": [
+          {
+            "path": [
+              [
+                21,
+                5
+              ],
+              [
+                21,
+                4
+              ]
+            ],
+            "keys": [
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "k",
+              ";",
+              "k"
+            ],
+            "details": [
+              "floor of a room",
+              "staircase down"
+            ],
+            "turn": 19,
+            "reply": "已核实 2/2 步。已到达目标。",
+            "message": "",
+            "end": [
+              21,
+              4
+            ],
+            "turn_after": 21
+          }
+        ]
+      },
+      {
+        "index": 23,
+        "preview": "目标是下楼梯 (71,15)，全程 2 步。本次最多 2 步至 (71,15)。右 1 步 → 右上 1 步。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？",
+        "edits": [
+          {
+            "text": "先走一格看看",
+            "before": 2,
+            "after": 1,
+            "endpoint": [
+              70,
+              16
+            ],
+            "turn": 25
+          },
+          {
+            "text": "整段都走完吧",
+            "before": 1,
+            "after": 2,
+            "endpoint": [
+              71,
+              15
+            ],
+            "turn": 25
+          }
+        ],
+        "walks": [
+          {
+            "path": [
+              [
+                70,
+                16
+              ],
+              [
+                71,
+                15
+              ]
+            ],
+            "keys": [
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "u",
+              ";",
+              "u"
+            ],
+            "details": [
+              "floor of a room",
+              "staircase down"
+            ],
+            "turn": 25,
+            "reply": "已核实 2/2 步。已到达目标。",
+            "message": "",
+            "end": [
+              71,
+              15
+            ],
+            "turn_after": 27
+          }
+        ]
+      },
+      {
+        "index": 40,
+        "preview": "目标是下楼梯 (65,16)，全程 3 步。本次最多 3 步至 (65,16)。右 1 步 → 下 2 步。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？",
+        "edits": [
+          {
+            "text": "先走一格看看",
+            "before": 3,
+            "after": 1,
+            "endpoint": [
+              65,
+              14
+            ],
+            "turn": 19
+          },
+          {
+            "text": "整段都走完吧",
+            "before": 1,
+            "after": 3,
+            "endpoint": [
+              65,
+              16
+            ],
+            "turn": 19
+          }
+        ],
+        "walks": [
+          {
+            "path": [
+              [
+                65,
+                14
+              ],
+              [
+                65,
+                15
+              ],
+              [
+                65,
+                16
+              ]
+            ],
+            "keys": [
+              ";",
+              "l",
+              ";",
+              "l",
+              ";",
+              "j",
+              ";",
+              "j",
+              ";",
+              "j",
+              ";",
+              "j"
+            ],
+            "details": [
+              "floor of a room",
+              "floor of a room",
+              "staircase down"
+            ],
+            "turn": 19,
+            "reply": "已核实 3/3 步。已到达目标。",
+            "message": "",
+            "end": [
+              65,
+              16
+            ],
+            "turn_after": 22
+          }
+        ]
+      }
+    ]
+  },
+  "chrome": [
+    {
+      "text": "回到上楼梯，有怪就停",
+      "turn": 5,
+      "position": [
+        17,
+        8
+      ],
+      "keys": [],
+      "reply": "目标是上楼梯 (19,6)，全程 3 步。本次最多 3 步至 (19,6)。上 1 步 → 右上 1 步 → 右 1 步。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？",
+      "message": ""
+    },
+    {
+      "text": "少走一步",
+      "turn": 5,
+      "position": [
+        17,
+        8
+      ],
+      "keys": [],
+      "reply": "本次从 3 步改为 2 步。目标是上楼梯 (19,6)，全程 3 步。本次最多 2 步至 (18,6)。上 1 步 → 右上 1 步。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？",
+      "message": ""
+    },
+    {
+      "text": "走完剩下的路线",
+      "turn": 5,
+      "position": [
+        17,
+        8
+      ],
+      "keys": [],
+      "reply": "本次从 2 步改为 3 步。目标是上楼梯 (19,6)，全程 3 步。本次最多 3 步至 (19,6)。上 1 步 → 右上 1 步 → 右 1 步。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？",
+      "message": ""
+    },
+    {
+      "text": "确定",
+      "turn": 6,
+      "position": [
+        17,
+        7
+      ],
+      "keys": [
+        ";",
+        "k",
+        ";",
+        "k"
+      ],
+      "reply": "已核实 1/3 步。宠物挡在斜角。",
+      "message": ""
+    },
+    {
+      "text": "走回上楼梯，看到敌人立刻停",
+      "turn": 6,
+      "position": [
+        17,
+        7
+      ],
+      "keys": [],
+      "reply": "目标是上楼梯 (19,6)，全程 3 步。本次最多 3 步至 (19,6)。上 1 步 → 右 2 步。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？",
+      "message": ""
+    },
+    {
+      "text": "确定",
+      "turn": 7,
+      "position": [
+        17,
+        6
+      ],
+      "keys": [
+        ";",
+        "k",
+        ";",
+        "k"
+      ],
+      "reply": "已核实 1/3 步。游戏有新消息，请先查看。",
+      "message": "The kitten picks up a magenta spellbook."
+    }
+  ]
+}

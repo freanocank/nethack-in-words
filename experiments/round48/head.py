@@ -44,3 +44,29 @@ SECOND = BinaryHead(
     ),
     5,
 )
+
+
+def familiar(score, alphabet, allowance):
+    """Reject utterances far outside the observed positive character vocabulary."""
+
+    def predict(text):
+        if len(set(text).difference(alphabet)) > allowance:
+            return 0.0
+        return score(text)
+
+    predict.threshold = score.threshold
+    return predict
+
+
+def guarded(path=SECOND.light, score=None):
+    import json
+
+    data = json.loads(path.with_name("coverage.json").read_text())
+    allowance = data["choice"]["allowance"]
+    if (
+        type(allowance) is not int
+        or allowance not in range(3)
+        or not isinstance(data["alphabet"], str)
+    ):
+        raise ValueError("Invalid vocabulary limit")
+    return familiar(score or SECOND.load_light(path), data["alphabet"], allowance)

@@ -15,7 +15,7 @@ from experiments.round5.data import LEGACY
 from experiments.round42.opening import client
 from experiments.round47 import evaluate as previous
 from experiments.round48.contrast import pairs
-from experiments.round48.head import HEAD, OUT, SECOND
+from experiments.round48.head import HEAD, OUT, SECOND, guarded
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
@@ -117,6 +117,8 @@ def main():
             "previous": None,
             "slots": submit,
             "rules": rules,
+            "vocab": guarded(args.contrast, submit),
+            "guarded": guarded(args.contrast),
             "second": SECOND.load_light(args.contrast),
             "char": HEAD.load_light(args.model / "char.json"),
             "char_cues": HEAD.load_light(args.model / "char_cues.json"),
@@ -128,7 +130,7 @@ def main():
                 cases,
                 adviser if name != "off" else None,
                 model,
-                more if name == "second" else seen,
+                more if name in ("second", "guarded", "vocab") else seen,
             )
             print(name, result["stats"], flush=True)
             (args.output / (name + ".json")).write_text(

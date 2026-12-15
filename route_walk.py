@@ -9,6 +9,7 @@ import route_guard
 import route_steps
 import turn_watch
 import walk_edits
+import walk_spoken
 from nhtty import DIRECTIONS, OFFSET
 from route_words import directions, stamp
 
@@ -167,6 +168,8 @@ def confirm(game, question, text):
     if editing:
         current = question["length"]
         edit = game.clock.measure("parse_ms", walk_edits.parse, text)
+        if edit is None and game.spoken_walk:
+            edit = game.clock.measure("parse_ms", walk_spoken.parse, text)
         limit = walk_edits.resolve(edit, current, len(plan.points))
         if not limit or current != min(len(plan.points), request["limit"]):
             game.intent = dict(op="unsafe", step_error=HINT)

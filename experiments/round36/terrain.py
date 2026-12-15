@@ -51,7 +51,7 @@ def approach(f, target):
             queue.append(q)
 
 
-def trial(g, row):
+def trial(g, row, *, target=None):
     check(g.tty.game.resolve().parent.name.startswith("nh-real-"), "wrong_profile")
     items = [i for i in g.items if "uncursed scrolls of magic mapping" in i["raw"]]
     if len(items) != 1 or turn_watch.reason(g.frame):
@@ -70,7 +70,8 @@ def trial(g, row):
         or "A map coalesces in your mind!" not in initial.message
     ):
         return "no_map"
-    target = "#" if row["index"] % 4 == 0 else ">"
+    if target is None:
+        target = "#" if row["index"] % 4 == 0 else ">"
     row["target"] = target
     path = approach(initial, target)
     if not path:

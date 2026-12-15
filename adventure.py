@@ -234,6 +234,7 @@ def short_status(frame):
 
 class Adventure:
     walk_edits = False
+    spoken_walk = False
     watch_turns = False
     review_context = False
     dialogue_mode = False
@@ -326,9 +327,11 @@ class Adventure:
         guide=None,
         watch_turns=False,
         walk_edits=False,
+        spoken_walk=False,
     ):
         self.watch_turns = watch_turns
         self.walk_edits = walk_edits and watch_turns and route_steps
+        self.spoken_walk = self.walk_edits and spoken_walk
         self.guide = guide
         self.key_help = key_help or guide is not None
         self.door_review = door_review
@@ -629,6 +632,7 @@ class Adventure:
             "route_steps": self.route_steps,
             "route_walk": self.route_steps and self.watch_turns,
             "walk_edits": self.walk_edits,
+            "spoken_walk": self.spoken_walk,
             "walk_length": panel.get("length", 0) if panel.get("type") == "route_walk" else 0,
             "walk_summary": panel.get("summary", "") if panel.get("type") == "route_walk" else "",
             "light_steps": self.step_filter is not None,

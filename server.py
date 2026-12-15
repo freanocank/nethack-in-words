@@ -225,6 +225,7 @@ def main():
     p.add_argument("--pet-wait", action="store_true", help="Offer a separately confirmed one-turn wait before replanning")
     p.add_argument("--resume-walk", action="store_true", help="Remember an interrupted destination until the next request")
     p.add_argument("--spoken-targets", action="store_true", help="Recognize a walk onto visible stairs or gold without changing floors or collecting")
+    p.add_argument("--gear-dialogue", action="store_true", help="Review inventory letter changes and follow up on armor")
     p.add_argument("--spoken-commands", action="store_true", help="Bind explicit arguments in conversational opening commands")
     p.add_argument("--light-approach", action="store_true", help="Score spoken walks to enabled destinations")
     p.add_argument("--door-walk", action="store_true", help="Approach one verified closed door without opening it")
@@ -426,6 +427,7 @@ def main():
         collect_gold=args.collect_gold,
         arrival_gold=args.arrival_gold,
         door_filter=door_filter,
+        gear_dialogue=args.gear_dialogue,
         spoken_commands=args.spoken_commands,
         approach_filter=approach_filter,
         meal_filter=meal_filter,

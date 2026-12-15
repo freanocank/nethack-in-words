@@ -16,6 +16,7 @@ NAMES = dict(
     route_step="沿路线走一步",
     around="观察周围",
     gear="查看装备",
+    adjust="调整背包字母",
     inventory="查看背包",
     inspect="查看背包物品",
     balance="查看钱包和账单",
@@ -94,7 +95,7 @@ DIRECTED = {
 }
 PORTIONS = {"stash_some", "retrieve_some"}
 RESERVES = {"stash_keep", "retrieve_keep", "drop_keep"}
-TARGETED = ITEMS | RESERVES | PORTIONS | {"glance", "locate", "path", "pickup", "pickup_some", "name", "cast", "stash", "retrieve", "inspect"}
+TARGETED = ITEMS | RESERVES | PORTIONS | {"adjust", "glance", "locate", "path", "pickup", "pickup_some", "name", "cast", "stash", "retrieve", "inspect"}
 REPEATED = RESERVES | PORTIONS | {"move", "search", "wait", "drop_some", "pickup_some"}
 
 ACTIONS = [
@@ -144,7 +145,7 @@ def validate(label):
             raise ValueError("请选择地图上的一格。")
         out["target"] = target
     elif op in TARGETED and (
-        "target" in label or op in RESERVES or op in PORTIONS or op in ("stash", "retrieve", "inspect", "drop_some", "pickup_some")
+        "target" in label or op in RESERVES or op in PORTIONS or op in ("adjust", "stash", "retrieve", "inspect", "drop_some", "pickup_some")
     ):
         target = label.get("target")
         if not isinstance(target, str) or not target.isprintable() or not 1 <= len(target.strip()) <= 160:

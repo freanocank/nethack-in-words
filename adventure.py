@@ -16,6 +16,7 @@ import contextual
 import dialogue
 import door_position
 import doors
+import gear_dialogue as kit
 import glance
 import ground_dialogue
 import ground_pickup
@@ -55,6 +56,7 @@ KEYS = dict(
     look=":",
     glance=";",
     inspect="i",
+    adjust="#adjust\r",
     balance="$",
     search="s",
     wait=".",
@@ -285,6 +287,8 @@ class Adventure:
     guide = None
     key_tip = None
     door_filter = None
+    gear_dialogue = False
+    recent_armor = None
     spoken_commands = False
     action_filter = None
     approach_filter = None
@@ -367,6 +371,7 @@ class Adventure:
         meal_list=False,
         door_review=False,
         door_filter=None,
+        gear_dialogue=False,
         spoken_commands=False,
         action_filter=None,
         approach_filter=None,
@@ -411,6 +416,7 @@ class Adventure:
         self.avoid_retrace = avoid_retrace and self.resume_walk
         self.stopped_walk = None
         self.spoken_targets = spoken_targets and (self.stair_walk or self.gold_walk)
+        self.gear_dialogue = gear_dialogue
         self.spoken_commands = spoken_commands or action_filter is not None
         self.action_filter = action_filter
         self.approach_filter = approach_filter if self.door_walk or self.spoken_targets else None
@@ -466,6 +472,7 @@ class Adventure:
         self.start()
 
     def start(self):
+        self.recent_armor = None
         self.stock_focus = self.stock_info = self.last_transfer = None
         self.transfer_receipt = None
         self.key_tip = None
@@ -526,6 +533,7 @@ class Adventure:
         )
 
     def press(self, key, *, cursor=False):
+        self.recent_armor = None
         self.key_tip = None
         self.door_focus = None
         self.door_blocked = False
@@ -735,6 +743,8 @@ class Adventure:
             "resume_cap": saved.cap if saved and not saved.only_back else 0,
             "back_steps": saved.back_steps if saved else 0,
             "door_walk": self.door_walk,
+            "gear_summary": panel.get("gear_summary", ""),
+            "armor_shortcut": kit.shortcut(self),
             "light_actions": self.action_filter is not None,
             "light_approach": self.approach_filter is not None,
             "gold_walk": self.gold_walk,
@@ -752,7 +762,8 @@ class Adventure:
             "edit_filter": self.edit_filter is not None,
             "actions": [
                 a for a in actions.ACTIONS
-                if (self.reserves or a["op"] not in actions.RESERVES)
+                if (self.gear_dialogue or a["op"] != "adjust")
+                and (self.reserves or a["op"] not in actions.RESERVES)
                 and (self.ground_pickups or a["op"] != "pickup_some")
                 and (self.route_steps or a["op"] != "route_step")
                 and (self.routes or a["op"] != "path")
@@ -923,6 +934,8 @@ class Adventure:
         return None
 
     def understand(self, text, clock):
+        if self.gear_dialogue and (plan := clock.measure("parse_ms", kit.recognize, self, text)):
+            return plan, "指代" if plan.get("anchor") or plan.get("armor_reference") else "中文"
         prior, source = self._understand(text, clock)
         if self.spoken_commands and not self.pending and self.frame.mode == "play":
             plan = spoken_actions.recover(text, prior, clock, self.action_filter)
@@ -1237,7 +1250,7 @@ class Adventure:
             arrival_amount=intent.get("arrival_amount"),
             walk_stairs=intent.get("stairs") if intent.get("direct") else None,
             walk_limit=intent.get("limit") if intent.get("op") == "route_walk" else None,
-            followup=any(intent.get(k) for k in ("followup", "floor_reference", "door_reference", "door_implicit")),
+            followup=any(intent.get(k) for k in ("armor_reference", "anchor", "followup", "floor_reference", "door_reference", "door_implicit")),
             prediction=actions.normalize(intent),
             timing=timing,
             source=source,
@@ -1249,6 +1262,7 @@ class Adventure:
         prior_stock = self.stock_focus
         prior_transfer = self.last_transfer
         previous_walk = self.stopped_walk
+        prior_armor = self.recent_armor
         prior_arrival = self.gold_arrival
         cache = None
         if review_only and not preview_id:
@@ -1346,6 +1360,10 @@ class Adventure:
                 context = None
         if self.ground_followups and not self.ground_info:
             self.ground_snapshot = None
+        if self.recent_armor is prior_armor:
+            self.recent_armor = None
+        if self.intent.get("armor_reference") or self.intent.get("anchor"):
+            context = None
         if self.gold_arrival is prior_arrival:
             self.gold_arrival = None
         if self.stopped_walk is previous_walk:
@@ -1406,6 +1424,13 @@ class Adventure:
             self.pending = None
             if self.frame.fingerprint != question["at"]:
                 return "画面有变化，请重新选择。"
+            if self.gear_dialogue and question["intent"].get("op") == "adjust":
+                return kit.confirm(self, question, text, KEYS["adjust"])
+            if self.gear_dialogue and question["intent"].get("armor_reference"):
+                if text not in ("确定", "确认"):
+                    return "已取消，没有穿脱装备。"
+                self.intent, self.source = question["intent"], "确认"
+                return self.execute(self.intent, approved=True)
             if question["type"] == "pet_wait":
                 return pet_pause.confirm(self, question, text)
             if question.get("intent", {}).get("watch"):
@@ -1569,6 +1594,10 @@ class Adventure:
             self.native_menu = False
         if self.frame.mode != "play":
             return self.answer(text, op, intent)
+        if self.gear_dialogue and intent.get("gear_error"):
+            return intent["gear_error"]
+        if op == "adjust":
+            return kit.offer(self, intent) if self.gear_dialogue and intent.get("destination") else kit.HINT
         if op == "route_walk":
             return route_walk.begin(self, intent)
         if intent.get("stock_error"):
@@ -1717,6 +1746,8 @@ class Adventure:
         direction = intent.get("direction", "")
         target = intent.get("target", "")
         count = intent.get("count", 1)
+        if op == "adjust":
+            return kit.HINT
         if self.door_review and op in ("open", "close"):
             return doors.offer(self, intent) if not approved else doors.HINT
         if self.meal_review:
@@ -1856,6 +1887,7 @@ class Adventure:
             desc += f" × {count}"
         if not approved and (
             model
+            or intent.get("armor_reference")
             or intent.get("spoken_action")
             or intent.get("background")
             or op in CONFIRM
@@ -1863,6 +1895,8 @@ class Adventure:
             and self.frame.stats["depth"] == "Dlvl:1"
         ):
             self.ask("confirm", intent)
+            if intent.get("armor_reference"):
+                self.pending["gear_summary"] = desc
             why = "离开第一层可能结束本局。" if op == "ascend" else ""
             return ("模型建议 " if model else "") + desc + "。" + why + "确定执行吗？"
         before = self.frame
@@ -1959,6 +1993,8 @@ class Adventure:
         if item and op in ("takeoff", "wear", "puton", "remove", "wield"):
             after = next((i for i in self.items if i["letter"] == item["letter"]), None)
             if after and after["equipped"] == (op in ("wear", "puton", "wield")):
+                if op in ("wear", "takeoff"):
+                    kit.remember(self, item, after)
                 change = ""
                 if (ac := before.stats.get("ac")) != result.stats["ac"]:
                     change = f" 防御 AC {ac} → {result.stats['ac']}。"

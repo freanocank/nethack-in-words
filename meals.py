@@ -262,8 +262,12 @@ def eligible(f, letter):
         and (m := INVENTORY.fullmatch(f.prompt))
     ):
         return False
-    tokens = re.findall(r"[A-Za-z](?:-[A-Za-z])?", m[1])
-    if "".join(tokens) != m[1]:
+    return includes_letter(m[1], letter)
+
+
+def includes_letter(spec, letter):
+    tokens = re.findall(r"[A-Za-z](?:-[A-Za-z])?", spec)
+    if "".join(tokens) != spec:
         return False
     letters = []
     for token in tokens:

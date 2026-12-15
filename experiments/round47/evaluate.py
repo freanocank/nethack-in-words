@@ -17,6 +17,7 @@ from nhtty import DIRECTIONS
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "fresh": "17f0f66751c32196e253cbd1422955e988202d7ff9ad7a6fa025853911156a0c",
     "field": "c6f617d2d3f3447872cb6ec6211ae17585bbb55a7801ea272511a72c1a31bd2b",
     "approach": "3edb6c30f525b670cf28756290ae3672fc3eb57177b700541e1694c892b4b095",
 }

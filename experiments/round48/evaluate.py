@@ -18,6 +18,7 @@ from experiments.round48.head import HEAD, OUT
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "field": "170ddc91def32f8ed3f7744a75822370e4a25671d4cd6d0cd7c7bde65d84853f",
     "speech": "eb246d35b63d94c94ec7b7912b6b948842b0b2d6f1b2df1ff00c3d182791e52a",
 }
 ROOM = previous.room

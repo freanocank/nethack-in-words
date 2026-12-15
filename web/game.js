@@ -1437,6 +1437,10 @@ async function pollModel() {
 }
 const keyQueue = [];
 function previewHint(p, unknown) {
+  if (p.hp_goal) {
+    const target = p.hp_goal === "full" ? "满血" : `${p.hp_goal} 点生命值`;
+    return `等到${target}，最多 ${p.prediction.count} 回合。受伤、看到疑似生物或有新消息就停。`;
+  }
   if (p.watch) return "次数是上限。确认后每回合检查地图，看到疑似生物或新消息就停。";
   if (p.door === true) return "尚未执行。下一步还要核对相邻门的位置和状态。";
   if (p.followup)

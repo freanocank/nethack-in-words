@@ -4,10 +4,13 @@ import re
 import unicodedata
 
 import intents
+import rest_until
 import route_guard
 
 HINT = "没有执行。请给出 1 到 20 的次数和停止条件，例如「搜五次，有怪就停」。"
-DISABLED = "此局未开启逐回合检查。没有执行。可在「最新试玩」中使用带停止条件的搜索或等待。"
+DISABLED = (
+    "此局未开启逐回合检查。没有执行。可在「最新试玩」中使用带停止条件的搜索或等待。"
+)
 _ACTION = (
     r"(?:请你?|帮我|帮忙|麻烦你?|先)?(?:就地|就?在(?:原地|这里|这儿)|原地)?(?:最多|至多|只)?"
     r"(?:(?P<search>搜寻|搜索|搜)(?:附近|周围)?|(?P<wait>等待|等|休息|歇))"
@@ -71,8 +74,18 @@ def reason(frame):
 def offer(game, plan):
     if why := reason(game.frame):
         return why + "没有执行。"
+    recovery = "hp_goal" in plan
+    if recovery and (why := rest_until.check(plan, game.frame)):
+        return why
     game.ask("confirm", plan)
     game.pending["watch_pets"] = tuple(map(tuple, game.frame.pets or ()))
+    if recovery:
+        stats = game.frame.stats
+        goal = rest_until.target(plan, game.frame)
+        return (
+            f"当前生命值 {stats['hp']}/{stats['maxhp']}。原地等到 {goal} 点，最多 {plan['count']} 回合。"
+            "受伤、看到疑似生物或有新消息就停。只能检查屏幕上的信息。确定吗？"
+        )
     return f"原地{_LABEL[plan['op']]}，最多 {plan['count']} 次。看到非宠物生物符号或新消息就停。只能检查屏幕上的信息。确定吗？"
 
 
@@ -91,6 +104,13 @@ def confirm(game, question, text):
     game.intent, game.source = plan, "确认"
     done = 0
     why = reason(game.frame)
+    recovery = "hp_goal" in plan
+    if recovery:
+        if why or (why := rest_until.check(plan, game.frame)):
+            return why
+        goal = rest_until.target(plan, game.frame)
+        initial = hp = game.frame.stats["hp"]
+        maximum = game.frame.stats["maxhp"]
     while not why and done < count:
         before = game.frame
         now = game.press(_KEYS[op])
@@ -102,13 +122,32 @@ def confirm(game, question, text):
             why = "回合变化异常，已停下。"
             break
         done += 1
-        if (now.x, now.y) != (before.x, before.y) or now.stats != {
-            **before.stats,
-            "turn": now.stats["turn"],
-        }:
+        expected = {**before.stats, "turn": now.stats["turn"]}
+        if recovery:
+            current = now.stats.get("hp")
+            if (
+                type(current) is not int
+                or not 0 < current <= maximum
+                or now.stats.get("maxhp") != maximum
+            ):
+                why = "无法核对生命值，已停下。"
+                break
+            expected["hp"] = current
+            hurt = current < hp
+            hp = current
+            if hurt:
+                why = "生命值下降，已停下。"
+                break
+        if (now.x, now.y) != (before.x, before.y) or now.stats != expected:
             why = "位置或状态有变化，已停下。"
         elif now.message:
             why = "游戏有新消息，已停下。"
         else:
             why = reason(now)
-    return f"{_LABEL[op]}已核实 {done}/{count} 回合。" + why
+        if recovery and not why and hp >= goal:
+            why = f"已达到目标 {goal}。"
+    summary = f"{_LABEL[op]}已核实 {done}/{count} 回合。"
+    if recovery:
+        summary += f"生命值 {initial} → {hp}/{maximum}（最近核实）。"
+        why = why or f"已到回合上限，尚未达到目标 {goal}。"
+    return summary + why

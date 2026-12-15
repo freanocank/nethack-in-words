@@ -34,6 +34,7 @@ import route_steps as stepping
 import route_words
 import sacks
 import surroundings
+import rest_until
 import turn_watch
 from actions import ITEMS, NAMES
 from nhtty import DIR_CN, DIRECTIONS, OFFSET, Tty
@@ -822,7 +823,8 @@ class Adventure:
         if self.guide and clock.measure("parse_ms", howto.live_candidate, text):
             request = howto.resolve(text, self.guide, clock)
             return request, "模型" if self.guide is not howto.rules else "中文"
-        if plan := clock.measure("parse_ms", turn_watch.parse, text):
+        if plan := (clock.measure("parse_ms", rest_until.parse, text)
+                    or clock.measure("parse_ms", turn_watch.parse, text)):
             if not self.watch_turns:
                 return dict(op="unsafe", watch_error=True), "中文"
             return plan, "中文"
@@ -1053,6 +1055,7 @@ class Adventure:
             preview_id=preview_id,
             door=bool(intent.get("door")),
             watch=bool(intent.get("watch")),
+            hp_goal=intent.get("hp_goal"),
             followup=any(intent.get(k) for k in ("followup", "floor_reference", "door_reference", "door_implicit")),
             prediction=actions.normalize(intent),
             timing=timing,
@@ -1357,6 +1360,8 @@ class Adventure:
             self.native_menu = False
         if self.frame.mode != "play":
             return self.answer(text, op, intent)
+        if intent.get("rest_error"):
+            return rest_until.HINT
         if intent.get("watch_error"):
             return turn_watch.HINT if self.watch_turns else turn_watch.DISABLED
         if intent.get("watch"):

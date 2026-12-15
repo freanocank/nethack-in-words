@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 from experiments.round11.replay import check
 from experiments.round15.replay import preview, quiet
-from experiments.round35.replay import WALK, confirm
+from experiments.round35.replay import confirm
 from experiments.round36 import replay
 
 UP = "回到上楼梯，有怪就停"
@@ -20,7 +20,7 @@ def prepare(g, row):
     path = preview(g, row)
     if not path:
         return "no_path"
-    state, event = quiet(g, row, "setup", WALK)
+    state, event = quiet(g, row, "setup", "沿路线走四步，有怪就停")
     if not state["pending"]:
         return "unsafe"
     row["out"] = confirm(g, row, path, min(4, len(path["points"])))

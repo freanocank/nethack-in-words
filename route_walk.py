@@ -16,11 +16,23 @@ DISABLED = "此局未开启逐格行走。请在「最新试玩」中先预览�
 _REF = r"(?:这条|那条|预览的?|刚才的)?(?:路线|虚线|路径|路)"
 _LIMIT = rf"(?:最多|至多)?(?:走|前进|移动)(?P<number>{intents._NUM})[格步]"
 _END = r"走(?:完|到(?:头|终点|目标|(?P<stairs>[上下])楼梯))"
-_MOVE = (
-    rf"(?:请|帮我|请帮我|先)?(?:(?:沿|按|照|顺)着?{_REF}(?:{_LIMIT}|{_END})|走完{_REF})"
+_PREFIX = r"(?:请|帮我|请帮我|先)?"
+_WAY = rf"(?:沿|按|照|顺|跟)着?{_REF}"
+_DEST = rf"{_PREFIX}(?:{_WAY}{_END}|走完{_REF})"
+_MOVE = rf"(?:{_DEST}|{_PREFIX}{_WAY}{_LIMIT})"
+_STOP = r"一?(?:有|遇到?|发现|看[到见]|见到?|碰到)(?:怪物?|敌人)就?(?:马上|立刻|立即)?(?:停(?:下来?)?|停止)"
+_CAP = rf"(?:最多|至多)(?:走)?(?P<number>{intents._NUM})[格步]"
+_PATTERNS = tuple(
+    re.compile(s)
+    for s in (
+        rf"{_MOVE},?{_STOP}",
+        rf"{_STOP},?{_MOVE}",
+        rf"{_DEST},{_CAP},{_STOP}",
+        rf"{_DEST},{_STOP},{_CAP}",
+        rf"{_STOP},{_DEST},{_CAP}",
+        rf"{_END},{_WAY},{_CAP},{_STOP}",
+    )
 )
-_STOP = r"(?:有|遇到|发现|看[到见]|见到|碰到)(?:怪物?|敌人)就(?:停(?:下来?)?|停止)"
-_PATTERNS = tuple(re.compile(s) for s in (_MOVE + ",?" + _STOP, _STOP + ",?" + _MOVE))
 _ROUTE = re.compile("路线|路径|虚线|这条路|那条路|沿路")
 _DIRECTION = {delta: DIRECTIONS[name] for name, delta in OFFSET.items()}
 _TILES = {
@@ -97,7 +109,7 @@ def offer(game, request):
     x, y = segment[-1]
     game.ask("route_walk", request)
     summary = f"最多 {len(segment)} 步至 ({x},{y})"
-    game.pending.update(plan=plan, summary=summary)
+    game.pending.update(plan=plan, summary=summary, length=len(segment))
     game.path_info = plan.display()
     guide = directions((game.frame.x, game.frame.y), segment)
     return f"{summary}。{guide}。逐格查看，有疑似生物、阻挡或新消息就停。不会上下楼。确定吗？"

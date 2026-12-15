@@ -625,6 +625,7 @@ class Adventure:
             "ground_summary": f"{panel['item'].name} × {panel['count']}" if panel.get("type") == "ground_pickup" else "",
             "route_steps": self.route_steps,
             "route_walk": self.route_steps and self.watch_turns,
+            "walk_length": panel.get("length", 0) if panel.get("type") == "route_walk" else 0,
             "walk_summary": panel.get("summary", "") if panel.get("type") == "route_walk" else "",
             "light_steps": self.step_filter is not None,
             "step_direction": stepping.direction(self),

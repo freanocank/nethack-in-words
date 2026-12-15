@@ -18,8 +18,11 @@ from experiments.round32.history import samples
 from experiments.round33 import evaluate as old
 
 HERE = Path(__file__).resolve().parent
-HASHES = {"trail": "68d1a0114939f2455fa79361a5edffcce052ac81cdbbbfe2efffbebb28265468"}
-SIZES = {"trail": 48}
+HASHES = {
+    "trail": "68d1a0114939f2455fa79361a5edffcce052ac81cdbbbfe2efffbebb28265468",
+    "bends": "9aa3627cdb62d17a1424c2a760254d319c85bbebe6c1108c209673fb0dfe74b9",
+}
+SIZES = {"trail": 48, "bends": 32}
 MODES = ("previous", "previous_off", "current", "current_off", "disabled")
 
 

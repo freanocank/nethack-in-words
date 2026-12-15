@@ -167,7 +167,10 @@ function currentSummary(summary) {
   );
 }
 function canApprove() {
-  if (walkPending()) return currentSummary(data.walk_summary) && !!reviewEvent()?.path?.points?.length;
+  if (walkPending()) {
+    const n = data.walk_length;
+    return currentSummary(data.walk_summary) && Number.isInteger(n) && n >= 1 && n <= 20 && n <= reviewEvent()?.path?.points?.length;
+  }
   if (doorPending()) return data.door_review === true && currentSummary(data.door_summary);
   if (data?.meal_pending) {
     if (data.meal_index || data.meal_rows?.length) {
@@ -289,7 +292,7 @@ function instruction() {
       box.append(el("h3", "沿预览路线走一段"),
         el("p", "确认一次，最多走 20 格。每格先查看，遇到疑似生物、阻挡、状态变化或新消息就停。隐藏陷阱仍可能造成伤害。走到楼梯不会自动换层。"));
       example("沿路线走三步，有怪就停", true);
-      example("沿路线走到下楼梯，遇到怪就停", true);
+      example("沿路线走到下楼梯，最多四步，有怪就停", true);
     }
   }
   if (data?.locates === true) {
@@ -451,7 +454,14 @@ function markPath(g, path, origin, sx, sy, size, width, height) {
   g.shadowColor = "#60ead6";
   g.shadowBlur = Math.max(2, size * 0.17);
   g.beginPath();
-  for (const point of points) {
+  const limit = walkPending() ? data.walk_length : points.length;
+  for (const [i, point] of points.entries()) {
+    if (i === limit) {
+      g.stroke();
+      g.beginPath();
+      g.strokeStyle = "#97f2e166";
+      g.shadowBlur = 0;
+    }
     const [nx, ny] = center(point);
     outside ||= clipped(nx, ny);
     // Cross the cell boundary, leaving the glyphs at both centers legible.
@@ -467,6 +477,11 @@ function markPath(g, path, origin, sx, sy, size, width, height) {
     g.beginPath();
     g.arc(x, y, r, 0, Math.PI * 2);
     g.stroke();
+  }
+  if (walkPending() && limit > 0 && limit < points.length) {
+    const [lx, ly] = center(points[limit - 1]);
+    g.strokeStyle = "#d2fff7";
+    g.strokeRect(lx - r, ly - r, 2 * r, 2 * r);
   }
   const next = stepPending() && stepDirection();
   if (next) {

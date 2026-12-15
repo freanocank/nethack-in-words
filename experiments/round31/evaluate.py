@@ -11,9 +11,10 @@ prev = last.prev
 HERE = Path(__file__).resolve().parent
 HASHES = {
     "latch": "624d19e421911ddc282e6e97a1517f4f53b94833bb11a7f920d72f562e65b207",
+    "hinge": "dd5e731675e5c8eef04ac4f4ab09b69b0613158836698e09557bb2d2087f5a1f",
 }
-SCENES = {"latch": last.AXES}
-SIZES = {"latch": 48}
+SCENES = {"latch": last.AXES, "hinge": last.SCENES["corners"]}
+SIZES = {"latch": 48, "hinge": 48}
 MODES = ("only_light", "rules", "light", "mini", "all", "tail", "object")
 
 

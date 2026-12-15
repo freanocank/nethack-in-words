@@ -23,7 +23,7 @@ _PREFIX = r"(?:请|帮我|请帮我|先)?"
 _WAY = rf"(?:沿|按|照|顺|跟)着?{_REF}"
 _DEST = rf"{_PREFIX}(?:{_WAY}{_END}|走完{_REF})"
 _MOVE = rf"(?:{_DEST}|{_PREFIX}{_WAY}{_LIMIT})"
-_STOP = r"一?(?:有|遇到?|发现|看[到见]|见到?|碰到)(?:怪物?|敌人)就?(?:马上|立刻|立即)?(?:停(?:下来?)?|停止)"
+_STOP = r"一?(?:有|遇[到见]?|发现|看[到见]|见到?|碰[到见])(?:怪物?|敌人)就?(?:马上|立刻|立即)?(?:停(?:下来?)?|停止)"
 _CAP = rf"(?:最多|至多)(?:走)?(?P<number>{intents._NUM})[格步]"
 _PATTERNS = tuple(
     re.compile(s)
@@ -36,18 +36,23 @@ _PATTERNS = tuple(
         rf"{_END},{_WAY},{_CAP},{_STOP}",
     )
 )
+_LEAD = r"(?:请|请帮我|帮我|帮忙|麻烦你?)?(?:先)?(?:带我)?"
+_STAIRS = r"(?P<stairs>[上下])楼梯"
 _GO = (
-    rf"{_PREFIX}(?:带我)?(?:走到|走去|前往|回到|去)(?P<stairs>[上下])楼梯(?:那里|那儿)?"
+    rf"{_LEAD}(?:走到|走去|走回|前往|回到?|去){_STAIRS}(?:那里|那儿|那边)?",
+    rf"{_LEAD}到{_STAIRS}去",
+    rf"{_LEAD}(?:往|朝){_STAIRS}走",
 )
 _STAIR_FORMS = tuple(
     re.compile(s)
+    for go in _GO
     for s in (
-        rf"{_GO},?{_STOP}",
-        rf"{_STOP},?{_GO}",
-        rf"{_GO},{_CAP},{_STOP}",
-        rf"{_GO},{_STOP},{_CAP}",
-        rf"{_STOP},{_GO},{_CAP}",
-        rf"{_CAP},{_GO},{_STOP}",
+        rf"{go},?{_STOP}",
+        rf"{_STOP},?{go}",
+        rf"{go},{_CAP},{_STOP}",
+        rf"{go},{_STOP},{_CAP}",
+        rf"{_STOP},{go},{_CAP}",
+        rf"{_CAP},{go},{_STOP}",
     )
 )
 STAIR_HINT = (

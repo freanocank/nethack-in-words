@@ -36,6 +36,7 @@ import route_walk
 import route_words
 import sacks
 import stock_count
+import stock_question
 import stock_take as taking_stock
 import surroundings
 import rest_until
@@ -291,6 +292,7 @@ class Adventure:
     broad_steps = True
     routes = False
     stock_take = False
+    stock_filter = None
     stock_counts = False
     stock_focus = None
     stock_info = None
@@ -356,6 +358,7 @@ class Adventure:
         pack_counts=False,
         stock_counts=False,
         stock_take=False,
+        stock_filter=None,
         collect_gold=False,
     ):
         self.watch_turns = watch_turns
@@ -365,6 +368,7 @@ class Adventure:
         self.gold_walk = gold_walk and route_steps and watch_turns
         self.gold_choice = gold_choice and self.gold_walk
         self.stock_counts = stock_counts
+        self.stock_filter = stock_filter if stock_counts else None
         self.pack_counts = pack_counts or stock_counts
         self.guide = guide
         self.key_help = key_help or guide is not None
@@ -560,7 +564,8 @@ class Adventure:
             label=None,
             timing=self.clock.snapshot(),
             model=(
-                "本地金币拾取分类器" if intent.get("fetch_model") and self.clock.ms["model_ms"]
+                "本地清点分类器" if intent.get("stock_model") and self.clock.ms["model_ms"]
+                else "本地金币拾取分类器" if intent.get("fetch_model") and self.clock.ms["model_ms"]
                 else "本地操作求助分类器" if intent.get("guide_model") and self.clock.ms["model_ms"]
                 else "本地门指令分类器" if intent.get("door_model") and self.clock.ms["model_ms"]
                 else "本地进食分类器" if (intent.get("meal_model") or meal_only) and self.clock.ms["model_ms"]
@@ -620,7 +625,7 @@ class Adventure:
                 and panel["intent"].get("count", 1) == 1 and food in self.items
                 and meals.ready(frame) and meals.supported(food)):
             meal_summary = f"只吃背包 {item_label(food)} × 1，跳过地上的食物"
-        light = any((self.guide and self.guide is not howto.rules, self.door_filter, self.meal_filter, self.ground_edit_filter, self.ground_slot_filter,
+        light = any((self.stock_filter, self.guide and self.guide is not howto.rules, self.door_filter, self.meal_filter, self.ground_edit_filter, self.ground_slot_filter,
                      self.pickup_filter, self.step_filter, self.edit_filter))
         symbols = set("".join(self.map_frame.rows[1:22])) if self.map_frame else set()
         return {
@@ -865,6 +870,8 @@ class Adventure:
             return plan, "指代"
         if self.pack_counts and (request := clock.measure("parse_ms", queries.pack_count, text)):
             return request, "中文"
+        if self.stock_filter and (request := stock_question.recognize(text, clock, self.stock_filter)):
+            return request, "模型"
         if self.key_help and (request := clock.measure("parse_ms", key_help.parse, text)):
             correct = getattr(self.guide, "correct_key", None)
             if correct:

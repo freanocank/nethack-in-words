@@ -1,0 +1,66 @@
+"""A scorer can authorize a read, never supply a location, quantity or item."""
+
+import math
+import re
+import unicodedata
+
+import stock_count as stock
+
+_SIGNAL = re.compile(r"多少|几|数量|总数|数[一下数]|清点|盘点")
+_SCOPE = re.compile(stock._PLACE)
+_ITEM = re.compile(stock._NOUN)
+# Unknown scope, modifiers and instructions cannot be inferred from a count.
+_CONFLICT = re.compile(
+    r"这层|那层|房间|这边|那边|附近|远处|周围|周边|前面|后面|隔壁|旁边|楼上|楼下|左|右|"
+    r"宠物|狗|猫|同伴|别人|店|箱|柜|抽屉|别处|其他|其它|另|所有地方|一共三处|分别在哪|"
+    r"祝福|诅咒|未鉴定|已鉴定|普通|新的|旧的|没付|未付|腐烂|坏的|新鲜|"
+    r"还是|或者|除[去开了]|只算|忽略|不要算|不算|不含|包括|加减|相比|[0-9]|"
+    r"拿|取|捡|拾|掏|放下|放进|存入|扔|丢|吃|喝|穿|戴|买|卖|走|移动|打开|关上|"
+    r"按键|怎么|如何|快捷键|命令|系统|[「」“”\"@#;:]"
+)
+
+
+def candidate(text):
+    if not 0 < len(text) <= 64 or not text.isprintable():
+        return
+    line = unicodedata.normalize("NFKC", text).replace(" ", "")
+    if not _SIGNAL.search(line) or _CONFLICT.search(line):
+        return
+    locations = list(_SCOPE.finditer(line))
+    if not 1 <= len(locations) <= 3:
+        return
+    # Multiple locations need an explicit conjunction, e.g. 地上和麻袋里.
+    for first, second in zip(locations, locations[1:]):
+        if not re.fullmatch(stock._JOIN, line[first.end() : second.start()]):
+            return
+    tokens = [
+        next(k for k, pattern in stock._PLACES.items() if re.fullmatch(pattern, loc[0]))
+        for loc in locations
+    ]
+    sources = "".join(k for k in stock.LABELS if k in tokens)
+    if len(sources) != len(tokens):
+        return
+    subject = _SCOPE.sub("@", line)
+    items = _ITEM.findall(subject)
+    if len(items) != 1 or len(items[0]) < 2 or items[0] == "麻袋":
+        return
+    if re.search("背包|行囊|袋|脚|地上|包里|身上|物品栏", _ITEM.sub("#", subject)):
+        return
+    return dict(op="inspect", target=items[0], stock_sources=sources)
+
+
+def recognize(text, clock, scorer):
+    plan = clock.measure("parse_ms", candidate, text)
+    if not plan:
+        return
+    try:
+        score = clock.measure("model_ms", scorer, text)
+        if math.isfinite(score) and scorer.threshold <= score <= 1.0:
+            return dict(plan, stock_model=True)
+    except Exception as error:
+        return dict(
+            op="unsafe",
+            stock_error="没能核实清点请求，请换个说法。",
+            error=type(error).__name__,
+            stock_model=True,
+        )

@@ -13,6 +13,7 @@ from test_real import isolated_game
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
+    "fresh": "a5c03d3f45cf3508ab6f0d02a1f47bb5cfe2260fb7f80253e508edd646753ad3",
     "field": "b2ede2e81ee6309f9f2a642a968db8a9e26e079facd8c0d9ce882eadc8aa160d",
     "turns": "64e32f09628934a516fb53a4da249c9e1b16098ccbbb1444fa43c798c6671cb7",
 }

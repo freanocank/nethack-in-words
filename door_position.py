@@ -15,7 +15,7 @@ _PLAYER = r"(?:我人?|角色|人物|人)"
 HERO = re.compile(
     rf"{_PLAYER}?(?:现在)?(?:就|正|已经)?(?:(?:站|停)?在|位于){_DOOR}的?{_SIDE}"
 )
-TARGET = re.compile(rf"{_DOOR}(?:就)?在(?:{_PLAYER}的?)?{_SIDE}")
+TARGET = re.compile(rf"有?{_DOOR}(?:就)?在(?:{_PLAYER}的?)?{_SIDE}")
 EXISTS = re.compile(
     rf"(?:(?:我)?(?:能)?看(?:到|见)|{_PLAYER}的?)?{_SIDE}(?:紧?挨着我)?有"
     rf"{doors.COUNT}(?:(?P<before>开着|关着)的)?{doors.NOUN}(?P<after>开着|关着)?"
@@ -49,6 +49,11 @@ _CASUAL = {
     )
     for op, verb in doors.VERBS.items()
 }
+
+
+def model_input(text, candidate):
+    """Consume the optional classifier input before the intent can be recorded."""
+    return candidate.pop("score_text", text)
 
 
 def read(text):
@@ -92,6 +97,7 @@ def read(text):
         state = match["before"] or match["after"]
         if state:
             expected = "open" if state == "关着" else "close"
+    request = tail
     if aim := _AIM.match(tail):
         if doors.COMPASS[aim[1]] != side:
             return doors.rejected(CONFLICT), None
@@ -103,5 +109,7 @@ def read(text):
         return dict(op=plan["op"], direction=side, door=True), None
     for op, pattern in _CASUAL.items():
         if (not expected or expected == op) and pattern.fullmatch(tail):
-            return doors.rejected(), dict(op=op, direction=side, door=True)
+            return doors.rejected(), dict(
+                op=op, direction=side, door=True, score_text="门，" + request
+            )
     return doors.rejected(), None

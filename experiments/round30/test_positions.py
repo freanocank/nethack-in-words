@@ -144,7 +144,7 @@ class RelativeTests(unittest.TestCase):
                 gate.side_effect = score
             text = "我站在门的西南方，帮忙开一下吧"
             t.say(text)
-            gate.assert_called_once_with(text)
+            gate.assert_called_once_with("门，帮忙开一下吧")
             self.assertFalse(t.keys or t.game.pending)
 
     @unittest.skipUnless(os.getenv("NH_TWENTYFOUR") == "1", "needs local classifier")

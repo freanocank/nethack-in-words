@@ -830,7 +830,10 @@ class Adventure:
                     extra = clock.measure("parse_ms", door_words.candidate, text)
             if self.door_filter and extra:
                 try:
-                    score = clock.measure("model_ms", self.door_filter, text)
+                    # A relative request may have a verified subject substituted
+                    # for scoring only. Keep the full text in the event log.
+                    model_text = door_position.model_input(text, extra)
+                    score = clock.measure("model_ms", self.door_filter, model_text)
                     clock.door_score = score
                     plan = dict(plan, door_model=True)
                     if self.door_filter.threshold <= score <= 1.0:

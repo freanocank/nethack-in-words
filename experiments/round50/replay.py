@@ -53,13 +53,20 @@ def walk(g, row):
     turn = start["turn"]
     event = g.act("确定", typed=True)["events"][-1]
     moved = []
-    for step in g.steps:
+    for index, step in enumerate(g.steps):
         assert step["key"] not in (",", "o", ">", "<")
         after = step["after"]
         if after["stats"].get("turn", turn) > turn:
             turn += 1
-            moved.append(tuple(after["cursor"]))
             assert after["stats"]["turn"] == turn
+            if after["mode"] == "more":
+                # The cursor is on --More--, not on the player. Record the
+                # interrupted turn without inferring a position or advancing.
+                assert index == len(g.steps) - 1 and len(moved) < len(points)
+                assert not g.pending and not g.stopped_walk
+                row["unverified_turn"] = dict(turn=turn, message=after["message"])
+                break
+            moved.append(tuple(after["cursor"]))
     row.setdefault("segments", []).append(
         dict(
             points=points,
@@ -71,7 +78,7 @@ def walk(g, row):
     )
     assert moved == list(points[: len(moved)]) and len(moved) <= len(points)
     assert g.frame.stats.get("gold") == start.get("gold") and not g.pending
-    return (g.frame.x, g.frame.y) == q["plan"].points[-1]
+    return g.frame.mode == "play" and (g.frame.x, g.frame.y) == q["plan"].points[-1]
 
 
 def trial(g, row, pair, limited, adviser):

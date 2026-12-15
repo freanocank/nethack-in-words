@@ -1,7 +1,11 @@
+import json
 import unittest
+from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import walk_resume
+from experiments.round50.replay import walk
 from experiments.round51.evaluate import Blocked
 
 WAIT = "等宠物一回合，再重算路线"
@@ -89,6 +93,31 @@ class PetWait(unittest.TestCase):
             r.t.say("确定")
             self.assertEqual(r.g.pending["plan"].goal, r.goal)
             self.assertEqual(r.keys, ["."])
+
+    def test_message_page_is_not_a_position(self):
+        trace = json.loads(Path(__file__).with_name("page.json").read_text())
+        segment, step = trace["segment"], trace["last"]
+        points = list(map(tuple, segment["points"]))
+        frame = SimpleNamespace(stats={"turn": 1, "gold": 0}, mode="play")
+
+        def act(text, typed):
+            g.pending = None
+            g.frame = SimpleNamespace(
+                mode=step["after"]["mode"], stats=step["after"]["stats"]
+            )
+            return {"events": [{"reply": segment["reply"]}]}
+
+        g = SimpleNamespace(
+            frame=frame,
+            steps=[step],
+            act=act,
+            stopped_walk=None,
+            pending=dict(plan=SimpleNamespace(points=points), length=len(points)),
+        )
+        row = {}
+        self.assertFalse(walk(g, row))
+        self.assertEqual(row["segments"][0]["moved"], [])
+        self.assertEqual(row["unverified_turn"]["turn"], 2)
 
     def test_unrelated_stop(self):
         r = Blocked("$", "clear")

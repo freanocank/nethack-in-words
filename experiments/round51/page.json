@@ -1,0 +1,89 @@
+{
+  "origin": [
+    40,
+    7
+  ],
+  "segment": {
+    "points": [
+      [
+        40,
+        6
+      ],
+      [
+        39,
+        6
+      ],
+      [
+        38,
+        6
+      ],
+      [
+        37,
+        6
+      ],
+      [
+        36,
+        6
+      ],
+      [
+        35,
+        6
+      ],
+      [
+        34,
+        7
+      ]
+    ],
+    "moved": [
+      [
+        29,
+        0
+      ]
+    ],
+    "turn": 2,
+    "reply": "已核实 0/7 步。未核实最后一步。请先回到游戏地图。还有下一页，按回车继续。",
+    "keys": [
+      ";",
+      "h",
+      "h",
+      "h",
+      "h",
+      "h",
+      "h",
+      "h",
+      ";",
+      ";",
+      "k",
+      ";",
+      "k"
+    ]
+  },
+  "last": {
+    "key": "k",
+    "after": {
+      "screen": "You find a bear trap.--More--\n\n\n\n\n\n                                        @\n                                       ^\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTest the Digger                St:14 Dx:11 Co:14 In:13 Wi:16 Ch:7 Lawful\nDlvl:1 $:0 HP:13(13) Pw:2(2) AC:9 Xp:1 T:2",
+      "mode": "more",
+      "cursor": [
+        29,
+        0
+      ],
+      "stats": {
+        "depth": "Dlvl:1",
+        "gold": 0,
+        "hp": 13,
+        "maxhp": 13,
+        "pw": 2,
+        "maxpw": 2,
+        "ac": 9,
+        "xl": 1,
+        "turn": 2,
+        "effects": "",
+        "hero": "Test the Digger",
+        "attributes": "Test the Digger                St:14 Dx:11 Co:14 In:13 Wi:16 Ch:7 Lawful"
+      },
+      "pets": [],
+      "message": "You find a bear trap.--More--",
+      "prompt": "You find a bear trap.--More--"
+    }
+  }
+}

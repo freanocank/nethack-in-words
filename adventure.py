@@ -43,6 +43,7 @@ import surroundings
 import target_words
 import rest_until
 import turn_watch
+import walk_resume
 from actions import ITEMS, NAMES
 from nhtty import DIR_CN, DIRECTIONS, OFFSET, Tty
 from study import Clock, Study, compact_context
@@ -253,6 +254,8 @@ class Adventure:
     spoken_walk = False
     stair_walk = False
     spoken_targets = False
+    resume_walk = False
+    stopped_walk = None
     door_walk = False
     gold_walk = False
     gold_choice = False
@@ -363,6 +366,7 @@ class Adventure:
         spoken_walk=False,
         stair_walk=False,
         spoken_targets=False,
+        resume_walk=False,
         door_walk=False,
         gold_walk=False,
         gold_choice=False,
@@ -388,6 +392,8 @@ class Adventure:
         self.key_help = key_help or guide is not None
         self.door_review = door_review
         self.door_filter = door_filter
+        self.resume_walk = resume_walk and self.watch_turns and self.route_steps
+        self.stopped_walk = None
         self.spoken_targets = spoken_targets and (self.stair_walk or self.gold_walk)
         self.approach_filter = approach_filter if self.door_walk or self.spoken_targets else None
         self.meal_review = meal_review or meal_list
@@ -450,6 +456,7 @@ class Adventure:
         self.meal_snapshot = None
         self.meal_receipt = None
         self.walk_plan = None
+        self.stopped_walk = None
         self.map_focus = None
         self.path_info = None
         self.ground_info = None
@@ -506,6 +513,7 @@ class Adventure:
         self.meal_snapshot = None
         self.meal_receipt = None
         self.walk_plan = None
+        self.stopped_walk = None
         self.map_focus = None
         before = self.frame
         self.pickup_page = None
@@ -699,6 +707,8 @@ class Adventure:
             "spoken_walk": self.spoken_walk,
             "stair_walk": self.stair_walk,
             "spoken_targets": self.spoken_targets,
+            "resume_walk": self.resume_walk,
+            "resume_cap": saved.cap if (saved := walk_resume.active(self)) else 0,
             "door_walk": self.door_walk,
             "light_approach": self.approach_filter is not None,
             "gold_walk": self.gold_walk,
@@ -917,6 +927,8 @@ class Adventure:
         if self.guide and clock.measure("parse_ms", howto.live_candidate, text):
             request = howto.resolve(text, self.guide, clock)
             return request, "模型" if self.guide is not howto.rules else "中文"
+        if self.resume_walk and (plan := walk_resume.recognize(self, text, clock, route_walk._STOP)):
+            return plan, "模型" if plan.get("approach_model") else "指代"
         if self.door_walk and (plan := approach_words.recognize(
             text, route_walk._STOP, clock, self.approach_filter
         )):
@@ -1194,6 +1206,7 @@ class Adventure:
         listing = self.meal_snapshot
         prior_stock = self.stock_focus
         prior_transfer = self.last_transfer
+        previous_walk = self.stopped_walk
         cache = None
         if review_only and not preview_id:
             raise ValueError("仅标注需要先预览。")
@@ -1290,6 +1303,8 @@ class Adventure:
                 context = None
         if self.ground_followups and not self.ground_info:
             self.ground_snapshot = None
+        if self.stopped_walk is previous_walk:
+            self.stopped_walk = None
         if self.last_transfer is prior_transfer:
             self.last_transfer = None
         if self.stock_focus is prior_stock:

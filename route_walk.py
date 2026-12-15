@@ -14,6 +14,7 @@ import route_steps
 import route_words
 import turn_watch
 import walk_edits
+import walk_resume
 import walk_spoken
 from nhtty import DIRECTIONS, OFFSET
 from route_words import directions, stamp
@@ -159,7 +160,12 @@ def _targets(game, request):
     cells = _piles(game.frame, request["gold_side"])
     if "gold_at" not in request:
         return cells
-    return [p for p in cells if game.gold_choice and tuple(p) == request["gold_at"]]
+    return [
+        p
+        for p in cells
+        if (game.gold_choice or "resume_at" in request)
+        and tuple(p) == request["gold_at"]
+    ]
 
 
 def _gold_route(game, request):
@@ -237,6 +243,13 @@ def blocked(game, request):
         return HINT
     if reason := turn_watch.reason(frame):
         return reason
+    if "resume_at" in request and (
+        not game.resume_walk
+        or request["resume_at"] != plan.goal
+        or request["limit"] > request["resume_cap"]
+        or "collect_count" in request
+    ):
+        return walk_resume.CHANGED
     if "door_side" in request and not door_walk.valid(game, request, plan):
         return door_walk.CHANGED
     gold = "gold_side" in request
@@ -286,7 +299,9 @@ def begin(game, request):
     # Only an initial explicit request can plan. Edits and approvals always
     # use the immutable route from the original proposal.
     game.walk_plan = None
-    if "door_side" in request:
+    if "resume_at" in request:
+        message = walk_resume.plan(game, request)
+    elif "door_side" in request:
         message = door_walk.plan(game, request)
     elif "gold_side" in request:
         if not game.gold_walk:
@@ -301,6 +316,8 @@ def begin(game, request):
     if not game.walk_plan:
         return message
     reply = offer(game, request)
+    if game.pending and "resume_at" in request:
+        reply = "已按原目标重算路线。" + reply
     if not game.pending:
         game.walk_plan = game.path_info = None
     return reply
@@ -404,6 +421,8 @@ def confirm(game, question, text):
         if edit is None and game.spoken_walk:
             edit = game.clock.measure("parse_ms", walk_spoken.parse, text)
         limit = walk_edits.resolve(edit, current, len(plan.points))
+        if limit and limit > request.get("resume_cap", 20):
+            return "超过续走的步数上限，已取消。请重新指定目标。"
         if not limit or current != min(len(plan.points), request["limit"]):
             game.intent = dict(op="unsafe", step_error=HINT)
             return "已取消这段路线，没有移动。改步数时请明确说「改成两步」或「少走一步」，不能超过原路线或 20 步。"
@@ -423,6 +442,7 @@ def confirm(game, question, text):
         done += int(moved)
         if reason:
             break
+    continuation = walk_resume.save(game, request, plan, initial, done, len(segment))
     summary = f"已核实 {done}/{len(segment)} 步。"
     if done == len(plan.points):
         summary += "已到目标旁。" if plan.adjacent else "已到达目标。"
@@ -447,13 +467,21 @@ def confirm(game, question, text):
         remaining = plan.points[done:]
         pets = set(map(tuple, game.frame.pets or ()))
         if point := next((p for p in remaining if p in pets), None):
-            return summary + f"宠物挡在剩余路线的 ({point[0]},{point[1]})，请重新预览。"
+            return (
+                summary
+                + f"宠物挡在剩余路线的 ({point[0]},{point[1]})，请重新预览。"
+                + continuation
+            )
         if issue := route_guard.before(
             game.frame, remaining[0], terrain=initial.cell(*remaining[0])
         ):
-            return summary + issue + "请重新预览。"
+            return summary + issue + "请重新预览。" + continuation
         game.path_info = plan.display(skip=done)
         if "collect_count" in request:
-            return summary + "未到金币所在格，拾取已取消。请重新指定目标。"
+            return (
+                summary
+                + "未到金币所在格，拾取已取消。"
+                + (continuation or "请重新指定目标。")
+            )
         summary += f"余下 {len(plan.points) - done} 步，继续前需重新确认。"
-    return summary + reason
+    return summary + reason + continuation

@@ -1,0 +1,170 @@
+"""Remember one interrupted destination, without retaining approval or a pickup."""
+
+import re
+from dataclasses import dataclass
+
+import approach_words
+import route_steps
+import route_words
+import turn_watch
+
+HINT = "没有移动。请重新指定目的地，或在行走中断后直接说「继续去刚才那儿」。"
+CHANGED = "无法核实上次行走的目标，请重新指定。没有移动。"
+_REF = re.compile(
+    r"(?:原来?的?|刚(?:才|刚)(?:的)?|之前的?|上次的?)(?:那(?:一?[个扇道堆])?)?"
+    r"(?P<label>[上下]楼梯|楼梯|金币|钱|门|目标|目的地|终点|地方|位置|格|里|儿|边)"
+)
+_TRIGGER = re.compile(
+    r"继续|接着|原目标|原来?的?(?:目的地|终点)|剩下的路|刚才那[里儿格]|再试一次"
+)
+_DIRECT = re.compile(
+    r"(?:请|先|帮我)?(?:去|走到|走去|往|朝|前往|回到)地标(?:走|去)?(?:吧)?"
+)
+_EXTRA = re.compile(r"再试一次|绕开宠物|避开宠物|重新规划|重新算路")
+_DENY = re.compile(
+    r"旁|附近|另外|上一个|换|经过|画|路线|计划|暗门|地标[前后]|爬|取|拣|重来|收起|踩"
+)
+_TITLES = {"$": "金币", "<": "上楼梯", ">": "下楼梯", "+": "候选门"}
+
+
+@dataclass(frozen=True)
+class Destination:
+    at: tuple
+    goal: tuple
+    glyph: str
+    cap: int
+
+
+def save(game, request, plan, initial, done, allowed):
+    """Only a verified partial move can leave a reference, for the next input."""
+    if (
+        not game.resume_walk
+        or not request.get("direct")
+        or not 0 < done < len(plan.points)
+    ):
+        return ""
+    current = game.frame
+    glyph = initial.cell(*plan.goal)
+    if (
+        turn_watch.reason(current)
+        or game.native_menu
+        or game.pending
+        or current.stats != {**initial.stats, "turn": initial.stats["turn"] + done}
+        or (current.x, current.y) != plan.points[done - 1]
+        or glyph not in _TITLES
+        or current.cell(*plan.goal) != glyph
+        or plan.goal in route_words.stamp(current)[1]
+    ):
+        return ""
+    # An interrupted segment retains its unused steps. After a complete short
+    # segment, another explicit request can propose at most the same length.
+    cap = allowed - done or allowed
+    game.stopped_walk = Destination(route_words.stamp(current), plan.goal, glyph, cap)
+    return f"可说「继续去刚才那儿」重算到{_TITLES[glyph]}的路线，最多 {cap} 步，需重新确认。"
+
+
+def active(game):
+    saved = game.stopped_walk
+    if (
+        not game.resume_walk
+        or not saved
+        or game.pending
+        or game.native_menu
+        or saved.at != route_words.stamp(game.frame)
+        or turn_watch.reason(game.frame)
+        or saved.goal in saved.at[1]
+        or game.frame.cell(*saved.goal) != saved.glyph
+    ):
+        return None
+    return saved
+
+
+def match(text, stop, saved):
+    parsed = approach_words.clauses(text, stop, _EXTRA, saved.cap)
+    if not parsed:
+        return
+    body, limit = parsed
+    if limit > saved.cap or "地标" in body:
+        return
+    if body in ("继续走完剩下的路", "接着走完剩下的路", "继续走剩下的路"):
+        return "走到地标", limit
+    targets = list(_REF.finditer(body))
+    if len(targets) != 1:
+        return
+    m = targets[0]
+    if saved.glyph not in {
+        "上楼梯": "<",
+        "下楼梯": ">",
+        "楼梯": "<>",
+        "金币": "$",
+        "钱": "$",
+        "门": "+",
+    }.get(m["label"], "$+<>"):
+        return
+    masked = body[: m.start()] + "地标" + body[m.end() :]
+    masked = re.sub(r"^(?:请|帮我)?(?:继续|接着)", "", masked)
+    if re.fullmatch(
+        r"(?:重新|再)(?:规划|画|算)到地标的(?:路线|路)(?:并|然后)(?:走过去|走到那里)",
+        masked,
+    ):
+        masked = "走到地标"
+    return masked, limit
+
+
+def recognize(game, text, clock, stop):
+    if text == "继续" or not (
+        _TRIGGER.search(text) or (_REF.search(text) and re.search(r"去|到|挪|走", text))
+    ):
+        return
+    # A complete, explicitly named action outside this one-turn reference
+    # still belongs to its normal interpreter.
+    if not _REF.search(text) and "剩下的路" not in text:
+        return
+    saved = active(game)
+    if not saved and not _TRIGGER.search(text):
+        return
+    if not saved or not (parsed := clock.measure("parse_ms", match, text, stop, saved)):
+        return route_steps.rejected(HINT)
+    masked, limit = parsed
+    request = dict(
+        op="route_walk",
+        direct=True,
+        stairs="",
+        limit=limit,
+        resume_at=saved.goal,
+        resume_cap=saved.cap,
+    )
+    if saved.glyph == "$":
+        request.update(gold_side="", gold_at=saved.goal)
+    elif saved.glyph == "+":
+        request.update(door_side="", door_at=saved.goal)
+    else:
+        request["stairs"] = "上" if saved.glyph == "<" else "下"
+    if _DIRECT.fullmatch(masked):
+        return request
+    if (
+        game.approach_filter
+        and re.fullmatch(r"[\u4e00-\u9fff,]+", masked)
+        and approach_words._MOVE.search(masked)
+        and not approach_words._CONFLICT.search(masked)
+        and not _DENY.search(masked)
+    ):
+        return approach_words.classify(
+            (masked + "那里" if masked.endswith("地标") else masked, request),
+            clock,
+            game.approach_filter,
+            HINT,
+        )
+    return route_steps.rejected(HINT)
+
+
+def plan(game, request):
+    saved = active(game)
+    if (
+        not saved
+        or saved.goal != request["resume_at"]
+        or saved.cap != request["resume_cap"]
+        or not 1 <= request["limit"] <= saved.cap
+    ):
+        return CHANGED
+    return route_words.to_point(game, saved.goal)

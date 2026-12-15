@@ -220,6 +220,7 @@ def main():
     p.add_argument("--pack-counts", action="store_true", help="Count a named item in the current inventory")
     p.add_argument("--collect-gold", action="store_true", help="Offer a separate gold pickup after walking to a named pile")
     p.add_argument("--gold-choice", action="store_true", help="Choose a pile by direction or displayed number before proposing a walk")
+    p.add_argument("--resume-walk", action="store_true", help="Remember an interrupted destination until the next request")
     p.add_argument("--spoken-targets", action="store_true", help="Recognize a walk onto visible stairs or gold without changing floors or collecting")
     p.add_argument("--light-approach", action="store_true", help="Score spoken walks to enabled destinations")
     p.add_argument("--door-walk", action="store_true", help="Approach one verified closed door without opening it")
@@ -236,6 +237,8 @@ def main():
         args.stock_counts = args.ground_followups = args.portions = True
     if args.door_walk and not (args.route_steps and args.watch_turns and args.door_review):
         p.error("--door-walk requires --route-steps, --watch-turns and --door-review")
+    if args.resume_walk and not (args.watch_turns and args.route_steps):
+        p.error("--resume-walk requires --watch-turns and --route-steps")
     if args.spoken_targets and not (args.gold_walk or args.stair_walk):
         p.error("--spoken-targets requires --gold-walk or --stair-walk")
     if args.gold_choice and not args.gold_walk:
@@ -399,6 +402,7 @@ def main():
         spoken_walk=args.spoken_walk,
         stair_walk=args.stair_walk,
         spoken_targets=args.spoken_targets,
+        resume_walk=args.resume_walk,
         door_walk=args.door_walk,
         gold_walk=args.gold_walk,
         gold_choice=args.gold_choice,

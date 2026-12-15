@@ -25,7 +25,7 @@ _CONFLICT = re.compile(
 _QUERY = re.compile(r"怎么走|路线|路径|按键|画路|地图|标记|远看|查看|在哪|哪里")
 
 
-def clauses(text, stop, leave):
+def clauses(text, stop, leave, default_limit=20):
     """Separate only explicit stop conditions, opt-outs and one valid cap."""
     if len(text) > 80 or not text.isprintable() or _QUERY.search(text):
         return
@@ -50,7 +50,7 @@ def clauses(text, stop, leave):
             parts.append(part)
         else:
             return
-    return ",".join(parts), limit or 20
+    return ",".join(parts), limit or default_limit
 
 
 def candidate(text, stop):

@@ -21,8 +21,11 @@ from experiments.round35.evaluate import preview, scene
 from experiments.round36.transfer import classify
 
 HERE = Path(__file__).resolve().parent
-HASHES = {"revise": "f784ed332a781e326c4b5e3b8178e66950a84337daeb19ae6303c7e40f0b2ea3"}
-SIZES = {"revise": 48}
+HASHES = {
+    "stretch": "edb67928518b1ccf064564b5104c20733efc49df5ed13edc2906606e3426b106",
+    "revise": "f784ed332a781e326c4b5e3b8178e66950a84337daeb19ae6303c7e40f0b2ea3",
+}
+SIZES = {"revise": 48, "stretch": 40}
 MODES = (
     "previous",
     "previous_off",

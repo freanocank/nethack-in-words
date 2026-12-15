@@ -2,7 +2,6 @@
 
 import argparse
 import json
-from contextlib import nullcontext
 from pathlib import Path
 from unittest.mock import patch
 
@@ -13,13 +12,15 @@ from experiments.round5.data import LEGACY, digest
 from experiments.round24.data import key
 from experiments.round33 import evaluate as old
 from experiments.round34.head import HEAD, OUT
+from experiments.round34.policy import suggest
 
 HERE = Path(__file__).resolve().parent
 HASHES = {
     "breath": "96c1f43312d62f33f3c181e2c3081b3c011727620e5d8c4c140f8214204cd158",
+    "still": "d124da42df62025c1715d4da01c88a4c9aa65974f4b1a5a464d1deeb9adce424",
     "pause": "8e8336d5eecedc222dc894297a88202f179454e13c6fd21b12c478d449010e40",
 }
-SIZES = {"breath": 48, "pause": 48}
+SIZES = {"breath": 48, "pause": 48, "still": 32}
 MODES = (
     "previous",
     "previous_off",
@@ -66,27 +67,30 @@ accept.threshold = 1.0
 
 
 def measure(group, mode, adviser, models, repeats):
+    if mode.startswith("strict"):
+        return old.measure(group, mode, adviser, repeats)
+
+    # Keep experimental classifiers entirely outside the playable path.
+    old_trial = old.Trial
+    score = models.get(mode)
+
     def session(**kwargs):
+        nonlocal game
         t = old_trial(**kwargs)
-        t.game.rest_filter = models.get(mode)
+        game = t.game
         return t
 
-    old_trial = old.Trial
-    previous = rest_until.parse
+    game = None
 
-    def strict(text):
-        plan = previous(text)
-        if plan and not plan.get("rest_error"):
+    def compare(text):
+        plan = rest_until.explicit(text)
+        if not score or (plan and not plan.get("rest_error")):
             return plan
-        return rest_until.spoken(text) or plan
+        return suggest(text, score, game.clock) or plan
 
     with (
         patch.object(old, "Trial", session),
-        (
-            patch.object(rest_until, "parse", strict)
-            if mode.startswith("strict")
-            else nullcontext()
-        ),
+        patch.object(rest_until, "parse", compare),
     ):
         return old.measure(group, mode, adviser, repeats)
 

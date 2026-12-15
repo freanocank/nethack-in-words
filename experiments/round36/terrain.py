@@ -75,8 +75,40 @@ def trial(g, row):
     path = approach(initial, target)
     if not path:
         return "unreachable"
-    row.update(setup=[], goal=path[-1])
-    for p in path[:-1]:
+    end = path[-1]
+    setup = path[:-1]
+    if target == "#":
+        # Aim three squares into a corridor rather than just crossing its edge.
+        seen = set(path)
+        for _ in range(2):
+            x, y = end
+            next_tile = next(
+                (
+                    q
+                    for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1))
+                    if q not in seen and initial.cell(*q) == "#"
+                ),
+                None,
+            )
+            if not next_tile:
+                break
+            seen.add(next_tile)
+            end = next_tile
+    else:
+        # Leave the final ordinary room tiles for the reviewed walk.
+        for _ in range(2):
+            if not setup or initial.cell(*setup[-1]) != ".":
+                break
+            x, y = setup[-1]
+            if any(
+                initial.cell(x + dx, y + dy) in ("#", "|", "-")
+                and initial.cell(x - dx, y - dy) in ("#", "|", "-")
+                for dx, dy in ((1, 0), (0, 1))
+            ):
+                break
+            setup.pop()
+    row.update(setup=[], goal=end)
+    for p in setup:
         f = g.frame
         tile = f.cell(*p)
         if (
@@ -102,7 +134,7 @@ def trial(g, row):
             or end.stats["turn"] != f.stats["turn"] + 1
         ):
             return "setup_stop"
-    goal = path[-1]
+    goal = row["goal"]
     if turn_watch.reason(g.frame) or g.frame.cell(*goal) != target:
         return "changed"
     # A map click also dismisses the one-time farlook tutorial.
@@ -117,13 +149,17 @@ def trial(g, row):
     if not shown:
         row["reason"] = event["reply"]
         return "no_preview"
-    check(shown["points"] == [list(goal)], "wrong_endpoint")
+    n = len(shown["points"])
+    check(1 <= n <= 3 and shown["points"][-1] == list(goal), "wrong_endpoint")
+    row["path"] = shown
     state, event = quiet(g, row, "offer", DOWN if target == ">" else WALK)
     if not state["pending"]:
         row["reason"] = event["reply"]
         return "refused"
     revise(g, row, shown, "先只走一步", 1)
-    return confirm(g, row, shown, 1)
+    if n > 1:
+        revise(g, row, shown, "走完剩下的路线", n)
+    return confirm(g, row, shown, n)
 
 
 if __name__ == "__main__":

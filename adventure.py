@@ -43,6 +43,7 @@ import route_words
 import sacks
 import spoken_actions
 import stock_count
+import stock_goal
 import stock_question
 import stock_take as taking_stock
 import surroundings
@@ -361,6 +362,8 @@ class Adventure:
     glances = False
     broad_glances = True
     glance_info = None
+    stock_goals = False
+    total_filter = None
     transfer_previews = False
     preview_filter = None
     paired_edits = False
@@ -673,7 +676,8 @@ class Adventure:
             label=None,
             timing=self.clock.snapshot(),
             model=(
-                "本地数量预览分类器" if intent.get("projection") and self.clock.ms["model_ms"]
+                "本地目标总数分类器" if intent.get("total_model") and self.clock.ms["model_ms"]
+                else "本地数量预览分类器" if intent.get("projection") and self.clock.ms["model_ms"]
                 else "本地双数量改口分类器" if intent.get("pair_model") and self.clock.ms["model_ms"]
                 else "本地自动拾取分类器" if intent.get("setting_model") and self.clock.ms["model_ms"]
                 else "本地靠近目标分类器" if intent.get("approach_model") and self.clock.ms["model_ms"]
@@ -1554,6 +1558,10 @@ class Adventure:
                 and prior["op"] in quantity_edit.COUNTED
                 and text not in ("确定", "确认")
             ):
+                if self.stock_goals:
+                    answer = stock_goal.handle(self, text, prior, KEYS["apply"], question_matches)
+                    if answer is not None:
+                        return answer
                 if self.transfer_previews:
                     answer = transfer_preview.handle(self, text, prior, KEYS["apply"], question_matches)
                     if answer is not None:

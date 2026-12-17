@@ -226,6 +226,8 @@ def main():
     p.add_argument("--resume-walk", action="store_true", help="Remember an interrupted destination until the next request")
     p.add_argument("--spoken-targets", action="store_true", help="Recognize a walk onto visible stairs or gold without changing floors or collecting")
     p.add_argument("--letter-edits", action="store_true", help="Revise occupied inventory letters before confirming")
+    p.add_argument("--direct-goals", action="store_true", help="Start a transfer by specifying a final destination total")
+    p.add_argument("--tuned-requests", action="store_true", help="Use the standalone MiniLM branch for destination totals")
     p.add_argument("--stock-goals", action="store_true", help="Revise a pending transfer to reach a destination total")
     p.add_argument("--tuned-goals", action="store_true", help="Use MiniLM for conversational destination totals")
     p.add_argument("--transfer-previews", action="store_true", help="Show totals before and after a pending transfer")
@@ -247,6 +249,10 @@ def main():
     args = p.parse_args()
     if args.tuned_pairs and (not args.paired_edits or args.no_ai or args.model != "mini14"):
         p.error("--tuned-pairs requires --paired-edits and --model mini14 with AI enabled")
+    if args.tuned_requests and (not args.direct_goals or args.no_ai or args.model != "mini14"):
+        p.error("--tuned-requests requires --direct-goals and --model mini14 with AI enabled")
+    if args.direct_goals:
+        args.stock_goals = True
     if args.tuned_goals and (not args.stock_goals or args.no_ai or args.model != "mini14"):
         p.error("--tuned-goals requires --stock-goals and --model mini14 with AI enabled")
     if args.stock_goals:
@@ -419,6 +425,8 @@ def main():
         revisions=args.revisions,
         transfer_previews=args.transfer_previews,
         tuned_previews=args.tuned_previews,
+        direct_goals=args.direct_goals,
+        tuned_requests=args.tuned_requests,
         stock_goals=args.stock_goals,
         tuned_goals=args.tuned_goals,
         paired_edits=args.paired_edits,

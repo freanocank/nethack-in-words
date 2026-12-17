@@ -94,6 +94,11 @@ def build(name, *, checkpoint=None, collect_gold=False):
             from experiments.round60.train import load as totals
             return totals(RUN / "round60/contrast", "tuned", shared=encoder)
 
+        def build_stock_requests():
+            from experiments.round61.train import load as requests
+            return requests(RUN / "round61/base", "tuned", shared=encoder)
+
+        suggest.build_stock_requests = build_stock_requests
         suggest.build_stock_goals = build_stock_goals
         suggest.build_forecast = build_forecast
         suggest.build_pair_edits = build_pair_edits

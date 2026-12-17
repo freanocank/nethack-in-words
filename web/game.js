@@ -373,6 +373,14 @@ function instruction() {
     for (const cmd of ["看看宠物", "右上角是什么", "地图上的加号是门还是书", "地上的 $ 是什么"])
       example(cmd, true);
   }
+  if (data?.direct_goals) {
+    box.append(
+      el("h3", "补到指定总数"),
+      el("p", "袋里已有一份时，补到三份只需再存两份。核对两边的数量后再确认。往背包补时，请说清从麻袋取。"),
+    );
+    for (const cmd of ["麻袋里补到三份口粮", "从麻袋里把背包的口粮补到两份", "脚下的口粮凑够两份"])
+      example(cmd, true);
+  }
   if (data?.revisions) {
     box.append(
       el("h3", "确认前，随时改数量"),
@@ -1635,6 +1643,7 @@ async function pollModel() {
 }
 const keyQueue = [];
 function previewHint(p, unknown) {
+  if (p.goal_error) return p.goal_error;
   if (p.stock_goal) return "先核对两个位置的现有数量，再确认实际要移动多少。";
   if (p.arrival_amount) {
     const [kind, n, left] = p.arrival_amount;
@@ -1688,7 +1697,7 @@ async function preview(text) {
       el("p", previewHint(p, unknown)),
     );
     button(box, "返回编辑", () => guide.close());
-    if (p.followup && unknown) return;
+    if (p.goal_error || (p.followup && unknown)) return;
     let elapsed;
     function submit(reviewOnly) {
       guide.close();

@@ -11,13 +11,11 @@ import stock_count
 import stock_goal
 import transfer_preview
 
-HINT = (
-    "请说明把哪种食物补到哪里、最终共几份。往背包补时请明确从随身麻袋取。没有移动物品。"
-)
+HINT = "请说清要移动几份，或指定最终总数。例如「放下两份口粮」或「脚下的口粮补到两份」。往背包补时请说明从麻袋取。"
 PLACES = {"stash": "S", "retrieve": "P", "drop": "F"}
 SOURCE = re.compile(r"(?:从|用|拿|把|将)(?:我|我的)?(?P<place>[PSF])(?:的)?")
 SIGNAL = re.compile(
-    r"补到|补足|补够|补成|补进|添到|凑(?:到|够|齐|足)|合计|加起来|合起来|总数|最后|正好|刚好|为止|算上|也算"
+    r"补到|补足|补够|补成|补进|添到|凑(?:到|够|齐|足)|合计|加起来|合起来|总数|最后|正好|刚好|为止|算上|也算|拿到(?:背包里?|身上|手里)有"
 )
 VERBS = {
     "stash": r"存到|存进|存|装进|装|放进|补进",
@@ -29,7 +27,7 @@ WORDS = re.compile(
         sorted(
             set(
                 stock_goal.WORDS
-                + "D R V 从 用 往 拿 些 点 到 添到 补成 原本 刚好 进去".split()
+                + "D R V 从 用 往 拿 些 点 到 添到 补成 原本 刚好 进去 就行了".split()
             ),
             key=len,
             reverse=True,
@@ -37,7 +35,7 @@ WORDS = re.compile(
     )
 )
 DIRECT = re.compile(
-    r"(?:R|把)?D的?I(?:补到|凑到|凑够|补足)Q|D(?:补到|凑到|凑够|补足)QI|R把D的?I补到Q"
+    r"(?:(?:R|把)?D的?I(?:补到|凑到|凑够|补足)Q|D(?:补到|凑到|凑够|补足)QI|R把D的?I补到Q)(?:就行了?|就好|吧)?"
 )
 
 
@@ -45,12 +43,9 @@ def parse(text):
     s = portions.compact(text)
     if not stock_goal.PLACE.search(s) or not portions._AMOUNT.search(s):
         return
-    if not SIGNAL.search(s) and not re.search("一共|总共", s):
-        return
-    if (
-        not SIGNAL.search(s)
-        and re.search("一共|总共", s)
-        and not re.search("要有|有|就行|就好|要|够了|取点|放些|存点|拿些", s)
+    if not SIGNAL.search(s) and not (
+        re.search("一共|总共", s)
+        and re.search("有|就行|就好|要|够了|取点|放些|存点|拿些", s)
     ):
         return
     if (
@@ -108,6 +103,8 @@ def parse(text):
     shape = re.sub(VERBS[action], "V", shape)
     if WORDS.sub("", shape) or "拿" in shape or "从" in shape or "用" in shape:
         return False
+    if re.search(r"V(?:些|点)?I到D,?(?:总共|一共)Q", shape):
+        return False
     if re.search("VQ|Q.*V", shape) or not re.search(
         "补|凑|要|添|就行|就好|够了|为止|想|请|让|帮我|给我|得", shape
     ):
@@ -146,7 +143,12 @@ def recognize(g, text, clock):
                     return dict(plan, request_model=True)
             except Exception:
                 pass
-    return dict(op="unsafe", stock_error=HINT, request_model=bool(clock.ms["model_ms"]))
+    return dict(
+        op="unsafe",
+        stock_error=HINT,
+        goal_error=True,
+        request_model=bool(clock.ms["model_ms"]),
+    )
 
 
 def title(plan):

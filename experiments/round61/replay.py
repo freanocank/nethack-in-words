@@ -15,6 +15,7 @@ from experiments.round61.train import load
 from test_real import finish_messages, isolated_game
 
 HASHES = {
+    "source": "538d5fcbaf38dcd19d3ef75b0c567dc405c5be5d96aad0effe4a861e1d11e6e8",
     "direct": "e48f1b4fd88fd2834f285bdee44a270c06c03671ee0159430707b9425d6c54a6",
     "field": "4ab290b3934809a909fc5173d4ef9e655c81f74ac460bc4f5aca9a60cae9e0e6",
 }

@@ -180,6 +180,9 @@ class Adviser:
     def pickup_classifier(self):
         return self._branch("build_pickup_settings")
 
+    def request_classifier(self):
+        return self._branch("build_stock_requests")
+
     def total_classifier(self):
         return self._branch("build_stock_goals")
 
@@ -393,6 +396,8 @@ class Adventure:
         revisions=False,
         transfer_previews=False,
         tuned_previews=False,
+        direct_goals=False,
+        tuned_requests=False,
         stock_goals=False,
         tuned_goals=False,
         paired_edits=False,
@@ -501,6 +506,7 @@ class Adventure:
         revisions = revisions or glances
         self.transfer_previews = transfer_previews and revisions
         self.stock_goals = stock_goals and self.transfer_previews
+        self.direct_goals = direct_goals and self.stock_goals
         self.paired_edits = paired_edits and revisions
         self.revisions = revisions
         self.edit_filter = edit_filter
@@ -519,6 +525,8 @@ class Adventure:
         self.adviser = Adviser(model, collect_gold=self.collect_gold) if ai else None
         if tuned_goals and self.adviser and self.stock_goals:
             self.total_filter = self.adviser.total_classifier()
+        if self.direct_goals:
+            self.request_filter = self.adviser.request_classifier() if tuned_requests and self.adviser else self.total_filter
         if tuned_previews and self.adviser and self.transfer_previews:
             self.preview_filter = self.adviser.forecast_classifier()
         if tuned_pairs and self.adviser and self.paired_edits:
@@ -779,6 +787,7 @@ class Adventure:
             "portions": self.portions,
             "reserves": self.reserves,
             "revisions": self.revisions,
+            "direct_goals": self.direct_goals,
             "glances": self.glances,
             "key_help": self.key_help,
             "how_to": self.guide.kind if self.guide else None,
@@ -1327,6 +1336,7 @@ class Adventure:
             stock=stock_count.title(intent.get("stock_sources", "")),
             stock_from=stock_count.title(intent.get("stock_from", "")),
             stock_goal=stock_request.title(intent),
+            goal_error=intent.get("stock_error") if intent.get("goal_error") else None,
             walk_door="door_side" in intent,
             walk_gold="gold_side" in intent,
             collect_gold="collect_count" in intent,

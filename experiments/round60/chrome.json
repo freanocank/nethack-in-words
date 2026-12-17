@@ -1,0 +1,154 @@
+[
+  {
+    "text": "把一份口粮放进麻袋",
+    "turn": 1,
+    "op": "stash_some",
+    "reply": "要把「未诅咒 口粮 × 1」（共有 4）放进麻袋吗？",
+    "message": "",
+    "source": "中文",
+    "timing": {
+      "parse_ms": 1.7397,
+      "model_ms": 0.0,
+      "game_ms": 12.2873,
+      "total_ms": 17.4116
+    },
+    "keys": [
+      "i",
+      "\u001b"
+    ]
+  },
+  {
+    "text": "确定",
+    "turn": 2,
+    "op": "stash_some",
+    "reply": "已放进麻袋 未诅咒 口粮 × 1。",
+    "message": "You put an uncursed food ration into the sack.",
+    "source": "确认",
+    "timing": {
+      "parse_ms": 0.0,
+      "model_ms": 0.0,
+      "game_ms": 66.7913,
+      "total_ms": 72.2627
+    },
+    "keys": [
+      "i",
+      "\u001b",
+      "a",
+      "h",
+      "i",
+      "a",
+      "\r",
+      "1d",
+      "\r",
+      "i",
+      "\u001b"
+    ]
+  },
+  {
+    "text": "把一份口粮放进麻袋",
+    "turn": 2,
+    "op": "stash_some",
+    "reply": "要把「未诅咒 口粮 × 1」（共有 3）放进麻袋吗？",
+    "message": "",
+    "source": "中文",
+    "timing": {
+      "parse_ms": 0.2104,
+      "model_ms": 0.0,
+      "game_ms": 12.4762,
+      "total_ms": 12.9695
+    },
+    "keys": [
+      "i",
+      "\u001b"
+    ]
+  },
+  {
+    "text": "算上原先的，袋子里总共要四份",
+    "turn": 2,
+    "op": "stash_some",
+    "reply": "「口粮」背包 3 → 0 · 随身麻袋 1 → 4。只需移动 3，请确认或取消。",
+    "message": "",
+    "source": "模型",
+    "timing": {
+      "parse_ms": 0.6992,
+      "model_ms": 5.3514,
+      "game_ms": 23.7886,
+      "total_ms": 31.142
+    },
+    "keys": [
+      "a",
+      "h",
+      "o",
+      "\u001b"
+    ]
+  },
+  {
+    "text": "改成让袋里最后有三份口粮",
+    "turn": 2,
+    "op": "stash_some",
+    "reply": "「口粮」背包 3 → 1 · 随身麻袋 1 → 3。只需移动 2，请确认或取消。",
+    "message": "",
+    "source": "模型",
+    "timing": {
+      "parse_ms": 0.0157,
+      "model_ms": 4.0287,
+      "game_ms": 24.2706,
+      "total_ms": 28.6221
+    },
+    "keys": [
+      "a",
+      "h",
+      "o",
+      "\u001b"
+    ]
+  },
+  {
+    "text": "确定",
+    "turn": 3,
+    "op": "stash_some",
+    "reply": "已放进麻袋 未诅咒 口粮 × 2。",
+    "message": "You put 2 uncursed food rations into the sack.",
+    "source": "确认",
+    "timing": {
+      "parse_ms": 0.0,
+      "model_ms": 0.0,
+      "game_ms": 66.8917,
+      "total_ms": 67.5119
+    },
+    "keys": [
+      "i",
+      "\u001b",
+      "a",
+      "h",
+      "i",
+      "a",
+      "\r",
+      "2d",
+      "\r",
+      "i",
+      "\u001b"
+    ]
+  },
+  {
+    "text": "看看麻袋里有什么",
+    "turn": 3,
+    "op": "sack_contents",
+    "reply": "麻袋里有未诅咒 口粮 × 3。",
+    "message": "",
+    "source": "中文",
+    "timing": {
+      "parse_ms": 0.4617,
+      "model_ms": 0.0,
+      "game_ms": 36.2803,
+      "total_ms": 40.3408
+    },
+    "keys": [
+      "i",
+      "\u001b",
+      "a",
+      "h",
+      "o",
+      "\u001b"
+    ]
+  }
+]

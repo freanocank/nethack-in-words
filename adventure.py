@@ -179,6 +179,9 @@ class Adviser:
     def pickup_classifier(self):
         return self._branch("build_pickup_settings")
 
+    def total_classifier(self):
+        return self._branch("build_stock_goals")
+
     def forecast_classifier(self):
         return self._branch("build_forecast")
 
@@ -387,6 +390,8 @@ class Adventure:
         revisions=False,
         transfer_previews=False,
         tuned_previews=False,
+        stock_goals=False,
+        tuned_goals=False,
         paired_edits=False,
         tuned_pairs=False,
         edit_filter=None,
@@ -492,6 +497,7 @@ class Adventure:
         self.glances = glances
         revisions = revisions or glances
         self.transfer_previews = transfer_previews and revisions
+        self.stock_goals = stock_goals and self.transfer_previews
         self.paired_edits = paired_edits and revisions
         self.revisions = revisions
         self.edit_filter = edit_filter
@@ -508,6 +514,8 @@ class Adventure:
             datetime.now().strftime("%Y%m%d-%H%M%S-") + secrets.token_hex(2) + ".jsonl"
         )
         self.adviser = Adviser(model, collect_gold=self.collect_gold) if ai else None
+        if tuned_goals and self.adviser and self.stock_goals:
+            self.total_filter = self.adviser.total_classifier()
         if tuned_previews and self.adviser and self.transfer_previews:
             self.preview_filter = self.adviser.forecast_classifier()
         if tuned_pairs and self.adviser and self.paired_edits:

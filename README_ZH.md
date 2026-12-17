@@ -115,6 +115,8 @@ cd nethack-in-words
 
 移动食物前，点「预览数量」就能[查看转移前后两边各有多少](experiments/round59/README.md)。改数量后旧预览会消失，点「确定」才会移动食物。
 
+在确认存入口粮前，说「麻袋里补到三份」可以[指定最终总数](experiments/round60/README.md)。如果袋里已有一份，游戏会请你确认只存两份。
+
 详见[定位测试](experiments/round13/README.md)、[路线预览](experiments/round14/README.md)、[单步检查](experiments/round15/README.md)、[指定拾取](experiments/round16/README.md)和[拾取改量](experiments/round17/README.md)。下面的例句也适用于常规试玩局。
 
 金色的 `@` 是自己。点地图符号可以查看中文解释，点「全图」查看整层已知地图。背包里的字母是本局原版物品编号。点物品可以查看原名和操作。中文输入框按回车发送，↑ 和 ↓ 翻阅本页输入历史。

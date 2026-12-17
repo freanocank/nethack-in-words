@@ -58,6 +58,28 @@ def corpus(dev, blocked):
     return sorted(rows.items(), key=lambda r: len(r[0]))
 
 
+def contrast(blocked):
+    rows = {}
+    forms = (
+        "P正好有Q 让P一共有Q就好 P一共要到Q才行 P要正好Q P要有Q为止 算上现在的,P总计Q 算上现有的,P要Q P加上原先的要到Q P算上原来的正好Q P最后加起来要有Q P一共是Q就行 P总数改到Q",
+        "P起码要Q P最少得有Q P至多要Q P大致有Q P至少也得Q P最多只要Q P要有Q以上 P总共再补Q P还要加Q P合计再添Q P先前是Q P之前总共是Q P原来总共就有Q P一共有Q对吗 P总数正好是Q吗",
+    )
+    for places, verbs in TRAIN:
+        for place in places.split():
+            for start in ("", "那我", "这次", "帮忙", "麻烦你"):
+                for verb in ["", *verbs.split()]:
+                    for label, options in zip(("total", "stop"), forms, strict=True):
+                        for fmt in options.split():
+                            text = mask(
+                                start
+                                + verb
+                                + fmt.replace("P", place).replace("Q", "两份")
+                            )
+                            if key(text) not in blocked:
+                                assert rows.setdefault(text, label) == label
+    return list(rows.items())
+
+
 def load(out, mode, shared=None):
     return branch.load(out, mode, LABELS, shared)
 
@@ -65,6 +87,7 @@ def load(out, mode, shared=None):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("out", type=Path)
+    p.add_argument("--contrast", action="store_true")
     args = p.parse_args()
     out = args.out
     out.mkdir()
@@ -72,11 +95,15 @@ def main():
         key(mask(t))
         for src in HERE.glob("*.tsv")
         for line in src.read_text().splitlines()
-        for t in line.split("\t")[1:]
+        for t in line.split("\t")[-2:]
     }
     dev = corpus(True, reserved)
     train = corpus(False, reserved | {key(s) for s, _ in dev})
     info = dict(labels=LABELS, seed=SEED, base=digest(LEGACY))
+    if args.contrast:
+        extra = contrast(reserved | {key(s) for s, _ in dev + train})
+        train = sorted(train + extra, key=lambda r: len(r[0]))
+        info["contrast"] = True
     for name, rows in (("train", train), ("dev", dev)):
         path = out / (name + ".json")
         path.write_text(json.dumps(rows, ensure_ascii=False))

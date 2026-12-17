@@ -18,7 +18,7 @@ PLACE = re.compile(
     r"(?P<stash>麻袋(?:里(?:面)?|中|内)?|袋子里|袋里|袋内)|(?P<retrieve>身上|手头|手上|手里|背包(?:里|内)?)|(?P<drop>地面上?|脚下|地上)"
 )
 TOTAL = re.compile(
-    r"补到|补足|补够|凑齐|凑足|凑到|凑够|总数|合计|加起来|合起来|算上|也算|最后|正好|为止|一共|总共"
+    r"补到|补足|补够|凑齐|凑足|凑到|凑够|总数|合计|加起来|合起来|算上|加上|也算|最后|正好|为止|一共|总共"
 )
 AFTER = {
     "stash": r"存到|装到|存完|存好|装好|放进去|放完",
@@ -26,7 +26,7 @@ AFTER = {
     "drop": r"放到|放完|放下后|丢完|扔完",
 }
 DIRECT = re.compile(r"(?:把)?P的?I?(?:补到|凑到|凑够|补足|凑齐)QI?(?:吧|就行)?")
-WORDS = """P V Q I , 你 请 那 那就 先 这次 这回 帮我 麻烦 我 想 要 让 的 将 把 给我 我要 改成 改为 就 按 原有 本来 原来 现在 已有 已经 带着 也 算上 算进去 算 有 得 到 后 以后 之后 为止 正好 刚好 合计 一共 总共 最后 合起来 加起来 总数 是 要有 凑到 凑齐 凑够 凑足 补足 补到 补够 就行 就好 就够了 就够 就成 吧 啦 呀 啊 呗 好了 才对 我说的是""".split()
+WORDS = """P V Q I , 你 请 那 那就 先 这次 这回 帮我 麻烦 我 想 要 让 的 将 把 给我 我要 改成 改为 就 按 原有 原先 本来 原来 现在 已有 已经 带着 也 算上 加上 算进去 算 有 得 到 后 以后 之后 为止 正好 刚好 合计 一共 总共 最后 合起来 加起来 总数 是 要有 凑到 凑齐 凑够 凑足 补足 补到 补够 就行 就好 就够了 就够 就成 吧 啦 呀 啊 呗 好了 才对 我说的是""".split()
 VOCAB = re.compile("|".join(sorted(WORDS, key=len, reverse=True)))
 
 
@@ -52,10 +52,20 @@ def bind(prior, text, s):
     shape = re.sub(AFTER[action], "V", shape)
     if VOCAB.sub("", shape) or shape.count("V") > 1:
         return
-    if re.search(
-        r"VQ|Q.*V|Q.*(?:原有|本来|原来|现在|已有|已经)|(?:现在|原有|已有|已经|本来|原来)",
-        shape,
-    ) and not re.search("算上|也算", shape):
+    if re.search("VQ|Q.*V|Q.*P|加上(?:I的?)?Q", shape):
+        return
+    if "加上" in shape and not re.search(
+        "加上(?:P里?)?(?:我)?(?:现在|原有|已有|已经|本来|原来|原先)", shape
+    ):
+        return
+    if re.search("现在|原有|已有|已经|本来|原来|原先", shape) and not re.search(
+        "算上|也算|加上", shape
+    ):
+        return
+    # A statement of existing stock alone is not a request to change it.
+    if not re.search(
+        "补|凑|要|想|改|让|得|就行|就好|就够|为止|才对|我说的是|帮我|请|给我|V", shape
+    ):
         return
     if not TOTAL.search(shape) and not re.search("V.*有Q", shape):
         return
@@ -94,6 +104,13 @@ def handle(g, text, prior, apply_key, matches):
     ):
         return
     if not re.search(portions._NUMBER, s) or transfer_preview.CUE.search(s):
+        return
+    # Preserve explicit move and remainder edits such as 总共存两份.
+    if (
+        not PLACE.search(s)
+        and re.search("一共|总共", s)
+        and not TOTAL.search(re.sub("一共|总共", "", s))
+    ):
         return
     result = resolve(g, text, prior, s)
     if not result:

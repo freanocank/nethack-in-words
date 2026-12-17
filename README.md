@@ -113,6 +113,8 @@ While a transfer is awaiting confirmation, say `不是存一份，是留一份` 
 
 While deciding whether to move food, click `预览数量` to [see both counts before and after the transfer](experiments/round59/README.md). Changing the amount clears the preview. Click `确定` to move the food.
 
+While waiting to confirm a transfer, say `麻袋里补到三份` to [set the final total](experiments/round60/README.md). If the sack already holds one ration, the game asks you to confirm moving two.
+
 See the [location tests](experiments/round13/README.md), [route previews](experiments/round14/README.md), [single-step checks](experiments/round15/README.md), [picking from a pile](experiments/round16/README.md) and [changing the count](experiments/round17/README.md). The examples below also work in the standard client.
 
 The gold `@` marks your character. Click a symbol for its Chinese description or select **全图** for the explored map. Click an inventory item for its original name and available actions. Press Enter to submit a command and ↑ or ↓ to recall earlier inputs.

@@ -226,6 +226,8 @@ def main():
     p.add_argument("--resume-walk", action="store_true", help="Remember an interrupted destination until the next request")
     p.add_argument("--spoken-targets", action="store_true", help="Recognize a walk onto visible stairs or gold without changing floors or collecting")
     p.add_argument("--letter-edits", action="store_true", help="Revise occupied inventory letters before confirming")
+    p.add_argument("--stock-goals", action="store_true", help="Revise a pending transfer to reach a destination total")
+    p.add_argument("--tuned-goals", action="store_true", help="Use MiniLM for conversational destination totals")
     p.add_argument("--transfer-previews", action="store_true", help="Show totals before and after a pending transfer")
     p.add_argument("--tuned-previews", action="store_true", help="Classify conversational stock previews with mini14")
     p.add_argument("--paired-edits", action="store_true", help="Correct two amounts against a pending stack transfer")
@@ -245,6 +247,10 @@ def main():
     args = p.parse_args()
     if args.tuned_pairs and (not args.paired_edits or args.no_ai or args.model != "mini14"):
         p.error("--tuned-pairs requires --paired-edits and --model mini14 with AI enabled")
+    if args.tuned_goals and (not args.stock_goals or args.no_ai or args.model != "mini14"):
+        p.error("--tuned-goals requires --stock-goals and --model mini14 with AI enabled")
+    if args.stock_goals:
+        args.transfer_previews = True
     if args.tuned_previews and (not args.transfer_previews or args.no_ai or args.model != "mini14"):
         p.error("--tuned-previews requires --transfer-previews and --model mini14 with AI enabled")
     if args.paired_edits or args.transfer_previews:
@@ -413,6 +419,8 @@ def main():
         revisions=args.revisions,
         transfer_previews=args.transfer_previews,
         tuned_previews=args.tuned_previews,
+        stock_goals=args.stock_goals,
+        tuned_goals=args.tuned_goals,
         paired_edits=args.paired_edits,
         tuned_pairs=args.tuned_pairs,
         glances=args.glances,

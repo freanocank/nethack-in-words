@@ -115,7 +115,7 @@ def setup(game, row, rng):
     row["turn"] = game.frame.stats["turn"]
 
 
-def audit_menu(row, steps):
+def audit_menu(row, steps, *, explicit_count=False):
     """Read the native labels and check marks independently of application parsing."""
     keys = [s["key"] for s in steps]
     check(keys.count(",") == keys.count("\r") == 1, "missing_or_repeated_submit")
@@ -143,7 +143,7 @@ def audit_menu(row, steps):
             continue
         ((letter, mark, actual),) = selected
         check(actual == target, "wrong_object")
-        prefix = str(n) if n < row["pile"][target] else ""
+        prefix = str(n) if explicit_count or n < row["pile"][target] else ""
         check(
             keys[index] == prefix + letter and mark == ("#" if prefix else "+"),
             "wrong_quantity",

@@ -117,6 +117,8 @@ While waiting to confirm a transfer, say `麻袋里补到三份` to [set the fin
 
 You can also [start with the final total](experiments/round61/README.md). Say `麻袋里补到三份口粮` to top up your sack or `从麻袋里把背包的口粮补到两份` to restock your pack. Check the proposed move before confirming.
 
+To [restock from the ground](experiments/round62/README.md), say `从脚下把背包里的口粮补到三份`. If you already have one ration, the game offers to pick up two. You can change the total before confirming.
+
 See the [location tests](experiments/round13/README.md), [route previews](experiments/round14/README.md), [single-step checks](experiments/round15/README.md), [picking from a pile](experiments/round16/README.md) and [changing the count](experiments/round17/README.md). The examples below also work in the standard client.
 
 The gold `@` marks your character. Click a symbol for its Chinese description or select **全图** for the explored map. Click an inventory item for its original name and available actions. Press Enter to submit a command and ↑ or ↓ to recall earlier inputs.

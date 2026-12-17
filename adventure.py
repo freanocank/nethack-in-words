@@ -32,6 +32,7 @@ import meals
 import menu_page
 import pet_pause
 import pickup_setting
+import pack_topup
 import portions as transfers
 import predictors
 import quantity_edit
@@ -369,6 +370,9 @@ class Adventure:
     glances = False
     broad_glances = True
     glance_info = None
+    pack_goals = False
+    pack_goal_filter = None
+    pack_edit_filter = None
     direct_goals = False
     request_filter = None
     stock_goals = False
@@ -396,6 +400,8 @@ class Adventure:
         revisions=False,
         transfer_previews=False,
         tuned_previews=False,
+        pack_goals=False,
+        pack_goal_filter=None,
         direct_goals=False,
         tuned_requests=False,
         stock_goals=False,
@@ -489,6 +495,7 @@ class Adventure:
         self.ground_followups = ground_followups or reuse_floor or ground_roles
         self.ground_edit_filter = ground_edit_filter
         self.ground_pickups = ground_pickups or self.ground_followups
+        self.pack_goals = pack_goals and self.ground_followups
         self.collect_gold = collect_gold and self.gold_walk and self.ground_pickups
         self.arrival_gold = arrival_gold and self.collect_gold
         self.pickup_filter = pickup_filter
@@ -525,6 +532,9 @@ class Adventure:
         self.adviser = Adviser(model, collect_gold=self.collect_gold) if ai else None
         if tuned_goals and self.adviser and self.stock_goals:
             self.total_filter = self.adviser.total_classifier()
+        if self.pack_goals:
+            self.pack_goal_filter = pack_goal_filter or self.total_filter
+            self.pack_edit_filter = self.total_filter or pack_goal_filter
         if self.direct_goals:
             self.request_filter = self.adviser.request_classifier() if tuned_requests and self.adviser else self.total_filter
         if tuned_previews and self.adviser and self.transfer_previews:
@@ -695,7 +705,8 @@ class Adventure:
             label=None,
             timing=self.clock.snapshot(),
             model=(
-                "本地补足库存分类器" if intent.get("request_model") and self.clock.ms["model_ms"]
+                "本地拾取补足分类器" if intent.get("pack_model") and self.clock.ms["model_ms"]
+                else "本地补足库存分类器" if intent.get("request_model") and self.clock.ms["model_ms"]
                 else "本地目标总数分类器" if intent.get("total_model") and self.clock.ms["model_ms"]
                 else "本地数量预览分类器" if intent.get("projection") and self.clock.ms["model_ms"]
                 else "本地双数量改口分类器" if intent.get("pair_model") and self.clock.ms["model_ms"]
@@ -788,6 +799,8 @@ class Adventure:
             "reserves": self.reserves,
             "revisions": self.revisions,
             "direct_goals": self.direct_goals,
+            "pack_goals": self.pack_goals,
+            "pack_projection": panel.get("pack_projection"),
             "glances": self.glances,
             "key_help": self.key_help,
             "how_to": self.guide.kind if self.guide else None,
@@ -1020,6 +1033,9 @@ class Adventure:
         return None
 
     def understand(self, text, clock):
+        if self.pack_goals and not self.pending and self.frame.mode == "play":
+            if plan := pack_topup.recognize(self, text, clock):
+                return plan, "模型" if plan.get("pack_model") else "中文"
         if self.direct_goals and not self.pending and self.frame.mode == "play":
             if plan := stock_request.recognize(self, text, clock):
                 return plan, "模型" if plan.get("request_model") else "中文"
@@ -1335,7 +1351,7 @@ class Adventure:
             hp_goal=intent.get("hp_goal"),
             stock=stock_count.title(intent.get("stock_sources", "")),
             stock_from=stock_count.title(intent.get("stock_from", "")),
-            stock_goal=stock_request.title(intent),
+            stock_goal=(f"从脚下拾取 · 背包{intent['target']}补到 {intent['pack_goal']}" if intent.get("pack_goal") else stock_request.title(intent)),
             goal_error=intent.get("stock_error") if intent.get("goal_error") else None,
             walk_door="door_side" in intent,
             walk_gold="gold_side" in intent,
@@ -1473,7 +1489,7 @@ class Adventure:
             self.last_transfer = None
         if self.stock_focus is prior_stock:
             self.stock_focus = None
-        if self.intent.get("standalone_goal") or self.intent.get("goal_action"):
+        if self.intent.get("pack_goal") or self.intent.get("standalone_goal") or self.intent.get("goal_action"):
             context = None
         if self.intent.get("floor_reference") or self.intent.get("stock_sources") or self.intent.get("stock_from") or self.intent.get("stock_error"):
             context = None
@@ -1550,6 +1566,10 @@ class Adventure:
                     if text == "确认拾取":
                         return ground_pickup.confirm(self, question, "确定")
                 if self.ground_followups and self.ground_pickups and text not in ("确定", "取消", "不"):
+                    if self.pack_goals and not question["intent"].get("after_walk"):
+                        answer = pack_topup.revise(self, text, question)
+                        if answer is not None:
+                            return answer
                     return ground_dialogue.change(self, question, text)
                 return ground_pickup.confirm(self, question, text) if self.ground_pickups else "没有拾取。"
             if question["type"] == "door":
@@ -1717,6 +1737,8 @@ class Adventure:
             return kit.offer(self, intent) if self.gear_dialogue and intent.get("destination") else kit.HINT
         if op == "route_walk":
             return route_walk.begin(self, intent)
+        if self.pack_goals and intent.get("pack_goal"):
+            return pack_topup.offer(self, intent)
         if self.direct_goals and intent.get("goal_action"):
             return stock_request.offer(self, intent, KEYS["apply"], question_matches)
         if intent.get("stock_error"):

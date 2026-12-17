@@ -1,0 +1,215 @@
+{
+  "labels": [
+    "stop",
+    "total"
+  ],
+  "seed": 6201,
+  "base": "f40429d838cfcfc4d8324605fae1086915b07391253c2505b6f9d25d51d4daab",
+  "train": {
+    "rows": 5880,
+    "positive": 2940,
+    "sha256": "c86b6d145f8265cb8f81f0df9234303e8a3cbb59ba81c44b197996a370bfc823"
+  },
+  "dev": {
+    "rows": 432,
+    "positive": 216,
+    "sha256": "c7dde90b9128a6666e109ea9bc6e3b5400fd1a65bca32c207b5e4a32485b09fc"
+  },
+  "light": {
+    "selected": {
+      "threshold": 0.6,
+      "hits": 180,
+      "wrong": 0
+    },
+    "params": 959,
+    "grid": [
+      {
+        "threshold": 0.5,
+        "hits": 180,
+        "wrong": 16
+      },
+      {
+        "threshold": 0.6,
+        "hits": 180,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.75,
+        "hits": 172,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.85,
+        "hits": 144,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.9,
+        "hits": 142,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.95,
+        "hits": 106,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.98,
+        "hits": 37,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.99,
+        "hits": 0,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.995,
+        "hits": 0,
+        "wrong": 0
+      }
+    ],
+    "bytes": 21723,
+    "sha256": "5e8bc63e59944f3c6bc33db285bfff30d36d99d9c63e89fda0bc6ac7f4224d71"
+  },
+  "frozen": {
+    "params": 1538,
+    "seconds": 10.184,
+    "loss": [
+      0.46823,
+      0.28649,
+      0.23276,
+      0.19956,
+      0.18022,
+      0.16683
+    ],
+    "grid": [
+      {
+        "threshold": 0.6,
+        "hits": 126,
+        "wrong": 15,
+        "false_switch": 15
+      },
+      {
+        "threshold": 0.75,
+        "hits": 93,
+        "wrong": 9,
+        "false_switch": 9
+      },
+      {
+        "threshold": 0.85,
+        "hits": 70,
+        "wrong": 8,
+        "false_switch": 8
+      },
+      {
+        "threshold": 0.9,
+        "hits": 62,
+        "wrong": 5,
+        "false_switch": 5
+      },
+      {
+        "threshold": 0.95,
+        "hits": 41,
+        "wrong": 0,
+        "false_switch": 0
+      },
+      {
+        "threshold": 0.98,
+        "hits": 19,
+        "wrong": 0,
+        "false_switch": 0
+      },
+      {
+        "threshold": 0.99,
+        "hits": 14,
+        "wrong": 0,
+        "false_switch": 0
+      },
+      {
+        "threshold": 0.995,
+        "hits": 6,
+        "wrong": 0,
+        "false_switch": 0
+      }
+    ],
+    "selected": {
+      "threshold": 0.95,
+      "hits": 41,
+      "wrong": 0,
+      "false_switch": 0
+    },
+    "bytes": 6432,
+    "sha256": "19cbf579af703c6ab94d32e4d095d9dafa24e8b9f4f4c33ad4ea8d5e832f25fe"
+  },
+  "tuned": {
+    "params": 3550466,
+    "seconds": 43.721,
+    "loss": [
+      0.28131,
+      0.00568,
+      0.0001,
+      5e-05,
+      0.0005,
+      0.00163
+    ],
+    "grid": [
+      {
+        "threshold": 0.6,
+        "hits": 202,
+        "wrong": 31,
+        "false_switch": 31
+      },
+      {
+        "threshold": 0.75,
+        "hits": 199,
+        "wrong": 29,
+        "false_switch": 29
+      },
+      {
+        "threshold": 0.85,
+        "hits": 194,
+        "wrong": 28,
+        "false_switch": 28
+      },
+      {
+        "threshold": 0.9,
+        "hits": 190,
+        "wrong": 25,
+        "false_switch": 25
+      },
+      {
+        "threshold": 0.95,
+        "hits": 186,
+        "wrong": 25,
+        "false_switch": 25
+      },
+      {
+        "threshold": 0.98,
+        "hits": 183,
+        "wrong": 21,
+        "false_switch": 21
+      },
+      {
+        "threshold": 0.99,
+        "hits": 178,
+        "wrong": 16,
+        "false_switch": 16
+      },
+      {
+        "threshold": 0.995,
+        "hits": 173,
+        "wrong": 14,
+        "false_switch": 14
+      }
+    ],
+    "selected": {
+      "threshold": 0.995,
+      "hits": 173,
+      "wrong": 14,
+      "false_switch": 14
+    },
+    "bytes": 14205288,
+    "sha256": "eda6585f9e5ce4029e6c8d7273ead5cb50f0133564b5757cd9416fd8003be661"
+  }
+}

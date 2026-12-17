@@ -226,6 +226,8 @@ def main():
     p.add_argument("--resume-walk", action="store_true", help="Remember an interrupted destination until the next request")
     p.add_argument("--spoken-targets", action="store_true", help="Recognize a walk onto visible stairs or gold without changing floors or collecting")
     p.add_argument("--letter-edits", action="store_true", help="Revise occupied inventory letters before confirming")
+    p.add_argument("--pack-goals", action="store_true", help="Top up carried food from a pile on this square")
+    p.add_argument("--light-pack-goals", action="store_true", help="Recognize conversational pickup totals")
     p.add_argument("--direct-goals", action="store_true", help="Start a transfer by specifying a final destination total")
     p.add_argument("--tuned-requests", action="store_true", help="Use the standalone MiniLM branch for destination totals")
     p.add_argument("--stock-goals", action="store_true", help="Revise a pending transfer to reach a destination total")
@@ -357,7 +359,14 @@ def main():
         from experiments.round19.slots import load_light
 
         ground_slot_filter = load_light()
-    if args.reuse_floor or args.ground_roles:
+    pack_goal_filter = None
+    if args.light_pack_goals:
+        if args.no_ai or not args.pack_goals:
+            p.error("--light-pack-goals requires --pack-goals and cannot be used with --no-ai")
+        from pack_topup import light
+
+        pack_goal_filter = light(Path(__file__).resolve().parent / ".local/round62/model/light.json")
+    if args.reuse_floor or args.ground_roles or args.pack_goals:
         args.ground_followups = True
     if args.ground_followups:
         args.ground_pickups = True
@@ -392,7 +401,7 @@ def main():
         from experiments.round10.micro import load
 
         edit_filter = load()
-    if args.model == "light" and not any((guide, approach_filter, stock_filter, door_filter, meal_filter, ground_edit_filter, ground_slot_filter, pickup_filter, step_filter, edit_filter)):
+    if args.model == "light" and not any((guide, approach_filter, pack_goal_filter, stock_filter, door_filter, meal_filter, ground_edit_filter, ground_slot_filter, pickup_filter, step_filter, edit_filter)):
         p.error("--model light requires a local classifier such as --light-doors")
     os.umask(0o077)
     if not shutil.which("tmux"):
@@ -425,6 +434,8 @@ def main():
         revisions=args.revisions,
         transfer_previews=args.transfer_previews,
         tuned_previews=args.tuned_previews,
+        pack_goals=args.pack_goals,
+        pack_goal_filter=pack_goal_filter,
         direct_goals=args.direct_goals,
         tuned_requests=args.tuned_requests,
         stock_goals=args.stock_goals,

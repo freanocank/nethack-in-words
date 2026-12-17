@@ -222,6 +222,11 @@ def ask(game, intent, rows, item):
     game.pending.update(
         rows=rows, item=item, count=count, pets=tuple(map(tuple, game.frame.pets or ()))
     )
+    if "pack_goal" in intent:
+        have, goal = intent["pack_before"], intent["pack_goal"]
+        summary = f"背包 {have} → {goal} · 脚下 {item.count} → {item.count-count}"
+        game.pending["pack_projection"] = summary
+        return f"「{item.noun}」{summary}。只捡 {count}，请确定或取消。"
     mode = "整组" if "count" not in intent and count > 1 else f"地上有 {item.count}"
     if intent.get("after_walk"):
         return f"脚下有 {item.count} 枚金币，准备拿 {count} 枚，留下 {item.count - count} 枚。点「确认拾取」或「取消」。"
@@ -269,6 +274,12 @@ def confirm(game, question, text):
         or not _same(before, game.frame)
     ):
         return LOST + game.hint()
+    if "pack_goal" in intent:
+        from pack_topup import carried as pack_count
+
+        have = pack_count(game, intent["target"])
+        if have != intent["pack_before"] or have + intent["count"] != intent["pack_goal"]:
+            return "背包数量有变化，请重新指定目标。没有拾取。"
     rows = _read(game)
     item = resolve(rows, intent["target"], intent.get("count"))
     if not item or rows != question["rows"] or item != question["item"]:

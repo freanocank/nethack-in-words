@@ -216,6 +216,7 @@ function reviewSummary(step) {
   if (gearPending()) return canApprove() ? data.gear_summary : "请取消后重新核对装备";
   if (doorPending()) return canApprove() ? data.door_summary : "无法核对门，请取消";
   if (mealPending()) return canApprove() ? data.meal_summary : "无法核对食物，请取消";
+  if (pickupPending() && data.pack_projection) return data.pack_projection;
   if (pickupPending()) return "只捡" + data.ground_summary;
   return step ? "只向" + step + "走一步" : "路线已变化，请取消";
 }
@@ -372,6 +373,13 @@ function instruction() {
       box.append(el("p", "点相邻的门，原版核实后可选「打开这扇门」或「关上这扇门」。核对方向后再确定。"));
     for (const cmd of ["看看宠物", "右上角是什么", "地图上的加号是门还是书", "地上的 $ 是什么"])
       example(cmd, true);
+  }
+  if (data?.pack_goals) {
+    box.append(
+      el("h3", "从脚下补足背包"),
+      el("p", "背包已有一份，补到两份就只捡一份。确认前可以说「背包里补到三份」。"),
+    );
+    example("从脚下把背包里的口粮补到两份", true);
   }
   if (data?.direct_goals) {
     box.append(

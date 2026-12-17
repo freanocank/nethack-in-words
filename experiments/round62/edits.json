@@ -1,0 +1,7473 @@
+[
+  {
+    "group": "edits",
+    "goal": 2,
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "改成麻袋里补到两份",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "改成麻袋里补到两份",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 1.7682,
+          "model_ms": 0.0,
+          "game_ms": 0.28,
+          "total_ms": 13.7376
+        },
+        "pending": false
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "改成背包里补到两份",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "改成背包里补到两份",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0199,
+          "model_ms": 0.0,
+          "game_ms": 0.2092,
+          "total_ms": 0.3855
+        },
+        "pending": false
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "改成麻袋里补到两份",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "改成麻袋里补到两份",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0213,
+          "model_ms": 0.0,
+          "game_ms": 0.2015,
+          "total_ms": 0.371
+        },
+        "pending": false
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "改成背包里补到两份",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 2 · 脚下 4 → 3。只捡 1，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "改成背包里补到两份",
+        "view": "背包 1 → 2 · 脚下 4 → 3",
+        "proposed": 1,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.6595,
+          "model_ms": 0.0,
+          "game_ms": 25.1745,
+          "total_ms": 26.8439
+        },
+        "pending": true
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "改成麻袋里补到两份",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "改成麻袋里补到两份",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0208,
+          "model_ms": 0.0,
+          "game_ms": 0.2321,
+          "total_ms": 0.3993
+        },
+        "pending": false
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "改成背包里补到两份",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 2 · 脚下 4 → 3。只捡 1，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "改成背包里补到两份",
+        "view": "背包 1 → 2 · 脚下 4 → 3",
+        "proposed": 1,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0288,
+          "model_ms": 0.0,
+          "game_ms": 24.318,
+          "total_ms": 24.8803
+        },
+        "pending": true
+      },
+      {
+        "mode": "prior",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "改成麻袋里补到两份",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "改成麻袋里补到两份",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0221,
+          "model_ms": 0.0,
+          "game_ms": 0.2492,
+          "total_ms": 0.4297
+        },
+        "pending": false
+      },
+      {
+        "mode": "prior",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "改成背包里补到两份",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 2 · 脚下 4 → 3。只捡 1，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "改成背包里补到两份",
+        "view": "背包 1 → 2 · 脚下 4 → 3",
+        "proposed": 1,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0257,
+          "model_ms": 0.0,
+          "game_ms": 25.6475,
+          "total_ms": 26.2233
+        },
+        "pending": true
+      },
+      {
+        "mode": "frozen",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "改成麻袋里补到两份",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "改成麻袋里补到两份",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0215,
+          "model_ms": 0.0,
+          "game_ms": 0.238,
+          "total_ms": 0.4185
+        },
+        "pending": false
+      },
+      {
+        "mode": "frozen",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "改成背包里补到两份",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 2 · 脚下 4 → 3。只捡 1，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "改成背包里补到两份",
+        "view": "背包 1 → 2 · 脚下 4 → 3",
+        "proposed": 1,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0262,
+          "model_ms": 0.0,
+          "game_ms": 25.6189,
+          "total_ms": 26.2104
+        },
+        "pending": true
+      },
+      {
+        "mode": "tuned",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "改成麻袋里补到两份",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "改成麻袋里补到两份",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0257,
+          "model_ms": 0.0,
+          "game_ms": 0.2542,
+          "total_ms": 0.4478
+        },
+        "pending": false
+      },
+      {
+        "mode": "tuned",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "改成背包里补到两份",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 2 · 脚下 4 → 3。只捡 1，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "改成背包里补到两份",
+        "view": "背包 1 → 2 · 脚下 4 → 3",
+        "proposed": 1,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0211,
+          "model_ms": 0.0,
+          "game_ms": 24.9696,
+          "total_ms": 25.481
+        },
+        "pending": true
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "改成麻袋里补到两份",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "改成麻袋里补到两份",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0217,
+          "model_ms": 0.0,
+          "game_ms": 0.2578,
+          "total_ms": 0.4264
+        },
+        "pending": false
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "改成背包里补到两份",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 2 · 脚下 4 → 3。只捡 1，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "确定",
+            "op": "pickup_some",
+            "reply": "已捡起未诅咒 口粮 × 1。",
+            "turn": 5,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " ",
+              ",",
+              "1a",
+              "\r",
+              "i",
+              "\u001b"
+            ],
+            "message": "d - an uncursed food ration (2 in total)."
+          }
+        ],
+        "text": "改成背包里补到两份",
+        "view": "背包 1 → 2 · 脚下 4 → 3",
+        "proposed": 1,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0247,
+          "model_ms": 0.0,
+          "game_ms": 25.6233,
+          "total_ms": 26.2292
+        },
+        "pending": true
+      }
+    ],
+    "verified": true,
+    "pile": {
+      "food ration": 4,
+      "pick-axe": 1,
+      "sack": 1
+    },
+    "target": "food ration",
+    "amount": 1,
+    "initial": {
+      "a +2 bullwhip (weapon in right hand)": 1,
+      "a blessed +0 leather jacket (being worn)": 1,
+      "an uncursed +0 fedora (being worn)": 1,
+      "food ration": 5,
+      "pick-axe": 1,
+      "a tinning kit (0:59)": 1,
+      "sack": 1,
+      "an uncursed oil lamp": 1,
+      "an uncursed touchstone": 1
+    },
+    "position": [
+      74,
+      18
+    ],
+    "drop_order": [
+      "pick-axe",
+      "sack",
+      "food ration"
+    ],
+    "ground_before": [
+      "4 uncursed food rations",
+      "an empty uncursed sack",
+      "a +0 pick-axe"
+    ],
+    "setup_keys": [
+      "d",
+      "e",
+      "d",
+      "h",
+      "d",
+      "4d",
+      " ",
+      "i",
+      "\u001b",
+      ":",
+      " "
+    ],
+    "before": {
+      "a +2 bullwhip (weapon in right hand)": 1,
+      "a blessed +0 leather jacket (being worn)": 1,
+      "an uncursed +0 fedora (being worn)": 1,
+      "food ration": 1,
+      "a tinning kit (0:59)": 1,
+      "an uncursed oil lamp": 1,
+      "an uncursed touchstone": 1
+    },
+    "turn": 4,
+    "letter": "a",
+    "mark": "#",
+    "carried": 2,
+    "remaining": {
+      "food ration": 3,
+      "sack": 1,
+      "pick-axe": 1
+    },
+    "final_turn": 5
+  },
+  {
+    "group": "edits",
+    "goal": 3,
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "我想让身上的口粮一共是三份吗",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "我想让身上的口粮一共是三份吗",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0337,
+          "model_ms": 0.0,
+          "game_ms": 0.1569,
+          "total_ms": 0.5957
+        },
+        "pending": false
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "我想让身上的口粮一共是三份",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "我想让身上的口粮一共是三份",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0161,
+          "model_ms": 0.0,
+          "game_ms": 0.1381,
+          "total_ms": 4.5915
+        },
+        "pending": false
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "我想让身上的口粮一共是三份吗",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "我想让身上的口粮一共是三份吗",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0155,
+          "model_ms": 0.0,
+          "game_ms": 0.125,
+          "total_ms": 0.1975
+        },
+        "pending": false
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "我想让身上的口粮一共是三份",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "我想让身上的口粮一共是三份",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0282,
+          "model_ms": 0.0,
+          "game_ms": 0.1381,
+          "total_ms": 0.2637
+        },
+        "pending": false
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "我想让身上的口粮一共是三份吗",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "我想让身上的口粮一共是三份吗",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0177,
+          "model_ms": 0.0,
+          "game_ms": 0.1265,
+          "total_ms": 0.2043
+        },
+        "pending": false
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "我想让身上的口粮一共是三份",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "我想让身上的口粮一共是三份",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0198,
+          "model_ms": 0.0,
+          "game_ms": 0.1135,
+          "total_ms": 0.2278
+        },
+        "pending": false
+      },
+      {
+        "mode": "prior",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "我想让身上的口粮一共是三份吗",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "我想让身上的口粮一共是三份吗",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.014,
+          "model_ms": 0.0,
+          "game_ms": 0.1213,
+          "total_ms": 0.1839
+        },
+        "pending": false
+      },
+      {
+        "mode": "prior",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "我想让身上的口粮一共是三份",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 3 · 脚下 2 → 0。只捡 2，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "我想让身上的口粮一共是三份",
+        "view": "背包 1 → 3 · 脚下 2 → 0",
+        "proposed": 2,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0332,
+          "model_ms": 6.7409,
+          "game_ms": 24.9147,
+          "total_ms": 32.2835
+        },
+        "pending": true
+      },
+      {
+        "mode": "frozen",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "我想让身上的口粮一共是三份吗",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "我想让身上的口粮一共是三份吗",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0157,
+          "model_ms": 0.0,
+          "game_ms": 0.1229,
+          "total_ms": 0.1928
+        },
+        "pending": false
+      },
+      {
+        "mode": "frozen",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "我想让身上的口粮一共是三份",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 3 · 脚下 2 → 0。只捡 2，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "我想让身上的口粮一共是三份",
+        "view": "背包 1 → 3 · 脚下 2 → 0",
+        "proposed": 2,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.023,
+          "model_ms": 6.1783,
+          "game_ms": 24.9815,
+          "total_ms": 31.6797
+        },
+        "pending": true
+      },
+      {
+        "mode": "tuned",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "我想让身上的口粮一共是三份吗",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "我想让身上的口粮一共是三份吗",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0149,
+          "model_ms": 0.0,
+          "game_ms": 0.1368,
+          "total_ms": 0.2039
+        },
+        "pending": false
+      },
+      {
+        "mode": "tuned",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "我想让身上的口粮一共是三份",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 3 · 脚下 2 → 0。只捡 2，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "我想让身上的口粮一共是三份",
+        "view": "背包 1 → 3 · 脚下 2 → 0",
+        "proposed": 2,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0367,
+          "model_ms": 8.4279,
+          "game_ms": 25.0717,
+          "total_ms": 34.2577
+        },
+        "pending": true
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "我想让身上的口粮一共是三份吗",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "我想让身上的口粮一共是三份吗",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0314,
+          "model_ms": 0.0,
+          "game_ms": 0.2687,
+          "total_ms": 0.4091
+        },
+        "pending": false
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "我想让身上的口粮一共是三份",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 3 · 脚下 2 → 0。只捡 2，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "确定",
+            "op": "pickup_some",
+            "reply": "已捡起未诅咒 口粮 × 2。",
+            "turn": 5,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " ",
+              ",",
+              "2a",
+              "\r",
+              "i",
+              "\u001b"
+            ],
+            "message": "d - 2 uncursed food rations (3 in total)."
+          }
+        ],
+        "text": "我想让身上的口粮一共是三份",
+        "view": "背包 1 → 3 · 脚下 2 → 0",
+        "proposed": 2,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0495,
+          "model_ms": 0.0909,
+          "game_ms": 27.0456,
+          "total_ms": 28.4569
+        },
+        "pending": true
+      }
+    ],
+    "verified": true,
+    "pile": {
+      "food ration": 2,
+      "pick-axe": 1,
+      "sack": 1
+    },
+    "target": "food ration",
+    "amount": 2,
+    "initial": {
+      "a +2 bullwhip (weapon in right hand)": 1,
+      "an uncursed +0 leather jacket (being worn)": 1,
+      "an uncursed +0 fedora (being worn)": 1,
+      "food ration": 3,
+      "pick-axe": 1,
+      "a tinning kit (0:58)": 1,
+      "sack": 1,
+      "an uncursed tin opener": 1,
+      "an uncursed touchstone": 1
+    },
+    "position": [
+      11,
+      13
+    ],
+    "drop_order": [
+      "food ration",
+      "pick-axe",
+      "sack"
+    ],
+    "ground_before": [
+      "an empty uncursed sack",
+      "a +0 pick-axe",
+      "2 uncursed food rations"
+    ],
+    "setup_keys": [
+      "d",
+      "2d",
+      "d",
+      "e",
+      "d",
+      "h",
+      "i",
+      "\u001b",
+      ":",
+      " "
+    ],
+    "before": {
+      "a +2 bullwhip (weapon in right hand)": 1,
+      "an uncursed +0 leather jacket (being worn)": 1,
+      "an uncursed +0 fedora (being worn)": 1,
+      "food ration": 1,
+      "a tinning kit (0:58)": 1,
+      "an uncursed tin opener": 1,
+      "an uncursed touchstone": 1
+    },
+    "turn": 4,
+    "letter": "a",
+    "mark": "#",
+    "carried": 3,
+    "remaining": {
+      "sack": 1,
+      "pick-axe": 1
+    },
+    "final_turn": 5
+  },
+  {
+    "group": "edits",
+    "goal": 2,
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "算上我手里现在的，合计还缺两份",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "算上我手里现在的，合计还缺两份",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 4.4289,
+          "model_ms": 0.0,
+          "game_ms": 0.2592,
+          "total_ms": 4.9556
+        },
+        "pending": false
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "算上我手里现在的，合计要两份",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "算上我手里现在的，合计要两份",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0563,
+          "model_ms": 0.0,
+          "game_ms": 0.2496,
+          "total_ms": 0.4523
+        },
+        "pending": false
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "算上我手里现在的，合计还缺两份",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "算上我手里现在的，合计还缺两份",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0282,
+          "model_ms": 0.0,
+          "game_ms": 0.2427,
+          "total_ms": 0.3537
+        },
+        "pending": false
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "算上我手里现在的，合计要两份",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "算上我手里现在的，合计要两份",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.1915,
+          "model_ms": 0.0,
+          "game_ms": 0.2628,
+          "total_ms": 0.5383
+        },
+        "pending": false
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "算上我手里现在的，合计还缺两份",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "算上我手里现在的，合计还缺两份",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0863,
+          "model_ms": 0.0,
+          "game_ms": 0.4243,
+          "total_ms": 0.6276
+        },
+        "pending": false
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "算上我手里现在的，合计要两份",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "算上我手里现在的，合计要两份",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0332,
+          "model_ms": 0.0,
+          "game_ms": 0.3862,
+          "total_ms": 0.543
+        },
+        "pending": false
+      },
+      {
+        "mode": "prior",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "算上我手里现在的，合计还缺两份",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "算上我手里现在的，合计还缺两份",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0274,
+          "model_ms": 0.0,
+          "game_ms": 0.2585,
+          "total_ms": 0.3651
+        },
+        "pending": false
+      },
+      {
+        "mode": "prior",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "算上我手里现在的，合计要两份",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 2 · 脚下 2 → 1。只捡 1，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "算上我手里现在的，合计要两份",
+        "view": "背包 1 → 2 · 脚下 2 → 1",
+        "proposed": 1,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0261,
+          "model_ms": 7.8404,
+          "game_ms": 25.5495,
+          "total_ms": 34.0346
+        },
+        "pending": true
+      },
+      {
+        "mode": "frozen",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "算上我手里现在的，合计还缺两份",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "算上我手里现在的，合计还缺两份",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0368,
+          "model_ms": 0.0,
+          "game_ms": 0.2457,
+          "total_ms": 0.3843
+        },
+        "pending": false
+      },
+      {
+        "mode": "frozen",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "算上我手里现在的，合计要两份",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "算上我手里现在的，合计要两份",
+        "view": null,
+        "proposed": null,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0347,
+          "model_ms": 6.6486,
+          "game_ms": 0.2625,
+          "total_ms": 7.0869
+        },
+        "pending": false
+      },
+      {
+        "mode": "tuned",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "算上我手里现在的，合计还缺两份",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "算上我手里现在的，合计还缺两份",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0302,
+          "model_ms": 0.0,
+          "game_ms": 0.2347,
+          "total_ms": 0.3494
+        },
+        "pending": false
+      },
+      {
+        "mode": "tuned",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "算上我手里现在的，合计要两份",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 2 · 脚下 2 → 1。只捡 1，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "算上我手里现在的，合计要两份",
+        "view": "背包 1 → 2 · 脚下 2 → 1",
+        "proposed": 1,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0339,
+          "model_ms": 6.4952,
+          "game_ms": 25.2245,
+          "total_ms": 32.4057
+        },
+        "pending": true
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "算上我手里现在的，合计还缺两份",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "算上我手里现在的，合计还缺两份",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.036,
+          "model_ms": 0.0,
+          "game_ms": 0.2416,
+          "total_ms": 0.3819
+        },
+        "pending": false
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "算上我手里现在的，合计要两份",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "算上我手里现在的，合计要两份",
+        "view": null,
+        "proposed": null,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0404,
+          "model_ms": 0.0667,
+          "game_ms": 0.2538,
+          "total_ms": 0.4906
+        },
+        "pending": false
+      }
+    ],
+    "verified": false,
+    "pile": {
+      "food ration": 2,
+      "pick-axe": 1,
+      "sack": 1
+    },
+    "target": "food ration",
+    "amount": 1,
+    "initial": {
+      "a +2 bullwhip (weapon in left hand)": 1,
+      "an uncursed +0 leather jacket (being worn)": 1,
+      "an uncursed +0 fedora (being worn)": 1,
+      "food ration": 3,
+      "pick-axe": 1,
+      "a tinning kit (0:58)": 1,
+      "sack": 1,
+      "an uncursed touchstone": 1
+    },
+    "position": [
+      61,
+      15
+    ],
+    "drop_order": [
+      "pick-axe",
+      "food ration",
+      "sack"
+    ],
+    "ground_before": [
+      "an empty uncursed sack",
+      "2 uncursed food rations",
+      "a +0 pick-axe"
+    ],
+    "setup_keys": [
+      "d",
+      "e",
+      "d",
+      "2d",
+      "d",
+      "h",
+      "i",
+      "\u001b",
+      ":",
+      " "
+    ],
+    "before": {
+      "a +2 bullwhip (weapon in left hand)": 1,
+      "an uncursed +0 leather jacket (being worn)": 1,
+      "an uncursed +0 fedora (being worn)": 1,
+      "food ration": 1,
+      "a tinning kit (0:58)": 1,
+      "an uncursed touchstone": 1
+    },
+    "turn": 4
+  },
+  {
+    "group": "edits",
+    "goal": 3,
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "给我凑够脚下三份就行",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "给我凑够脚下三份就行",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 6.2822,
+          "model_ms": 0.0,
+          "game_ms": 0.2498,
+          "total_ms": 6.9173
+        },
+        "pending": false
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "给我凑够背包里三份就行",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "给我凑够背包里三份就行",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0201,
+          "model_ms": 0.0,
+          "game_ms": 0.2217,
+          "total_ms": 0.4957
+        },
+        "pending": false
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "给我凑够脚下三份就行",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "给我凑够脚下三份就行",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0853,
+          "model_ms": 0.0,
+          "game_ms": 0.2575,
+          "total_ms": 0.5684
+        },
+        "pending": false
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "给我凑够背包里三份就行",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "给我凑够背包里三份就行",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0454,
+          "model_ms": 0.0,
+          "game_ms": 0.2557,
+          "total_ms": 0.4451
+        },
+        "pending": false
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "给我凑够脚下三份就行",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "给我凑够脚下三份就行",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0728,
+          "model_ms": 0.0,
+          "game_ms": 0.2593,
+          "total_ms": 0.543
+        },
+        "pending": false
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "给我凑够背包里三份就行",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "给我凑够背包里三份就行",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.026,
+          "model_ms": 0.0,
+          "game_ms": 0.244,
+          "total_ms": 0.4012
+        },
+        "pending": false
+      },
+      {
+        "mode": "prior",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "给我凑够脚下三份就行",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "给我凑够脚下三份就行",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0721,
+          "model_ms": 0.0,
+          "game_ms": 0.2252,
+          "total_ms": 0.4778
+        },
+        "pending": false
+      },
+      {
+        "mode": "prior",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "给我凑够背包里三份就行",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 3 · 脚下 2 → 0。只捡 2，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "给我凑够背包里三份就行",
+        "view": "背包 1 → 3 · 脚下 2 → 0",
+        "proposed": 2,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0239,
+          "model_ms": 7.4298,
+          "game_ms": 24.066,
+          "total_ms": 32.1661
+        },
+        "pending": true
+      },
+      {
+        "mode": "frozen",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "给我凑够脚下三份就行",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "给我凑够脚下三份就行",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0777,
+          "model_ms": 0.0,
+          "game_ms": 0.235,
+          "total_ms": 0.5163
+        },
+        "pending": false
+      },
+      {
+        "mode": "frozen",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "给我凑够背包里三份就行",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 3 · 脚下 2 → 0。只捡 2，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "给我凑够背包里三份就行",
+        "view": "背包 1 → 3 · 脚下 2 → 0",
+        "proposed": 2,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0252,
+          "model_ms": 5.7948,
+          "game_ms": 24.2962,
+          "total_ms": 30.7297
+        },
+        "pending": true
+      },
+      {
+        "mode": "tuned",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "给我凑够脚下三份就行",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "给我凑够脚下三份就行",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0675,
+          "model_ms": 0.0,
+          "game_ms": 0.2162,
+          "total_ms": 0.4781
+        },
+        "pending": false
+      },
+      {
+        "mode": "tuned",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "给我凑够背包里三份就行",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 3 · 脚下 2 → 0。只捡 2，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "给我凑够背包里三份就行",
+        "view": "背包 1 → 3 · 脚下 2 → 0",
+        "proposed": 2,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0274,
+          "model_ms": 7.4433,
+          "game_ms": 25.2251,
+          "total_ms": 33.3175
+        },
+        "pending": true
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "给我凑够脚下三份就行",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "给我凑够脚下三份就行",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0762,
+          "model_ms": 0.0,
+          "game_ms": 0.2577,
+          "total_ms": 0.5479
+        },
+        "pending": false
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "给我凑够背包里三份就行",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 3 · 脚下 2 → 0。只捡 2，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "确定",
+            "op": "pickup_some",
+            "reply": "已捡起未诅咒 口粮 × 2。",
+            "turn": 5,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " ",
+              ",",
+              "2a",
+              "\r",
+              "i",
+              "\u001b"
+            ],
+            "message": "d - 2 uncursed food rations (3 in total)."
+          }
+        ],
+        "text": "给我凑够背包里三份就行",
+        "view": "背包 1 → 3 · 脚下 2 → 0",
+        "proposed": 2,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0306,
+          "model_ms": 0.0426,
+          "game_ms": 25.4698,
+          "total_ms": 26.222
+        },
+        "pending": true
+      }
+    ],
+    "verified": true,
+    "pile": {
+      "food ration": 2,
+      "pick-axe": 1,
+      "sack": 1
+    },
+    "target": "food ration",
+    "amount": 2,
+    "initial": {
+      "a +2 bullwhip (weapon in right hand)": 1,
+      "a blessed +0 leather jacket (being worn)": 1,
+      "an uncursed +0 fedora (being worn)": 1,
+      "food ration": 3,
+      "pick-axe": 1,
+      "a tinning kit (0:43)": 1,
+      "sack": 1,
+      "an uncursed tin opener": 1,
+      "an uncursed touchstone": 1
+    },
+    "position": [
+      56,
+      7
+    ],
+    "drop_order": [
+      "sack",
+      "pick-axe",
+      "food ration"
+    ],
+    "ground_before": [
+      "2 uncursed food rations",
+      "a +0 pick-axe",
+      "an empty uncursed sack"
+    ],
+    "setup_keys": [
+      "d",
+      "h",
+      "d",
+      "e",
+      "d",
+      "2d",
+      "i",
+      "\u001b",
+      ":",
+      " "
+    ],
+    "before": {
+      "a +2 bullwhip (weapon in right hand)": 1,
+      "a blessed +0 leather jacket (being worn)": 1,
+      "an uncursed +0 fedora (being worn)": 1,
+      "food ration": 1,
+      "a tinning kit (0:43)": 1,
+      "an uncursed tin opener": 1,
+      "an uncursed touchstone": 1
+    },
+    "turn": 4,
+    "letter": "a",
+    "mark": "#",
+    "carried": 3,
+    "remaining": {
+      "pick-axe": 1,
+      "sack": 1
+    },
+    "final_turn": 5
+  },
+  {
+    "group": "edits",
+    "goal": 2,
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "只捡到身上有两份为止再吃掉",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "只捡到身上有两份为止再吃掉",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0442,
+          "model_ms": 0.0,
+          "game_ms": 0.2288,
+          "total_ms": 0.5642
+        },
+        "pending": false
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "只捡到身上有两份为止",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "只捡到身上有两份为止",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.022,
+          "model_ms": 0.0,
+          "game_ms": 0.2446,
+          "total_ms": 0.5462
+        },
+        "pending": false
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "只捡到身上有两份为止再吃掉",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "只捡到身上有两份为止再吃掉",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0227,
+          "model_ms": 0.0,
+          "game_ms": 0.1855,
+          "total_ms": 0.3051
+        },
+        "pending": false
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "只捡到身上有两份为止",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "只捡到身上有两份为止",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0534,
+          "model_ms": 0.0,
+          "game_ms": 0.2594,
+          "total_ms": 0.4796
+        },
+        "pending": false
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "只捡到身上有两份为止再吃掉",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "只捡到身上有两份为止再吃掉",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0256,
+          "model_ms": 0.0,
+          "game_ms": 0.2657,
+          "total_ms": 0.3935
+        },
+        "pending": false
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "只捡到身上有两份为止",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "只捡到身上有两份为止",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0342,
+          "model_ms": 0.0,
+          "game_ms": 0.281,
+          "total_ms": 0.4943
+        },
+        "pending": false
+      },
+      {
+        "mode": "prior",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "只捡到身上有两份为止再吃掉",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "只捡到身上有两份为止再吃掉",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0238,
+          "model_ms": 0.0,
+          "game_ms": 0.1979,
+          "total_ms": 0.3122
+        },
+        "pending": false
+      },
+      {
+        "mode": "prior",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "只捡到身上有两份为止",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 2 · 脚下 3 → 2。只捡 1，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "只捡到身上有两份为止",
+        "view": "背包 1 → 2 · 脚下 3 → 2",
+        "proposed": 1,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0428,
+          "model_ms": 11.054,
+          "game_ms": 25.3602,
+          "total_ms": 37.3302
+        },
+        "pending": true
+      },
+      {
+        "mode": "frozen",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "只捡到身上有两份为止再吃掉",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "只捡到身上有两份为止再吃掉",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0192,
+          "model_ms": 0.0,
+          "game_ms": 0.185,
+          "total_ms": 0.2891
+        },
+        "pending": false
+      },
+      {
+        "mode": "frozen",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "只捡到身上有两份为止",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "只捡到身上有两份为止",
+        "view": null,
+        "proposed": null,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0301,
+          "model_ms": 9.2152,
+          "game_ms": 0.18,
+          "total_ms": 9.6349
+        },
+        "pending": false
+      },
+      {
+        "mode": "tuned",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "只捡到身上有两份为止再吃掉",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "只捡到身上有两份为止再吃掉",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0263,
+          "model_ms": 0.0,
+          "game_ms": 0.2288,
+          "total_ms": 0.4655
+        },
+        "pending": false
+      },
+      {
+        "mode": "tuned",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "只捡到身上有两份为止",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 2 · 脚下 3 → 2。只捡 1，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "只捡到身上有两份为止",
+        "view": "背包 1 → 2 · 脚下 3 → 2",
+        "proposed": 1,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0206,
+          "model_ms": 5.5778,
+          "game_ms": 24.6338,
+          "total_ms": 30.96
+        },
+        "pending": true
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "只捡到身上有两份为止再吃掉",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "只捡到身上有两份为止再吃掉",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0278,
+          "model_ms": 0.0,
+          "game_ms": 0.2795,
+          "total_ms": 0.427
+        },
+        "pending": false
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "只捡到身上有两份为止",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 2 · 脚下 3 → 2。只捡 1，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "确定",
+            "op": "pickup_some",
+            "reply": "已捡起未诅咒 口粮 × 1。",
+            "turn": 5,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " ",
+              ",",
+              "1a",
+              "\r",
+              "i",
+              "\u001b"
+            ],
+            "message": "d - an uncursed food ration (2 in total)."
+          }
+        ],
+        "text": "只捡到身上有两份为止",
+        "view": "背包 1 → 2 · 脚下 3 → 2",
+        "proposed": 1,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0321,
+          "model_ms": 0.0489,
+          "game_ms": 26.0306,
+          "total_ms": 27.0033
+        },
+        "pending": true
+      }
+    ],
+    "verified": true,
+    "pile": {
+      "food ration": 3,
+      "pick-axe": 1,
+      "sack": 1
+    },
+    "target": "food ration",
+    "amount": 1,
+    "initial": {
+      "a +2 bullwhip (weapon in left hand)": 1,
+      "an uncursed +0 leather jacket (being worn)": 1,
+      "an uncursed +0 fedora (being worn)": 1,
+      "food ration": 4,
+      "pick-axe": 1,
+      "a tinning kit (0:56)": 1,
+      "sack": 1,
+      "an uncursed touchstone": 1
+    },
+    "position": [
+      34,
+      9
+    ],
+    "drop_order": [
+      "pick-axe",
+      "sack",
+      "food ration"
+    ],
+    "ground_before": [
+      "3 uncursed food rations",
+      "an empty uncursed sack",
+      "a +0 pick-axe"
+    ],
+    "setup_keys": [
+      "d",
+      "e",
+      "d",
+      "h",
+      "d",
+      "3d",
+      "i",
+      "\u001b",
+      ":",
+      " "
+    ],
+    "before": {
+      "a +2 bullwhip (weapon in left hand)": 1,
+      "an uncursed +0 leather jacket (being worn)": 1,
+      "an uncursed +0 fedora (being worn)": 1,
+      "food ration": 1,
+      "a tinning kit (0:56)": 1,
+      "an uncursed touchstone": 1
+    },
+    "turn": 4,
+    "letter": "a",
+    "mark": "#",
+    "carried": 2,
+    "remaining": {
+      "food ration": 2,
+      "sack": 1,
+      "pick-axe": 1
+    },
+    "final_turn": 5
+  },
+  {
+    "group": "edits",
+    "goal": 3,
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "背包里的苹果补足三份",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "背包里的苹果补足三份",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0346,
+          "model_ms": 0.0,
+          "game_ms": 0.1927,
+          "total_ms": 0.5139
+        },
+        "pending": false
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "背包里的口粮补足三份",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "背包里的口粮补足三份",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0168,
+          "model_ms": 0.0,
+          "game_ms": 0.1953,
+          "total_ms": 0.4226
+        },
+        "pending": false
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "背包里的苹果补足三份",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "背包里的苹果补足三份",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0153,
+          "model_ms": 0.0,
+          "game_ms": 0.2025,
+          "total_ms": 0.3604
+        },
+        "pending": false
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "背包里的口粮补足三份",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 3 · 脚下 3 → 1。只捡 2，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "背包里的口粮补足三份",
+        "view": "背包 1 → 3 · 脚下 3 → 1",
+        "proposed": 2,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0365,
+          "model_ms": 0.0,
+          "game_ms": 25.0021,
+          "total_ms": 25.6356
+        },
+        "pending": true
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "背包里的苹果补足三份",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "背包里的苹果补足三份",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0101,
+          "model_ms": 0.0,
+          "game_ms": 0.2059,
+          "total_ms": 0.3326
+        },
+        "pending": false
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "背包里的口粮补足三份",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 3 · 脚下 3 → 1。只捡 2，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "背包里的口粮补足三份",
+        "view": "背包 1 → 3 · 脚下 3 → 1",
+        "proposed": 2,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.028,
+          "model_ms": 0.0,
+          "game_ms": 24.4236,
+          "total_ms": 25.1434
+        },
+        "pending": true
+      },
+      {
+        "mode": "prior",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "背包里的苹果补足三份",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "背包里的苹果补足三份",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0234,
+          "model_ms": 0.0,
+          "game_ms": 0.4028,
+          "total_ms": 0.6605
+        },
+        "pending": false
+      },
+      {
+        "mode": "prior",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "背包里的口粮补足三份",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 3 · 脚下 3 → 1。只捡 2，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "背包里的口粮补足三份",
+        "view": "背包 1 → 3 · 脚下 3 → 1",
+        "proposed": 2,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0396,
+          "model_ms": 0.0,
+          "game_ms": 24.7411,
+          "total_ms": 25.4492
+        },
+        "pending": true
+      },
+      {
+        "mode": "frozen",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "背包里的苹果补足三份",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "背包里的苹果补足三份",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0162,
+          "model_ms": 0.0,
+          "game_ms": 0.253,
+          "total_ms": 0.4467
+        },
+        "pending": false
+      },
+      {
+        "mode": "frozen",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "背包里的口粮补足三份",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 3 · 脚下 3 → 1。只捡 2，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "背包里的口粮补足三份",
+        "view": "背包 1 → 3 · 脚下 3 → 1",
+        "proposed": 2,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.03,
+          "model_ms": 0.0,
+          "game_ms": 26.19,
+          "total_ms": 27.2028
+        },
+        "pending": true
+      },
+      {
+        "mode": "tuned",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "背包里的苹果补足三份",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "背包里的苹果补足三份",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0212,
+          "model_ms": 0.0,
+          "game_ms": 0.1809,
+          "total_ms": 0.3641
+        },
+        "pending": false
+      },
+      {
+        "mode": "tuned",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "背包里的口粮补足三份",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 3 · 脚下 3 → 1。只捡 2，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "背包里的口粮补足三份",
+        "view": "背包 1 → 3 · 脚下 3 → 1",
+        "proposed": 2,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0209,
+          "model_ms": 0.0,
+          "game_ms": 25.5047,
+          "total_ms": 26.4282
+        },
+        "pending": true
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "背包里的苹果补足三份",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "背包里的苹果补足三份",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0189,
+          "model_ms": 0.0,
+          "game_ms": 0.3166,
+          "total_ms": 0.5271
+        },
+        "pending": false
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "背包里的口粮补足三份",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 3 · 脚下 3 → 1。只捡 2，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "确定",
+            "op": "pickup_some",
+            "reply": "已捡起未诅咒 口粮 × 2。",
+            "turn": 5,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " ",
+              ",",
+              "2a",
+              "\r",
+              "i",
+              "\u001b"
+            ],
+            "message": "d - 2 uncursed food rations (3 in total)."
+          }
+        ],
+        "text": "背包里的口粮补足三份",
+        "view": "背包 1 → 3 · 脚下 3 → 1",
+        "proposed": 2,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0389,
+          "model_ms": 0.0,
+          "game_ms": 25.7021,
+          "total_ms": 26.7388
+        },
+        "pending": true
+      }
+    ],
+    "verified": true,
+    "pile": {
+      "food ration": 3,
+      "pick-axe": 1,
+      "sack": 1
+    },
+    "target": "food ration",
+    "amount": 2,
+    "initial": {
+      "a +2 bullwhip (weapon in right hand)": 1,
+      "an uncursed +0 leather jacket (being worn)": 1,
+      "an uncursed +0 fedora (being worn)": 1,
+      "food ration": 4,
+      "pick-axe": 1,
+      "a tinning kit (0:73)": 1,
+      "sack": 1,
+      "an uncursed touchstone": 1
+    },
+    "position": [
+      17,
+      18
+    ],
+    "drop_order": [
+      "sack",
+      "food ration",
+      "pick-axe"
+    ],
+    "ground_before": [
+      "a +0 pick-axe",
+      "3 uncursed food rations",
+      "an empty uncursed sack"
+    ],
+    "setup_keys": [
+      "d",
+      "h",
+      "d",
+      "3d",
+      "d",
+      "e",
+      "i",
+      "\u001b",
+      ":",
+      " "
+    ],
+    "before": {
+      "a +2 bullwhip (weapon in right hand)": 1,
+      "an uncursed +0 leather jacket (being worn)": 1,
+      "an uncursed +0 fedora (being worn)": 1,
+      "food ration": 1,
+      "a tinning kit (0:73)": 1,
+      "an uncursed touchstone": 1
+    },
+    "turn": 4,
+    "letter": "a",
+    "mark": "#",
+    "carried": 3,
+    "remaining": {
+      "pick-axe": 1,
+      "food ration": 1,
+      "sack": 1
+    },
+    "final_turn": 5
+  },
+  {
+    "group": "edits",
+    "goal": 2,
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "那背包里合起来要两份以上",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "那背包里合起来要两份以上",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0393,
+          "model_ms": 0.0,
+          "game_ms": 0.2694,
+          "total_ms": 0.6295
+        },
+        "pending": false
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "那背包里合起来要两份才对",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "那背包里合起来要两份才对",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0184,
+          "model_ms": 0.0,
+          "game_ms": 0.1609,
+          "total_ms": 0.3597
+        },
+        "pending": false
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "那背包里合起来要两份以上",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "那背包里合起来要两份以上",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0253,
+          "model_ms": 0.0,
+          "game_ms": 0.2395,
+          "total_ms": 0.4098
+        },
+        "pending": false
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "那背包里合起来要两份才对",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "那背包里合起来要两份才对",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0459,
+          "model_ms": 0.0,
+          "game_ms": 0.2384,
+          "total_ms": 0.4137
+        },
+        "pending": false
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "那背包里合起来要两份以上",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "那背包里合起来要两份以上",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0191,
+          "model_ms": 0.0,
+          "game_ms": 0.1997,
+          "total_ms": 0.3242
+        },
+        "pending": false
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "那背包里合起来要两份才对",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "那背包里合起来要两份才对",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0313,
+          "model_ms": 0.0,
+          "game_ms": 0.2798,
+          "total_ms": 0.4537
+        },
+        "pending": false
+      },
+      {
+        "mode": "prior",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "那背包里合起来要两份以上",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "那背包里合起来要两份以上",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0235,
+          "model_ms": 0.0,
+          "game_ms": 0.2724,
+          "total_ms": 0.4411
+        },
+        "pending": false
+      },
+      {
+        "mode": "prior",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "那背包里合起来要两份才对",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 2 · 脚下 2 → 1。只捡 1，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "那背包里合起来要两份才对",
+        "view": "背包 1 → 2 · 脚下 2 → 1",
+        "proposed": 1,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0285,
+          "model_ms": 10.43,
+          "game_ms": 24.7345,
+          "total_ms": 35.7912
+        },
+        "pending": true
+      },
+      {
+        "mode": "frozen",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "那背包里合起来要两份以上",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "那背包里合起来要两份以上",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0148,
+          "model_ms": 0.0,
+          "game_ms": 0.2389,
+          "total_ms": 0.3658
+        },
+        "pending": false
+      },
+      {
+        "mode": "frozen",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "那背包里合起来要两份才对",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 2 · 脚下 2 → 1。只捡 1，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "那背包里合起来要两份才对",
+        "view": "背包 1 → 2 · 脚下 2 → 1",
+        "proposed": 1,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0256,
+          "model_ms": 5.9692,
+          "game_ms": 24.4548,
+          "total_ms": 31.0771
+        },
+        "pending": true
+      },
+      {
+        "mode": "tuned",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "那背包里合起来要两份以上",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "那背包里合起来要两份以上",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0245,
+          "model_ms": 0.0,
+          "game_ms": 0.2661,
+          "total_ms": 0.4321
+        },
+        "pending": false
+      },
+      {
+        "mode": "tuned",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "那背包里合起来要两份才对",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 2 · 脚下 2 → 1。只捡 1，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "那背包里合起来要两份才对",
+        "view": "背包 1 → 2 · 脚下 2 → 1",
+        "proposed": 1,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0282,
+          "model_ms": 6.1298,
+          "game_ms": 25.2514,
+          "total_ms": 31.9819
+        },
+        "pending": true
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "那背包里合起来要两份以上",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "那背包里合起来要两份以上",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0196,
+          "model_ms": 0.0,
+          "game_ms": 0.2011,
+          "total_ms": 0.3411
+        },
+        "pending": false
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "那背包里合起来要两份才对",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "那背包里合起来要两份才对",
+        "view": null,
+        "proposed": null,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0342,
+          "model_ms": 0.0597,
+          "game_ms": 0.3145,
+          "total_ms": 0.5975
+        },
+        "pending": false
+      }
+    ],
+    "verified": false,
+    "pile": {
+      "food ration": 2,
+      "pick-axe": 1,
+      "sack": 1
+    },
+    "target": "food ration",
+    "amount": 1,
+    "initial": {
+      "a +2 bullwhip (weapon in left hand)": 1,
+      "an uncursed +0 leather jacket (being worn)": 1,
+      "an uncursed +0 fedora (being worn)": 1,
+      "food ration": 3,
+      "pick-axe": 1,
+      "a tinning kit (0:55)": 1,
+      "sack": 1,
+      "a magic marker (0:21)": 1,
+      "an uncursed touchstone": 1
+    },
+    "position": [
+      60,
+      6
+    ],
+    "drop_order": [
+      "sack",
+      "food ration",
+      "pick-axe"
+    ],
+    "ground_before": [
+      "a +0 pick-axe",
+      "2 uncursed food rations",
+      "an empty uncursed sack"
+    ],
+    "setup_keys": [
+      "d",
+      "h",
+      "d",
+      "2d",
+      "d",
+      "e",
+      " ",
+      "i",
+      "\u001b",
+      ":",
+      " "
+    ],
+    "before": {
+      "a +2 bullwhip (weapon in left hand)": 1,
+      "an uncursed +0 leather jacket (being worn)": 1,
+      "an uncursed +0 fedora (being worn)": 1,
+      "food ration": 1,
+      "a tinning kit (0:55)": 1,
+      "a magic marker (0:21)": 1,
+      "an uncursed touchstone": 1
+    },
+    "turn": 4
+  },
+  {
+    "group": "edits",
+    "goal": 3,
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "捡完后我手头总共要有三份，确定",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "捡完后我手头总共要有三份，确定",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.1306,
+          "model_ms": 0.0,
+          "game_ms": 0.2348,
+          "total_ms": 0.6811
+        },
+        "pending": false
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "捡完后我手头总共要有三份",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "捡完后我手头总共要有三份",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.1274,
+          "model_ms": 0.0,
+          "game_ms": 0.2208,
+          "total_ms": 1.9305
+        },
+        "pending": false
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "捡完后我手头总共要有三份，确定",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "捡完后我手头总共要有三份，确定",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.037,
+          "model_ms": 0.0,
+          "game_ms": 0.2255,
+          "total_ms": 0.3572
+        },
+        "pending": false
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "捡完后我手头总共要有三份",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "捡完后我手头总共要有三份",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0265,
+          "model_ms": 0.0,
+          "game_ms": 0.2242,
+          "total_ms": 0.4329
+        },
+        "pending": false
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "捡完后我手头总共要有三份，确定",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "捡完后我手头总共要有三份，确定",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0368,
+          "model_ms": 0.0,
+          "game_ms": 0.2127,
+          "total_ms": 0.344
+        },
+        "pending": false
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "捡完后我手头总共要有三份",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "捡完后我手头总共要有三份",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0288,
+          "model_ms": 0.0,
+          "game_ms": 0.2323,
+          "total_ms": 0.4595
+        },
+        "pending": false
+      },
+      {
+        "mode": "prior",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "捡完后我手头总共要有三份，确定",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "捡完后我手头总共要有三份，确定",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.037,
+          "model_ms": 0.0,
+          "game_ms": 0.2209,
+          "total_ms": 0.3676
+        },
+        "pending": false
+      },
+      {
+        "mode": "prior",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "捡完后我手头总共要有三份",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "捡完后我手头总共要有三份",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0268,
+          "model_ms": 0.0,
+          "game_ms": 0.2621,
+          "total_ms": 0.4712
+        },
+        "pending": false
+      },
+      {
+        "mode": "frozen",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "捡完后我手头总共要有三份，确定",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "捡完后我手头总共要有三份，确定",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0308,
+          "model_ms": 0.0,
+          "game_ms": 0.1938,
+          "total_ms": 0.3184
+        },
+        "pending": false
+      },
+      {
+        "mode": "frozen",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "捡完后我手头总共要有三份",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "捡完后我手头总共要有三份",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0289,
+          "model_ms": 0.0,
+          "game_ms": 0.2645,
+          "total_ms": 0.4996
+        },
+        "pending": false
+      },
+      {
+        "mode": "tuned",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "捡完后我手头总共要有三份，确定",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "捡完后我手头总共要有三份，确定",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0347,
+          "model_ms": 0.0,
+          "game_ms": 0.2481,
+          "total_ms": 0.383
+        },
+        "pending": false
+      },
+      {
+        "mode": "tuned",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "捡完后我手头总共要有三份",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "捡完后我手头总共要有三份",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.026,
+          "model_ms": 0.0,
+          "game_ms": 0.251,
+          "total_ms": 0.4633
+        },
+        "pending": false
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "捡完后我手头总共要有三份，确定",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "捡完后我手头总共要有三份，确定",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0432,
+          "model_ms": 0.0,
+          "game_ms": 0.3245,
+          "total_ms": 0.5228
+        },
+        "pending": false
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "捡完后我手头总共要有三份",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "捡完后我手头总共要有三份",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0322,
+          "model_ms": 0.0,
+          "game_ms": 0.3313,
+          "total_ms": 0.6267
+        },
+        "pending": false
+      }
+    ],
+    "verified": false,
+    "pile": {
+      "food ration": 3,
+      "pick-axe": 1,
+      "sack": 1
+    },
+    "target": "food ration",
+    "amount": 2,
+    "initial": {
+      "a +2 bullwhip (weapon in right hand)": 1,
+      "an uncursed +0 leather jacket (being worn)": 1,
+      "an uncursed +0 fedora (being worn)": 1,
+      "food ration": 4,
+      "pick-axe": 1,
+      "a tinning kit (0:34)": 1,
+      "sack": 1,
+      "an uncursed touchstone": 1
+    },
+    "position": [
+      41,
+      8
+    ],
+    "drop_order": [
+      "food ration",
+      "pick-axe",
+      "sack"
+    ],
+    "ground_before": [
+      "an empty uncursed sack",
+      "a +0 pick-axe",
+      "3 uncursed food rations"
+    ],
+    "setup_keys": [
+      "d",
+      "3d",
+      "d",
+      "e",
+      "d",
+      "h",
+      "i",
+      "\u001b",
+      ":",
+      " "
+    ],
+    "before": {
+      "a +2 bullwhip (weapon in right hand)": 1,
+      "an uncursed +0 leather jacket (being worn)": 1,
+      "an uncursed +0 fedora (being worn)": 1,
+      "food ration": 1,
+      "a tinning kit (0:34)": 1,
+      "an uncursed touchstone": 1
+    },
+    "turn": 4
+  },
+  {
+    "group": "edits",
+    "goal": 2,
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "加上已有的，背包里正好两根就好",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "加上已有的，背包里正好两根就好",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0359,
+          "model_ms": 0.0,
+          "game_ms": 0.3064,
+          "total_ms": 0.7012
+        },
+        "pending": false
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "加上已有的，背包里正好两份就好",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "加上已有的，背包里正好两份就好",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0439,
+          "model_ms": 0.0,
+          "game_ms": 0.2173,
+          "total_ms": 0.4037
+        },
+        "pending": false
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "加上已有的，背包里正好两根就好",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "加上已有的，背包里正好两根就好",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0241,
+          "model_ms": 0.0,
+          "game_ms": 0.3053,
+          "total_ms": 0.4229
+        },
+        "pending": false
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "加上已有的，背包里正好两份就好",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "加上已有的，背包里正好两份就好",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.141,
+          "model_ms": 0.0,
+          "game_ms": 0.1736,
+          "total_ms": 0.373
+        },
+        "pending": false
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "加上已有的，背包里正好两根就好",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "加上已有的，背包里正好两根就好",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.025,
+          "model_ms": 0.0,
+          "game_ms": 0.3089,
+          "total_ms": 0.4263
+        },
+        "pending": false
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "加上已有的，背包里正好两份就好",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "加上已有的，背包里正好两份就好",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0485,
+          "model_ms": 0.0,
+          "game_ms": 0.2975,
+          "total_ms": 0.453
+        },
+        "pending": false
+      },
+      {
+        "mode": "prior",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "加上已有的，背包里正好两根就好",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "加上已有的，背包里正好两根就好",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0308,
+          "model_ms": 0.0,
+          "game_ms": 0.359,
+          "total_ms": 0.5608
+        },
+        "pending": false
+      },
+      {
+        "mode": "prior",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "加上已有的，背包里正好两份就好",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 2 · 脚下 2 → 1。只捡 1，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "加上已有的，背包里正好两份就好",
+        "view": "背包 1 → 2 · 脚下 2 → 1",
+        "proposed": 1,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0619,
+          "model_ms": 10.9488,
+          "game_ms": 25.4567,
+          "total_ms": 37.0621
+        },
+        "pending": true
+      },
+      {
+        "mode": "frozen",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "加上已有的，背包里正好两根就好",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "加上已有的，背包里正好两根就好",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.026,
+          "model_ms": 0.0,
+          "game_ms": 0.2897,
+          "total_ms": 0.4063
+        },
+        "pending": false
+      },
+      {
+        "mode": "frozen",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "加上已有的，背包里正好两份就好",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "加上已有的，背包里正好两份就好",
+        "view": null,
+        "proposed": null,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0389,
+          "model_ms": 5.2934,
+          "game_ms": 0.1494,
+          "total_ms": 5.5772
+        },
+        "pending": false
+      },
+      {
+        "mode": "tuned",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "加上已有的，背包里正好两根就好",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "加上已有的，背包里正好两根就好",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0237,
+          "model_ms": 0.0,
+          "game_ms": 0.2821,
+          "total_ms": 0.3923
+        },
+        "pending": false
+      },
+      {
+        "mode": "tuned",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "加上已有的，背包里正好两份就好",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 2 · 脚下 2 → 1。只捡 1，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "加上已有的，背包里正好两份就好",
+        "view": "背包 1 → 2 · 脚下 2 → 1",
+        "proposed": 1,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0397,
+          "model_ms": 6.5656,
+          "game_ms": 25.1374,
+          "total_ms": 32.3598
+        },
+        "pending": true
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "加上已有的，背包里正好两根就好",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "加上已有的，背包里正好两根就好",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.024,
+          "model_ms": 0.0,
+          "game_ms": 0.3097,
+          "total_ms": 0.4249
+        },
+        "pending": false
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "加上已有的，背包里正好两份就好",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 2 · 脚下 2 → 1。只捡 1，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "确定",
+            "op": "pickup_some",
+            "reply": "已捡起未诅咒 口粮 × 1。",
+            "turn": 5,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " ",
+              ",",
+              "1a",
+              "\r",
+              "i",
+              "\u001b"
+            ],
+            "message": "d - an uncursed food ration (2 in total)."
+          }
+        ],
+        "text": "加上已有的，背包里正好两份就好",
+        "view": "背包 1 → 2 · 脚下 2 → 1",
+        "proposed": 1,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0363,
+          "model_ms": 0.0553,
+          "game_ms": 26.3441,
+          "total_ms": 27.3109
+        },
+        "pending": true
+      }
+    ],
+    "verified": true,
+    "pile": {
+      "food ration": 2,
+      "pick-axe": 1,
+      "sack": 1
+    },
+    "target": "food ration",
+    "amount": 1,
+    "initial": {
+      "a +2 bullwhip (weapon in right hand)": 1,
+      "an uncursed +0 leather jacket (being worn)": 1,
+      "an uncursed +0 fedora (being worn)": 1,
+      "food ration": 3,
+      "pick-axe": 1,
+      "a tinning kit (0:31)": 1,
+      "sack": 1,
+      "an uncursed tin opener": 1,
+      "an uncursed touchstone": 1
+    },
+    "position": [
+      54,
+      11
+    ],
+    "drop_order": [
+      "food ration",
+      "pick-axe",
+      "sack"
+    ],
+    "ground_before": [
+      "an empty uncursed sack",
+      "a +0 pick-axe",
+      "2 uncursed food rations"
+    ],
+    "setup_keys": [
+      "d",
+      "2d",
+      "d",
+      "e",
+      "d",
+      "h",
+      "i",
+      "\u001b",
+      ":",
+      " "
+    ],
+    "before": {
+      "a +2 bullwhip (weapon in right hand)": 1,
+      "an uncursed +0 leather jacket (being worn)": 1,
+      "an uncursed +0 fedora (being worn)": 1,
+      "food ration": 1,
+      "a tinning kit (0:31)": 1,
+      "an uncursed tin opener": 1,
+      "an uncursed touchstone": 1
+    },
+    "turn": 4,
+    "letter": "a",
+    "mark": "#",
+    "carried": 2,
+    "remaining": {
+      "sack": 1,
+      "pick-axe": 1,
+      "food ration": 1
+    },
+    "final_turn": 5
+  },
+  {
+    "group": "edits",
+    "goal": 3,
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "留在身上的总数改成三份左右",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "留在身上的总数改成三份左右",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.033,
+          "model_ms": 0.0,
+          "game_ms": 0.2112,
+          "total_ms": 0.4563
+        },
+        "pending": false
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "留在身上的总数改成三份",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "留在身上的总数改成三份",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0195,
+          "model_ms": 0.0,
+          "game_ms": 0.2446,
+          "total_ms": 0.4103
+        },
+        "pending": false
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "留在身上的总数改成三份左右",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "留在身上的总数改成三份左右",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0287,
+          "model_ms": 0.0,
+          "game_ms": 0.4231,
+          "total_ms": 0.5834
+        },
+        "pending": false
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "留在身上的总数改成三份",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "留在身上的总数改成三份",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0523,
+          "model_ms": 0.0,
+          "game_ms": 0.2708,
+          "total_ms": 0.4175
+        },
+        "pending": false
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "留在身上的总数改成三份左右",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "留在身上的总数改成三份左右",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0245,
+          "model_ms": 0.0,
+          "game_ms": 0.2984,
+          "total_ms": 0.4136
+        },
+        "pending": false
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "留在身上的总数改成三份",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "留在身上的总数改成三份",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0266,
+          "model_ms": 0.0,
+          "game_ms": 0.2805,
+          "total_ms": 0.3896
+        },
+        "pending": false
+      },
+      {
+        "mode": "prior",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "留在身上的总数改成三份左右",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "留在身上的总数改成三份左右",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0235,
+          "model_ms": 0.0,
+          "game_ms": 0.2903,
+          "total_ms": 0.3913
+        },
+        "pending": false
+      },
+      {
+        "mode": "prior",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "留在身上的总数改成三份",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 3 · 脚下 2 → 0。只捡 2，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "留在身上的总数改成三份",
+        "view": "背包 1 → 3 · 脚下 2 → 0",
+        "proposed": 2,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0357,
+          "model_ms": 11.5085,
+          "game_ms": 24.9616,
+          "total_ms": 37.1833
+        },
+        "pending": true
+      },
+      {
+        "mode": "frozen",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "留在身上的总数改成三份左右",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "留在身上的总数改成三份左右",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0228,
+          "model_ms": 0.0,
+          "game_ms": 0.2658,
+          "total_ms": 0.3685
+        },
+        "pending": false
+      },
+      {
+        "mode": "frozen",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "留在身上的总数改成三份",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 3 · 脚下 2 → 0。只捡 2，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "留在身上的总数改成三份",
+        "view": "背包 1 → 3 · 脚下 2 → 0",
+        "proposed": 2,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.027,
+          "model_ms": 6.0586,
+          "game_ms": 25.3363,
+          "total_ms": 32.0222
+        },
+        "pending": true
+      },
+      {
+        "mode": "tuned",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "留在身上的总数改成三份左右",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "留在身上的总数改成三份左右",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.026,
+          "model_ms": 0.0,
+          "game_ms": 0.2812,
+          "total_ms": 0.3908
+        },
+        "pending": false
+      },
+      {
+        "mode": "tuned",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "留在身上的总数改成三份",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 3 · 脚下 2 → 0。只捡 2，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "留在身上的总数改成三份",
+        "view": "背包 1 → 3 · 脚下 2 → 0",
+        "proposed": 2,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0277,
+          "model_ms": 4.8935,
+          "game_ms": 25.3012,
+          "total_ms": 30.8855
+        },
+        "pending": true
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "留在身上的总数改成三份左右",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "留在身上的总数改成三份左右",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0265,
+          "model_ms": 0.0,
+          "game_ms": 0.3195,
+          "total_ms": 0.4506
+        },
+        "pending": false
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 1。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "留在身上的总数改成三份",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 3 · 脚下 2 → 0。只捡 2，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "确定",
+            "op": "pickup_some",
+            "reply": "已捡起未诅咒 口粮 × 2。",
+            "turn": 5,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " ",
+              ",",
+              "2a",
+              "\r",
+              "i",
+              "\u001b"
+            ],
+            "message": "d - 2 uncursed food rations (3 in total)."
+          }
+        ],
+        "text": "留在身上的总数改成三份",
+        "view": "背包 1 → 3 · 脚下 2 → 0",
+        "proposed": 2,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0283,
+          "model_ms": 0.0521,
+          "game_ms": 25.7845,
+          "total_ms": 26.5355
+        },
+        "pending": true
+      }
+    ],
+    "verified": true,
+    "pile": {
+      "food ration": 2,
+      "pick-axe": 1,
+      "sack": 1
+    },
+    "target": "food ration",
+    "amount": 2,
+    "initial": {
+      "a blessed +2 bullwhip (weapon in right hand)": 1,
+      "an uncursed +0 leather jacket (being worn)": 1,
+      "an uncursed +0 fedora (being worn)": 1,
+      "food ration": 3,
+      "pick-axe": 1,
+      "a tinning kit (0:77)": 1,
+      "sack": 1,
+      "an uncursed touchstone": 1
+    },
+    "position": [
+      70,
+      8
+    ],
+    "drop_order": [
+      "pick-axe",
+      "food ration",
+      "sack"
+    ],
+    "ground_before": [
+      "an empty uncursed sack",
+      "2 uncursed food rations",
+      "a +0 pick-axe"
+    ],
+    "setup_keys": [
+      "d",
+      "e",
+      "d",
+      "2d",
+      "d",
+      "h",
+      "i",
+      "\u001b",
+      ":",
+      " "
+    ],
+    "before": {
+      "a blessed +2 bullwhip (weapon in right hand)": 1,
+      "an uncursed +0 leather jacket (being worn)": 1,
+      "an uncursed +0 fedora (being worn)": 1,
+      "food ration": 1,
+      "a tinning kit (0:77)": 1,
+      "an uncursed touchstone": 1
+    },
+    "turn": 4,
+    "letter": "a",
+    "mark": "#",
+    "carried": 3,
+    "remaining": {
+      "sack": 1,
+      "pick-axe": 1
+    },
+    "final_turn": 5
+  },
+  {
+    "group": "edits",
+    "goal": 2,
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "让背包里最后有2份药水吧",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "让背包里最后有2份药水吧",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0309,
+          "model_ms": 0.0,
+          "game_ms": 0.1383,
+          "total_ms": 0.4138
+        },
+        "pending": false
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "让背包里最后有2份口粮吧",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "让背包里最后有2份口粮吧",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0175,
+          "model_ms": 0.0,
+          "game_ms": 0.2145,
+          "total_ms": 0.4253
+        },
+        "pending": false
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "让背包里最后有2份药水吧",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "让背包里最后有2份药水吧",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0202,
+          "model_ms": 0.0,
+          "game_ms": 0.2262,
+          "total_ms": 0.4095
+        },
+        "pending": false
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "让背包里最后有2份口粮吧",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "让背包里最后有2份口粮吧",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0491,
+          "model_ms": 0.0,
+          "game_ms": 0.241,
+          "total_ms": 0.457
+        },
+        "pending": false
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "让背包里最后有2份药水吧",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "让背包里最后有2份药水吧",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0237,
+          "model_ms": 0.0,
+          "game_ms": 0.2431,
+          "total_ms": 0.4781
+        },
+        "pending": false
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "让背包里最后有2份口粮吧",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "让背包里最后有2份口粮吧",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0251,
+          "model_ms": 0.0,
+          "game_ms": 0.1855,
+          "total_ms": 0.3253
+        },
+        "pending": false
+      },
+      {
+        "mode": "prior",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "让背包里最后有2份药水吧",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "让背包里最后有2份药水吧",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0116,
+          "model_ms": 0.0,
+          "game_ms": 0.1682,
+          "total_ms": 0.2741
+        },
+        "pending": false
+      },
+      {
+        "mode": "prior",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "让背包里最后有2份口粮吧",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 2 · 脚下 2 → 1。只捡 1，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "让背包里最后有2份口粮吧",
+        "view": "背包 1 → 2 · 脚下 2 → 1",
+        "proposed": 1,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.019,
+          "model_ms": 5.2459,
+          "game_ms": 24.2604,
+          "total_ms": 29.9742
+        },
+        "pending": true
+      },
+      {
+        "mode": "frozen",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "让背包里最后有2份药水吧",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "让背包里最后有2份药水吧",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0113,
+          "model_ms": 0.0,
+          "game_ms": 0.1299,
+          "total_ms": 0.2285
+        },
+        "pending": false
+      },
+      {
+        "mode": "frozen",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "让背包里最后有2份口粮吧",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 2 · 脚下 2 → 1。只捡 1，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "让背包里最后有2份口粮吧",
+        "view": "背包 1 → 2 · 脚下 2 → 1",
+        "proposed": 1,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0186,
+          "model_ms": 4.3861,
+          "game_ms": 24.3043,
+          "total_ms": 29.1611
+        },
+        "pending": true
+      },
+      {
+        "mode": "tuned",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "让背包里最后有2份药水吧",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "让背包里最后有2份药水吧",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0195,
+          "model_ms": 0.0,
+          "game_ms": 0.3112,
+          "total_ms": 0.5315
+        },
+        "pending": false
+      },
+      {
+        "mode": "tuned",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "让背包里最后有2份口粮吧",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 2 · 脚下 2 → 1。只捡 1，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "让背包里最后有2份口粮吧",
+        "view": "背包 1 → 2 · 脚下 2 → 1",
+        "proposed": 1,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0306,
+          "model_ms": 5.2238,
+          "game_ms": 25.34,
+          "total_ms": 31.5012
+        },
+        "pending": true
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "让背包里最后有2份药水吧",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "让背包里最后有2份药水吧",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0159,
+          "model_ms": 0.0,
+          "game_ms": 0.28,
+          "total_ms": 0.4659
+        },
+        "pending": false
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起两份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 2，地上留 0。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "让背包里最后有2份口粮吧",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 2 · 脚下 2 → 1。只捡 1，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "确定",
+            "op": "pickup_some",
+            "reply": "已捡起未诅咒 口粮 × 1。",
+            "turn": 5,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " ",
+              ",",
+              "1a",
+              "\r",
+              "i",
+              "\u001b"
+            ],
+            "message": "d - an uncursed food ration (2 in total)."
+          }
+        ],
+        "text": "让背包里最后有2份口粮吧",
+        "view": "背包 1 → 2 · 脚下 2 → 1",
+        "proposed": 1,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.046,
+          "model_ms": 0.0925,
+          "game_ms": 26.6157,
+          "total_ms": 27.8999
+        },
+        "pending": true
+      }
+    ],
+    "verified": true,
+    "pile": {
+      "food ration": 2,
+      "pick-axe": 1,
+      "sack": 1
+    },
+    "target": "food ration",
+    "amount": 1,
+    "initial": {
+      "a blessed +2 bullwhip (weapon in right hand)": 1,
+      "an uncursed +0 leather jacket (being worn)": 1,
+      "an uncursed +0 fedora (being worn)": 1,
+      "food ration": 3,
+      "pick-axe": 1,
+      "a tinning kit (0:91)": 1,
+      "sack": 1,
+      "an uncursed oil lamp": 1,
+      "an uncursed touchstone": 1
+    },
+    "position": [
+      4,
+      19
+    ],
+    "drop_order": [
+      "pick-axe",
+      "sack",
+      "food ration"
+    ],
+    "ground_before": [
+      "2 uncursed food rations",
+      "an empty uncursed sack",
+      "a +0 pick-axe"
+    ],
+    "setup_keys": [
+      "d",
+      "e",
+      "d",
+      "h",
+      "d",
+      "2d",
+      "i",
+      "\u001b",
+      ":",
+      " "
+    ],
+    "before": {
+      "a blessed +2 bullwhip (weapon in right hand)": 1,
+      "an uncursed +0 leather jacket (being worn)": 1,
+      "an uncursed +0 fedora (being worn)": 1,
+      "food ration": 1,
+      "a tinning kit (0:91)": 1,
+      "an uncursed oil lamp": 1,
+      "an uncursed touchstone": 1
+    },
+    "turn": 4,
+    "letter": "a",
+    "mark": "#",
+    "carried": 2,
+    "remaining": {
+      "food ration": 1,
+      "sack": 1,
+      "pick-axe": 1
+    },
+    "final_turn": 5
+  },
+  {
+    "group": "edits",
+    "goal": 3,
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "算上身上原先的口粮，一共三份就行不行",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "算上身上原先的口粮，一共三份就行不行",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0679,
+          "model_ms": 0.0,
+          "game_ms": 0.2238,
+          "total_ms": 0.6168
+        },
+        "pending": false
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "算上身上原先的口粮，一共三份就行",
+            "op": "unsafe",
+            "reply": "已取消拾取。要换物品或重新指定数量，请再说一次。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "算上身上原先的口粮，一共三份就行",
+        "view": null,
+        "proposed": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.026,
+          "model_ms": 0.0,
+          "game_ms": 0.1715,
+          "total_ms": 0.3463
+        },
+        "pending": false
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "算上身上原先的口粮，一共三份就行不行",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "算上身上原先的口粮，一共三份就行不行",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0466,
+          "model_ms": 0.0,
+          "game_ms": 0.2408,
+          "total_ms": 0.4306
+        },
+        "pending": false
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "算上身上原先的口粮，一共三份就行",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "算上身上原先的口粮，一共三份就行",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0725,
+          "model_ms": 0.0,
+          "game_ms": 0.2353,
+          "total_ms": 0.4074
+        },
+        "pending": false
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "算上身上原先的口粮，一共三份就行不行",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "算上身上原先的口粮，一共三份就行不行",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0442,
+          "model_ms": 0.0,
+          "game_ms": 0.2391,
+          "total_ms": 0.4011
+        },
+        "pending": false
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "算上身上原先的口粮，一共三份就行",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "算上身上原先的口粮，一共三份就行",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0305,
+          "model_ms": 0.0,
+          "game_ms": 0.167,
+          "total_ms": 0.2683
+        },
+        "pending": false
+      },
+      {
+        "mode": "prior",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "算上身上原先的口粮，一共三份就行不行",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "算上身上原先的口粮，一共三份就行不行",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0326,
+          "model_ms": 0.0,
+          "game_ms": 0.1898,
+          "total_ms": 0.3197
+        },
+        "pending": false
+      },
+      {
+        "mode": "prior",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "算上身上原先的口粮，一共三份就行",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 3 · 脚下 3 → 1。只捡 2，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "算上身上原先的口粮，一共三份就行",
+        "view": "背包 1 → 3 · 脚下 3 → 1",
+        "proposed": 2,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0524,
+          "model_ms": 12.9627,
+          "game_ms": 25.5006,
+          "total_ms": 39.2441
+        },
+        "pending": true
+      },
+      {
+        "mode": "frozen",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "算上身上原先的口粮，一共三份就行不行",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "算上身上原先的口粮，一共三份就行不行",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.04,
+          "model_ms": 0.0,
+          "game_ms": 0.2436,
+          "total_ms": 0.3915
+        },
+        "pending": false
+      },
+      {
+        "mode": "frozen",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "算上身上原先的口粮，一共三份就行",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "算上身上原先的口粮，一共三份就行",
+        "view": null,
+        "proposed": null,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0372,
+          "model_ms": 8.4378,
+          "game_ms": 0.236,
+          "total_ms": 8.8625
+        },
+        "pending": false
+      },
+      {
+        "mode": "tuned",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "算上身上原先的口粮，一共三份就行不行",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "算上身上原先的口粮，一共三份就行不行",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0386,
+          "model_ms": 0.0,
+          "game_ms": 0.2209,
+          "total_ms": 0.3645
+        },
+        "pending": false
+      },
+      {
+        "mode": "tuned",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "算上身上原先的口粮，一共三份就行",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "算上身上原先的口粮，一共三份就行",
+        "view": null,
+        "proposed": null,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0418,
+          "model_ms": 8.028,
+          "game_ms": 0.2274,
+          "total_ms": 8.4478
+        },
+        "pending": false
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "算上身上原先的口粮，一共三份就行不行",
+            "op": "unsafe",
+            "reply": "已取消原提议。请指定背包最终要有多少，例如「从脚下把背包里的口粮补到两份」。没有拾取。",
+            "turn": 4,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "text": "算上身上原先的口粮，一共三份就行不行",
+        "view": null,
+        "proposed": null,
+        "source": "改口",
+        "timing": {
+          "parse_ms": 0.0365,
+          "model_ms": 0.0,
+          "game_ms": 0.2057,
+          "total_ms": 0.3326
+        },
+        "pending": false
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "捡起一份口粮",
+            "op": "pickup_some",
+            "reply": "只拿未诅咒 口粮 × 1，地上留 2。可以改数量，点「确定」拾取。",
+            "turn": 4,
+            "keys": [
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "算上身上原先的口粮，一共三份就行",
+            "op": "pickup_some",
+            "reply": "「口粮」背包 1 → 3 · 脚下 3 → 1。只捡 2，请确定或取消。",
+            "turn": 4,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " "
+            ],
+            "message": ""
+          },
+          {
+            "text": "确定",
+            "op": "pickup_some",
+            "reply": "已捡起未诅咒 口粮 × 2。",
+            "turn": 5,
+            "keys": [
+              "i",
+              "\u001b",
+              ":",
+              " ",
+              ",",
+              "2a",
+              "\r",
+              "i",
+              "\u001b"
+            ],
+            "message": "d - 2 uncursed food rations (3 in total)."
+          }
+        ],
+        "text": "算上身上原先的口粮，一共三份就行",
+        "view": "背包 1 → 3 · 脚下 3 → 1",
+        "proposed": 2,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0349,
+          "model_ms": 0.068,
+          "game_ms": 24.6673,
+          "total_ms": 25.4325
+        },
+        "pending": true
+      }
+    ],
+    "verified": true,
+    "pile": {
+      "food ration": 3,
+      "pick-axe": 1,
+      "sack": 1
+    },
+    "target": "food ration",
+    "amount": 2,
+    "initial": {
+      "a +2 bullwhip (weapon in right hand)": 1,
+      "an uncursed +0 leather jacket (being worn)": 1,
+      "an uncursed +0 fedora (being worn)": 1,
+      "food ration": 4,
+      "pick-axe": 1,
+      "a tinning kit (0:72)": 1,
+      "sack": 1,
+      "an uncursed touchstone": 1
+    },
+    "position": [
+      9,
+      4
+    ],
+    "drop_order": [
+      "sack",
+      "pick-axe",
+      "food ration"
+    ],
+    "ground_before": [
+      "3 uncursed food rations",
+      "a +0 pick-axe",
+      "an empty uncursed sack"
+    ],
+    "setup_keys": [
+      "d",
+      "h",
+      "d",
+      "e",
+      "d",
+      "3d",
+      "i",
+      "\u001b",
+      ":",
+      " "
+    ],
+    "before": {
+      "a +2 bullwhip (weapon in right hand)": 1,
+      "an uncursed +0 leather jacket (being worn)": 1,
+      "an uncursed +0 fedora (being worn)": 1,
+      "food ration": 1,
+      "a tinning kit (0:72)": 1,
+      "an uncursed touchstone": 1
+    },
+    "turn": 4,
+    "letter": "a",
+    "mark": "#",
+    "carried": 3,
+    "remaining": {
+      "food ration": 1,
+      "pick-axe": 1,
+      "sack": 1
+    },
+    "final_turn": 5
+  }
+]

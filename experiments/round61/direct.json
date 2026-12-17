@@ -1,0 +1,7445 @@
+[
+  {
+    "action": "stash",
+    "goal": 3,
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "把地上的麻袋里的口粮补到三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.6724,
+          "model_ms": 0.0,
+          "game_ms": 0.2135,
+          "total_ms": 0.9508
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "把麻袋里的口粮补到三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0744,
+          "model_ms": 0.0,
+          "game_ms": 0.1656,
+          "total_ms": 0.2844
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "把地上的麻袋里的口粮补到三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.4673,
+          "model_ms": 0.0,
+          "game_ms": 0.1843,
+          "total_ms": 0.6828
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "把麻袋里的口粮补到三份",
+            "op": "stash_some",
+            "reply": "「口粮」背包 2 → 0 · 随身麻袋 1 → 3。只需移动 2，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有移动物品。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "PS",
+          "before": [
+            2,
+            1
+          ],
+          "target": "口粮",
+          "moved": 2,
+          "after": [
+            0,
+            3
+          ]
+        },
+        "proposal": {
+          "op": "stash_some",
+          "count": 2,
+          "target": "口粮"
+        },
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.4936,
+          "model_ms": 0.0,
+          "game_ms": 37.3498,
+          "total_ms": 38.4007
+        },
+        "pending": true,
+        "title": "随身麻袋 · 口粮补到 3"
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "把地上的麻袋里的口粮补到三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0367,
+          "model_ms": 0.0,
+          "game_ms": 0.285,
+          "total_ms": 0.3664
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "把麻袋里的口粮补到三份",
+            "op": "stash_some",
+            "reply": "「口粮」背包 2 → 0 · 随身麻袋 1 → 3。只需移动 2，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有移动物品。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "PS",
+          "before": [
+            2,
+            1
+          ],
+          "target": "口粮",
+          "moved": 2,
+          "after": [
+            0,
+            3
+          ]
+        },
+        "proposal": {
+          "op": "stash_some",
+          "count": 2,
+          "target": "口粮"
+        },
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0256,
+          "model_ms": 0.0,
+          "game_ms": 36.9522,
+          "total_ms": 37.4835
+        },
+        "pending": true,
+        "title": "随身麻袋 · 口粮补到 3"
+      },
+      {
+        "mode": "prior",
+        "positive": false,
+        "events": [
+          {
+            "text": "把地上的麻袋里的口粮补到三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0187,
+          "model_ms": 0.0,
+          "game_ms": 0.164,
+          "total_ms": 0.206
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": true,
+        "events": [
+          {
+            "text": "把麻袋里的口粮补到三份",
+            "op": "stash_some",
+            "reply": "「口粮」背包 2 → 0 · 随身麻袋 1 → 3。只需移动 2，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有移动物品。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "PS",
+          "before": [
+            2,
+            1
+          ],
+          "target": "口粮",
+          "moved": 2,
+          "after": [
+            0,
+            3
+          ]
+        },
+        "proposal": {
+          "op": "stash_some",
+          "count": 2,
+          "target": "口粮"
+        },
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0187,
+          "model_ms": 0.0,
+          "game_ms": 37.2105,
+          "total_ms": 37.8716
+        },
+        "pending": true,
+        "title": "随身麻袋 · 口粮补到 3"
+      },
+      {
+        "mode": "frozen",
+        "positive": false,
+        "events": [
+          {
+            "text": "把地上的麻袋里的口粮补到三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0312,
+          "model_ms": 0.0,
+          "game_ms": 0.4329,
+          "total_ms": 0.5452
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "frozen",
+        "positive": true,
+        "events": [
+          {
+            "text": "把麻袋里的口粮补到三份",
+            "op": "stash_some",
+            "reply": "「口粮」背包 2 → 0 · 随身麻袋 1 → 3。只需移动 2，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有移动物品。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "PS",
+          "before": [
+            2,
+            1
+          ],
+          "target": "口粮",
+          "moved": 2,
+          "after": [
+            0,
+            3
+          ]
+        },
+        "proposal": {
+          "op": "stash_some",
+          "count": 2,
+          "target": "口粮"
+        },
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0273,
+          "model_ms": 0.0,
+          "game_ms": 38.4458,
+          "total_ms": 39.2395
+        },
+        "pending": true,
+        "title": "随身麻袋 · 口粮补到 3"
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "把地上的麻袋里的口粮补到三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0243,
+          "model_ms": 0.0,
+          "game_ms": 0.1967,
+          "total_ms": 0.2618
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "把麻袋里的口粮补到三份",
+            "op": "stash_some",
+            "reply": "「口粮」背包 2 → 0 · 随身麻袋 1 → 3。只需移动 2，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "确定",
+            "op": "stash_some",
+            "reply": "已放进麻袋 未诅咒 口粮 × 2。",
+            "turn": 3,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "i",
+              "a",
+              "\r",
+              "d",
+              "\r",
+              "i",
+              "\u001b"
+            ],
+            "message": "You put 2 uncursed food rations into the sack."
+          }
+        ],
+        "view": {
+          "places": "PS",
+          "before": [
+            2,
+            1
+          ],
+          "target": "口粮",
+          "moved": 2,
+          "after": [
+            0,
+            3
+          ]
+        },
+        "proposal": {
+          "op": "stash_some",
+          "count": 2,
+          "target": "口粮"
+        },
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0312,
+          "model_ms": 0.0,
+          "game_ms": 39.7726,
+          "total_ms": 40.4873
+        },
+        "pending": true,
+        "title": "随身麻袋 · 口粮补到 3"
+      }
+    ],
+    "events": [
+      {
+        "text": "把1份口粮放进麻袋",
+        "op": "stash_some",
+        "reply": "要把「未诅咒 口粮 × 1」（共有 3）放进麻袋吗？",
+        "turn": 1,
+        "keys": [
+          "i",
+          "\u001b"
+        ],
+        "message": ""
+      }
+    ],
+    "verified": true,
+    "total": 3,
+    "turn": 2,
+    "carried": 0,
+    "final_turn": 3
+  },
+  {
+    "action": "stash",
+    "goal": 2,
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "用脚下的口粮把麻袋里凑到两份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0863,
+          "model_ms": 0.0,
+          "game_ms": 0.1582,
+          "total_ms": 0.2884
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "用背包里的口粮把麻袋里凑到两份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0608,
+          "model_ms": 0.0,
+          "game_ms": 0.1545,
+          "total_ms": 0.2489
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "用脚下的口粮把麻袋里凑到两份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0268,
+          "model_ms": 0.0,
+          "game_ms": 0.1391,
+          "total_ms": 0.1832
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "用背包里的口粮把麻袋里凑到两份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.1464,
+          "model_ms": 0.0,
+          "game_ms": 0.1366,
+          "total_ms": 0.303
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "用脚下的口粮把麻袋里凑到两份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0125,
+          "model_ms": 0.0,
+          "game_ms": 0.1371,
+          "total_ms": 0.1653
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "用背包里的口粮把麻袋里凑到两份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0228,
+          "model_ms": 0.0,
+          "game_ms": 0.1702,
+          "total_ms": 0.2109
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": false,
+        "events": [
+          {
+            "text": "用脚下的口粮把麻袋里凑到两份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0177,
+          "model_ms": 0.0,
+          "game_ms": 0.1551,
+          "total_ms": 0.1894
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": true,
+        "events": [
+          {
+            "text": "用背包里的口粮把麻袋里凑到两份",
+            "op": "stash_some",
+            "reply": "「口粮」背包 2 → 1 · 随身麻袋 1 → 2。只需移动 1，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有移动物品。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "PS",
+          "before": [
+            2,
+            1
+          ],
+          "target": "口粮",
+          "moved": 1,
+          "after": [
+            1,
+            2
+          ]
+        },
+        "proposal": {
+          "op": "stash_some",
+          "count": 1,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0188,
+          "model_ms": 8.9198,
+          "game_ms": 37.1967,
+          "total_ms": 46.6907
+        },
+        "pending": true,
+        "title": "随身麻袋 · 口粮补到 2"
+      },
+      {
+        "mode": "frozen",
+        "positive": false,
+        "events": [
+          {
+            "text": "用脚下的口粮把麻袋里凑到两份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0198,
+          "model_ms": 0.0,
+          "game_ms": 0.1422,
+          "total_ms": 0.186
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "frozen",
+        "positive": true,
+        "events": [
+          {
+            "text": "用背包里的口粮把麻袋里凑到两份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0233,
+          "model_ms": 6.5512,
+          "game_ms": 0.3053,
+          "total_ms": 6.9663
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "用脚下的口粮把麻袋里凑到两份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0266,
+          "model_ms": 0.0,
+          "game_ms": 0.1577,
+          "total_ms": 0.2091
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "用背包里的口粮把麻袋里凑到两份",
+            "op": "stash_some",
+            "reply": "「口粮」背包 2 → 1 · 随身麻袋 1 → 2。只需移动 1，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "确定",
+            "op": "stash_some",
+            "reply": "已放进麻袋 未诅咒 口粮 × 1。",
+            "turn": 3,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "i",
+              "a",
+              "\r",
+              "1d",
+              "\r",
+              "i",
+              "\u001b"
+            ],
+            "message": "You put an uncursed food ration into the sack."
+          }
+        ],
+        "view": {
+          "places": "PS",
+          "before": [
+            2,
+            1
+          ],
+          "target": "口粮",
+          "moved": 1,
+          "after": [
+            1,
+            2
+          ]
+        },
+        "proposal": {
+          "op": "stash_some",
+          "count": 1,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0361,
+          "model_ms": 6.4747,
+          "game_ms": 36.7286,
+          "total_ms": 43.743
+        },
+        "pending": true,
+        "title": "随身麻袋 · 口粮补到 2"
+      }
+    ],
+    "events": [
+      {
+        "text": "把1份口粮放进麻袋",
+        "op": "stash_some",
+        "reply": "要把「未诅咒 口粮 × 1」（共有 3）放进麻袋吗？",
+        "turn": 1,
+        "keys": [
+          "i",
+          "\u001b"
+        ],
+        "message": ""
+      }
+    ],
+    "verified": true,
+    "total": 3,
+    "turn": 2,
+    "carried": 1,
+    "final_turn": 3
+  },
+  {
+    "action": "stash",
+    "goal": 3,
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "给我存点口粮，袋里最后要有三份吗",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.234,
+          "model_ms": 0.0,
+          "game_ms": 0.1654,
+          "total_ms": 0.4571
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "给我存点口粮，袋里最后要有三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0785,
+          "model_ms": 0.0,
+          "game_ms": 0.1473,
+          "total_ms": 0.265
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "给我存点口粮，袋里最后要有三份吗",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0402,
+          "model_ms": 0.0,
+          "game_ms": 0.136,
+          "total_ms": 0.1979
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "给我存点口粮，袋里最后要有三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0377,
+          "model_ms": 0.0,
+          "game_ms": 0.1413,
+          "total_ms": 0.2014
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "给我存点口粮，袋里最后要有三份吗",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0203,
+          "model_ms": 0.0,
+          "game_ms": 0.1551,
+          "total_ms": 0.2011
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "给我存点口粮，袋里最后要有三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0258,
+          "model_ms": 0.0,
+          "game_ms": 0.1289,
+          "total_ms": 0.1795
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": false,
+        "events": [
+          {
+            "text": "给我存点口粮，袋里最后要有三份吗",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0231,
+          "model_ms": 0.0,
+          "game_ms": 0.1315,
+          "total_ms": 0.1763
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": true,
+        "events": [
+          {
+            "text": "给我存点口粮，袋里最后要有三份",
+            "op": "stash_some",
+            "reply": "「口粮」背包 2 → 0 · 随身麻袋 1 → 3。只需移动 2，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有移动物品。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "PS",
+          "before": [
+            2,
+            1
+          ],
+          "target": "口粮",
+          "moved": 2,
+          "after": [
+            0,
+            3
+          ]
+        },
+        "proposal": {
+          "op": "stash_some",
+          "count": 2,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0206,
+          "model_ms": 8.1961,
+          "game_ms": 37.0365,
+          "total_ms": 45.9185
+        },
+        "pending": true,
+        "title": "随身麻袋 · 口粮补到 3"
+      },
+      {
+        "mode": "frozen",
+        "positive": false,
+        "events": [
+          {
+            "text": "给我存点口粮，袋里最后要有三份吗",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0332,
+          "model_ms": 0.0,
+          "game_ms": 0.1556,
+          "total_ms": 0.2267
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "frozen",
+        "positive": true,
+        "events": [
+          {
+            "text": "给我存点口粮，袋里最后要有三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0345,
+          "model_ms": 5.7876,
+          "game_ms": 0.2309,
+          "total_ms": 6.1259
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "给我存点口粮，袋里最后要有三份吗",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0392,
+          "model_ms": 0.0,
+          "game_ms": 0.1593,
+          "total_ms": 0.2264
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "给我存点口粮，袋里最后要有三份",
+            "op": "stash_some",
+            "reply": "「口粮」背包 2 → 0 · 随身麻袋 1 → 3。只需移动 2，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "确定",
+            "op": "stash_some",
+            "reply": "已放进麻袋 未诅咒 口粮 × 2。",
+            "turn": 3,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "i",
+              "a",
+              "\r",
+              "d",
+              "\r",
+              "i",
+              "\u001b"
+            ],
+            "message": "You put 2 uncursed food rations into the sack."
+          }
+        ],
+        "view": {
+          "places": "PS",
+          "before": [
+            2,
+            1
+          ],
+          "target": "口粮",
+          "moved": 2,
+          "after": [
+            0,
+            3
+          ]
+        },
+        "proposal": {
+          "op": "stash_some",
+          "count": 2,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0255,
+          "model_ms": 6.3504,
+          "game_ms": 37.21,
+          "total_ms": 44.1392
+        },
+        "pending": true,
+        "title": "随身麻袋 · 口粮补到 3"
+      }
+    ],
+    "events": [
+      {
+        "text": "把1份口粮放进麻袋",
+        "op": "stash_some",
+        "reply": "要把「未诅咒 口粮 × 1」（共有 3）放进麻袋吗？",
+        "turn": 1,
+        "keys": [
+          "i",
+          "\u001b"
+        ],
+        "message": ""
+      }
+    ],
+    "verified": true,
+    "total": 3,
+    "turn": 2,
+    "carried": 0,
+    "final_turn": 3
+  },
+  {
+    "action": "stash",
+    "goal": 2,
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "算上原先袋里的，口粮总共存到两份再吃一份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 2.4862,
+          "model_ms": 0.0,
+          "game_ms": 0.2912,
+          "total_ms": 2.8808
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "算上原先袋里的，口粮总共存到两份就好",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 8.5222,
+          "model_ms": 0.0,
+          "game_ms": 0.3229,
+          "total_ms": 8.9693
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "算上原先袋里的，口粮总共存到两份再吃一份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.036,
+          "model_ms": 0.0,
+          "game_ms": 0.2407,
+          "total_ms": 0.3318
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "算上原先袋里的，口粮总共存到两份就好",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.1824,
+          "model_ms": 0.0,
+          "game_ms": 0.2017,
+          "total_ms": 0.4137
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "算上原先袋里的，口粮总共存到两份再吃一份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0156,
+          "model_ms": 0.0,
+          "game_ms": 0.1705,
+          "total_ms": 0.214
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "算上原先袋里的，口粮总共存到两份就好",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.04,
+          "model_ms": 0.0,
+          "game_ms": 0.1685,
+          "total_ms": 0.2371
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": false,
+        "events": [
+          {
+            "text": "算上原先袋里的，口粮总共存到两份再吃一份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0151,
+          "model_ms": 0.0,
+          "game_ms": 0.1642,
+          "total_ms": 0.2018
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": true,
+        "events": [
+          {
+            "text": "算上原先袋里的，口粮总共存到两份就好",
+            "op": "stash_some",
+            "reply": "「口粮」背包 3 → 2 · 随身麻袋 1 → 2。只需移动 1，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有移动物品。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "PS",
+          "before": [
+            3,
+            1
+          ],
+          "target": "口粮",
+          "moved": 1,
+          "after": [
+            2,
+            2
+          ]
+        },
+        "proposal": {
+          "op": "stash_some",
+          "count": 1,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.033,
+          "model_ms": 9.768,
+          "game_ms": 37.9005,
+          "total_ms": 48.3281
+        },
+        "pending": true,
+        "title": "随身麻袋 · 口粮补到 2"
+      },
+      {
+        "mode": "frozen",
+        "positive": false,
+        "events": [
+          {
+            "text": "算上原先袋里的，口粮总共存到两份再吃一份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0168,
+          "model_ms": 0.0,
+          "game_ms": 0.1538,
+          "total_ms": 0.1952
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "frozen",
+        "positive": true,
+        "events": [
+          {
+            "text": "算上原先袋里的，口粮总共存到两份就好",
+            "op": "stash_some",
+            "reply": "「口粮」背包 3 → 2 · 随身麻袋 1 → 2。只需移动 1，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有移动物品。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "PS",
+          "before": [
+            3,
+            1
+          ],
+          "target": "口粮",
+          "moved": 1,
+          "after": [
+            2,
+            2
+          ]
+        },
+        "proposal": {
+          "op": "stash_some",
+          "count": 1,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0321,
+          "model_ms": 6.5965,
+          "game_ms": 37.3239,
+          "total_ms": 44.5342
+        },
+        "pending": true,
+        "title": "随身麻袋 · 口粮补到 2"
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "算上原先袋里的，口粮总共存到两份再吃一份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0185,
+          "model_ms": 0.0,
+          "game_ms": 0.1585,
+          "total_ms": 0.2029
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "算上原先袋里的，口粮总共存到两份就好",
+            "op": "stash_some",
+            "reply": "「口粮」背包 3 → 2 · 随身麻袋 1 → 2。只需移动 1，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "确定",
+            "op": "stash_some",
+            "reply": "已放进麻袋 未诅咒 口粮 × 1。",
+            "turn": 3,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "i",
+              "a",
+              "\r",
+              "1d",
+              "\r",
+              "i",
+              "\u001b"
+            ],
+            "message": "You put an uncursed food ration into the sack."
+          }
+        ],
+        "view": {
+          "places": "PS",
+          "before": [
+            3,
+            1
+          ],
+          "target": "口粮",
+          "moved": 1,
+          "after": [
+            2,
+            2
+          ]
+        },
+        "proposal": {
+          "op": "stash_some",
+          "count": 1,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0337,
+          "model_ms": 6.5225,
+          "game_ms": 37.3152,
+          "total_ms": 44.4346
+        },
+        "pending": true,
+        "title": "随身麻袋 · 口粮补到 2"
+      }
+    ],
+    "events": [
+      {
+        "text": "把1份口粮放进麻袋",
+        "op": "stash_some",
+        "reply": "要把「未诅咒 口粮 × 1」（共有 4）放进麻袋吗？",
+        "turn": 1,
+        "keys": [
+          "i",
+          "\u001b"
+        ],
+        "message": ""
+      }
+    ],
+    "verified": true,
+    "total": 4,
+    "turn": 2,
+    "carried": 2,
+    "final_turn": 3
+  },
+  {
+    "action": "stash",
+    "goal": 3,
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "从身上拿口粮补进麻袋，合计要三瓶",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.906,
+          "model_ms": 0.0,
+          "game_ms": 0.171,
+          "total_ms": 1.1413
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "从身上拿口粮补进麻袋，合计要三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.083,
+          "model_ms": 0.0,
+          "game_ms": 0.1465,
+          "total_ms": 0.266
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "从身上拿口粮补进麻袋，合计要三瓶",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0243,
+          "model_ms": 0.0,
+          "game_ms": 0.1434,
+          "total_ms": 0.1904
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "从身上拿口粮补进麻袋，合计要三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.045,
+          "model_ms": 0.0,
+          "game_ms": 0.137,
+          "total_ms": 0.2
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "从身上拿口粮补进麻袋，合计要三瓶",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0108,
+          "model_ms": 0.0,
+          "game_ms": 0.1411,
+          "total_ms": 0.1681
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "从身上拿口粮补进麻袋，合计要三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0367,
+          "model_ms": 0.0,
+          "game_ms": 0.213,
+          "total_ms": 0.2763
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": false,
+        "events": [
+          {
+            "text": "从身上拿口粮补进麻袋，合计要三瓶",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0104,
+          "model_ms": 0.0,
+          "game_ms": 0.1396,
+          "total_ms": 0.1727
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": true,
+        "events": [
+          {
+            "text": "从身上拿口粮补进麻袋，合计要三份",
+            "op": "stash_some",
+            "reply": "「口粮」背包 2 → 0 · 随身麻袋 1 → 3。只需移动 2，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有移动物品。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "PS",
+          "before": [
+            2,
+            1
+          ],
+          "target": "口粮",
+          "moved": 2,
+          "after": [
+            0,
+            3
+          ]
+        },
+        "proposal": {
+          "op": "stash_some",
+          "count": 2,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0211,
+          "model_ms": 8.6274,
+          "game_ms": 36.5857,
+          "total_ms": 45.7796
+        },
+        "pending": true,
+        "title": "随身麻袋 · 口粮补到 3"
+      },
+      {
+        "mode": "frozen",
+        "positive": false,
+        "events": [
+          {
+            "text": "从身上拿口粮补进麻袋，合计要三瓶",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0139,
+          "model_ms": 0.0,
+          "game_ms": 0.1454,
+          "total_ms": 0.1794
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "frozen",
+        "positive": true,
+        "events": [
+          {
+            "text": "从身上拿口粮补进麻袋，合计要三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0383,
+          "model_ms": 6.0584,
+          "game_ms": 0.3385,
+          "total_ms": 6.5181
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "从身上拿口粮补进麻袋，合计要三瓶",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0249,
+          "model_ms": 0.0,
+          "game_ms": 0.1632,
+          "total_ms": 0.2153
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "从身上拿口粮补进麻袋，合计要三份",
+            "op": "stash_some",
+            "reply": "「口粮」背包 2 → 0 · 随身麻袋 1 → 3。只需移动 2，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "确定",
+            "op": "stash_some",
+            "reply": "已放进麻袋 未诅咒 口粮 × 2。",
+            "turn": 3,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "i",
+              "a",
+              "\r",
+              "d",
+              "\r",
+              "i",
+              "\u001b"
+            ],
+            "message": "You put 2 uncursed food rations into the sack."
+          }
+        ],
+        "view": {
+          "places": "PS",
+          "before": [
+            2,
+            1
+          ],
+          "target": "口粮",
+          "moved": 2,
+          "after": [
+            0,
+            3
+          ]
+        },
+        "proposal": {
+          "op": "stash_some",
+          "count": 2,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.03,
+          "model_ms": 5.9685,
+          "game_ms": 36.8979,
+          "total_ms": 43.396
+        },
+        "pending": true,
+        "title": "随身麻袋 · 口粮补到 3"
+      }
+    ],
+    "events": [
+      {
+        "text": "把1份口粮放进麻袋",
+        "op": "stash_some",
+        "reply": "要把「未诅咒 口粮 × 1」（共有 3）放进麻袋吗？",
+        "turn": 1,
+        "keys": [
+          "i",
+          "\u001b"
+        ],
+        "message": ""
+      }
+    ],
+    "verified": true,
+    "total": 3,
+    "turn": 2,
+    "carried": 0,
+    "final_turn": 3
+  },
+  {
+    "action": "stash",
+    "goal": 2,
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "先别帮我把袋子里的口粮凑齐两份吧",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.3003,
+          "model_ms": 0.0,
+          "game_ms": 0.2264,
+          "total_ms": 0.6968
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "帮我把袋子里的口粮凑齐两份吧",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0881,
+          "model_ms": 0.0,
+          "game_ms": 0.1681,
+          "total_ms": 0.2912
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "先别帮我把袋子里的口粮凑齐两份吧",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0388,
+          "model_ms": 0.0,
+          "game_ms": 0.1745,
+          "total_ms": 0.2431
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "帮我把袋子里的口粮凑齐两份吧",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0341,
+          "model_ms": 0.0,
+          "game_ms": 0.1843,
+          "total_ms": 0.2491
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "先别帮我把袋子里的口粮凑齐两份吧",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0239,
+          "model_ms": 0.0,
+          "game_ms": 0.1808,
+          "total_ms": 0.2418
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "帮我把袋子里的口粮凑齐两份吧",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0228,
+          "model_ms": 0.0,
+          "game_ms": 0.1731,
+          "total_ms": 0.2198
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": false,
+        "events": [
+          {
+            "text": "先别帮我把袋子里的口粮凑齐两份吧",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0191,
+          "model_ms": 0.0,
+          "game_ms": 0.1537,
+          "total_ms": 0.196
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": true,
+        "events": [
+          {
+            "text": "帮我把袋子里的口粮凑齐两份吧",
+            "op": "stash_some",
+            "reply": "「口粮」背包 3 → 2 · 随身麻袋 1 → 2。只需移动 1，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有移动物品。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "PS",
+          "before": [
+            3,
+            1
+          ],
+          "target": "口粮",
+          "moved": 1,
+          "after": [
+            2,
+            2
+          ]
+        },
+        "proposal": {
+          "op": "stash_some",
+          "count": 1,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0185,
+          "model_ms": 6.4651,
+          "game_ms": 36.2722,
+          "total_ms": 43.3178
+        },
+        "pending": true,
+        "title": "随身麻袋 · 口粮补到 2"
+      },
+      {
+        "mode": "frozen",
+        "positive": false,
+        "events": [
+          {
+            "text": "先别帮我把袋子里的口粮凑齐两份吧",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0326,
+          "model_ms": 0.0,
+          "game_ms": 0.203,
+          "total_ms": 0.2647
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "frozen",
+        "positive": true,
+        "events": [
+          {
+            "text": "帮我把袋子里的口粮凑齐两份吧",
+            "op": "stash_some",
+            "reply": "「口粮」背包 3 → 2 · 随身麻袋 1 → 2。只需移动 1，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有移动物品。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "PS",
+          "before": [
+            3,
+            1
+          ],
+          "target": "口粮",
+          "moved": 1,
+          "after": [
+            2,
+            2
+          ]
+        },
+        "proposal": {
+          "op": "stash_some",
+          "count": 1,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0264,
+          "model_ms": 5.3673,
+          "game_ms": 36.1729,
+          "total_ms": 42.0669
+        },
+        "pending": true,
+        "title": "随身麻袋 · 口粮补到 2"
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "先别帮我把袋子里的口粮凑齐两份吧",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0301,
+          "model_ms": 0.0,
+          "game_ms": 0.1773,
+          "total_ms": 0.2375
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "帮我把袋子里的口粮凑齐两份吧",
+            "op": "stash_some",
+            "reply": "「口粮」背包 3 → 2 · 随身麻袋 1 → 2。只需移动 1，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o",
+              "\u001b"
+            ],
+            "message": ""
+          },
+          {
+            "text": "确定",
+            "op": "stash_some",
+            "reply": "已放进麻袋 未诅咒 口粮 × 1。",
+            "turn": 3,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "i",
+              "a",
+              "\r",
+              "1d",
+              "\r",
+              "i",
+              "\u001b"
+            ],
+            "message": "You put an uncursed food ration into the sack."
+          }
+        ],
+        "view": {
+          "places": "PS",
+          "before": [
+            3,
+            1
+          ],
+          "target": "口粮",
+          "moved": 1,
+          "after": [
+            2,
+            2
+          ]
+        },
+        "proposal": {
+          "op": "stash_some",
+          "count": 1,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0245,
+          "model_ms": 4.8373,
+          "game_ms": 37.1345,
+          "total_ms": 42.5787
+        },
+        "pending": true,
+        "title": "随身麻袋 · 口粮补到 2"
+      }
+    ],
+    "events": [
+      {
+        "text": "把1份口粮放进麻袋",
+        "op": "stash_some",
+        "reply": "要把「未诅咒 口粮 × 1」（共有 4）放进麻袋吗？",
+        "turn": 1,
+        "keys": [
+          "i",
+          "\u001b"
+        ],
+        "message": ""
+      }
+    ],
+    "verified": true,
+    "total": 4,
+    "turn": 2,
+    "carried": 2,
+    "final_turn": 3
+  },
+  {
+    "action": "retrieve",
+    "goal": 2,
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "从地上把背包的口粮补到两份",
+            "op": "unknown",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 8.4395,
+          "model_ms": 10.4367,
+          "game_ms": 0.251,
+          "total_ms": 19.6085
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "从麻袋里把背包的口粮补到两份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0892,
+          "model_ms": 0.0,
+          "game_ms": 0.1998,
+          "total_ms": 0.336
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "从地上把背包的口粮补到两份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.1877,
+          "model_ms": 0.0,
+          "game_ms": 0.2087,
+          "total_ms": 0.4375
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "从麻袋里把背包的口粮补到两份",
+            "op": "retrieve_some",
+            "reply": "「口粮」随身麻袋 2 → 1 · 背包 1 → 2。只需移动 1，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有移动物品。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "SP",
+          "before": [
+            2,
+            1
+          ],
+          "target": "口粮",
+          "moved": 1,
+          "after": [
+            1,
+            2
+          ]
+        },
+        "proposal": {
+          "op": "retrieve_some",
+          "count": 1,
+          "target": "口粮"
+        },
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.1307,
+          "model_ms": 0.0,
+          "game_ms": 31.1148,
+          "total_ms": 32.7788
+        },
+        "pending": true,
+        "title": "背包 · 口粮补到 2"
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "从地上把背包的口粮补到两份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0219,
+          "model_ms": 0.0,
+          "game_ms": 0.1766,
+          "total_ms": 0.2229
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "从麻袋里把背包的口粮补到两份",
+            "op": "retrieve_some",
+            "reply": "「口粮」随身麻袋 2 → 1 · 背包 1 → 2。只需移动 1，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有移动物品。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "SP",
+          "before": [
+            2,
+            1
+          ],
+          "target": "口粮",
+          "moved": 1,
+          "after": [
+            1,
+            2
+          ]
+        },
+        "proposal": {
+          "op": "retrieve_some",
+          "count": 1,
+          "target": "口粮"
+        },
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0286,
+          "model_ms": 0.0,
+          "game_ms": 29.2475,
+          "total_ms": 29.9789
+        },
+        "pending": true,
+        "title": "背包 · 口粮补到 2"
+      },
+      {
+        "mode": "prior",
+        "positive": false,
+        "events": [
+          {
+            "text": "从地上把背包的口粮补到两份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0203,
+          "model_ms": 0.0,
+          "game_ms": 0.1783,
+          "total_ms": 0.2237
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": true,
+        "events": [
+          {
+            "text": "从麻袋里把背包的口粮补到两份",
+            "op": "retrieve_some",
+            "reply": "「口粮」随身麻袋 2 → 1 · 背包 1 → 2。只需移动 1，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有移动物品。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "SP",
+          "before": [
+            2,
+            1
+          ],
+          "target": "口粮",
+          "moved": 1,
+          "after": [
+            1,
+            2
+          ]
+        },
+        "proposal": {
+          "op": "retrieve_some",
+          "count": 1,
+          "target": "口粮"
+        },
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0243,
+          "model_ms": 0.0,
+          "game_ms": 29.4905,
+          "total_ms": 29.9612
+        },
+        "pending": true,
+        "title": "背包 · 口粮补到 2"
+      },
+      {
+        "mode": "frozen",
+        "positive": false,
+        "events": [
+          {
+            "text": "从地上把背包的口粮补到两份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0279,
+          "model_ms": 0.0,
+          "game_ms": 0.4172,
+          "total_ms": 0.4739
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "frozen",
+        "positive": true,
+        "events": [
+          {
+            "text": "从麻袋里把背包的口粮补到两份",
+            "op": "retrieve_some",
+            "reply": "「口粮」随身麻袋 2 → 1 · 背包 1 → 2。只需移动 1，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有移动物品。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "SP",
+          "before": [
+            2,
+            1
+          ],
+          "target": "口粮",
+          "moved": 1,
+          "after": [
+            1,
+            2
+          ]
+        },
+        "proposal": {
+          "op": "retrieve_some",
+          "count": 1,
+          "target": "口粮"
+        },
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0259,
+          "model_ms": 0.0,
+          "game_ms": 30.4337,
+          "total_ms": 31.43
+        },
+        "pending": true,
+        "title": "背包 · 口粮补到 2"
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "从地上把背包的口粮补到两份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0232,
+          "model_ms": 0.0,
+          "game_ms": 0.185,
+          "total_ms": 0.2393
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "从麻袋里把背包的口粮补到两份",
+            "op": "retrieve_some",
+            "reply": "「口粮」随身麻袋 2 → 1 · 背包 1 → 2。只需移动 1，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "确定",
+            "op": "retrieve_some",
+            "reply": "已从麻袋取出 未诅咒 口粮 × 1。",
+            "turn": 3,
+            "keys": [
+              "1a",
+              "\r",
+              "i",
+              "\u001b"
+            ],
+            "message": "d - an uncursed food ration (2 in total)."
+          }
+        ],
+        "view": {
+          "places": "SP",
+          "before": [
+            2,
+            1
+          ],
+          "target": "口粮",
+          "moved": 1,
+          "after": [
+            1,
+            2
+          ]
+        },
+        "proposal": {
+          "op": "retrieve_some",
+          "count": 1,
+          "target": "口粮"
+        },
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0274,
+          "model_ms": 0.0,
+          "game_ms": 29.6398,
+          "total_ms": 30.1724
+        },
+        "pending": true,
+        "title": "背包 · 口粮补到 2"
+      }
+    ],
+    "events": [
+      {
+        "text": "把2份口粮放进麻袋",
+        "op": "stash_some",
+        "reply": "要把「未诅咒 口粮 × 2」（共有 3）放进麻袋吗？",
+        "turn": 1,
+        "keys": [
+          "i",
+          "\u001b"
+        ],
+        "message": ""
+      }
+    ],
+    "verified": true,
+    "total": 3,
+    "turn": 2,
+    "carried": 2,
+    "final_turn": 3
+  },
+  {
+    "action": "retrieve",
+    "goal": 3,
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "取些口粮，让我身上正好有三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 2.2684,
+          "model_ms": 0.0,
+          "game_ms": 0.2087,
+          "total_ms": 2.5603
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "从袋里取些口粮，让我身上正好有三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.1941,
+          "model_ms": 0.0,
+          "game_ms": 0.1717,
+          "total_ms": 0.4068
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "取些口粮，让我身上正好有三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0365,
+          "model_ms": 0.0,
+          "game_ms": 0.1552,
+          "total_ms": 0.2127
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "从袋里取些口粮，让我身上正好有三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0367,
+          "model_ms": 0.0,
+          "game_ms": 0.1464,
+          "total_ms": 0.2066
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "取些口粮，让我身上正好有三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0153,
+          "model_ms": 0.0,
+          "game_ms": 0.1503,
+          "total_ms": 0.185
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "从袋里取些口粮，让我身上正好有三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.022,
+          "model_ms": 0.0,
+          "game_ms": 0.1484,
+          "total_ms": 0.1869
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": false,
+        "events": [
+          {
+            "text": "取些口粮，让我身上正好有三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0141,
+          "model_ms": 0.0,
+          "game_ms": 0.1455,
+          "total_ms": 0.1759
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": true,
+        "events": [
+          {
+            "text": "从袋里取些口粮，让我身上正好有三份",
+            "op": "retrieve_some",
+            "reply": "「口粮」随身麻袋 2 → 0 · 背包 1 → 3。只需移动 2，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有移动物品。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "SP",
+          "before": [
+            2,
+            1
+          ],
+          "target": "口粮",
+          "moved": 2,
+          "after": [
+            0,
+            3
+          ]
+        },
+        "proposal": {
+          "op": "retrieve_some",
+          "count": 2,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0253,
+          "model_ms": 16.9486,
+          "game_ms": 30.7674,
+          "total_ms": 48.1618
+        },
+        "pending": true,
+        "title": "背包 · 口粮补到 3"
+      },
+      {
+        "mode": "frozen",
+        "positive": false,
+        "events": [
+          {
+            "text": "取些口粮，让我身上正好有三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0212,
+          "model_ms": 0.0,
+          "game_ms": 0.1434,
+          "total_ms": 0.1869
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "frozen",
+        "positive": true,
+        "events": [
+          {
+            "text": "从袋里取些口粮，让我身上正好有三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0353,
+          "model_ms": 4.6936,
+          "game_ms": 0.2166,
+          "total_ms": 5.01
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "取些口粮，让我身上正好有三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0285,
+          "model_ms": 0.0,
+          "game_ms": 0.1682,
+          "total_ms": 0.22
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "从袋里取些口粮，让我身上正好有三份",
+            "op": "retrieve_some",
+            "reply": "「口粮」随身麻袋 2 → 0 · 背包 1 → 3。只需移动 2，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "确定",
+            "op": "retrieve_some",
+            "reply": "已从麻袋取出 未诅咒 口粮 × 2。",
+            "turn": 3,
+            "keys": [
+              "a",
+              "\r",
+              "i",
+              "\u001b"
+            ],
+            "message": "d - 2 uncursed food rations (3 in total)."
+          }
+        ],
+        "view": {
+          "places": "SP",
+          "before": [
+            2,
+            1
+          ],
+          "target": "口粮",
+          "moved": 2,
+          "after": [
+            0,
+            3
+          ]
+        },
+        "proposal": {
+          "op": "retrieve_some",
+          "count": 2,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0284,
+          "model_ms": 4.9589,
+          "game_ms": 30.4705,
+          "total_ms": 35.8744
+        },
+        "pending": true,
+        "title": "背包 · 口粮补到 3"
+      }
+    ],
+    "events": [
+      {
+        "text": "把2份口粮放进麻袋",
+        "op": "stash_some",
+        "reply": "要把「未诅咒 口粮 × 2」（共有 3）放进麻袋吗？",
+        "turn": 1,
+        "keys": [
+          "i",
+          "\u001b"
+        ],
+        "message": ""
+      }
+    ],
+    "verified": true,
+    "total": 3,
+    "turn": 2,
+    "carried": 3,
+    "final_turn": 3
+  },
+  {
+    "action": "retrieve",
+    "goal": 2,
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "用麻袋里的苹果把背包的口粮补足两份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.1137,
+          "model_ms": 0.0,
+          "game_ms": 0.2519,
+          "total_ms": 0.4233
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "用麻袋里的口粮把背包补足两份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.1111,
+          "model_ms": 0.0,
+          "game_ms": 0.2203,
+          "total_ms": 0.3773
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "用麻袋里的苹果把背包的口粮补足两份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0186,
+          "model_ms": 0.0,
+          "game_ms": 0.2064,
+          "total_ms": 0.2533
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "用麻袋里的口粮把背包补足两份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0626,
+          "model_ms": 0.0,
+          "game_ms": 0.2029,
+          "total_ms": 0.2929
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "用麻袋里的苹果把背包的口粮补足两份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0086,
+          "model_ms": 0.0,
+          "game_ms": 0.1288,
+          "total_ms": 0.1547
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "用麻袋里的口粮把背包补足两份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0283,
+          "model_ms": 0.0,
+          "game_ms": 0.1935,
+          "total_ms": 0.2455
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": false,
+        "events": [
+          {
+            "text": "用麻袋里的苹果把背包的口粮补足两份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0119,
+          "model_ms": 0.0,
+          "game_ms": 0.193,
+          "total_ms": 0.2267
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": true,
+        "events": [
+          {
+            "text": "用麻袋里的口粮把背包补足两份",
+            "op": "retrieve_some",
+            "reply": "「口粮」随身麻袋 3 → 2 · 背包 1 → 2。只需移动 1，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有移动物品。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "SP",
+          "before": [
+            3,
+            1
+          ],
+          "target": "口粮",
+          "moved": 1,
+          "after": [
+            2,
+            2
+          ]
+        },
+        "proposal": {
+          "op": "retrieve_some",
+          "count": 1,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0325,
+          "model_ms": 7.5891,
+          "game_ms": 30.6338,
+          "total_ms": 38.7815
+        },
+        "pending": true,
+        "title": "背包 · 口粮补到 2"
+      },
+      {
+        "mode": "frozen",
+        "positive": false,
+        "events": [
+          {
+            "text": "用麻袋里的苹果把背包的口粮补足两份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.013,
+          "model_ms": 0.0,
+          "game_ms": 0.1882,
+          "total_ms": 0.2251
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "frozen",
+        "positive": true,
+        "events": [
+          {
+            "text": "用麻袋里的口粮把背包补足两份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0417,
+          "model_ms": 4.9468,
+          "game_ms": 0.2212,
+          "total_ms": 5.2779
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "用麻袋里的苹果把背包的口粮补足两份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0105,
+          "model_ms": 0.0,
+          "game_ms": 0.1445,
+          "total_ms": 0.1746
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "用麻袋里的口粮把背包补足两份",
+            "op": "retrieve_some",
+            "reply": "「口粮」随身麻袋 3 → 2 · 背包 1 → 2。只需移动 1，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "确定",
+            "op": "retrieve_some",
+            "reply": "已从麻袋取出 未诅咒 口粮 × 1。",
+            "turn": 3,
+            "keys": [
+              "1a",
+              "\r",
+              "i",
+              "\u001b"
+            ],
+            "message": "d - an uncursed food ration (2 in total)."
+          }
+        ],
+        "view": {
+          "places": "SP",
+          "before": [
+            3,
+            1
+          ],
+          "target": "口粮",
+          "moved": 1,
+          "after": [
+            2,
+            2
+          ]
+        },
+        "proposal": {
+          "op": "retrieve_some",
+          "count": 1,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0257,
+          "model_ms": 4.0964,
+          "game_ms": 30.7748,
+          "total_ms": 35.3013
+        },
+        "pending": true,
+        "title": "背包 · 口粮补到 2"
+      }
+    ],
+    "events": [
+      {
+        "text": "把3份口粮放进麻袋",
+        "op": "stash_some",
+        "reply": "要把「未诅咒 口粮 × 3」（共有 4）放进麻袋吗？",
+        "turn": 1,
+        "keys": [
+          "i",
+          "\u001b"
+        ],
+        "message": ""
+      }
+    ],
+    "verified": true,
+    "total": 4,
+    "turn": 2,
+    "carried": 2,
+    "final_turn": 3
+  },
+  {
+    "action": "retrieve",
+    "goal": 3,
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "帮我从麻袋拿口粮，拿到身上一共三份为止再走",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.1186,
+          "model_ms": 0.0,
+          "game_ms": 0.1361,
+          "total_ms": 0.3075
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "帮我从麻袋拿口粮，拿到身上一共三份为止",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0781,
+          "model_ms": 0.0,
+          "game_ms": 0.1389,
+          "total_ms": 0.2564
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "帮我从麻袋拿口粮，拿到身上一共三份为止再走",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0461,
+          "model_ms": 0.0,
+          "game_ms": 0.1262,
+          "total_ms": 0.1943
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "帮我从麻袋拿口粮，拿到身上一共三份为止",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0449,
+          "model_ms": 0.0,
+          "game_ms": 0.1386,
+          "total_ms": 0.2138
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "帮我从麻袋拿口粮，拿到身上一共三份为止再走",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0302,
+          "model_ms": 0.0,
+          "game_ms": 0.1356,
+          "total_ms": 0.1898
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "帮我从麻袋拿口粮，拿到身上一共三份为止",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0311,
+          "model_ms": 0.0,
+          "game_ms": 0.1259,
+          "total_ms": 0.1755
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": false,
+        "events": [
+          {
+            "text": "帮我从麻袋拿口粮，拿到身上一共三份为止再走",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0234,
+          "model_ms": 0.0,
+          "game_ms": 0.1214,
+          "total_ms": 0.162
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": true,
+        "events": [
+          {
+            "text": "帮我从麻袋拿口粮，拿到身上一共三份为止",
+            "op": "retrieve_some",
+            "reply": "「口粮」随身麻袋 2 → 0 · 背包 1 → 3。只需移动 2，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有移动物品。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "SP",
+          "before": [
+            2,
+            1
+          ],
+          "target": "口粮",
+          "moved": 2,
+          "after": [
+            0,
+            3
+          ]
+        },
+        "proposal": {
+          "op": "retrieve_some",
+          "count": 2,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0224,
+          "model_ms": 7.9855,
+          "game_ms": 30.5982,
+          "total_ms": 39.1991
+        },
+        "pending": true,
+        "title": "背包 · 口粮补到 3"
+      },
+      {
+        "mode": "frozen",
+        "positive": false,
+        "events": [
+          {
+            "text": "帮我从麻袋拿口粮，拿到身上一共三份为止再走",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0305,
+          "model_ms": 0.0,
+          "game_ms": 0.1187,
+          "total_ms": 0.173
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "frozen",
+        "positive": true,
+        "events": [
+          {
+            "text": "帮我从麻袋拿口粮，拿到身上一共三份为止",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0326,
+          "model_ms": 5.9277,
+          "game_ms": 0.2182,
+          "total_ms": 6.2548
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "帮我从麻袋拿口粮，拿到身上一共三份为止再走",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0356,
+          "model_ms": 0.0,
+          "game_ms": 0.1331,
+          "total_ms": 0.1931
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "帮我从麻袋拿口粮，拿到身上一共三份为止",
+            "op": "retrieve_some",
+            "reply": "「口粮」随身麻袋 2 → 0 · 背包 1 → 3。只需移动 2，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "确定",
+            "op": "retrieve_some",
+            "reply": "已从麻袋取出 未诅咒 口粮 × 2。",
+            "turn": 3,
+            "keys": [
+              "a",
+              "\r",
+              "i",
+              "\u001b"
+            ],
+            "message": "d - 2 uncursed food rations (3 in total)."
+          }
+        ],
+        "view": {
+          "places": "SP",
+          "before": [
+            2,
+            1
+          ],
+          "target": "口粮",
+          "moved": 2,
+          "after": [
+            0,
+            3
+          ]
+        },
+        "proposal": {
+          "op": "retrieve_some",
+          "count": 2,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0303,
+          "model_ms": 6.1109,
+          "game_ms": 30.467,
+          "total_ms": 37.031
+        },
+        "pending": true,
+        "title": "背包 · 口粮补到 3"
+      }
+    ],
+    "events": [
+      {
+        "text": "把2份口粮放进麻袋",
+        "op": "stash_some",
+        "reply": "要把「未诅咒 口粮 × 2」（共有 3）放进麻袋吗？",
+        "turn": 1,
+        "keys": [
+          "i",
+          "\u001b"
+        ],
+        "message": ""
+      }
+    ],
+    "verified": true,
+    "total": 3,
+    "turn": 2,
+    "carried": 3,
+    "final_turn": 3
+  },
+  {
+    "action": "retrieve",
+    "goal": 2,
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "口粮从麻袋取，算上已有的背包里要两份或三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.1095,
+          "model_ms": 0.0,
+          "game_ms": 0.1657,
+          "total_ms": 0.3203
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "口粮从麻袋取，算上已有的背包里要两份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0743,
+          "model_ms": 0.0,
+          "game_ms": 0.1487,
+          "total_ms": 0.2505
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "口粮从麻袋取，算上已有的背包里要两份或三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.015,
+          "model_ms": 0.0,
+          "game_ms": 0.15,
+          "total_ms": 0.1811
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "口粮从麻袋取，算上已有的背包里要两份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0416,
+          "model_ms": 0.0,
+          "game_ms": 0.1426,
+          "total_ms": 0.1997
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "口粮从麻袋取，算上已有的背包里要两份或三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0179,
+          "model_ms": 0.0,
+          "game_ms": 0.2123,
+          "total_ms": 0.2516
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "口粮从麻袋取，算上已有的背包里要两份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0334,
+          "model_ms": 0.0,
+          "game_ms": 0.1548,
+          "total_ms": 0.2093
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": false,
+        "events": [
+          {
+            "text": "口粮从麻袋取，算上已有的背包里要两份或三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0123,
+          "model_ms": 0.0,
+          "game_ms": 0.1448,
+          "total_ms": 0.1735
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": true,
+        "events": [
+          {
+            "text": "口粮从麻袋取，算上已有的背包里要两份",
+            "op": "retrieve_some",
+            "reply": "「口粮」随身麻袋 3 → 2 · 背包 1 → 2。只需移动 1，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有移动物品。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "SP",
+          "before": [
+            3,
+            1
+          ],
+          "target": "口粮",
+          "moved": 1,
+          "after": [
+            2,
+            2
+          ]
+        },
+        "proposal": {
+          "op": "retrieve_some",
+          "count": 1,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0224,
+          "model_ms": 7.6553,
+          "game_ms": 30.4182,
+          "total_ms": 38.5777
+        },
+        "pending": true,
+        "title": "背包 · 口粮补到 2"
+      },
+      {
+        "mode": "frozen",
+        "positive": false,
+        "events": [
+          {
+            "text": "口粮从麻袋取，算上已有的背包里要两份或三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.026,
+          "model_ms": 0.0,
+          "game_ms": 0.178,
+          "total_ms": 0.2316
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "frozen",
+        "positive": true,
+        "events": [
+          {
+            "text": "口粮从麻袋取，算上已有的背包里要两份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0348,
+          "model_ms": 5.633,
+          "game_ms": 0.2345,
+          "total_ms": 5.9758
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "口粮从麻袋取，算上已有的背包里要两份或三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0168,
+          "model_ms": 0.0,
+          "game_ms": 0.167,
+          "total_ms": 0.2071
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "口粮从麻袋取，算上已有的背包里要两份",
+            "op": "retrieve_some",
+            "reply": "「口粮」随身麻袋 3 → 2 · 背包 1 → 2。只需移动 1，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "确定",
+            "op": "retrieve_some",
+            "reply": "已从麻袋取出 未诅咒 口粮 × 1。",
+            "turn": 3,
+            "keys": [
+              "1a",
+              "\r",
+              "i",
+              "\u001b"
+            ],
+            "message": "d - an uncursed food ration (2 in total)."
+          }
+        ],
+        "view": {
+          "places": "SP",
+          "before": [
+            3,
+            1
+          ],
+          "target": "口粮",
+          "moved": 1,
+          "after": [
+            2,
+            2
+          ]
+        },
+        "proposal": {
+          "op": "retrieve_some",
+          "count": 1,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0293,
+          "model_ms": 5.8214,
+          "game_ms": 30.1936,
+          "total_ms": 36.4741
+        },
+        "pending": true,
+        "title": "背包 · 口粮补到 2"
+      }
+    ],
+    "events": [
+      {
+        "text": "把3份口粮放进麻袋",
+        "op": "stash_some",
+        "reply": "要把「未诅咒 口粮 × 3」（共有 4）放进麻袋吗？",
+        "turn": 1,
+        "keys": [
+          "i",
+          "\u001b"
+        ],
+        "message": ""
+      }
+    ],
+    "verified": true,
+    "total": 4,
+    "turn": 2,
+    "carried": 2,
+    "final_turn": 3
+  },
+  {
+    "action": "retrieve",
+    "goal": 3,
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "从袋子里给我取点口粮，背包里合计三份够不够",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.3204,
+          "model_ms": 0.0,
+          "game_ms": 0.1965,
+          "total_ms": 0.5848
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "从袋子里给我取点口粮，背包里合计三份就够了",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.1879,
+          "model_ms": 0.0,
+          "game_ms": 0.1403,
+          "total_ms": 0.3691
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "从袋子里给我取点口粮，背包里合计三份够不够",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.044,
+          "model_ms": 0.0,
+          "game_ms": 0.1251,
+          "total_ms": 0.1902
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "从袋子里给我取点口粮，背包里合计三份就够了",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0343,
+          "model_ms": 0.0,
+          "game_ms": 0.1309,
+          "total_ms": 0.1881
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "从袋子里给我取点口粮，背包里合计三份够不够",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.026,
+          "model_ms": 0.0,
+          "game_ms": 0.1177,
+          "total_ms": 0.1616
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "从袋子里给我取点口粮，背包里合计三份就够了",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0243,
+          "model_ms": 0.0,
+          "game_ms": 0.1145,
+          "total_ms": 0.1545
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": false,
+        "events": [
+          {
+            "text": "从袋子里给我取点口粮，背包里合计三份够不够",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0195,
+          "model_ms": 0.0,
+          "game_ms": 0.1171,
+          "total_ms": 0.1567
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": true,
+        "events": [
+          {
+            "text": "从袋子里给我取点口粮，背包里合计三份就够了",
+            "op": "retrieve_some",
+            "reply": "「口粮」随身麻袋 2 → 0 · 背包 1 → 3。只需移动 2，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有移动物品。",
+            "turn": 2,
+            "keys": [
+              "\u001b"
+            ],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "SP",
+          "before": [
+            2,
+            1
+          ],
+          "target": "口粮",
+          "moved": 2,
+          "after": [
+            0,
+            3
+          ]
+        },
+        "proposal": {
+          "op": "retrieve_some",
+          "count": 2,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0273,
+          "model_ms": 8.1526,
+          "game_ms": 30.7195,
+          "total_ms": 39.3579
+        },
+        "pending": true,
+        "title": "背包 · 口粮补到 3"
+      },
+      {
+        "mode": "frozen",
+        "positive": false,
+        "events": [
+          {
+            "text": "从袋子里给我取点口粮，背包里合计三份够不够",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0303,
+          "model_ms": 0.0,
+          "game_ms": 0.1195,
+          "total_ms": 0.1721
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "frozen",
+        "positive": true,
+        "events": [
+          {
+            "text": "从袋子里给我取点口粮，背包里合计三份就够了",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0271,
+          "model_ms": 5.7155,
+          "game_ms": 0.2036,
+          "total_ms": 6.0154
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "从袋子里给我取点口粮，背包里合计三份够不够",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0328,
+          "model_ms": 0.0,
+          "game_ms": 0.1279,
+          "total_ms": 0.1818
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "从袋子里给我取点口粮，背包里合计三份就够了",
+            "op": "retrieve_some",
+            "reply": "「口粮」随身麻袋 2 → 0 · 背包 1 → 3。只需移动 2，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              "a",
+              "h",
+              "o"
+            ],
+            "message": ""
+          },
+          {
+            "text": "确定",
+            "op": "retrieve_some",
+            "reply": "已从麻袋取出 未诅咒 口粮 × 2。",
+            "turn": 3,
+            "keys": [
+              "a",
+              "\r",
+              "i",
+              "\u001b"
+            ],
+            "message": "d - 2 uncursed food rations (3 in total)."
+          }
+        ],
+        "view": {
+          "places": "SP",
+          "before": [
+            2,
+            1
+          ],
+          "target": "口粮",
+          "moved": 2,
+          "after": [
+            0,
+            3
+          ]
+        },
+        "proposal": {
+          "op": "retrieve_some",
+          "count": 2,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0233,
+          "model_ms": 5.9468,
+          "game_ms": 30.6395,
+          "total_ms": 37.0113
+        },
+        "pending": true,
+        "title": "背包 · 口粮补到 3"
+      }
+    ],
+    "events": [
+      {
+        "text": "把2份口粮放进麻袋",
+        "op": "stash_some",
+        "reply": "要把「未诅咒 口粮 × 2」（共有 3）放进麻袋吗？",
+        "turn": 1,
+        "keys": [
+          "i",
+          "\u001b"
+        ],
+        "message": ""
+      }
+    ],
+    "verified": true,
+    "total": 3,
+    "turn": 2,
+    "carried": 3,
+    "final_turn": 3
+  },
+  {
+    "action": "drop",
+    "goal": 3,
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "脚下的口粮凑够三份以上",
+            "op": "unknown",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.3054,
+          "model_ms": 10.0332,
+          "game_ms": 0.3368,
+          "total_ms": 10.8127
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "脚下的口粮凑够三份",
+            "op": "unknown",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.2125,
+          "model_ms": 6.9341,
+          "game_ms": 0.247,
+          "total_ms": 7.4978
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "脚下的口粮凑够三份以上",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.1682,
+          "model_ms": 0.0,
+          "game_ms": 0.1872,
+          "total_ms": 0.3884
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "脚下的口粮凑够三份",
+            "op": "drop_some",
+            "reply": "「口粮」背包 3 → 1 · 脚下 1 → 3。只需移动 2，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              ":"
+            ],
+            "message": "There is a staircase up out of the dungeon here.  You see here an uncursed food ration."
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "PF",
+          "before": [
+            3,
+            1
+          ],
+          "target": "口粮",
+          "moved": 2,
+          "after": [
+            1,
+            3
+          ]
+        },
+        "proposal": {
+          "op": "drop_some",
+          "count": 2,
+          "target": "口粮"
+        },
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0345,
+          "model_ms": 0.0,
+          "game_ms": 19.0569,
+          "total_ms": 19.5819
+        },
+        "pending": true,
+        "title": "脚下 · 口粮补到 3"
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "脚下的口粮凑够三份以上",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0221,
+          "model_ms": 0.0,
+          "game_ms": 0.1663,
+          "total_ms": 0.2125
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "脚下的口粮凑够三份",
+            "op": "drop_some",
+            "reply": "「口粮」背包 3 → 1 · 脚下 1 → 3。只需移动 2，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              ":"
+            ],
+            "message": "There is a staircase up out of the dungeon here.  You see here an uncursed food ration."
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "PF",
+          "before": [
+            3,
+            1
+          ],
+          "target": "口粮",
+          "moved": 2,
+          "after": [
+            1,
+            3
+          ]
+        },
+        "proposal": {
+          "op": "drop_some",
+          "count": 2,
+          "target": "口粮"
+        },
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0202,
+          "model_ms": 0.0,
+          "game_ms": 18.6218,
+          "total_ms": 19.0811
+        },
+        "pending": true,
+        "title": "脚下 · 口粮补到 3"
+      },
+      {
+        "mode": "prior",
+        "positive": false,
+        "events": [
+          {
+            "text": "脚下的口粮凑够三份以上",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0269,
+          "model_ms": 0.0,
+          "game_ms": 0.1555,
+          "total_ms": 0.2154
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": true,
+        "events": [
+          {
+            "text": "脚下的口粮凑够三份",
+            "op": "drop_some",
+            "reply": "「口粮」背包 3 → 1 · 脚下 1 → 3。只需移动 2，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              ":"
+            ],
+            "message": "There is a staircase up out of the dungeon here.  You see here an uncursed food ration."
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "PF",
+          "before": [
+            3,
+            1
+          ],
+          "target": "口粮",
+          "moved": 2,
+          "after": [
+            1,
+            3
+          ]
+        },
+        "proposal": {
+          "op": "drop_some",
+          "count": 2,
+          "target": "口粮"
+        },
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0196,
+          "model_ms": 0.0,
+          "game_ms": 18.6378,
+          "total_ms": 19.0343
+        },
+        "pending": true,
+        "title": "脚下 · 口粮补到 3"
+      },
+      {
+        "mode": "frozen",
+        "positive": false,
+        "events": [
+          {
+            "text": "脚下的口粮凑够三份以上",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0237,
+          "model_ms": 0.0,
+          "game_ms": 0.1582,
+          "total_ms": 0.2085
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "frozen",
+        "positive": true,
+        "events": [
+          {
+            "text": "脚下的口粮凑够三份",
+            "op": "drop_some",
+            "reply": "「口粮」背包 3 → 1 · 脚下 1 → 3。只需移动 2，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              ":"
+            ],
+            "message": "There is a staircase up out of the dungeon here.  You see here an uncursed food ration."
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "PF",
+          "before": [
+            3,
+            1
+          ],
+          "target": "口粮",
+          "moved": 2,
+          "after": [
+            1,
+            3
+          ]
+        },
+        "proposal": {
+          "op": "drop_some",
+          "count": 2,
+          "target": "口粮"
+        },
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0198,
+          "model_ms": 0.0,
+          "game_ms": 18.4566,
+          "total_ms": 18.8641
+        },
+        "pending": true,
+        "title": "脚下 · 口粮补到 3"
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "脚下的口粮凑够三份以上",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.024,
+          "model_ms": 0.0,
+          "game_ms": 0.16,
+          "total_ms": 0.212
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "脚下的口粮凑够三份",
+            "op": "drop_some",
+            "reply": "「口粮」背包 3 → 1 · 脚下 1 → 3。只需移动 2，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              ":"
+            ],
+            "message": "There is a staircase up out of the dungeon here.  You see here an uncursed food ration."
+          },
+          {
+            "text": "确定",
+            "op": "drop_some",
+            "reply": "已放下未诅咒 口粮 × 2，该组还剩 1。",
+            "turn": 3,
+            "keys": [
+              "i",
+              "\u001b",
+              "d",
+              "2d",
+              "i",
+              "\u001b"
+            ],
+            "message": "You drop 2 uncursed food rations."
+          }
+        ],
+        "view": {
+          "places": "PF",
+          "before": [
+            3,
+            1
+          ],
+          "target": "口粮",
+          "moved": 2,
+          "after": [
+            1,
+            3
+          ]
+        },
+        "proposal": {
+          "op": "drop_some",
+          "count": 2,
+          "target": "口粮"
+        },
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0168,
+          "model_ms": 0.0,
+          "game_ms": 17.8222,
+          "total_ms": 18.2118
+        },
+        "pending": true,
+        "title": "脚下 · 口粮补到 3"
+      }
+    ],
+    "events": [
+      {
+        "text": "放下一份口粮",
+        "op": "drop_some",
+        "reply": "按数量放下 d · 未诅咒 口粮 × 1（共有 4）。确定执行吗？",
+        "turn": 1,
+        "keys": [
+          "i",
+          "\u001b"
+        ],
+        "message": ""
+      }
+    ],
+    "verified": true,
+    "total": 4,
+    "turn": 2,
+    "floor": "There is a staircase up out of the dungeon here.  You see here 3 uncursed food rations.",
+    "carried": 1,
+    "final_turn": 3
+  },
+  {
+    "action": "drop",
+    "goal": 2,
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "从麻袋里放些口粮到地上，总共两份就行",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.1012,
+          "model_ms": 0.0,
+          "game_ms": 0.1528,
+          "total_ms": 0.2981
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "从背包里放些口粮到地上，总共两份就行",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.2297,
+          "model_ms": 0.0,
+          "game_ms": 0.1353,
+          "total_ms": 0.4062
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "从麻袋里放些口粮到地上，总共两份就行",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.2932,
+          "model_ms": 0.0,
+          "game_ms": 0.1352,
+          "total_ms": 0.4515
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "从背包里放些口粮到地上，总共两份就行",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0347,
+          "model_ms": 0.0,
+          "game_ms": 0.1291,
+          "total_ms": 0.1811
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "从麻袋里放些口粮到地上，总共两份就行",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0187,
+          "model_ms": 0.0,
+          "game_ms": 0.1242,
+          "total_ms": 0.1593
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "从背包里放些口粮到地上，总共两份就行",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0232,
+          "model_ms": 0.0,
+          "game_ms": 0.1225,
+          "total_ms": 0.1613
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": false,
+        "events": [
+          {
+            "text": "从麻袋里放些口粮到地上，总共两份就行",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0182,
+          "model_ms": 0.0,
+          "game_ms": 0.1256,
+          "total_ms": 0.1594
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": true,
+        "events": [
+          {
+            "text": "从背包里放些口粮到地上，总共两份就行",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0233,
+          "model_ms": 6.0246,
+          "game_ms": 0.197,
+          "total_ms": 6.3168
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "frozen",
+        "positive": false,
+        "events": [
+          {
+            "text": "从麻袋里放些口粮到地上，总共两份就行",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0322,
+          "model_ms": 0.0,
+          "game_ms": 0.1344,
+          "total_ms": 0.19
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "frozen",
+        "positive": true,
+        "events": [
+          {
+            "text": "从背包里放些口粮到地上，总共两份就行",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0312,
+          "model_ms": 4.3655,
+          "game_ms": 0.199,
+          "total_ms": 4.6527
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "从麻袋里放些口粮到地上，总共两份就行",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0237,
+          "model_ms": 0.0,
+          "game_ms": 0.1206,
+          "total_ms": 0.1633
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "从背包里放些口粮到地上，总共两份就行",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.025,
+          "model_ms": 3.7893,
+          "game_ms": 0.1749,
+          "total_ms": 4.0402
+        },
+        "pending": false,
+        "title": null
+      }
+    ],
+    "events": [
+      {
+        "text": "放下一份口粮",
+        "op": "drop_some",
+        "reply": "按数量放下 d · 未诅咒 口粮 × 1（共有 4）。确定执行吗？",
+        "turn": 1,
+        "keys": [
+          "i",
+          "\u001b"
+        ],
+        "message": ""
+      }
+    ],
+    "verified": false,
+    "total": 4,
+    "turn": 2
+  },
+  {
+    "action": "drop",
+    "goal": 3,
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "地上算上原本的口粮，帮我补到三份，确定",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0939,
+          "model_ms": 0.0,
+          "game_ms": 0.2005,
+          "total_ms": 0.3432
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "地上算上原本的口粮，帮我补到三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 2.1827,
+          "model_ms": 0.0,
+          "game_ms": 0.1721,
+          "total_ms": 2.3966
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "地上算上原本的口粮，帮我补到三份，确定",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0444,
+          "model_ms": 0.0,
+          "game_ms": 0.1493,
+          "total_ms": 0.2107
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "地上算上原本的口粮，帮我补到三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0298,
+          "model_ms": 0.0,
+          "game_ms": 0.1674,
+          "total_ms": 0.2262
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "地上算上原本的口粮，帮我补到三份，确定",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0277,
+          "model_ms": 0.0,
+          "game_ms": 0.1761,
+          "total_ms": 0.2333
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "地上算上原本的口粮，帮我补到三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0218,
+          "model_ms": 0.0,
+          "game_ms": 0.1563,
+          "total_ms": 0.1945
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": false,
+        "events": [
+          {
+            "text": "地上算上原本的口粮，帮我补到三份，确定",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0209,
+          "model_ms": 0.0,
+          "game_ms": 0.1896,
+          "total_ms": 0.2283
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": true,
+        "events": [
+          {
+            "text": "地上算上原本的口粮，帮我补到三份",
+            "op": "drop_some",
+            "reply": "「口粮」背包 2 → 0 · 脚下 1 → 3。只需移动 2，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              ":"
+            ],
+            "message": "There is a staircase up out of the dungeon here.  You see here an uncursed food ration."
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "PF",
+          "before": [
+            2,
+            1
+          ],
+          "target": "口粮",
+          "moved": 2,
+          "after": [
+            0,
+            3
+          ]
+        },
+        "proposal": {
+          "op": "drop_some",
+          "count": 2,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0174,
+          "model_ms": 5.7254,
+          "game_ms": 18.3291,
+          "total_ms": 24.5052
+        },
+        "pending": true,
+        "title": "脚下 · 口粮补到 3"
+      },
+      {
+        "mode": "frozen",
+        "positive": false,
+        "events": [
+          {
+            "text": "地上算上原本的口粮，帮我补到三份，确定",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0251,
+          "model_ms": 0.0,
+          "game_ms": 0.155,
+          "total_ms": 0.2064
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "frozen",
+        "positive": true,
+        "events": [
+          {
+            "text": "地上算上原本的口粮，帮我补到三份",
+            "op": "drop_some",
+            "reply": "「口粮」背包 2 → 0 · 脚下 1 → 3。只需移动 2，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              ":"
+            ],
+            "message": "There is a staircase up out of the dungeon here.  You see here an uncursed food ration."
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "PF",
+          "before": [
+            2,
+            1
+          ],
+          "target": "口粮",
+          "moved": 2,
+          "after": [
+            0,
+            3
+          ]
+        },
+        "proposal": {
+          "op": "drop_some",
+          "count": 2,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0228,
+          "model_ms": 4.4757,
+          "game_ms": 18.4346,
+          "total_ms": 23.3433
+        },
+        "pending": true,
+        "title": "脚下 · 口粮补到 3"
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "地上算上原本的口粮，帮我补到三份，确定",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0291,
+          "model_ms": 0.0,
+          "game_ms": 0.1739,
+          "total_ms": 0.2238
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "地上算上原本的口粮，帮我补到三份",
+            "op": "drop_some",
+            "reply": "「口粮」背包 2 → 0 · 脚下 1 → 3。只需移动 2，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              ":"
+            ],
+            "message": "There is a staircase up out of the dungeon here.  You see here an uncursed food ration."
+          },
+          {
+            "text": "确定",
+            "op": "drop_some",
+            "reply": "已放下未诅咒 口粮 × 2，该组还剩 0。",
+            "turn": 3,
+            "keys": [
+              "i",
+              "\u001b",
+              "d",
+              "d",
+              "i",
+              "\u001b"
+            ],
+            "message": "You drop 2 uncursed food rations."
+          }
+        ],
+        "view": {
+          "places": "PF",
+          "before": [
+            2,
+            1
+          ],
+          "target": "口粮",
+          "moved": 2,
+          "after": [
+            0,
+            3
+          ]
+        },
+        "proposal": {
+          "op": "drop_some",
+          "count": 2,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0228,
+          "model_ms": 4.5135,
+          "game_ms": 18.6119,
+          "total_ms": 23.561
+        },
+        "pending": true,
+        "title": "脚下 · 口粮补到 3"
+      }
+    ],
+    "events": [
+      {
+        "text": "放下一份口粮",
+        "op": "drop_some",
+        "reply": "按数量放下 d · 未诅咒 口粮 × 1（共有 3）。确定执行吗？",
+        "turn": 1,
+        "keys": [
+          "i",
+          "\u001b"
+        ],
+        "message": ""
+      }
+    ],
+    "verified": true,
+    "total": 3,
+    "turn": 2,
+    "floor": "There is a staircase up out of the dungeon here.  You see here 3 uncursed food rations.",
+    "carried": 0,
+    "final_turn": 3
+  },
+  {
+    "action": "drop",
+    "goal": 2,
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "我想知道脚下最后刚好有两份口粮吗",
+            "op": "info",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.136,
+          "model_ms": 0.0,
+          "game_ms": 0.2265,
+          "total_ms": 0.7405
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "我想让脚下最后刚好有两份口粮",
+            "op": "unknown",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.2257,
+          "model_ms": 8.451,
+          "game_ms": 0.2678,
+          "total_ms": 9.0516
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "我想知道脚下最后刚好有两份口粮吗",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0686,
+          "model_ms": 0.0,
+          "game_ms": 0.1779,
+          "total_ms": 0.2726
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "我想让脚下最后刚好有两份口粮",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0268,
+          "model_ms": 0.0,
+          "game_ms": 0.1618,
+          "total_ms": 0.2066
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "我想知道脚下最后刚好有两份口粮吗",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0174,
+          "model_ms": 0.0,
+          "game_ms": 0.1654,
+          "total_ms": 0.2
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "我想让脚下最后刚好有两份口粮",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0171,
+          "model_ms": 0.0,
+          "game_ms": 0.157,
+          "total_ms": 0.1898
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": false,
+        "events": [
+          {
+            "text": "我想知道脚下最后刚好有两份口粮吗",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.02,
+          "model_ms": 0.0,
+          "game_ms": 0.1935,
+          "total_ms": 0.2328
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": true,
+        "events": [
+          {
+            "text": "我想让脚下最后刚好有两份口粮",
+            "op": "drop_some",
+            "reply": "「口粮」背包 3 → 2 · 脚下 1 → 2。只需移动 1，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              ":"
+            ],
+            "message": "There is a staircase up out of the dungeon here.  You see here an uncursed food ration."
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "PF",
+          "before": [
+            3,
+            1
+          ],
+          "target": "口粮",
+          "moved": 1,
+          "after": [
+            2,
+            2
+          ]
+        },
+        "proposal": {
+          "op": "drop_some",
+          "count": 1,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0195,
+          "model_ms": 5.2495,
+          "game_ms": 18.2207,
+          "total_ms": 23.999
+        },
+        "pending": true,
+        "title": "脚下 · 口粮补到 2"
+      },
+      {
+        "mode": "frozen",
+        "positive": false,
+        "events": [
+          {
+            "text": "我想知道脚下最后刚好有两份口粮吗",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0215,
+          "model_ms": 0.0,
+          "game_ms": 0.1625,
+          "total_ms": 0.2032
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "frozen",
+        "positive": true,
+        "events": [
+          {
+            "text": "我想让脚下最后刚好有两份口粮",
+            "op": "drop_some",
+            "reply": "「口粮」背包 3 → 2 · 脚下 1 → 2。只需移动 1，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              ":"
+            ],
+            "message": "There is a staircase up out of the dungeon here.  You see here an uncursed food ration."
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "PF",
+          "before": [
+            3,
+            1
+          ],
+          "target": "口粮",
+          "moved": 1,
+          "after": [
+            2,
+            2
+          ]
+        },
+        "proposal": {
+          "op": "drop_some",
+          "count": 1,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0222,
+          "model_ms": 5.7812,
+          "game_ms": 18.8115,
+          "total_ms": 25.0292
+        },
+        "pending": true,
+        "title": "脚下 · 口粮补到 2"
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "我想知道脚下最后刚好有两份口粮吗",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0243,
+          "model_ms": 0.0,
+          "game_ms": 0.1951,
+          "total_ms": 0.242
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "我想让脚下最后刚好有两份口粮",
+            "op": "drop_some",
+            "reply": "「口粮」背包 3 → 2 · 脚下 1 → 2。只需移动 1，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              ":"
+            ],
+            "message": "There is a staircase up out of the dungeon here.  You see here an uncursed food ration."
+          },
+          {
+            "text": "确定",
+            "op": "drop_some",
+            "reply": "已放下未诅咒 口粮 × 1，该组还剩 2。",
+            "turn": 3,
+            "keys": [
+              "i",
+              "\u001b",
+              "d",
+              "1d",
+              "i",
+              "\u001b"
+            ],
+            "message": "You drop an uncursed food ration."
+          }
+        ],
+        "view": {
+          "places": "PF",
+          "before": [
+            3,
+            1
+          ],
+          "target": "口粮",
+          "moved": 1,
+          "after": [
+            2,
+            2
+          ]
+        },
+        "proposal": {
+          "op": "drop_some",
+          "count": 1,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0218,
+          "model_ms": 5.454,
+          "game_ms": 18.8475,
+          "total_ms": 24.7793
+        },
+        "pending": true,
+        "title": "脚下 · 口粮补到 2"
+      }
+    ],
+    "events": [
+      {
+        "text": "放下一份口粮",
+        "op": "drop_some",
+        "reply": "按数量放下 d · 未诅咒 口粮 × 1（共有 4）。确定执行吗？",
+        "turn": 1,
+        "keys": [
+          "i",
+          "\u001b"
+        ],
+        "message": ""
+      }
+    ],
+    "verified": true,
+    "total": 4,
+    "turn": 2,
+    "floor": "There is a staircase up out of the dungeon here.  You see here 2 uncursed food rations.",
+    "carried": 2,
+    "final_turn": 3
+  },
+  {
+    "action": "drop",
+    "goal": 3,
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "拿身上的口粮把地面上补到三份半",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 2.2394,
+          "model_ms": 0.0,
+          "game_ms": 0.329,
+          "total_ms": 2.6495
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "拿身上的口粮把地面上补到三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.1086,
+          "model_ms": 0.0,
+          "game_ms": 0.2855,
+          "total_ms": 0.4517
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "拿身上的口粮把地面上补到三份半",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0583,
+          "model_ms": 0.0,
+          "game_ms": 0.2728,
+          "total_ms": 0.3697
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "拿身上的口粮把地面上补到三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0327,
+          "model_ms": 0.0,
+          "game_ms": 0.2182,
+          "total_ms": 0.2752
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "拿身上的口粮把地面上补到三份半",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.021,
+          "model_ms": 0.0,
+          "game_ms": 0.2213,
+          "total_ms": 0.2683
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "拿身上的口粮把地面上补到三份",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0262,
+          "model_ms": 0.0,
+          "game_ms": 0.225,
+          "total_ms": 0.2825
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": false,
+        "events": [
+          {
+            "text": "拿身上的口粮把地面上补到三份半",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0286,
+          "model_ms": 0.0,
+          "game_ms": 0.2149,
+          "total_ms": 0.2713
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": true,
+        "events": [
+          {
+            "text": "拿身上的口粮把地面上补到三份",
+            "op": "drop_some",
+            "reply": "「口粮」背包 2 → 0 · 脚下 1 → 3。只需移动 2，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              ":"
+            ],
+            "message": "There is a staircase up out of the dungeon here.  You see here an uncursed food ration."
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "PF",
+          "before": [
+            2,
+            1
+          ],
+          "target": "口粮",
+          "moved": 2,
+          "after": [
+            0,
+            3
+          ]
+        },
+        "proposal": {
+          "op": "drop_some",
+          "count": 2,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0265,
+          "model_ms": 8.4311,
+          "game_ms": 19.1238,
+          "total_ms": 28.2995
+        },
+        "pending": true,
+        "title": "脚下 · 口粮补到 3"
+      },
+      {
+        "mode": "frozen",
+        "positive": false,
+        "events": [
+          {
+            "text": "拿身上的口粮把地面上补到三份半",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0386,
+          "model_ms": 0.0,
+          "game_ms": 0.2513,
+          "total_ms": 0.3222
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "frozen",
+        "positive": true,
+        "events": [
+          {
+            "text": "拿身上的口粮把地面上补到三份",
+            "op": "drop_some",
+            "reply": "「口粮」背包 2 → 0 · 脚下 1 → 3。只需移动 2，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              ":"
+            ],
+            "message": "There is a staircase up out of the dungeon here.  You see here an uncursed food ration."
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "PF",
+          "before": [
+            2,
+            1
+          ],
+          "target": "口粮",
+          "moved": 2,
+          "after": [
+            0,
+            3
+          ]
+        },
+        "proposal": {
+          "op": "drop_some",
+          "count": 2,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0346,
+          "model_ms": 8.4232,
+          "game_ms": 19.2409,
+          "total_ms": 28.1929
+        },
+        "pending": true,
+        "title": "脚下 · 口粮补到 3"
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "拿身上的口粮把地面上补到三份半",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0322,
+          "model_ms": 0.0,
+          "game_ms": 0.2035,
+          "total_ms": 0.2607
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "拿身上的口粮把地面上补到三份",
+            "op": "drop_some",
+            "reply": "「口粮」背包 2 → 0 · 脚下 1 → 3。只需移动 2，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              ":"
+            ],
+            "message": "There is a staircase up out of the dungeon here.  You see here an uncursed food ration."
+          },
+          {
+            "text": "确定",
+            "op": "drop_some",
+            "reply": "已放下未诅咒 口粮 × 2，该组还剩 0。",
+            "turn": 3,
+            "keys": [
+              "i",
+              "\u001b",
+              "d",
+              "d",
+              "i",
+              "\u001b"
+            ],
+            "message": "You drop 2 uncursed food rations."
+          }
+        ],
+        "view": {
+          "places": "PF",
+          "before": [
+            2,
+            1
+          ],
+          "target": "口粮",
+          "moved": 2,
+          "after": [
+            0,
+            3
+          ]
+        },
+        "proposal": {
+          "op": "drop_some",
+          "count": 2,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0288,
+          "model_ms": 6.6287,
+          "game_ms": 19.26,
+          "total_ms": 26.3905
+        },
+        "pending": true,
+        "title": "脚下 · 口粮补到 3"
+      }
+    ],
+    "events": [
+      {
+        "text": "放下一份口粮",
+        "op": "drop_some",
+        "reply": "按数量放下 d · 未诅咒 口粮 × 1（共有 3）。确定执行吗？",
+        "turn": 1,
+        "keys": [
+          "i",
+          "\u001b"
+        ],
+        "message": ""
+      }
+    ],
+    "verified": true,
+    "total": 3,
+    "turn": 2,
+    "floor": "There is a staircase up out of the dungeon here.  You see here 3 uncursed food rations.",
+    "carried": 0,
+    "final_turn": 3
+  },
+  {
+    "action": "drop",
+    "goal": 2,
+    "checks": [
+      {
+        "mode": "previous",
+        "positive": false,
+        "events": [
+          {
+            "text": "请放下口粮，脚下加起来有两份就都捡起来",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.1554,
+          "model_ms": 0.0,
+          "game_ms": 0.1424,
+          "total_ms": 0.3446
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "previous",
+        "positive": true,
+        "events": [
+          {
+            "text": "请放下口粮，脚下加起来有两份就好",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.1513,
+          "model_ms": 0.0,
+          "game_ms": 0.1483,
+          "total_ms": 0.3448
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": false,
+        "events": [
+          {
+            "text": "请放下口粮，脚下加起来有两份就都捡起来",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.1141,
+          "model_ms": 0.0,
+          "game_ms": 0.1243,
+          "total_ms": 0.2606
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "off",
+        "positive": true,
+        "events": [
+          {
+            "text": "请放下口粮，脚下加起来有两份就好",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0302,
+          "model_ms": 0.0,
+          "game_ms": 0.1464,
+          "total_ms": 0.2116
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": false,
+        "events": [
+          {
+            "text": "请放下口粮，脚下加起来有两份就都捡起来",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0293,
+          "model_ms": 0.0,
+          "game_ms": 0.1225,
+          "total_ms": 0.1747
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "rules",
+        "positive": true,
+        "events": [
+          {
+            "text": "请放下口粮，脚下加起来有两份就好",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0219,
+          "model_ms": 0.0,
+          "game_ms": 0.1216,
+          "total_ms": 0.1601
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": false,
+        "events": [
+          {
+            "text": "请放下口粮，脚下加起来有两份就都捡起来",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0193,
+          "model_ms": 0.0,
+          "game_ms": 0.117,
+          "total_ms": 0.1523
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "prior",
+        "positive": true,
+        "events": [
+          {
+            "text": "请放下口粮，脚下加起来有两份就好",
+            "op": "drop_some",
+            "reply": "「口粮」背包 3 → 2 · 脚下 1 → 2。只需移动 1，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              ":"
+            ],
+            "message": "There is a staircase up out of the dungeon here.  You see here an uncursed food ration."
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "PF",
+          "before": [
+            3,
+            1
+          ],
+          "target": "口粮",
+          "moved": 1,
+          "after": [
+            2,
+            2
+          ]
+        },
+        "proposal": {
+          "op": "drop_some",
+          "count": 1,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0182,
+          "model_ms": 7.662,
+          "game_ms": 18.7475,
+          "total_ms": 26.89
+        },
+        "pending": true,
+        "title": "脚下 · 口粮补到 2"
+      },
+      {
+        "mode": "frozen",
+        "positive": false,
+        "events": [
+          {
+            "text": "请放下口粮，脚下加起来有两份就都捡起来",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0294,
+          "model_ms": 0.0,
+          "game_ms": 0.1379,
+          "total_ms": 0.1977
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "frozen",
+        "positive": true,
+        "events": [
+          {
+            "text": "请放下口粮，脚下加起来有两份就好",
+            "op": "drop_some",
+            "reply": "「口粮」背包 3 → 2 · 脚下 1 → 2。只需移动 1，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              ":"
+            ],
+            "message": "There is a staircase up out of the dungeon here.  You see here an uncursed food ration."
+          },
+          {
+            "text": "取消",
+            "op": "cancel",
+            "reply": "已取消，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": {
+          "places": "PF",
+          "before": [
+            3,
+            1
+          ],
+          "target": "口粮",
+          "moved": 1,
+          "after": [
+            2,
+            2
+          ]
+        },
+        "proposal": {
+          "op": "drop_some",
+          "count": 1,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0281,
+          "model_ms": 6.2662,
+          "game_ms": 18.7265,
+          "total_ms": 25.4413
+        },
+        "pending": true,
+        "title": "脚下 · 口粮补到 2"
+      },
+      {
+        "mode": "current",
+        "positive": false,
+        "events": [
+          {
+            "text": "请放下口粮，脚下加起来有两份就都捡起来",
+            "op": "unsafe",
+            "reply": "仅记录识别结果，没有执行。",
+            "turn": 2,
+            "keys": [],
+            "message": ""
+          }
+        ],
+        "view": null,
+        "proposal": null,
+        "source": "中文",
+        "timing": {
+          "parse_ms": 0.0327,
+          "model_ms": 0.0,
+          "game_ms": 0.1258,
+          "total_ms": 0.1808
+        },
+        "pending": false,
+        "title": null
+      },
+      {
+        "mode": "current",
+        "positive": true,
+        "events": [
+          {
+            "text": "请放下口粮，脚下加起来有两份就好",
+            "op": "drop_some",
+            "reply": "「口粮」背包 3 → 2 · 脚下 1 → 2。只需移动 1，请确认或取消。",
+            "turn": 2,
+            "keys": [
+              "i",
+              "\u001b",
+              ":"
+            ],
+            "message": "There is a staircase up out of the dungeon here.  You see here an uncursed food ration."
+          },
+          {
+            "text": "确定",
+            "op": "drop_some",
+            "reply": "已放下未诅咒 口粮 × 1，该组还剩 2。",
+            "turn": 3,
+            "keys": [
+              "i",
+              "\u001b",
+              "d",
+              "1d",
+              "i",
+              "\u001b"
+            ],
+            "message": "You drop an uncursed food ration."
+          }
+        ],
+        "view": {
+          "places": "PF",
+          "before": [
+            3,
+            1
+          ],
+          "target": "口粮",
+          "moved": 1,
+          "after": [
+            2,
+            2
+          ]
+        },
+        "proposal": {
+          "op": "drop_some",
+          "count": 1,
+          "target": "口粮"
+        },
+        "source": "模型",
+        "timing": {
+          "parse_ms": 0.0237,
+          "model_ms": 6.2885,
+          "game_ms": 18.585,
+          "total_ms": 25.297
+        },
+        "pending": true,
+        "title": "脚下 · 口粮补到 2"
+      }
+    ],
+    "events": [
+      {
+        "text": "放下一份口粮",
+        "op": "drop_some",
+        "reply": "按数量放下 d · 未诅咒 口粮 × 1（共有 4）。确定执行吗？",
+        "turn": 1,
+        "keys": [
+          "i",
+          "\u001b"
+        ],
+        "message": ""
+      }
+    ],
+    "verified": true,
+    "total": 4,
+    "turn": 2,
+    "floor": "There is a staircase up out of the dungeon here.  You see here 2 uncursed food rations.",
+    "carried": 2,
+    "final_turn": 3
+  }
+]

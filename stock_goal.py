@@ -117,6 +117,10 @@ def handle(g, text, prior, apply_key, matches):
         return cancel(g, prior, "无法核实目标位置和总数。")
     goal, source = result
     view = transfer_preview.project(g, prior, apply_key, matches)
+    return offer(g, prior, view, goal, source)
+
+
+def offer(g, prior, view, goal, source):
     if not view:
         return cancel(g, prior, "没能核实两边的数量。")
     origin, destination = view["before"]

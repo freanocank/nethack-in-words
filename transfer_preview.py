@@ -115,12 +115,19 @@ def rows(g, prior, action, apply_key, matches):
 
 
 def project(g, prior, apply_key, matches):
-    action = prior["op"].split("_")[0]
     if not prior.get("expected") or type(prior.get("count")) is not int:
         return
     moved, left = quantity_edit.amounts(prior)
     if not 1 <= prior["count"] <= 20 or not 1 <= moved <= 20 or left < 0:
         return
+    view = observe(g, prior, apply_key, matches)
+    if view:
+        view.update(after=[left, view["before"][1] + moved], moved=moved)
+        return view
+
+
+def observe(g, prior, apply_key, matches):
+    action = prior["op"].split("_")[0]
     sides = rows(g, prior, action, apply_key, matches)
     if not sides:
         return
@@ -128,13 +135,11 @@ def project(g, prior, apply_key, matches):
         sum(i["count"] for i in inventory.candidates(items, "inspect", prior["target"]))
         for items in sides
     ]
-    if before[0] != moved + left:
+    if before[0] != prior["expected"]["count"]:
         return
     return dict(
         places=ENDS[action],
         before=before,
-        after=[left, before[1] + moved],
-        moved=moved,
         target=prior["target"],
     )
 

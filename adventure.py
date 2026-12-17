@@ -44,6 +44,7 @@ import sacks
 import spoken_actions
 import stock_count
 import stock_goal
+import stock_request
 import stock_question
 import stock_take as taking_stock
 import surroundings
@@ -365,6 +366,8 @@ class Adventure:
     glances = False
     broad_glances = True
     glance_info = None
+    direct_goals = False
+    request_filter = None
     stock_goals = False
     total_filter = None
     transfer_previews = False
@@ -684,7 +687,8 @@ class Adventure:
             label=None,
             timing=self.clock.snapshot(),
             model=(
-                "本地目标总数分类器" if intent.get("total_model") and self.clock.ms["model_ms"]
+                "本地补足库存分类器" if intent.get("request_model") and self.clock.ms["model_ms"]
+                else "本地目标总数分类器" if intent.get("total_model") and self.clock.ms["model_ms"]
                 else "本地数量预览分类器" if intent.get("projection") and self.clock.ms["model_ms"]
                 else "本地双数量改口分类器" if intent.get("pair_model") and self.clock.ms["model_ms"]
                 else "本地自动拾取分类器" if intent.get("setting_model") and self.clock.ms["model_ms"]
@@ -1007,6 +1011,9 @@ class Adventure:
         return None
 
     def understand(self, text, clock):
+        if self.direct_goals and not self.pending and self.frame.mode == "play":
+            if plan := stock_request.recognize(self, text, clock):
+                return plan, "模型" if plan.get("request_model") else "中文"
         if self.pickup_settings and (plan := pickup_setting.recognize(self, text, clock)):
             return plan, "模型" if plan.get("setting_model") else "指代" if plan.get("setting_reference") else "中文"
         if self.gear_dialogue and (plan := clock.measure("parse_ms", kit.recognize, self, text)):
@@ -1319,6 +1326,7 @@ class Adventure:
             hp_goal=intent.get("hp_goal"),
             stock=stock_count.title(intent.get("stock_sources", "")),
             stock_from=stock_count.title(intent.get("stock_from", "")),
+            stock_goal=stock_request.title(intent),
             walk_door="door_side" in intent,
             walk_gold="gold_side" in intent,
             collect_gold="collect_count" in intent,
@@ -1455,6 +1463,8 @@ class Adventure:
             self.last_transfer = None
         if self.stock_focus is prior_stock:
             self.stock_focus = None
+        if self.intent.get("standalone_goal") or self.intent.get("goal_action"):
+            context = None
         if self.intent.get("floor_reference") or self.intent.get("stock_sources") or self.intent.get("stock_from") or self.intent.get("stock_error"):
             context = None
         self.focus = self._next_focus
@@ -1697,6 +1707,8 @@ class Adventure:
             return kit.offer(self, intent) if self.gear_dialogue and intent.get("destination") else kit.HINT
         if op == "route_walk":
             return route_walk.begin(self, intent)
+        if self.direct_goals and intent.get("goal_action"):
+            return stock_request.offer(self, intent, KEYS["apply"], question_matches)
         if intent.get("stock_error"):
             return intent["stock_error"]
         if intent.get("rest_error"):

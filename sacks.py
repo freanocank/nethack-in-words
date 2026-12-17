@@ -144,7 +144,7 @@ def _items(frame, prompt):
     return items
 
 
-def read_carried(game, apply_key, question_matches):
+def read_carried(game, apply_key, question_matches, *, keep_open=False):
     """Read a known sack. Never toggle a row of its take-out menu."""
     bags = inventory.candidates(game.items, "apply", "麻袋")
     if len(bags) != 1 or not _ordinary(bags[0]):
@@ -158,6 +158,8 @@ def read_carried(game, apply_key, question_matches):
     if not _menu(frame, "Do what with your sack?") or "o - take something out" not in _choices(frame):
         return None
     items = _contents(game)
+    if keep_open and items:
+        return items
     if _menu(game.frame, "Take out what?"):
         game.press("\x1b")
     return items or None

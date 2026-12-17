@@ -1635,6 +1635,7 @@ async function pollModel() {
 }
 const keyQueue = [];
 function previewHint(p, unknown) {
+  if (p.stock_goal) return "先核对两个位置的现有数量，再确认实际要移动多少。";
   if (p.arrival_amount) {
     const [kind, n, left] = p.arrival_amount;
     const detail = { move: "拿 " + n + " 枚", keep: "地上留 " + n + " 枚", both: "拿 " + n + " 枚，地上留 " + left + " 枚", all: "拿整堆", half: "拿一半，不取整" }[kind];
@@ -1675,7 +1676,7 @@ async function preview(text) {
     const unknown = !p.walk_limit && (!p.prediction?.op || p.prediction.op === "unknown");
     box.append(
       el("p", "「" + text + "」", "utterance"),
-      el("h3", p.arrival_amount ? "核对脚下金币" : p.stock ? "清点「" + p.prediction.target + "」" : p.walk_limit ? "沿预览路线走一段" : describe(p.prediction)),
+      el("h3", p.stock_goal ? p.stock_goal : p.arrival_amount ? "核对脚下金币" : p.stock ? "清点「" + p.prediction.target + "」" : p.walk_limit ? "沿预览路线走一段" : describe(p.prediction)),
       el(
         "small",
         sourceName(p.source, data.model) +
@@ -1699,8 +1700,8 @@ async function preview(text) {
       });
     }
     const controls = [];
-    if (!p.stock_from && !p.stock && !p.followup && !p.watch && !p.walk_limit) controls.push(button(box, "纠错，不执行", () => submit(true)));
-    const action = p.stock_from ? "核对来源" : p.stock ? "查看数量" : p.walk_limit ? "核对路线" : p.watch ? "核对停止条件" : p.door === true ? "核对相邻门" : p.followup ? "核对物品" : unknown ? "记入记录" : "继续执行";
+    if (!p.stock_goal && !p.stock_from && !p.stock && !p.followup && !p.watch && !p.walk_limit) controls.push(button(box, "纠错，不执行", () => submit(true)));
+    const action = p.stock_goal ? "核对数量" : p.stock_from ? "核对来源" : p.stock ? "查看数量" : p.walk_limit ? "核对路线" : p.watch ? "核对停止条件" : p.door === true ? "核对相邻门" : p.followup ? "核对物品" : unknown ? "记入记录" : "继续执行";
     controls.push(button(box, action, () => submit(false), "primary"));
     for (const b of controls) b.disabled = true;
     requestAnimationFrame(() => {

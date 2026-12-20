@@ -1,6 +1,6 @@
 # NetHack in Words
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![macOS](https://img.shields.io/badge/macOS-silver.svg)](https://www.apple.com/macos/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 
@@ -161,4 +161,4 @@ node --check web/practice.js
 
 ## 许可证
 
-本项目自行编写的客户端、脚本、测试和文档采用 [MIT 许可](LICENSE)。这是一个独立的非官方项目。仓库不包含 NetHack 或 Lua 的源码包、游戏可执行文件或模型权重。上述上游项目各自的许可仍适用。
+本项目自行编写的客户端、脚本、测试和文档采用 [MITNC-1.0 许可](LICENSE)。这是一个独立的非官方项目。仓库不包含 NetHack 或 Lua 的源码包、游戏可执行文件或模型权重。上述上游项目各自的许可仍适用。

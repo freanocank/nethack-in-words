@@ -1,6 +1,6 @@
 # NetHack in Words
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![macOS](https://img.shields.io/badge/macOS-silver.svg)](https://www.apple.com/macos/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 
@@ -156,4 +156,4 @@ node --check web/practice.js
 
 ## License
 
-The original client code, scripts, tests and documentation are available under the [MIT License](LICENSE). This independent project does not bundle NetHack, Lua, game binaries or model weights. Each upstream project retains its own license.
+The original client code, scripts, tests and documentation are available under the [MITNC-1.0 License](LICENSE). This independent project does not bundle NetHack, Lua, game binaries or model weights. Each upstream project retains its own license.

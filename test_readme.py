@@ -26,13 +26,18 @@ class ReadmeTests(unittest.TestCase):
         self.assertTrue(en.startswith("# NetHack in Words\n\n"))
         badges, intro = en.split("English | [中文](README_ZH.md)\n\n", 1)
         self.assertTrue(zh.startswith(badges + "[English](README.md) | 中文\n\n"))
-        self.assertIn("License-MIT", badges)
+        self.assertIn("License-MITNC--1.0", badges)
         self.assertIn("Python-3.10", badges)
         self.assertIn("macOS", badges)
         self.assertIn("NetHack 5.0.0", intro.split("\n")[0])
         self.assertIn("NetHack 5.0.0", zh.split("| 中文\n\n", 1)[1].split("\n")[0])
         self.assertEqual(re.findall(r"```sh\n(.*?)```", en, re.S), re.findall(r"```sh\n(.*?)```", zh, re.S))
-        self.assertEqual(set(links(en)) - {"README_ZH.md"}, set(links(zh)) - {"README.md"})
+        self.assertIn("#playing-in-chinese", links(en))
+        self.assertIn("#用中文玩", links(zh))
+        self.assertEqual(
+            set(links(en)) - {"README_ZH.md", "#playing-in-chinese"},
+            set(links(zh)) - {"README.md", "#用中文玩"},
+        )
         for text in (en, zh):
             headers = re.findall("^## (.+)$", text, re.M)
             self.assertEqual(len(headers), len(set(headers)))
@@ -42,6 +47,8 @@ class ReadmeTests(unittest.TestCase):
                     self.assertIn(path.scheme, ("http", "https"))
                 elif path.path:
                     self.assertTrue(exists(unquote(path.path)), url)
+                elif path.fragment:
+                    self.assertIn(unquote(path.fragment), {h.lower().replace(" ", "-") for h in headers})
 
 
 def check_revision(rev):

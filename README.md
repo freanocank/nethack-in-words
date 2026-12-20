@@ -1,6 +1,6 @@
 # NetHack in Words
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![macOS](https://img.shields.io/badge/macOS-silver.svg)](https://www.apple.com/macos/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 
@@ -19,6 +19,13 @@ In this game, `往下走一步` moves onto three gold pieces. Type `捡起来` t
 - Handles common commands offline. An optional local model on Apple silicon can suggest actions for unfamiliar phrasing. No API key is required.
 
 ## Quick start
+
+For a first game, follow the steps below and keep the terminal open. There are two launchers with separate saves.
+
+| Launcher | Use it for | Local port |
+| --- | --- | --- |
+| [中文试玩.command](中文试玩.command) | Start a regular game and try a command like `往下走一步`. | 18767 |
+| [最新试玩.command](最新试玩.command) | Try [map queries and route previews](#playing-in-chinese) with a separate Archeologist save. | 18781 |
 
 Install the Xcode Command Line Tools with `xcode-select --install` if needed. You also need Homebrew, Python 3.10 or later and tmux.
 
@@ -221,4 +228,4 @@ node --check web/practice.js
 
 ## License
 
-The original client code, scripts, tests and documentation are available under the [MIT License](LICENSE). This independent project does not bundle NetHack, Lua, game binaries or model weights. Each upstream project retains its own license.
+The original client code, scripts, tests and documentation are available under the [MITNC-1.0 License](LICENSE). This independent project does not bundle NetHack, Lua, game binaries or model weights. Each upstream project retains its own license.

@@ -1,6 +1,6 @@
 # NetHack in Words
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![macOS](https://img.shields.io/badge/macOS-silver.svg)](https://www.apple.com/macos/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 
@@ -19,6 +19,13 @@
 - 常用指令离线可用。Apple 芯片的 Mac 还可用本地小模型识别其他说法，无需 API 密钥。
 
 ## 快速开始
+
+第一次玩可以照下面的步骤启动，游玩时保留终端窗口。两个入口的存档相互独立。
+
+| 启动文件 | 适合做什么 | 本地端口 |
+| --- | --- | --- |
+| [中文试玩.command](中文试玩.command) | 正常开局，先试一句「往下走一步」。 | 18767 |
+| [最新试玩.command](最新试玩.command) | 用独立的考古学家存档试验[地图查询和路线预览](#用中文玩)。 | 18781 |
 
 需要 Xcode 命令行工具、Python 3.10 或更新版本和 tmux。以下步骤适用于已安装 Homebrew 的 Mac。首次配置开发工具可运行 `xcode-select --install`。
 
@@ -226,4 +233,4 @@ node --check web/practice.js
 
 ## 许可证
 
-本项目自行编写的客户端、脚本、测试和文档采用 [MIT 许可](LICENSE)。这是一个独立的非官方项目。仓库不包含 NetHack 或 Lua 的源码包、游戏可执行文件或模型权重。上述上游项目各自的许可仍适用。
+本项目自行编写的客户端、脚本、测试和文档采用 [MITNC-1.0 许可](LICENSE)。这是一个独立的非官方项目。仓库不包含 NetHack 或 Lua 的源码包、游戏可执行文件或模型权重。上述上游项目各自的许可仍适用。

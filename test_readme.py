@@ -52,7 +52,7 @@ class ReadmeTests(unittest.TestCase):
         self.assertTrue(en.startswith("# NetHack in Words\n\n"))
         badges, intro = en.split("English | [中文](README_ZH.md)\n\n", 1)
         self.assertTrue(zh.startswith(badges + "[English](README.md) | 中文\n\n"))
-        self.assertIn("License-MIT", badges)
+        self.assertIn("License-MITNC--1.0", badges)
         self.assertIn("Python-3.10", badges)
         self.assertIn("macOS", badges)
         self.assertIn("NetHack 5.0.0", intro.split("\n")[0])
